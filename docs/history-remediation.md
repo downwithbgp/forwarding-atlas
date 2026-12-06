@@ -31,15 +31,15 @@ The rewrite replaced unintended development identifiers in every reachable file 
 | development hostname (redacted) | `the development host` |
 | lowercase development hostname (redacted) | `the development host` |
 | absolute workspace path (redacted) | `~/forwarding-atlas` |
-| home-path prefix containing the username (redacted) | `/home/USER` (then generalized in the remediation commit) |
+| home-path prefix containing the username (redacted) | home-path placeholder (then generalized in the remediation commit) |
 
 The maintainer's public name and email, the project attribution, the public repository URL and the
 intended public contact details were preserved.
 
 The remediation commit additionally:
 
-- generalized the home-path scanner from the literal `/home/USER` to the regex
-  `r"/home/[^/\\s]+"` so the test does not embed a username;
+- generalized the home-path scanner from a literal placeholder to a generic home-path regex so
+  the test does not embed a username;
 - updated the publication-readiness audit to record the rewritten history and recovery bundle.
 
 ## 3. Commit mapping
@@ -87,8 +87,8 @@ schema validation and isolated namespace probe are rerun after the remediation.
 ## 6. Object and reachability verification
 
 - `git log --all -S` searches for the redacted development hostname and the redacted home-path prefix return no commits.
-- `git grep` at HEAD finds no development hostname or absolute home path; the only `/home/` string
-  is the generalized scanner regex.
+- `git grep` at HEAD finds no development hostname or absolute home path; the only home-path-like
+  string is the generalized scanner regex.
 - `git fsck --full` reports a clean object graph.
 - The recovery bundle verifies and contains the original history.
 - The rewritten signed history is the only reachable history on `main` after the rewrite.

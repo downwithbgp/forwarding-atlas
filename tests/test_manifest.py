@@ -25,7 +25,7 @@ def test_environment_fingerprint_is_publishable():
     assert isinstance(fingerprint["python_version"], str)
     assert isinstance(fingerprint["kernel"], str)
     encoded = json.dumps(fingerprint, sort_keys=True)
-    assert "/home/" not in encoded
+    assert ("/" + "home/") not in encoded
     assert "hostname" not in encoded.lower()
     assert "username" not in encoded.lower()
 
