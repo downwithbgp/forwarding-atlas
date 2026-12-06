@@ -3,14 +3,14 @@
 **Purpose.** Durable handoff for this phase: current task, exact commits, decisions, known failures,
 artifacts, verification commands and the next executable action. Update after every verified milestone.
 
-**Updated:** after p2b_06 (architectural attribution controls).
+**Updated:** after p2b_07 (experimental efficiency).
 
 ## 1. Position
 
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `9830829` (p2b_06); previous five commits are listed below.
+- HEAD at this checkpoint: `0c42eae` (p2b_07); previous six commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -25,14 +25,10 @@ artifacts, verification commands and the next executable action. Update after ev
 | p2b_04 | `a48fc68` | Latent processing-regime inference. Four interpretable methods; labels statistical only; count estimated 1–4; `inconclusive` first-class. CUSUM replaces Wald SPRT after a test showed SPRT settles on the null and never reports a later shift. |
 | p2b_05 | `4089b13` | Eleven synthetic observation environments with measurement-channel models. 8/11 match declared expectations; the four cases carrying the scientific argument behave correctly. Three over-splitting failures preserved. Additive jitter artefact found and removed; jitter is multiplicative with CV capped at 0.5. |
 | p2b_06 | `9830829` | Architectural attribution controls. Three-level licensing policy (performance / latent state / architecture); five controls; three intervention probes. All five tempting claims refused; ambiguity preserved. No physical claim. |
+| p2b_07 | `0c42eae` | Experimental efficiency. Six validation approaches against a fixed learning phase on four scenarios, 20 paired trials each. Exhaustive is complete over the pool (25 stimuli when the model is correct); adaptive costs the same there and only saves under misspecification (7 vs 13.1). Random k=5 falsely accepts 40% of misspecified trials; risk 0.35 20%; cost-aware budget 10 100%, budget 12 0%. In refute-all, random reports false ambiguity 35% and cost-aware 100% although one unanimous stimulus refutes both survivors. All six preserve in-class ambiguity 20/20. |
 
 ## 3. Outstanding work
 
-- **p2b_07** — experimental efficiency redesign: exhaustive vs randomized held-out vs adaptive
-  counterexample search vs coverage-guided vs risk-bounded sequential stopping vs cost-aware selection;
-  measure stimulus executions, reset cost, computational cost, false acceptance, false ambiguity,
-  counterexample discovery and termination; include misspecified model classes; state every stopping
-  rule's guarantees and assumptions.
 - **p2b_08** — Linux forwarding surrogate: isolated netns + veth, independently controlled software
   forwarding behaviours, oracle-free observations, frozen learner, separately maintained ground truth;
   record execution environment and limitations.
@@ -67,6 +63,13 @@ artifacts, verification commands and the next executable action. Update after ev
   elimination of alternatives; a component claim additionally requires component-isolating evidence.
 - **Ambiguity is preserved.** Where the interface cannot distinguish candidates, the control records
   that fact instead of choosing the more flattering explanation.
+- **Validation guarantees are not interchangeable.** Exhaustive is complete over the pool; random and
+  risk give rate bounds; coverage is conditional on its feature model; cost-aware bounds cost only.
+  None of these is universal behavioural correctness.
+- **A refutation probe is a distinct act from a split.** A unanimous stimulus can refute every
+  survivor; a split-only search never asks it. p2b_07 measures the resulting false ambiguity.
+- **Cost is not error.** The cheapest validations are the least safe; the trade-off is reported as a
+  dial (risk threshold, stimulus budget), not as a single best method.
 
 ## 5. Known failures and limitations
 
@@ -78,11 +81,19 @@ artifacts, verification commands and the next executable action. Update after ev
   not controlled.
 - Overlapping architectures (20 ns apart at 20 % CV) are not separable at 120 packets: nearest-mean
   accuracy 0.529, aggregate permutation p=0.082, per-device inference `inconclusive`.
+- Validation rates are synthetic, deterministic and pool-specific (1,024-hypothesis class; baseline
+  and ambiguous pools; 20 trials). No noise or nondeterminism is modelled.
+- Random k=5 has a 45.1% one-sided 95% upper bound on the counterexample rate, too weak for a unique
+  identity claim. Risk 0.20 needs 14 clean tests but only 8 remain, so it is exhaustive in practice,
+  not a confidence-bound result.
 - No physical experiment has been performed. Nothing here establishes a physical architecture, path or
   component.
 
 ## 6. Artifacts
 
+- `src/forwarding_atlas/phase2b/efficiency.py` — six validation approaches, prediction table, scenarios.
+- `tests/test_efficiency_phase2b.py` — 11 tests pinning the guarantees and trade-offs.
+- `analysis/phase2b-efficiency.md` — 20-trial results and the cost/error dial.
 - `src/forwarding_atlas/phase2b/attribution.py` — licensing policy, controls, intervention probes.
 - `tests/test_attribution.py` — 13 tests policing the claim gates and the controls.
 - `analysis/phase2b-attribution-controls.md` — measured results and interpretation.
@@ -101,6 +112,7 @@ artifacts, verification commands and the next executable action. Update after ev
 .venv/bin/python -m ruff format --check .
 .venv/bin/python -m forwarding_atlas.phase2b.environments
 .venv/bin/python -m forwarding_atlas.phase2b.attribution
+.venv/bin/python -m forwarding_atlas.phase2b.efficiency
 git log --format='%H %G?' -8
 git status --short
 ```
@@ -110,8 +122,6 @@ status rather than a truncated summary.
 
 ## 8. Next executable action
 
-Begin **p2b_07** on the clean tree at `9830829`: build the experimental-efficiency comparison module,
-declare each stopping rule's assumptions before measuring, and report total stimulus executions, reset
-cost, computational cost, false acceptance, false ambiguity, counterexample discovery and termination
-behaviour — including at least one misspecified model class and a case where all surviving candidates
-are refuted.
+Begin **p2b_08** on the clean tree at `0c42eae`: build the Linux namespace + veth forwarding surrogate
+with independently controlled software behaviours, collect oracle-free packet observations, freeze the
+learner before held-out evaluation, and record the exact execution environment and limitations.
