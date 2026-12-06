@@ -58,6 +58,16 @@ def _build_parser() -> argparse.ArgumentParser:
         help="output path",
     )
 
+    independent = subparsers.add_parser(
+        "independent",
+        help="run the Phase II-A held-out evaluation of independently authored synthetic DUTs",
+    )
+    independent.add_argument(
+        "--root",
+        default=".",
+        help="repository root (defaults to the current directory)",
+    )
+
     return parser
 
 
@@ -90,6 +100,14 @@ def _cmd_export_candidates(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_independent(args: argparse.Namespace) -> int:
+    from .independent.evaluation import run_all
+
+    summary = run_all(args.root)
+    print(json.dumps(summary["outcome_metrics"], indent=2, sort_keys=True))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -99,6 +117,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_validate(args)
     if args.command == "export-candidates":
         return _cmd_export_candidates(args)
+    if args.command == "independent":
+        return _cmd_independent(args)
     parser.error(f"unknown command: {args.command}")
     return 2
 

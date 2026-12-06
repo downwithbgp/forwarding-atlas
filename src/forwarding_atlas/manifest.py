@@ -96,7 +96,7 @@ def build_run_manifest(
 ) -> dict[str, Any]:
     observations = result.get("observations", [])
     observation_count = result.get("observation_count", len(observations))
-    unknown_count = sum(1 for item in observations if item.get("outcome") == "unknown")
+    unknown_count = result.get("unknown_count", sum(1 for item in observations if item.get("outcome") == "unknown"))
     return {
         "schema_version": "0.1.0",
         "run_id": run_id,

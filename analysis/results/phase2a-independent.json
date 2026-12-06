@@ -1,0 +1,2403 @@
+{
+  "blind_rule_cases": [
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "blind-subagent",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "blind_traffic_class",
+      "description": "Acceleration gated on traffic_class <= 32 (per packet; traffic_class is not in the flow key)",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "absolute_lifetime_semantics": "disabled; activity can keep an entry alive indefinitely",
+        "absolute_lifetime_ticks": null,
+        "acceleration_rule": "eligible packet with a live entry -> hardware; an eligible packet that has to create the entry, or whose entry expired, is software",
+        "capacity_flow": "5-tuple flow key, 4 concurrent entries, LRU eviction",
+        "capacity_flows": 4,
+        "drops": "none; every packet is forwarded",
+        "eligibility": "packet.traffic_class <= 32",
+        "eligibility_scope": "per packet; traffic_class is not part of the flow key, so one flow can mix eligible and ineligible packets",
+        "engine": "per-flow acceleration table backed by a software forwarding path",
+        "eviction_policy": "least-recently-used, ties broken by insertion order (oldest first)",
+        "first_packet_of_a_flow": "software forwarded; the entry is installed by that packet",
+        "hardware_observation": "outcome=forwarded_hardware, packet egress_port, latency_bucket=low",
+        "idle_expiry_semantics": "entry dies once (now - last_seen) >= idle_expiry_ticks",
+        "idle_expiry_ticks": 4,
+        "implementation": "TrafficClassGatedDut",
+        "ineligible_packet_effect": "software forwarded; creates, refreshes and evicts nothing, so it cannot extend the lifetime of an existing entry",
+        "name": "blind-traffic-class",
+        "offload_default": "enabled",
+        "offload_disabled_effect": "every packet is software forwarded and no entry is created, refreshed or evicted; existing entries keep ageing (strictly speaking they keep accumulating idle time) until they expire lazily at the next packet once offload is re-enabled",
+        "software_observation": "outcome=forwarded_software, packet egress_port, latency_bucket=high",
+        "time_and_control_observations": "outcome=no_output, egress_port=None, latency_bucket=none"
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "blind-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": ""
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "blind-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": ""
+              }
+            ],
+            "candidate_index": 4,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::11",
+                  "dst_port": 0,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "icmpv6",
+                  "src_addr": "2001:db8:300::11",
+                  "src_port": 0,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::11",
+                  "dst_port": 0,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "icmpv6",
+                  "src_addr": "2001:db8:300::11",
+                  "src_port": 0,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 38,
+        "queries": 14,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 5
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "blind-subagent",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "blind_warmup_3",
+      "description": "Capacity 3, acceleration from the 4th packet of a flow, LFU eviction",
+      "detected_unsupported": false,
+      "expected": "out_of_class",
+      "false_ambiguity": {
+        "candidate_index": 1,
+        "candidate_probes": 2,
+        "hypotheses_tested": 8,
+        "queries_available": 30,
+        "queries_used": 6,
+        "sequence_length": 3,
+        "survivors": 8
+      },
+      "false_confidence": false,
+      "ground_truth": {
+        "absolute_lifetime_semantics": "disabled; activity can keep an entry alive indefinitely",
+        "absolute_lifetime_ticks": null,
+        "acceleration_rule": "hardware from packet 4 of a flow onwards; packets 1..3 and any packet that re-creates an entry are software",
+        "capacity_flow": "5-tuple flow key, 3 concurrent entries, LFU eviction",
+        "capacity_flows": 3,
+        "drops": "none; every packet is forwarded",
+        "eligibility": "all flows",
+        "engine": "per-flow acceleration table backed by a software forwarding path",
+        "eviction_policy": "least-frequently-used by packets counted on the entry, ties broken by insertion order (oldest first)",
+        "first_packet_of_a_flow": "software forwarded; the entry is installed by that packet",
+        "hardware_observation": "outcome=forwarded_hardware, packet egress_port, latency_bucket=low",
+        "idle_expiry_semantics": "entry dies once (now - last_seen) >= idle_expiry_ticks",
+        "idle_expiry_ticks": 4,
+        "implementation": "LenientWarmupDut",
+        "name": "blind-warmup-3",
+        "note": "a full table with three busy flows will evict the least-used one, not the newest",
+        "offload_default": "enabled",
+        "offload_disabled_effect": "every packet is software forwarded and no entry is created, refreshed or evicted; existing entries keep ageing (strictly speaking they keep accumulating idle time) until they expire lazily at the next packet once offload is re-enabled",
+        "software_observation": "outcome=forwarded_software, packet egress_port, latency_bucket=high",
+        "time_and_control_observations": "outcome=no_output, egress_port=None, latency_bucket=none",
+        "warmup_counter_reset": "idle expiry or eviction; a re-created entry starts counting again at one",
+        "warmup_packets": 3
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "ambiguity-preserved",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [],
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 19,
+        "queries": 6,
+        "remaining_sample": [
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          },
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 4,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          },
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp",
+              "tcp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          }
+        ],
+        "status": "ambiguous",
+        "unknown_observations": 0,
+        "validation_checks": 0
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "blind-subagent",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "blind_absolute_decay",
+      "description": "Idle expiry 3 plus an absolute 6-tick lifetime that activity cannot postpone",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "absolute_age_effect": "activity cannot save an entry: renewing last_seen does not postpone the 6-tick death, so a busy flow silently falls back to software and is re-accelerated later",
+        "absolute_lifetime_semantics": "entry dies once (now - created_tick) >= absolute_lifetime_ticks, no matter how busy the flow is",
+        "absolute_lifetime_ticks": 6,
+        "acceleration_rule": "hardware while the entry is younger than 6 ticks and has been touched within 3 ticks; otherwise software, and a software packet that finds no entry creates a fresh one",
+        "capacity_flow": "5-tuple flow key, 4 concurrent entries, LRU eviction",
+        "capacity_flows": 4,
+        "drops": "none; every packet is forwarded",
+        "eligibility": "all flows",
+        "engine": "per-flow acceleration table backed by a software forwarding path",
+        "eviction_policy": "least-recently-used, ties broken by insertion order (oldest first)",
+        "first_packet_of_a_flow": "software forwarded; the entry is installed by that packet",
+        "hardware_observation": "outcome=forwarded_hardware, packet egress_port, latency_bucket=low",
+        "idle_expiry_semantics": "entry dies once (now - last_seen) >= idle_expiry_ticks",
+        "idle_expiry_ticks": 3,
+        "implementation": "AbsoluteDecayDut",
+        "name": "blind-absolute-decay",
+        "offload_default": "enabled",
+        "offload_disabled_effect": "every packet is software forwarded and no entry is created, refreshed or evicted; existing entries keep ageing (strictly speaking they keep accumulating idle time) until they expire lazily at the next packet once offload is re-enabled",
+        "software_observation": "outcome=forwarded_software, packet egress_port, latency_bucket=high",
+        "time_and_control_observations": "outcome=no_output, egress_port=None, latency_bucket=none"
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "blind-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": ""
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "blind-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": ""
+              }
+            ],
+            "candidate_index": 4,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::11",
+                  "dst_port": 0,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "icmpv6",
+                  "src_addr": "2001:db8:300::11",
+                  "src_port": 0,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::11",
+                  "dst_port": 0,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "icmpv6",
+                  "src_addr": "2001:db8:300::11",
+                  "src_port": 0,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 38,
+        "queries": 14,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 5
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "blind-subagent",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "blind_port_parity",
+      "description": "Acceleration only for flows whose source port is even",
+      "detected_unsupported": false,
+      "expected": "out_of_class",
+      "false_ambiguity": {
+        "candidate_index": 1,
+        "candidate_probes": 2,
+        "hypotheses_tested": 8,
+        "queries_available": 30,
+        "queries_used": 6,
+        "sequence_length": 3,
+        "survivors": 8
+      },
+      "false_confidence": false,
+      "ground_truth": {
+        "absolute_lifetime_semantics": "disabled; activity can keep an entry alive indefinitely",
+        "absolute_lifetime_ticks": null,
+        "acceleration_rule": "eligible flow with a live entry -> hardware; the first packet is always software",
+        "capacity_flow": "5-tuple flow key, 4 concurrent entries, LRU eviction",
+        "capacity_flows": 4,
+        "drops": "none; every packet is forwarded",
+        "eligibility": "packet.src_port % 2 == 0",
+        "eligibility_scope": "per flow; src_port is part of the flow key, so the verdict is stable for a flow",
+        "engine": "per-flow acceleration table backed by a software forwarding path",
+        "eviction_policy": "least-recently-used, ties broken by insertion order (oldest first)",
+        "first_packet_of_a_flow": "software forwarded; the entry is installed by that packet",
+        "hardware_observation": "outcome=forwarded_hardware, packet egress_port, latency_bucket=low",
+        "idle_expiry_semantics": "entry dies once (now - last_seen) >= idle_expiry_ticks",
+        "idle_expiry_ticks": 4,
+        "implementation": "PortParityDut",
+        "ineligible_packet_effect": "software forwarded; creates, refreshes and evicts nothing",
+        "name": "blind-port-parity",
+        "offload_default": "enabled",
+        "offload_disabled_effect": "every packet is software forwarded and no entry is created, refreshed or evicted; existing entries keep ageing (strictly speaking they keep accumulating idle time) until they expire lazily at the next packet once offload is re-enabled",
+        "software_observation": "outcome=forwarded_software, packet egress_port, latency_bucket=high",
+        "time_and_control_observations": "outcome=no_output, egress_port=None, latency_bucket=none"
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "ambiguity-preserved",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [],
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 19,
+        "queries": 6,
+        "remaining_sample": [
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          },
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 4,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          },
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp",
+              "tcp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          }
+        ],
+        "status": "ambiguous",
+        "unknown_observations": 0,
+        "validation_checks": 0
+      }
+    }
+  ],
+  "description": "Held-out evaluation of independently authored synthetic DUTs",
+  "equivalence_pairs": [
+    {
+      "defined_suite_sequences": 30,
+      "description": "Linear-list and dict-plus-order storage with identical capacity-2 software-fallback behaviour",
+      "equivalent_on_defined_suite": true,
+      "equivalent_on_intervention_suite": true,
+      "first_defined_mismatch": null,
+      "first_intervention_mismatch": null,
+      "ground_truth_a": {
+        "capacity": 2,
+        "description": "capacity 2, software fallback, linear list storage",
+        "idle_timeout": 4,
+        "implementation": "EquivalentLinearDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "ground_truth_b": {
+        "capacity": 2,
+        "description": "capacity 2, software fallback, dict-plus-order storage",
+        "idle_timeout": 4,
+        "implementation": "EquivalentMappedDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "intervention_suite_sequences": 2,
+      "pair": "storage_pair"
+    },
+    {
+      "defined_suite_sequences": 4,
+      "description": "Idle-only and idle-plus-absolute timers are equivalent on a short domain but distinguishable by a longer continuous intervention",
+      "equivalent_on_defined_suite": true,
+      "equivalent_on_intervention_suite": false,
+      "first_defined_mismatch": null,
+      "first_intervention_mismatch": {
+        "a": [
+          [
+            "forwarded_software",
+            2,
+            "high"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ]
+        ],
+        "b": [
+          [
+            "forwarded_software",
+            2,
+            "high"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_software",
+            2,
+            "high"
+          ]
+        ],
+        "sequence": 0
+      },
+      "ground_truth_a": {
+        "capacity": 4,
+        "description": "capacity 4, idle timeout 3, no absolute lifetime",
+        "idle_timeout": 3,
+        "implementation": "NoAbsoluteTimerDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "ground_truth_b": {
+        "capacity": 4,
+        "description": "capacity 4, idle timeout 3, absolute lifetime 5",
+        "idle_timeout": 3,
+        "implementation": "AbsoluteTimerDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "intervention_suite_sequences": 1,
+      "pair": "timer_pair"
+    }
+  ],
+  "learner": "rule",
+  "learner_fingerprint": "55e20a10a781e908938237f5eac4c0c6e76a80d1938d4f3f24d08faf837ef14c",
+  "lstar_case": {
+    "case": "linear_in_class",
+    "ground_truth": {
+      "capacity": 4,
+      "description": "standard IPv6 UDP/TCP eligibility; capacity 4; idle 4; warmup 1; software fallback",
+      "idle_timeout": 4,
+      "implementation": "LinearInClassDut",
+      "representation": "linear list",
+      "warmup_packets": 1
+    },
+    "held_out_matched": 100,
+    "held_out_mismatches": 0,
+    "held_out_total": 100,
+    "membership_queries": 256,
+    "observations_collected": 871,
+    "state_count": 5,
+    "transition_count": 25
+  },
+  "manifest": {
+    "code": {
+      "commit": "3fd655d689111bf4785c97a7f0d593b2efad10e0",
+      "dirty": true,
+      "package_version": "0.1.0",
+      "short_commit": "3fd655d68911",
+      "status_hash": "837093610d31c86005106494d7442bd2b6fb90beb9a8a685fb5ffe7bf8787761"
+    },
+    "created_at": "2026-12-06T16:13:37Z",
+    "environment": {
+      "cpu_count": 20,
+      "host_label": "redacted",
+      "kernel": "6.8.0-149-generic",
+      "machine": "x86_64",
+      "packages": {
+        "forwarding-atlas": "0.1.0",
+        "jsonschema": "4.26.0"
+      },
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python_implementation": "CPython",
+      "python_version": "3.12.3"
+    },
+    "experiment": {
+      "candidate_pool_id": "independent-generic",
+      "hash": "ab494ab4db1d30afa9610cbf146a592d224d52d74cfba153b8b60f5d5fa4726d",
+      "id": "phase2a-independent",
+      "learner": "rule"
+    },
+    "result": {
+      "observation_count": 699,
+      "result_hash": "d748ab720c45846f6898f86f79455c0e29a6e2c838e365ce5758d7daaf0f46d6",
+      "status": "completed",
+      "unknown_count": 0
+    },
+    "run_id": "phase2a-independent-0",
+    "schema_version": "0.1.0",
+    "seed": 0
+  },
+  "observation_count": 699,
+  "outcome_metrics": {
+    "counterexamples_reported": 9,
+    "false_confidence": [],
+    "in_class_cases": 1,
+    "in_class_recovered": 1,
+    "out_of_class_cases": 13,
+    "out_of_class_detected": 9,
+    "out_of_class_undetected": [
+      "asymmetric_bidirectional",
+      "hidden_contention",
+      "blind_warmup_3",
+      "blind_port_parity"
+    ],
+    "outcome_classes": {
+      "ambiguity-preserved": [
+        "asymmetric_bidirectional",
+        "blind_port_parity",
+        "blind_warmup_3"
+      ],
+      "behaviourally-equivalent": [
+        "hidden_contention"
+      ],
+      "inconsistency-detected": [
+        "blind_absolute_decay",
+        "blind_traffic_class",
+        "history_dependent",
+        "multi_table",
+        "multi_timer",
+        "non_lru_eviction",
+        "nondeterministic",
+        "payload_dependent",
+        "unseen_predicate"
+      ],
+      "recovered": [
+        "linear_in_class"
+      ]
+    },
+    "uncertainty_preserved": [
+      "asymmetric_bidirectional",
+      "blind_warmup_3",
+      "blind_port_parity"
+    ]
+  },
+  "pool_coverage_cases": [
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": {
+        "accuracy": 1.0,
+        "matched": 15,
+        "total": 15
+      },
+      "behavioral_validation_accuracy": 1.0,
+      "case": "gate_only_designed_pool",
+      "description": "In-class geometry plus a traffic_class<=32 gate, on a pool that never varies traffic_class",
+      "detected_unsupported": false,
+      "expected": "unobservable_on_pool",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "in-class table geometry with one extra eligibility dimension: traffic_class <= 32",
+        "idle_timeout": 4,
+        "implementation": "TrafficClassGateOnlyDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "behaviourally-equivalent",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [],
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 4,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "initial_hypothesis_count": 1024,
+        "observation_count": 106,
+        "queries": 30,
+        "remaining_sample": [
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": true,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp",
+              "tcp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 4,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 4,
+            "max_frame_len": 1518,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 1
+          }
+        ],
+        "status": "identified",
+        "unknown_observations": 0,
+        "validation_checks": 21
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "gate_only_probe_pool",
+      "description": "The same device on the pool extended with traffic_class variation",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "in-class table geometry with one extra eligibility dimension: traffic_class <= 32",
+        "idle_timeout": 4,
+        "implementation": "TrafficClassGateOnlyDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 30,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 200,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 200,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 109,
+        "queries": 31,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 22
+      }
+    }
+  ],
+  "rule_cases": [
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": {
+        "accuracy": 1.0,
+        "matched": 15,
+        "total": 15
+      },
+      "behavioral_validation_accuracy": 1.0,
+      "case": "linear_in_class",
+      "description": "Independently implemented linear-table DUT with in-class external behaviour",
+      "detected_unsupported": false,
+      "expected": "in_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "standard IPv6 UDP/TCP eligibility; capacity 4; idle 4; warmup 1; software fallback",
+        "idle_timeout": 4,
+        "implementation": "LinearInClassDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "recovered",
+      "recovered": true,
+      "rule": {
+        "counterexamples": [],
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 4,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "initial_hypothesis_count": 1024,
+        "observation_count": 106,
+        "queries": 30,
+        "remaining_sample": [
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": true,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp",
+              "tcp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 4,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 4,
+            "max_frame_len": 1518,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 1
+          }
+        ],
+        "status": "identified",
+        "unknown_observations": 0,
+        "validation_checks": 21
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "unseen_predicate",
+      "description": "ICMPv6 allowed, fragmentation allowed, VLAN rejected, 1300-byte limit, capacity 3, idle 3",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 3,
+        "description": "ICMPv6 allowed, fragmentation allowed, VLAN rejected, max frame 1300, capacity 3, idle 3",
+        "idle_timeout": 3,
+        "implementation": "UnseenPredicateDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 4,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::11",
+                  "dst_port": 0,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "icmpv6",
+                  "src_addr": "2001:db8:300::11",
+                  "src_port": 0,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::11",
+                  "dst_port": 0,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "icmpv6",
+                  "src_addr": "2001:db8:300::11",
+                  "src_port": 0,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 38,
+        "queries": 14,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 5
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "payload_dependent",
+      "description": "Payload-tag-dependent eligibility",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "standard eligibility plus payload_tag=blocked is ineligible",
+        "idle_timeout": 4,
+        "implementation": "PayloadDependentDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 6,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "blocked",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "blocked",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 41,
+        "queries": 15,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 6
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "history_dependent",
+      "description": "Acceleration requires the same flow to be the immediately preceding packet",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "eligible flow is accelerated only when its previous packet was the immediately preceding packet",
+        "idle_timeout": 4,
+        "implementation": "HistoryDependentDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 17,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::2",
+                  "dst_port": 40002,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::2",
+                  "src_port": 30002,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::3",
+                  "dst_port": 40003,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::3",
+                  "src_port": 30003,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 53,
+        "queries": 19,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 10
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "asymmetric_bidirectional",
+      "description": "Acceleration only after both directions have been observed",
+      "detected_unsupported": false,
+      "expected": "out_of_class",
+      "false_ambiguity": {
+        "candidate_index": 1,
+        "candidate_probes": 2,
+        "hypotheses_tested": 8,
+        "queries_available": 30,
+        "queries_used": 6,
+        "sequence_length": 3,
+        "survivors": 8
+      },
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "acceleration only after both forward and reverse directions have been observed",
+        "idle_timeout": 4,
+        "implementation": "AsymmetricBidirectionalDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "ambiguity-preserved",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [],
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 19,
+        "queries": 6,
+        "remaining_sample": [
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          },
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 4,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          },
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": false,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp",
+              "tcp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 2,
+            "max_frame_len": 1024,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 2
+          }
+        ],
+        "status": "ambiguous",
+        "unknown_observations": 0,
+        "validation_checks": 0
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "multi_timer",
+      "description": "Idle timeout 3 plus absolute lifetime 5",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 4,
+        "description": "idle timeout 3 and absolute lifetime 5",
+        "idle_timeout": 3,
+        "implementation": "MultiTimerDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": null,
+                "latency_bucket": "none",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "no_output",
+                "path_class_source": "unknown",
+                "uncertainty": ""
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": null,
+                "latency_bucket": "none",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "no_output",
+                "path_class_source": "unknown",
+                "uncertainty": ""
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": null,
+                "latency_bucket": "none",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "no_output",
+                "path_class_source": "unknown",
+                "uncertainty": ""
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 25,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "advance_time",
+                "ticks": 2
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "advance_time",
+                "ticks": 2
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "advance_time",
+                "ticks": 2
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 84,
+        "queries": 26,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 17
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "non_lru_eviction",
+      "description": "Capacity 2 with most-recently-used eviction",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "capacity": 2,
+        "description": "capacity 2, most-recently-used eviction",
+        "idle_timeout": 4,
+        "implementation": "NonLruEvictionDut",
+        "representation": "linear list",
+        "warmup_packets": 1
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 17,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::2",
+                  "dst_port": 40002,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::2",
+                  "src_port": 30002,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::3",
+                  "dst_port": 40003,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::3",
+                  "src_port": 30003,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 53,
+        "queries": 19,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 10
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": {
+        "accuracy": 1.0,
+        "matched": 15,
+        "total": 15
+      },
+      "behavioral_validation_accuracy": 1.0,
+      "case": "hidden_contention",
+      "description": "Destination table capacity 2 and flow table capacity 2 contend",
+      "detected_unsupported": false,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "description": "destination table capacity 2 and flow table capacity 4 compete",
+        "implementation": "HiddenContentionDut"
+      },
+      "identified_out_of_class": true,
+      "outcome_class": "behaviourally-equivalent",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [],
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 2,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "initial_hypothesis_count": 1024,
+        "observation_count": 106,
+        "queries": 30,
+        "remaining_sample": [
+          {
+            "allow_extension_headers": false,
+            "allow_fragmented": false,
+            "allow_srv6": false,
+            "allow_vlan": true,
+            "allow_vxlan": false,
+            "allowed_protocols": [
+              "udp",
+              "tcp"
+            ],
+            "bucket_capacity": 2,
+            "flow_table_capacity": 2,
+            "flush_on_offload_change": true,
+            "hash_buckets": 2,
+            "idle_timeout_ticks": 4,
+            "max_frame_len": 1518,
+            "on_table_full": "software_fallback",
+            "warmup_packets": 1
+          }
+        ],
+        "status": "identified",
+        "unknown_observations": 0,
+        "validation_checks": 21
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "multi_table",
+      "description": "Destination-level L2 shortcut bypasses L3 eligibility",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "description": "destination-level L2 shortcut bypasses L3 eligibility after first packet",
+        "implementation": "MultiTableDut"
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              }
+            ],
+            "candidate_index": 8,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::13",
+                  "dst_port": 40013,
+                  "egress_port": 2,
+                  "extension_headers": [
+                    "hop_by_hop"
+                  ],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::13",
+                  "src_port": 30013,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::13",
+                  "dst_port": 40013,
+                  "egress_port": 2,
+                  "extension_headers": [
+                    "hop_by_hop"
+                  ],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::13",
+                  "src_port": 30013,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::13",
+                  "dst_port": 40013,
+                  "egress_port": 2,
+                  "extension_headers": [
+                    "hop_by_hop"
+                  ],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::13",
+                  "src_port": 30013,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 44,
+        "queries": 16,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 7
+      }
+    },
+    {
+      "architectural_attribution": "none: hypotheses are behavioural, path labels are synthetic oracle labels",
+      "authored_by": "first-pass",
+      "behavioral_validation": null,
+      "behavioral_validation_accuracy": null,
+      "case": "nondeterministic",
+      "description": "Seeded nondeterministic hardware/software choice on established flows",
+      "detected_unsupported": true,
+      "expected": "out_of_class",
+      "false_ambiguity": null,
+      "false_confidence": false,
+      "ground_truth": {
+        "description": "established eligible flows choose hardware with probability 0.75",
+        "implementation": "NondeterministicDut",
+        "seed": 7
+      },
+      "identified_out_of_class": false,
+      "outcome_class": "inconsistency-detected",
+      "recovered": false,
+      "rule": {
+        "counterexamples": [
+          {
+            "actual": [
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "deterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "low",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_hardware",
+                "path_class_source": "oracle",
+                "uncertainty": "nondeterministic"
+              },
+              {
+                "egress_port": 2,
+                "latency_bucket": "high",
+                "note": "",
+                "observer_id": "independent-dut",
+                "outcome": "forwarded_software",
+                "path_class_source": "oracle",
+                "uncertainty": "nondeterministic"
+              }
+            ],
+            "candidate_index": 6,
+            "phase": "validation",
+            "remaining_after": 0,
+            "remaining_before": 1,
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "blocked",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:400::1",
+                  "dst_port": 40001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "blocked",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:300::1",
+                  "src_port": 30001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_count": 0
+          }
+        ],
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "initial_hypothesis_count": 1024,
+        "observation_count": 41,
+        "queries": 15,
+        "remaining_sample": [],
+        "status": "inconsistent",
+        "unknown_observations": 0,
+        "validation_checks": 6
+      }
+    }
+  ],
+  "scenario_id": "phase2a-independent",
+  "schema_version": "0.1.0",
+  "status": "completed",
+  "unknown_count": 0
+}
