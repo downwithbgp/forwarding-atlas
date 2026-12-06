@@ -3,14 +3,14 @@
 **Purpose.** Durable handoff for this phase: current task, exact commits, decisions, known failures,
 artifacts, verification commands and the next executable action. Update after every verified milestone.
 
-**Updated:** after p2b_09 (measurement detection limits).
+**Updated:** after p2b_10 (single-ER-X roadmap).
 
 ## 1. Position
 
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `89e0ce5` (p2b_09 results); previous commits are listed below.
+- HEAD at this checkpoint: `405a86b` (p2b_10 roadmap); previous commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -29,11 +29,9 @@ artifacts, verification commands and the next executable action. Update after ev
 | p2b_08 | `18b3faa`, `a405cbc`, `a468a86`, `2e9d5bc` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 36–44× non-overlapping; stateful 316–480× within-trial shift with 46.5% loss; apparatus-only delay 34–41×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the deliberately close pair. Negative and forwarding-disabled controls pass 3/3; apparatus-change claims refused. Manifest `dirty:false`, source `a405cbc`; no `fa-` namespaces left. The result is validated by a dedicated `linux-surrogate` schema; the manifest records `candidate_pool_id: not-applicable: linux namespaces`. |
 
 | p2b_09 | `605739c`, `96599bd`, `89e0ce5` | Measurement detection limits. 20 baseline + 50 delay + 50 load trials, 12,000 observations, 163.5 s. Baseline median 190.2 µs, between-trial SD 27.3 µs (CV 14.3%), lag-1 0.138, effective sample size 62.7/100. Trial-level test calibrated (5.2% FP, 96% null CI coverage); packet-level test 75% FP and unusable; regime-inference null 0/50 (95% upper bound ≈5.8%). Empirical MDE 100 µs; 50 µs marginal (power 0.74); analytic MDE 56–70 µs. Offered load changes baseline 2.35× (129.6 µs at 1 ms vs 304.5 µs at 20 ms). Measured effect exceeds nominal delay by 12–35 µs. Artifact source `96599bd`, `dirty:false`; no `fa-` namespaces left. |
-## 3. Outstanding work
 
-- **p2b_10** — single-ER-X no-purchase roadmap: classify experiments by intrusion; distinguish passive,
-  nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive and
-  recovery-sensitive; document owner-input questions; do not treat another ER-X as a dependency.
+| p2b_10 | `405a86b` | No-purchase single-ER-X roadmap. Six intrusion classes (passive, nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive, recovery-sensitive); Q0–Q7 mapped to what one production unit could address in a future authorized maintenance window with temporary physical isolation; VLAN explicitly rejected as isolation; owner-input checklist; second ER-X optional, not a dependency. No contact, no purchase, no physical claim. |## 3. Outstanding work
+
 - **p2b_11** — manuscript extension: oracle-free methodology, selector correction, latent regime
   inference, measurement artefacts, attribution controls, efficiency, Linux surrogate, detection
   limits, negative findings, threats to validity; preserve synthetic / software / physical separation.
@@ -73,6 +71,11 @@ artifacts, verification commands and the next executable action. Update after ev
 - **The nominal delay is not the measured effect.** The measured shift exceeds the injected delay by
   12–35 µs; power and coverage target the measured effect, and nominal-delay coverage is a bias
   diagnostic.
+- **One production unit is a scoping constraint, not a purchase dependency.** The roadmap classifies
+  experiments by intrusion and states what a future authorized window could address; questions that
+  genuinely need dedicated hardware remain open rather than blocking the phase.
+- **A VLAN is not isolation.** Shared forwarding resources remain shared; only temporary physical
+  isolation or a dedicated unit changes that.
 - **Measurement and inference are separate claims.** The Linux surrogate establishes the effects at the
   performance level; the frozen latent-regime method fails to convert them into verdicts. The failure
   is reported as the principal negative finding, not tuned away.
@@ -113,6 +116,7 @@ artifacts, verification commands and the next executable action. Update after ev
 
 ## 6. Artifacts
 
+- `docs/phase2b/single-er-x-roadmap.md` — no-purchase single-ER-X roadmap.
 - `src/forwarding_atlas/phase2b/detection_limits.py` — repeated-trial study and statistics.
 - `tests/test_detection_limits.py` — statistics unit tests + gated end-to-end test.
 - `analysis/phase2b-detection-limits.md` — detection-limit results and interpretation.
@@ -158,8 +162,8 @@ status rather than a truncated summary.
 
 ## 8. Next executable action
 
-Begin **p2b_10** on the clean tree at the p2b_09 checkpoint: write the no-purchase single-ER-X roadmap,
-classifying candidate experiments by intrusion and recovery sensitivity, identifying what can be done
-during a future authorized maintenance window with temporary physical isolation, and documenting the
-equipment questions that genuinely require owner input. Do not contact the production router; do not
-assume a separate VLAN isolates shared forwarding resources; do not make another ER-X a dependency.
+Begin **p2b_11** on the clean tree at `405a86b`: extend the LaTeX manuscript with the Phase II-B
+material — oracle-free observation, the selector correction, latent-regime inference, measurement
+artifacts, attribution controls, experimental efficiency, the Linux surrogate, detection limits,
+negative findings and threats to validity — while preserving the synthetic / software-surrogate /
+physical separation and updating the evidence traceability appendix.
