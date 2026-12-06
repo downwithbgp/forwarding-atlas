@@ -328,12 +328,32 @@ def _delay_analysis(baselines: list[Trial], delays: dict[int, list[Trial]], *, a
                 baseline.samples, effect.samples, trials=500, seed=delay_us + repetition
             )
             paired.append(packet_test["p_value"] < alpha)
-        sigma = (
-            statistics.stdev(baseline_medians + effect_medians) if len(baseline_medians + effect_medians) > 1 else 0.0
-        )
+        # The noise scale for a paired design is the standard deviation of the paired differences,
+        # not the spread of the pooled medians. Pooling would make the MDE grow with the effect size,
+        # because the delayed group's between-trial variance is part of the pool.
+        paired_differences: list[float] = []
+        for repetition in range(min(len(effect_trials), len(baselines))):
+            baseline_trial = next((item for item in baselines if item.repetition == repetition), None)
+            effect_trial = next((item for item in effect_trials if item.repetition == repetition), None)
+            if (
+                baseline_trial is not None
+                and effect_trial is not None
+                and baseline_trial.median_ns is not None
+                and effect_trial.median_ns is not None
+            ):
+                paired_differences.append(effect_trial.median_ns - baseline_trial.median_ns)
+        if len(paired_differences) >= 3:
+            sigma = statistics.stdev(paired_differences)
+            sigma_basis = "paired-difference standard deviation"
+        elif len(baseline_medians) > 1:
+            sigma = statistics.stdev(baseline_medians)
+            sigma_basis = "baseline between-trial standard deviation"
+        else:
+            sigma = 0.0
+            sigma_basis = "insufficient observations"
         observed = abs(trial_test["observed_difference"])
-        power = normal_power(observed, sigma, len(effect_medians), alpha=alpha)
-        mde = analytic_mde(sigma, len(effect_medians), alpha=alpha)
+        power = normal_power(observed, sigma, max(2, len(paired_differences)), alpha=alpha)
+        mde = analytic_mde(sigma, max(2, len(paired_differences)), alpha=alpha)
         ci = trial_bootstrap_ci(baseline_medians, effect_medians)
         results[str(delay_us)] = {
             "trials": len(effect_medians),
@@ -344,7 +364,8 @@ def _delay_analysis(baselines: list[Trial], delays: dict[int, list[Trial]], *, a
             "trial_level_detected": trial_test["p_value"] < alpha,
             "packet_level_detection_rate": round(sum(paired) / len(paired), 4) if paired else None,
             "paired_comparisons": len(paired),
-            "between_trial_sigma_ns": round(sigma, 2),
+            "noise_sigma_ns": round(sigma, 2),
+            "sigma_basis": sigma_basis,
             "normal_power": round(power, 4),
             "analytic_mde_ns": round(mde, 2) if math.isfinite(mde) else None,
             "analytic_mde_us": round(mde / 1_000.0, 3) if math.isfinite(mde) else None,
