@@ -59,7 +59,7 @@ def test_relative_links_resolve(repo_root: Path):
 
 def test_no_sensitive_tokens_in_tracked_text(repo_root: Path):
     patterns = [
-        re.compile(r"/home/USER"),
+        re.compile(r"/home/[^/\\s]+"),
         re.compile(r"/Users/"),
         re.compile(r"C:\\\\Users\\\\"),
         re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"),

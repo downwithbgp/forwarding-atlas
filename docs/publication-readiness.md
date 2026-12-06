@@ -2,7 +2,7 @@
 
 **Status:** **NOT PUBLISHED. Owner review required.**
 **Audit date:** 2026-12-06
-**Audit HEAD:** `ac9cc58` (safety/publication commit; the review-fix commit follows)
+**Audit HEAD:** rewritten history; final signed hashes are recorded in [`history-remediation.md`](history-remediation.md).
 **Auditor:** Vadim Petrov (self-audit)
 
 ---
@@ -61,11 +61,11 @@ the scientific claims.
 | Reproducibility | **Pass for synthetic, with a provenance caveat** | Deterministic seeds, fixtures, run manifests, CLI, schemas and tests. `result_hash` includes `elapsed_seconds`, so it is a record-integrity hash, not a bit-for-bit reproduction check; the observations/status/hypothesis sets are the reproducibility targets. Physical reproducibility is future work. |
 | Test status | **Pass** | Full suite: 82 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint and schema validation pass. |
 | Security-sensitive findings | **None in Phase I** | No physical device was contacted. Responsible-disclosure policy is in [`safety/responsible-disclosure.md`](safety/responsible-disclosure.md). |
-| Absolute local paths | **Pass at HEAD; history caveat** | The working tree no longer contains the absolute home path. Earlier commits still contain it; rewrite history or disclose before push. |
-| Host identifiers | **Pass at HEAD; history caveat** | The working tree redacts the development hostname and manifests use `host_label: redacted`. Earlier commits still contain the hostname; rewrite history or disclose before push. |
+| Absolute local paths | **Pass** | History rewritten; no absolute home path remains in reachable commits. See [`history-remediation.md`](history-remediation.md). |
+| Host identifiers | **Pass** | History rewritten; no development hostname remains in reachable commits. Manifests use `host_label: redacted`. See [`history-remediation.md`](history-remediation.md). |
 | Large/binary artifacts | **Pass** | No binaries or captures. Largest committed files are synthetic JSON fixtures (~193 KB) and result JSON (~50 KB each). |
 | Build artifacts | **Pass** | `.venv`, caches, build/dist and egg-info are ignored. No compiled or generated build artifacts committed. |
-| Git history | **Conditional** | Commits are SSH-signed and scoped. HEAD scans clean, but earlier commits contain the redacted host identifiers. Rewrite history or disclose before push; a full `git log -p` review is recommended. |
+| Git history | **Pass** | Rewritten history is fully re-signed; no host identifiers remain in reachable commits. The original history is preserved in a private recovery bundle. See [`history-remediation.md`](history-remediation.md). |
 | Commit identity | **Pass** | Git identity is the maintainer's public name/email. |
 
 ## 4. Findings requiring action before publication
@@ -81,8 +81,8 @@ the scientific claims.
 
 ### Recommended
 
-5. Rewrite the Git history to remove the redacted host identifiers, or explicitly disclose them before push.\n6. Decide whether to add an ORCID (only if the owner has one) and a DOI (after a release).
-7. Consider a full `git log -p` secret review rather than content scans alone.
+6. Decide whether to add an ORCID (only if the owner has one) and a DOI (after a release).
+7. Consider a full `git log -p` secret review rather than content scans alone. The remediation record in [`history-remediation.md`](history-remediation.md) documents the rewrite and signing verification.
 8. Consider adding per-file SPDX headers to source files for machine-readable licensing.
 9. Consider regenerating the result manifests from a clean worktree. The current manifests record
    commit `ba994db`; the baseline manifest has `dirty: false`, while later manifests have
