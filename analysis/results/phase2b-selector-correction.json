@@ -1,0 +1,826 @@
+{
+  "bias_assessment": {
+    "cases": 14,
+    "extra_queries_total": 14,
+    "false_refutations_of_in_class_devices": [],
+    "in_class_identifications_preserved": [
+      "linear_in_class"
+    ],
+    "new_selection_bias": "the refutation phase spends stimuli on candidates that cannot discriminate among survivors; it is entered only after splitting stalls, so it cannot displace a discriminating stimulus",
+    "pathology_checked": "no in-class device refuted; no verdict changed for cases the original learner classified correctly; refutation loop bounded by the pool and by the learning-query budget",
+    "refutation_probes_total": 14,
+    "validation_queries_corrected": 113,
+    "validation_queries_original": 113,
+    "verdicts_changed": [
+      {
+        "case": "blind_port_parity",
+        "cause_after_audit": "model-class-inconsistency",
+        "corrected": "inconsistent",
+        "original": "ambiguous"
+      }
+    ],
+    "verdicts_preserved": 13
+  },
+  "corrected_causes": {
+    "in_class->identified": 1,
+    "out_of_class->identified": 1,
+    "out_of_class->insufficient-experimental-coverage": 2,
+    "out_of_class->model-class-inconsistency": 10
+  },
+  "corrected_fingerprint": "1109d25dd38078b41e34e552505446ceeceaacbed517ad222a7161e5a89b83b6",
+  "corrected_outcomes": {
+    "in_class->identified": 1,
+    "out_of_class->ambiguous": 2,
+    "out_of_class->identified": 1,
+    "out_of_class->inconsistent": 10
+  },
+  "description": "Comparative re-run of the published Phase II-A cases against the versioned selector correction",
+  "determinism_repeat": [
+    "ambiguous",
+    "inconsistent"
+  ],
+  "fingerprints_differ": true,
+  "formerly_ambiguous_now": {
+    "asymmetric_bidirectional": "insufficient-experimental-coverage",
+    "blind_port_parity": "model-class-inconsistency",
+    "blind_warmup_3": "insufficient-experimental-coverage"
+  },
+  "hypothesis_count": 1024,
+  "manifest": {
+    "code": {
+      "commit": "0f76d8019558b716bd40c48e794fad152c1a6391",
+      "dirty": true,
+      "package_version": "0.1.0",
+      "short_commit": "0f76d8019558",
+      "status_hash": "896a9a35b52bbebc26f909d88cae5fb17bb107700a74728ca13f06bb2bda228f"
+    },
+    "created_at": "2026-12-06T21:40:39Z",
+    "environment": {
+      "cpu_count": 20,
+      "host_label": "redacted",
+      "kernel": "6.8.0-149-generic",
+      "machine": "x86_64",
+      "packages": {
+        "forwarding-atlas": "0.1.0",
+        "jsonschema": "4.26.0"
+      },
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python_implementation": "CPython",
+      "python_version": "3.12.3"
+    },
+    "experiment": {
+      "candidate_pool_id": "independent-generic",
+      "hash": "fc28cddf058b3a8efeae5fb215bbc7c1f6460008896b78964e37e1320da6a13c",
+      "id": "phase2b-selector-correction",
+      "learner": "corrected-rule"
+    },
+    "result": {
+      "observation_count": 474,
+      "result_hash": "76934109bc1479cccc74ac0ccf579fa97b290b403f35ce1f7a982a4c8af930f0",
+      "status": "completed",
+      "unknown_count": 0
+    },
+    "run_id": "phase2b-selector-correction-0",
+    "schema_version": "0.1.0",
+    "seed": 0
+  },
+  "observation_count": 474,
+  "original_fingerprint": "55e20a10a781e908938237f5eac4c0c6e76a80d1938d4f3f24d08faf837ef14c",
+  "original_outcomes": {
+    "in_class->identified": 1,
+    "out_of_class->ambiguous": 3,
+    "out_of_class->identified": 1,
+    "out_of_class->inconsistent": 9
+  },
+  "pool_id": "independent-generic",
+  "reference_universe": {
+    "axes": [
+      "flow count",
+      "repetition depth",
+      "intervening stimuli",
+      "timer gaps",
+      "control plane"
+    ],
+    "description": "reference stimulus universe for ambiguity classification; never queried by the learner",
+    "sequence_count": 136
+  },
+  "rows": [
+    {
+      "authored_by": "first-pass",
+      "case": "linear_in_class",
+      "corrected": {
+        "audit": null,
+        "cause": "identified",
+        "cause_after_audit": "identified",
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 4,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 30,
+        "refutation_probes": 0,
+        "status": "identified",
+        "unknown": 0,
+        "validation_queries": 21
+      },
+      "expected": "in_class",
+      "original": {
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 4,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "learning_queries": 9,
+        "queries": 30,
+        "status": "identified",
+        "unknown": 0,
+        "validation_queries": 21
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "unseen_predicate",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 14,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 5
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 14,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 5
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "payload_dependent",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 15,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 6
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 15,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 6
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "history_dependent",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 19,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 10
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 19,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 10
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "asymmetric_bidirectional",
+      "corrected": {
+        "audit": {
+          "candidates_examined": 136,
+          "device_observations": 5,
+          "notes": [
+            "the whole surviving class is refuted by a stimulus outside the queried pool: the ambiguity was caused by the pool's coverage, not by the device being ambiguous"
+          ],
+          "survivors": 8,
+          "verdict": "refutation-witness",
+          "witness": {
+            "candidate_index": 1,
+            "kind": "refutation",
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:7b10::1",
+                  "dst_port": 52001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:7a10::1",
+                  "src_port": 51001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:7b10::1",
+                  "dst_port": 52001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:7a10::1",
+                  "src_port": 51001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:7b10::1",
+                  "dst_port": 52001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:7a10::1",
+                  "src_port": 51001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_observations": 0
+          }
+        },
+        "cause": "ambiguity-unresolved",
+        "cause_after_audit": "insufficient-experimental-coverage",
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "learning_queries": 6,
+        "notes": [
+          "refutation phase truncated by the learning-query budget",
+          "no separating stimulus found in the reference universe and no equivalence proof was supplied; equivalence is neither demonstrated nor excluded"
+        ],
+        "queries": 12,
+        "refutation_probes": 6,
+        "status": "ambiguous",
+        "unknown": 0,
+        "validation_queries": 0
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "learning_queries": 6,
+        "queries": 6,
+        "status": "ambiguous",
+        "unknown": 0,
+        "validation_queries": 0
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "multi_timer",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 26,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 17
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 26,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 17
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "non_lru_eviction",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 19,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 10
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 19,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 10
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "hidden_contention",
+      "corrected": {
+        "audit": null,
+        "cause": "identified",
+        "cause_after_audit": "identified",
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 2,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 30,
+        "refutation_probes": 0,
+        "status": "identified",
+        "unknown": 0,
+        "validation_queries": 21
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 1,
+        "identified": {
+          "allow_extension_headers": false,
+          "allow_fragmented": false,
+          "allow_srv6": false,
+          "allow_vlan": true,
+          "allow_vxlan": false,
+          "allowed_protocols": [
+            "udp",
+            "tcp"
+          ],
+          "bucket_capacity": 2,
+          "flow_table_capacity": 2,
+          "flush_on_offload_change": true,
+          "hash_buckets": 2,
+          "idle_timeout_ticks": 4,
+          "max_frame_len": 1518,
+          "on_table_full": "software_fallback",
+          "warmup_packets": 1
+        },
+        "learning_queries": 9,
+        "queries": 30,
+        "status": "identified",
+        "unknown": 0,
+        "validation_queries": 21
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "multi_table",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 16,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 7
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 16,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 7
+      }
+    },
+    {
+      "authored_by": "first-pass",
+      "case": "nondeterministic",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 15,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 6
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 15,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 6
+      }
+    },
+    {
+      "authored_by": "blind-subagent",
+      "case": "blind_traffic_class",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 14,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 5
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 14,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 5
+      }
+    },
+    {
+      "authored_by": "blind-subagent",
+      "case": "blind_warmup_3",
+      "corrected": {
+        "audit": {
+          "candidates_examined": 136,
+          "device_observations": 5,
+          "notes": [
+            "the whole surviving class is refuted by a stimulus outside the queried pool: the ambiguity was caused by the pool's coverage, not by the device being ambiguous"
+          ],
+          "survivors": 8,
+          "verdict": "refutation-witness",
+          "witness": {
+            "candidate_index": 1,
+            "kind": "refutation",
+            "stimuli": [
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:7b10::1",
+                  "dst_port": 52001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:7a10::1",
+                  "src_port": 51001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:7b10::1",
+                  "dst_port": 52001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:7a10::1",
+                  "src_port": 51001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              },
+              {
+                "kind": "send_packet",
+                "packet": {
+                  "direction": "forward",
+                  "dst_addr": "2001:db8:7b10::1",
+                  "dst_port": 52001,
+                  "egress_port": 2,
+                  "extension_headers": [],
+                  "flow_label": 0,
+                  "fragmented": false,
+                  "frame_len": 256,
+                  "hop_limit": 64,
+                  "ingress_port": 1,
+                  "payload_tag": "default",
+                  "protocol": "udp",
+                  "src_addr": "2001:db8:7a10::1",
+                  "src_port": 51001,
+                  "srv6": false,
+                  "traffic_class": 0,
+                  "vlan_tags": [],
+                  "vxlan": false
+                }
+              }
+            ],
+            "unknown_observations": 0
+          }
+        },
+        "cause": "ambiguity-unresolved",
+        "cause_after_audit": "insufficient-experimental-coverage",
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "learning_queries": 6,
+        "notes": [
+          "refutation phase truncated by the learning-query budget",
+          "no separating stimulus found in the reference universe and no equivalence proof was supplied; equivalence is neither demonstrated nor excluded"
+        ],
+        "queries": 12,
+        "refutation_probes": 6,
+        "status": "ambiguous",
+        "unknown": 0,
+        "validation_queries": 0
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "learning_queries": 6,
+        "queries": 6,
+        "status": "ambiguous",
+        "unknown": 0,
+        "validation_queries": 0
+      }
+    },
+    {
+      "authored_by": "blind-subagent",
+      "case": "blind_absolute_decay",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "notes": [],
+        "queries": 14,
+        "refutation_probes": 0,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 5
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 9,
+        "queries": 14,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 5
+      }
+    },
+    {
+      "authored_by": "blind-subagent",
+      "case": "blind_port_parity",
+      "corrected": {
+        "audit": null,
+        "cause": "model-class-inconsistency",
+        "cause_after_audit": "model-class-inconsistency",
+        "final_hypothesis_count": 0,
+        "identified": null,
+        "learning_queries": 6,
+        "notes": [],
+        "queries": 8,
+        "refutation_probes": 2,
+        "status": "inconsistent",
+        "unknown": 0,
+        "validation_queries": 0
+      },
+      "expected": "out_of_class",
+      "original": {
+        "final_hypothesis_count": 8,
+        "identified": null,
+        "learning_queries": 6,
+        "queries": 6,
+        "status": "ambiguous",
+        "unknown": 0,
+        "validation_queries": 0
+      }
+    }
+  ],
+  "scenario_id": "phase2b-selector-correction",
+  "schema_version": "0.1.0",
+  "sensitivity": {
+    "refutation_repeats_1_vs_3": [
+      {
+        "case": "linear_in_class",
+        "repeats_1": "identified",
+        "repeats_3": "identified"
+      },
+      {
+        "case": "unseen_predicate",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "payload_dependent",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "history_dependent",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "asymmetric_bidirectional",
+        "repeats_1": "ambiguous",
+        "repeats_3": "ambiguous"
+      },
+      {
+        "case": "multi_timer",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "non_lru_eviction",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "hidden_contention",
+        "repeats_1": "identified",
+        "repeats_3": "identified"
+      },
+      {
+        "case": "multi_table",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "nondeterministic",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "blind_traffic_class",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "blind_warmup_3",
+        "repeats_1": "ambiguous",
+        "repeats_3": "ambiguous"
+      },
+      {
+        "case": "blind_absolute_decay",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      },
+      {
+        "case": "blind_port_parity",
+        "repeats_1": "inconsistent",
+        "repeats_3": "inconsistent"
+      }
+    ]
+  },
+  "status": "completed",
+  "trial_count": 14,
+  "unknown_count": 0
+}

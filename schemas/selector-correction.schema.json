@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/selector-correction.schema.json",
+  "title": "Forwarding Atlas versioned selector correction comparison",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "status",
+    "original_fingerprint",
+    "corrected_fingerprint",
+    "rows",
+    "bias_assessment",
+    "manifest"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "scenario_id": {"const": "phase2b-selector-correction"},
+    "status": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "original_fingerprint": {"type": "string", "minLength": 16},
+    "corrected_fingerprint": {"type": "string", "minLength": 16},
+    "fingerprints_differ": {"const": true},
+    "hypothesis_count": {"type": "integer", "minimum": 1},
+    "pool_id": {"type": "string"},
+    "trial_count": {"type": "integer", "minimum": 1},
+    "reference_universe": {"type": "object"},
+    "rows": {
+      "type": "array",
+      "minItems": 14,
+      "items": {
+        "type": "object",
+        "required": ["case", "expected", "original", "corrected"],
+        "properties": {
+          "case": {"type": "string", "minLength": 1},
+          "expected": {"enum": ["in_class", "out_of_class"]},
+          "authored_by": {"type": "string"},
+          "original": {
+            "type": "object",
+            "required": ["status", "final_hypothesis_count", "queries"],
+            "properties": {
+              "status": {"type": "string", "minLength": 1},
+              "final_hypothesis_count": {"type": "integer", "minimum": 0},
+              "queries": {"type": "integer", "minimum": 0}
+            },
+            "additionalProperties": true
+          },
+          "corrected": {
+            "type": "object",
+            "required": ["status", "cause", "cause_after_audit", "queries", "refutation_probes"],
+            "properties": {
+              "status": {"type": "string", "minLength": 1},
+              "cause": {
+                "enum": [
+                  "identified",
+                  "model-class-inconsistency",
+                  "genuine-observational-ambiguity",
+                  "ambiguity-unresolved",
+                  "insufficient-experimental-coverage",
+                  "budget-exhausted",
+                  "selector-failure",
+                  "measurement-uncertainty"
+                ]
+              },
+              "cause_after_audit": {
+                "enum": [
+                  "identified",
+                  "model-class-inconsistency",
+                  "genuine-observational-ambiguity",
+                  "ambiguity-unresolved",
+                  "insufficient-experimental-coverage",
+                  "budget-exhausted",
+                  "selector-failure",
+                  "measurement-uncertainty"
+                ]
+              },
+              "queries": {"type": "integer", "minimum": 0},
+              "refutation_probes": {"type": "integer", "minimum": 0}
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "original_outcomes": {"type": "object"},
+    "corrected_outcomes": {"type": "object"},
+    "corrected_causes": {"type": "object"},
+    "formerly_ambiguous_now": {"type": "object"},
+    "bias_assessment": {
+      "type": "object",
+      "required": [
+        "cases",
+        "verdicts_preserved",
+        "verdicts_changed",
+        "false_refutations_of_in_class_devices",
+        "refutation_probes_total",
+        "extra_queries_total"
+      ],
+      "properties": {
+        "cases": {"type": "integer", "minimum": 1},
+        "verdicts_preserved": {"type": "integer", "minimum": 0},
+        "verdicts_changed": {"type": "array"},
+        "false_refutations_of_in_class_devices": {"type": "array", "maxItems": 0},
+        "in_class_identifications_preserved": {"type": "array"},
+        "refutation_probes_total": {"type": "integer", "minimum": 0},
+        "validation_queries_original": {"type": "integer", "minimum": 0},
+        "validation_queries_corrected": {"type": "integer", "minimum": 0},
+        "extra_queries_total": {"type": "integer"},
+        "new_selection_bias": {"type": "string", "minLength": 1},
+        "pathology_checked": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "sensitivity": {"type": "object"},
+    "determinism_repeat": {"type": "array"},
+    "observation_count": {"type": "integer", "minimum": 0},
+    "unknown_count": {"type": "integer", "minimum": 0},
+    "manifest": {"type": "object"}
+  },
+  "additionalProperties": true
+}
