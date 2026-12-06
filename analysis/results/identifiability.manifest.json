@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "2fe1ca11028fcf08eec99945f79606df14e1ef41",
+    "dirty": true,
+    "package_version": "0.1.0",
+    "short_commit": "2fe1ca11028f",
+    "status_hash": "c656f269083af8cb16e0941597f7352f1e6c174f36eac5995cd2dd3922ef98d5"
+  },
+  "created_at": "2026-12-06T16:23:49Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "not-applicable: device-to-device comparison",
+    "hash": "9e50275292594ebe945ddce19ff38763c8eac0819cab2aa2e6a23cf8a80697cc",
+    "id": "identifiability",
+    "learner": "not-applicable: no learner involved"
+  },
+  "result": {
+    "observation_count": 0,
+    "result_hash": "1611fbaa87df6b7158f1831e7c17b821840c1ed12a03f928e8ddb6582243c53f",
+    "status": "completed",
+    "unknown_count": 0
+  },
+  "run_id": "identifiability-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

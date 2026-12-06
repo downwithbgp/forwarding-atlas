@@ -1,0 +1,358 @@
+{
+  "description": "Observational equivalence and distinguishability of device pairs under declared experimental interfaces",
+  "manifest": {
+    "code": {
+      "commit": "2fe1ca11028fcf08eec99945f79606df14e1ef41",
+      "dirty": true,
+      "package_version": "0.1.0",
+      "short_commit": "2fe1ca11028f",
+      "status_hash": "c656f269083af8cb16e0941597f7352f1e6c174f36eac5995cd2dd3922ef98d5"
+    },
+    "created_at": "2026-12-06T16:23:49Z",
+    "environment": {
+      "cpu_count": 20,
+      "host_label": "redacted",
+      "kernel": "6.8.0-149-generic",
+      "machine": "x86_64",
+      "packages": {
+        "forwarding-atlas": "0.1.0",
+        "jsonschema": "4.26.0"
+      },
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python_implementation": "CPython",
+      "python_version": "3.12.3"
+    },
+    "experiment": {
+      "candidate_pool_id": "not-applicable: device-to-device comparison",
+      "hash": "9e50275292594ebe945ddce19ff38763c8eac0819cab2aa2e6a23cf8a80697cc",
+      "id": "identifiability",
+      "learner": "not-applicable: no learner involved"
+    },
+    "result": {
+      "observation_count": 0,
+      "result_hash": "1611fbaa87df6b7158f1831e7c17b821840c1ed12a03f928e8ddb6582243c53f",
+      "status": "completed",
+      "unknown_count": 0
+    },
+    "run_id": "identifiability-0",
+    "schema_version": "0.1.0",
+    "seed": 0
+  },
+  "observation_count": 0,
+  "pairs": [
+    {
+      "defined_interface": {
+        "description": "single and paired flows, short time steps, one offload transition",
+        "input_alphabet_size": 5,
+        "max_sequence_length": 4,
+        "name": "bounded",
+        "observation_fields": [
+          "outcome",
+          "egress_port",
+          "latency_bucket"
+        ],
+        "reset_semantics": "reset() restores the initial hidden state exactly",
+        "sequence_count": 780
+      },
+      "defined_search": {
+        "distinguished": false,
+        "interface": "bounded",
+        "observations_a": null,
+        "observations_b": null,
+        "sequences_tested": 780,
+        "shortest_length": null,
+        "shortest_sequence": null
+      },
+      "description": "The same idle-expiry policy represented two ways: an eagerly decremented per-entry countdown versus an absolute last-seen tick compared lazily against a clock",
+      "device_a": {
+        "capacity": 4,
+        "expiry": "eager: AdvanceTime decrements every entry and drops those reaching zero",
+        "hidden_state": "{flow key -> remaining ticks}, plus an offload flag; no clock",
+        "idle_ticks": 3,
+        "implementation": "CountdownExpiryDut"
+      },
+      "device_b": {
+        "capacity": 4,
+        "expiry": "lazy: a packet purges entries whose last-seen tick is at least idle_ticks old",
+        "hidden_state": "{flow key -> last-seen tick}, plus a global clock",
+        "idle_ticks": 3,
+        "implementation": "TimestampExpiryDut"
+      },
+      "extended_interface": {
+        "description": "three flows, larger time steps, both offload directions and an explicit flush",
+        "input_alphabet_size": 9,
+        "max_sequence_length": 5,
+        "name": "extended",
+        "observation_fields": [
+          "outcome",
+          "egress_port",
+          "latency_bucket"
+        ],
+        "reset_semantics": "reset() restores the initial hidden state exactly",
+        "sequence_count": 66429
+      },
+      "extended_search": {
+        "distinguished": false,
+        "interface": "extended",
+        "observations_a": null,
+        "observations_b": null,
+        "sequences_tested": 66429,
+        "shortest_length": null,
+        "shortest_sequence": null
+      },
+      "implication": "if this pair stays indistinguishable, the internal representation of time is not architecturally identifiable from external observations, and a model that reports either representation is equally supported by the evidence",
+      "internal_difference": "different hidden state (relative countdown vs absolute timestamp plus a clock) and different update timing (expiry during AdvanceTime vs expiry on packet arrival)",
+      "pair": "countdown-vs-timestamp",
+      "verdict": "unbounded-equivalence"
+    },
+    {
+      "defined_interface": {
+        "description": "one flow, time steps of 1 and 2 ticks, no flush and no offload control",
+        "input_alphabet_size": 3,
+        "max_sequence_length": 6,
+        "name": "bounded",
+        "observation_fields": [
+          "outcome",
+          "egress_port",
+          "latency_bucket"
+        ],
+        "reset_semantics": "reset() restores the initial hidden state exactly",
+        "sequence_count": 1092
+      },
+      "defined_search": {
+        "distinguished": false,
+        "interface": "bounded",
+        "observations_a": null,
+        "observations_b": null,
+        "sequences_tested": 1092,
+        "shortest_length": null,
+        "shortest_sequence": null
+      },
+      "description": "Idle expiry alone versus idle expiry plus an absolute lifetime that activity cannot postpone",
+      "device_a": {
+        "capacity": 4,
+        "hidden_state": "{flow key -> last-seen tick}, a clock, an offload flag",
+        "implementation": "IdleOnlyDut",
+        "timers": "idle expiry only (3 ticks)"
+      },
+      "device_b": {
+        "capacity": 4,
+        "hidden_state": "{flow key -> (created tick, last-seen tick)}, a clock, an offload flag",
+        "implementation": "AbsoluteLifetimeDut",
+        "timers": "idle expiry (3 ticks) plus an absolute lifetime (6 ticks)"
+      },
+      "extended_interface": {
+        "description": "the same alphabet with longer interventions permitted",
+        "input_alphabet_size": 3,
+        "max_sequence_length": 8,
+        "name": "extended",
+        "observation_fields": [
+          "outcome",
+          "egress_port",
+          "latency_bucket"
+        ],
+        "reset_semantics": "reset() restores the initial hidden state exactly",
+        "sequence_count": 9840
+      },
+      "extended_search": {
+        "distinguished": true,
+        "interface": "extended",
+        "observations_a": [
+          [
+            "forwarded_software",
+            2,
+            "high"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ]
+        ],
+        "observations_b": [
+          [
+            "forwarded_software",
+            2,
+            "high"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_hardware",
+            2,
+            "low"
+          ],
+          [
+            "no_output",
+            null,
+            "none"
+          ],
+          [
+            "forwarded_software",
+            2,
+            "high"
+          ]
+        ],
+        "sequences_tested": 1639,
+        "shortest_length": 7,
+        "shortest_sequence": [
+          {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:620::1",
+              "dst_port": 42001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:610::1",
+              "src_port": 41001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          {
+            "kind": "advance_time",
+            "ticks": 2
+          },
+          {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:620::1",
+              "dst_port": 42001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:610::1",
+              "src_port": 41001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          {
+            "kind": "advance_time",
+            "ticks": 2
+          },
+          {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:620::1",
+              "dst_port": 42001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:610::1",
+              "src_port": 41001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          {
+            "kind": "advance_time",
+            "ticks": 2
+          },
+          {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:620::1",
+              "dst_port": 42001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:610::1",
+              "src_port": 41001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          }
+        ]
+      },
+      "implication": "an equivalence that disappears when the experiment is extended is a statement about the experimental budget, not about the devices; bounded equivalence must never be reported as identity",
+      "internal_difference": "one device stores a last-seen tick only; the other also stores a created tick and expires continuously active flows on a second timer",
+      "pair": "idle-vs-absolute-timer",
+      "verdict": "bounded-equivalence"
+    }
+  ],
+  "scenario_id": "identifiability",
+  "schema_version": "0.1.0",
+  "sequences_searched": 69940,
+  "status": "completed",
+  "unknown_count": 0,
+  "verdict_counts": {
+    "bounded-equivalence": 1,
+    "unbounded-equivalence": 1
+  }
+}

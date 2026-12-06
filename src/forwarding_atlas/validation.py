@@ -124,6 +124,10 @@ def validate_committed_data(root: str | Path | None = None) -> list[tuple[str, s
     for path in sorted(analysis_results.glob("*.json")):
         if path.name.endswith(".manifest.json") or path.name == "summary.json":
             continue
+        if path.name == "identifiability.json":
+            validate_file(path, "identifiability-result")
+            validated.append((str(path), "identifiability-result"))
+            continue
         validate_file(path, "synthetic-result")
         validated.append((str(path), "synthetic-result"))
 

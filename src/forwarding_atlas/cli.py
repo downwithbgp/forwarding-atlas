@@ -68,6 +68,16 @@ def _build_parser() -> argparse.ArgumentParser:
         help="repository root (defaults to the current directory)",
     )
 
+    identifiability = subparsers.add_parser(
+        "identifiability",
+        help="search declared interfaces for interventions that separate equivalent device pairs",
+    )
+    identifiability.add_argument(
+        "--root",
+        default=".",
+        help="repository root (defaults to the current directory)",
+    )
+
     return parser
 
 
@@ -108,6 +118,14 @@ def _cmd_independent(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_identifiability(args: argparse.Namespace) -> int:
+    from .identifiability.evaluation import run_all
+
+    summary = run_all(args.root)
+    print(json.dumps(summary["verdict_counts"], indent=2, sort_keys=True))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -119,6 +137,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_export_candidates(args)
     if args.command == "independent":
         return _cmd_independent(args)
+    if args.command == "identifiability":
+        return _cmd_identifiability(args)
     parser.error(f"unknown command: {args.command}")
     return 2
 
