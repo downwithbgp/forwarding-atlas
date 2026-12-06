@@ -337,6 +337,7 @@ class MeasurementHarness:
         interface: str,
         *,
         delay_ms: int | None = None,
+        delay_us: int | None = None,
         loss_pct: float | None = None,
         reorder_pct: float | None = None,
         duplicate_pct: float | None = None,
@@ -344,8 +345,12 @@ class MeasurementHarness:
     ) -> str:
         """Introduce a known effect on egress of ``interface``. Returns the command used."""
 
+        if delay_ms is not None and delay_us is not None:
+            raise ValueError("give delay_ms or delay_us, not both")
         parts = ["tc", "qdisc", "replace", "dev", interface, "root", "netem"]
-        if delay_ms is not None:
+        if delay_us is not None:
+            parts += ["delay", f"{delay_us}us"]
+        elif delay_ms is not None:
             parts += ["delay", f"{delay_ms}ms"]
         if loss_pct is not None:
             parts += ["loss", f"{loss_pct}%"]
@@ -353,7 +358,7 @@ class MeasurementHarness:
             parts += ["duplicate", f"{duplicate_pct}%"]
         if reorder_pct is not None:
             # netem reordering needs a delay to reorder within; use a small one if none was given.
-            if delay_ms is None:
+            if delay_ms is None and delay_us is None:
                 parts += ["delay", "10ms"]
             parts += ["reorder", f"{reorder_pct}%", "50%"]
         if rate is not None:
