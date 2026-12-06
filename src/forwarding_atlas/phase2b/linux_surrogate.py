@@ -560,6 +560,7 @@ def run_experiment(
                         "scenarios": [scenario.id for scenario in scenarios()],
                     }
                 ),
+                "candidate_pool_id": "not-applicable: linux namespaces",
                 "learner": "regimes-raw",
             },
             seed=0,

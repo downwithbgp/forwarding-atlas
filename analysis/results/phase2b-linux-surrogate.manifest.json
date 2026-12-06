@@ -21,6 +21,7 @@
     "python_version": "3.12.3"
   },
   "experiment": {
+    "candidate_pool_id": "not-applicable: linux namespaces",
     "hash": "2b07463f517f329c114649443b706912be53238dbe5644cc7012c903be992061",
     "id": "phase2b-linux-surrogate",
     "learner": "regimes-raw"

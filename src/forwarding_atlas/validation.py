@@ -140,6 +140,10 @@ def validate_committed_data(root: str | Path | None = None) -> list[tuple[str, s
             validate_file(path, "measurement-qualification")
             validated.append((str(path), "measurement-qualification"))
             continue
+        if path.name == "phase2b-linux-surrogate.json":
+            validate_file(path, "linux-surrogate")
+            validated.append((str(path), "linux-surrogate"))
+            continue
         validate_file(path, "synthetic-result")
         validated.append((str(path), "synthetic-result"))
 
