@@ -78,6 +78,22 @@ def _build_parser() -> argparse.ArgumentParser:
         help="repository root (defaults to the current directory)",
     )
 
+    efficiency = subparsers.add_parser(
+        "efficiency",
+        help="compare stimulus-selection strategies over repeated paired trials",
+    )
+    efficiency.add_argument(
+        "--root",
+        default=".",
+        help="repository root (defaults to the current directory)",
+    )
+    efficiency.add_argument(
+        "--trials",
+        type=int,
+        default=12,
+        help="number of paired trials",
+    )
+
     return parser
 
 
@@ -126,6 +142,25 @@ def _cmd_identifiability(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_efficiency(args: argparse.Namespace) -> int:
+    from .efficiency.evaluation import run_all
+
+    summary = run_all(args.root, trial_count=args.trials)
+    print(
+        json.dumps(
+            {
+                "trial_count": summary["trial_count"],
+                "ranking_computational": summary["ranking_computational"],
+                "ranking_measurement": summary["ranking_measurement"],
+                "agree": summary["computational_and_measurement_agree"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -139,6 +174,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_independent(args)
     if args.command == "identifiability":
         return _cmd_identifiability(args)
+    if args.command == "efficiency":
+        return _cmd_efficiency(args)
     parser.error(f"unknown command: {args.command}")
     return 2
 

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/efficiency-result.schema.json",
+  "title": "Forwarding Atlas strategy-efficiency result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "status",
+    "trial_count",
+    "strategies",
+    "per_strategy",
+    "manifest"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "scenario_id": {"const": "efficiency"},
+    "status": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "trial_count": {"type": "integer", "minimum": 1},
+    "memory_trials": {"type": "integer", "minimum": 0},
+    "max_queries": {"type": "integer", "minimum": 1},
+    "hypothesis_count": {"type": "integer", "minimum": 1},
+    "pool_id": {"type": "string"},
+    "pool_size": {"type": "integer", "minimum": 1},
+    "strategies": {
+      "type": "array",
+      "minItems": 4,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "pool_separating_power": {
+      "type": "object",
+      "required": ["hypothesis_count", "distinguishable_count", "profile_count"],
+      "properties": {
+        "hypothesis_count": {"type": "integer", "minimum": 1},
+        "distinguishable_count": {"type": "integer", "minimum": 0},
+        "profile_count": {"type": "integer", "minimum": 1},
+        "largest_equivalence_class": {"type": "integer", "minimum": 0},
+        "candidate_evaluations": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "per_strategy": {
+      "type": "object",
+      "minProperties": 4,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["trials", "status_counts", "physical", "computational", "termination"],
+        "properties": {
+          "trials": {"type": "integer", "minimum": 1},
+          "status_counts": {
+            "type": "object",
+            "additionalProperties": {"type": "integer", "minimum": 0}
+          },
+          "identified_rate": {"type": "number", "minimum": 0, "maximum": 1},
+          "physical": {
+            "type": "object",
+            "required": ["stimuli", "learning_stimuli", "validation_stimuli", "resets", "observations"],
+            "additionalProperties": {"type": "object"}
+          },
+          "computational": {
+            "type": "object",
+            "required": ["cpu_seconds", "hypothesis_simulations"],
+            "additionalProperties": {"type": ["object", "null"]}
+          },
+          "peak_memory_bytes": {"type": ["object", "null"]},
+          "termination": {"type": "object"},
+          "sequence_length_range": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "integer", "minimum": 0}
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "identified_all_trials": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+    "conditional_on_identification": {"type": "object"},
+    "paired_measurement_comparison": {"type": "object"},
+    "ranking_computational": {"type": "array", "items": {"type": "string"}},
+    "ranking_measurement": {"type": "array", "items": {"type": "string"}},
+    "computational_and_measurement_agree": {"type": "boolean"},
+    "records": {"type": "array"},
+    "observation_count": {"type": "integer", "minimum": 0},
+    "unknown_count": {"type": "integer", "minimum": 0},
+    "manifest": {"type": "object"}
+  },
+  "additionalProperties": true
+}
