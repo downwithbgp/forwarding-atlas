@@ -3,14 +3,14 @@
 **Purpose.** Durable handoff for this phase: current task, exact commits, decisions, known failures,
 artifacts, verification commands and the next executable action. Update after every verified milestone.
 
-**Updated:** after p2b_10 (single-ER-X roadmap).
+**Updated:** after p2b_11 (manuscript extension).
 
 ## 1. Position
 
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `405a86b` (p2b_10 roadmap); previous commits are listed below.
+- HEAD at this checkpoint: `dc0212b` (p2b_11 manuscript); previous commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -32,9 +32,7 @@ artifacts, verification commands and the next executable action. Update after ev
 
 | p2b_10 | `405a86b` | No-purchase single-ER-X roadmap. Six intrusion classes (passive, nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive, recovery-sensitive); Q0–Q7 mapped to what one production unit could address in a future authorized maintenance window with temporary physical isolation; VLAN explicitly rejected as isolation; owner-input checklist; second ER-X optional, not a dependency. No contact, no purchase, no physical claim. |## 3. Outstanding work
 
-- **p2b_11** — manuscript extension: oracle-free methodology, selector correction, latent regime
-  inference, measurement artefacts, attribution controls, efficiency, Linux surrogate, detection
-  limits, negative findings, threats to validity; preserve synthetic / software / physical separation.
+| p2b_11 | `dc0212b` | Manuscript extension. Added oracle-free observation, selector correction, latent-regime inference, validation efficiency, eleven observation environments, attribution controls, the Linux surrogate, detection limits and the single-ER-X roadmap to sections 06–10; extended the abstract and conclusion; registered evidence tags E12–E20 with artifact/commit/result-hash entries. PDF builds at 28 pages. No physical result, no novelty claim; synthetic/software/physical separation preserved. |
 - **p2b_12** — independent review and qualification: oracle leakage, circular validation, post-hoc
   tuning, statistical overclaims, reproducibility, artifact provenance, publication safety; run full
   suite, privileged isolated tests, lint, format, schema validation, manuscript build; audit history;
@@ -76,6 +74,9 @@ artifacts, verification commands and the next executable action. Update after ev
   genuinely need dedicated hardware remain open rather than blocking the phase.
 - **A VLAN is not isolation.** Shared forwarding resources remain shared; only temporary physical
   isolation or a dedicated unit changes that.
+- **The manuscript keeps the evidence types apart.** Synthetic, software-surrogate and physical claims
+  are labelled separately; Phase II-B adds negative findings and the measurement/inference gap rather
+  than smoothing them over. No novelty claim is made.
 - **Measurement and inference are separate claims.** The Linux surrogate establishes the effects at the
   performance level; the frozen latent-regime method fails to convert them into verdicts. The failure
   is reported as the principal negative finding, not tuned away.
@@ -116,6 +117,8 @@ artifacts, verification commands and the next executable action. Update after ev
 
 ## 6. Artifacts
 
+- `manuscript/main.tex`, `manuscript/sections/06`–`10`, `appendix-traceability.tex`, `README.md` —
+  Phase II-B manuscript extension (28-page build).
 - `docs/phase2b/single-er-x-roadmap.md` — no-purchase single-ER-X roadmap.
 - `src/forwarding_atlas/phase2b/detection_limits.py` — repeated-trial study and statistics.
 - `tests/test_detection_limits.py` — statistics unit tests + gated end-to-end test.
@@ -162,8 +165,8 @@ status rather than a truncated summary.
 
 ## 8. Next executable action
 
-Begin **p2b_11** on the clean tree at `405a86b`: extend the LaTeX manuscript with the Phase II-B
-material — oracle-free observation, the selector correction, latent-regime inference, measurement
-artifacts, attribution controls, experimental efficiency, the Linux surrogate, detection limits,
-negative findings and threats to validity — while preserving the synthetic / software-surrogate /
-physical separation and updating the evidence traceability appendix.
+Begin **p2b_12** on the clean tree at `dc0212b`: run the complete regression suite, the privileged
+isolated namespace tests, lint, formatting, schema validation and the manuscript build; audit the
+branch history and artifacts for unintended disclosure; verify signatures; run an independent review;
+and open a public pull request only if every gate passes. Do not merge, tag or release. Stop at the
+Phase II-B owner review gate.
