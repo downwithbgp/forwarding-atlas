@@ -502,17 +502,18 @@ class MeasurementHarness:
             # regime inference needs the series, and an oracle-free observation trace needs to know
             # which sequence numbers were lost as well as how long the delivered ones took.
             send_time = {sequence: send_ns for sequence, send_ns in sent_records}
-            report["one_way_samples_ns"] = [
-                receive_ns - send_time[sequence]
-                for sequence, _, receive_ns in received_records
-                if sequence in send_time and receive_ns > 0
-            ]
+            seen: set[int] = set()
+            received_latencies: list[list[int]] = []
+            for sequence, _, receive_ns in received_records:
+                if sequence not in send_time or receive_ns <= 0 or sequence in seen:
+                    continue
+                seen.add(sequence)
+                received_latencies.append([sequence, receive_ns - send_time[sequence]])
             report["sent_sequences"] = [sequence for sequence, _ in sent_records]
-            report["received_latencies_ns"] = [
-                [sequence, receive_ns - send_time[sequence]]
-                for sequence, _, receive_ns in received_records
-                if sequence in send_time and receive_ns > 0
-            ]
+            report["received_latencies_ns"] = received_latencies
+            # Keep the series and the per-sequence trace identical. A duplicated sequence would
+            # otherwise appear twice in the series but once in a dict keyed by sequence.
+            report["one_way_samples_ns"] = [latency for _, latency in received_latencies]
         report.update(
             {
                 "generator_returncode": generator.returncode,

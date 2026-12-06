@@ -328,32 +328,26 @@ def _delay_analysis(baselines: list[Trial], delays: dict[int, list[Trial]], *, a
                 baseline.samples, effect.samples, trials=500, seed=delay_us + repetition
             )
             paired.append(packet_test["p_value"] < alpha)
-        # The noise scale for a paired design is the standard deviation of the paired differences,
-        # not the spread of the pooled medians. Pooling would make the MDE grow with the effect size,
-        # because the delayed group's between-trial variance is part of the pool.
-        paired_differences: list[float] = []
-        for repetition in range(min(len(effect_trials), len(baselines))):
-            baseline_trial = next((item for item in baselines if item.repetition == repetition), None)
-            effect_trial = next((item for item in effect_trials if item.repetition == repetition), None)
-            if (
-                baseline_trial is not None
-                and effect_trial is not None
-                and baseline_trial.median_ns is not None
-                and effect_trial.median_ns is not None
-            ):
-                paired_differences.append(effect_trial.median_ns - baseline_trial.median_ns)
-        if len(paired_differences) >= 3:
-            sigma = statistics.stdev(paired_differences)
-            sigma_basis = "paired-difference standard deviation"
-        elif len(baseline_medians) > 1:
-            sigma = statistics.stdev(baseline_medians)
-            sigma_basis = "baseline between-trial standard deviation"
+        # The design is unpaired: the first baseline block is collected before the delay block, so
+        # matching trials by repetition would carry block drift rather than a paired contrast. Use
+        # the group-specific spreads for a post-hoc power estimate, and the baseline spread for a
+        # prospective planning MDE. Neither is a guarantee about a future run.
+        n_baseline = len(baseline_medians)
+        n_effect = len(effect_medians)
+        baseline_sd = statistics.stdev(baseline_medians) if n_baseline > 1 else 0.0
+        effect_sd = statistics.stdev(effect_medians) if n_effect > 1 else 0.0
+        if n_baseline > 1 and n_effect > 1:
+            pooled_sd = math.sqrt(
+                ((n_baseline - 1) * baseline_sd**2 + (n_effect - 1) * effect_sd**2) / (n_baseline + n_effect - 2)
+            )
         else:
-            sigma = 0.0
-            sigma_basis = "insufficient observations"
+            pooled_sd = baseline_sd or effect_sd
         observed = abs(trial_test["observed_difference"])
-        power = normal_power(observed, sigma, max(2, len(paired_differences)), alpha=alpha)
-        mde = analytic_mde(sigma, max(2, len(paired_differences)), alpha=alpha)
+        power = normal_power(observed, pooled_sd, n_effect, alpha=alpha)
+        mde = analytic_mde(baseline_sd, n_effect, alpha=alpha)
+        baseline_samples = [value for trial in baselines for value in trial.samples]
+        effect_samples = [value for trial in effect_trials for value in trial.samples]
+        block_ci = block_bootstrap_ci(baseline_samples, effect_samples, block_size=10, resamples=300, seed=delay_us)
         ci = trial_bootstrap_ci(baseline_medians, effect_medians)
         results[str(delay_us)] = {
             "trials": len(effect_medians),
@@ -364,12 +358,17 @@ def _delay_analysis(baselines: list[Trial], delays: dict[int, list[Trial]], *, a
             "trial_level_detected": trial_test["p_value"] < alpha,
             "packet_level_detection_rate": round(sum(paired) / len(paired), 4) if paired else None,
             "paired_comparisons": len(paired),
-            "noise_sigma_ns": round(sigma, 2),
-            "sigma_basis": sigma_basis,
+            "baseline_sd_ns": round(baseline_sd, 2),
+            "effect_sd_ns": round(effect_sd, 2),
+            "pooled_sd_ns": round(pooled_sd, 2),
+            "power_basis": "post-hoc pooled SD; not a prospective guarantee",
             "normal_power": round(power, 4),
+            "planning_mde_ns": round(mde, 2) if math.isfinite(mde) else None,
+            "planning_mde_us": round(mde / 1_000.0, 3) if math.isfinite(mde) else None,
             "analytic_mde_ns": round(mde, 2) if math.isfinite(mde) else None,
             "analytic_mde_us": round(mde / 1_000.0, 3) if math.isfinite(mde) else None,
-            "required_trials_for_observed_effect": required_trials(observed, sigma, alpha=alpha),
+            "required_trials_for_observed_effect": required_trials(observed, baseline_sd, alpha=alpha),
+            "block_bootstrap_ci_ns": block_ci,
             "trial_bootstrap_ci_ns": ci,
             "detected": trial_test["p_value"] < alpha,
             "inconclusive": trial_test["p_value"] >= alpha,
@@ -422,7 +421,10 @@ def _null_calibration(
         "alpha": alpha,
         "note": (
             "The packet-level test assumes exchangeability and is expected to exceed alpha when "
-            "latency is autocorrelated; the trial-level test is the calibrated one."
+            "latency is autocorrelated; the trial-level test is the calibrated one. The trial-level "
+            f"rate ({trial_false_positives / splits:.1%}) and null CI coverage "
+            f"({ci_cover / splits:.1%}) are resampling diagnostics over {splits} dependent resplits "
+            f"of the same {len(medians)} baselines, not an independent-trial binomial estimate."
         ),
     }
 
@@ -500,11 +502,7 @@ def analyse(
     n_eff = [effective_sample_size(trial.samples) for trial in baselines]
 
     delay_results = _delay_analysis(baselines, delays, alpha=alpha)
-    detected = [
-        int(delay)
-        for delay, result in delay_results.items()
-        if result.get("detected") and result.get("normal_power", 0.0) >= 0.8
-    ]
+    detected = [int(delay) for delay, result in delay_results.items() if result.get("detected")]
     empirical_mde = min(detected) if detected else None
     analytic_mdes = [
         result["analytic_mde_us"] for result in delay_results.values() if result.get("analytic_mde_us") is not None
@@ -527,6 +525,10 @@ def analyse(
         },
         "delays": delay_results,
         "empirical_mde_us": empirical_mde,
+        "empirical_mde_definition": (
+            "smallest injected delay with trial-level p < alpha; a post-hoc detection threshold, "
+            "not a prospective guarantee"
+        ),
         "analytic_mde_us_range": [min(analytic_mdes), max(analytic_mdes)] if analytic_mdes else None,
         "null_calibration": _null_calibration(
             baselines, splits=null_splits, pairs=null_pairs, regime_pairs=regime_pairs, alpha=alpha

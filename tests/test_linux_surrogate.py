@@ -16,12 +16,16 @@ import pytest
 
 from forwarding_atlas.oracle_free import PhysicalObservation
 from forwarding_atlas.phase2b.linux_surrogate import (
+    Scenario,
+    ScenarioObservation,
+    _evaluate,
     _matches_expected,
     _two_group_measurement,
     predict,
     run_experiment,
     scenarios,
 )
+from forwarding_atlas.regimes import RegimeInference
 
 
 def _observations(values: list[float]) -> list[PhysicalObservation]:
@@ -93,9 +97,7 @@ def test_six_scenarios_are_declared_with_ground_truth_before_the_run():
         assert scenario.ground_truth
     assert [scenario.id for scenario in declared if not scenario.apparatus_controlled] == ["apparatus-change"]
 
-    pinned = {
-        scenario.id: (scenario.expected_verdict, scenario.apparatus_controlled) for scenario in declared
-    }
+    pinned = {scenario.id: (scenario.expected_verdict, scenario.apparatus_controlled) for scenario in declared}
     assert pinned == {
         "distinguishable": ("multiple-regimes", True),
         "indistinguishable": ("not-multiple", True),
@@ -148,3 +150,50 @@ def test_linux_surrogate_end_to_end(tmp_path):
         assert row["ground_truth"]
     assert document["environment"]["physical_ethernet"] is False
     assert document["environment"]["hardware_timestamping"] is False
+
+
+def test_inconclusive_prediction_does_not_license_a_variation_claim():
+    scenario = Scenario(
+        "forwarding-disabled",
+        "no forwarding",
+        "no samples",
+        "inconclusive",
+        True,
+        "no forwarding",
+    )
+    observation = ScenarioObservation(
+        "forwarding-disabled",
+        0,
+        {"forwarding-disabled": []},
+        {"forwarding-disabled": 1.0},
+        [],
+        extra={"sent": 50, "received": 0},
+    )
+    row = _evaluate(scenario, observation, RegimeInference(verdict="inconclusive", regime_count=None))
+    assert row["latent_variation_claim_licensed"] is False
+    assert row["discrete_state_claim_licensed"] is False
+
+
+def test_structural_result_licenses_variation_but_not_discreteness():
+    scenario = Scenario(
+        "distinguishable",
+        "two groups",
+        "two groups",
+        "multiple-regimes",
+        True,
+        "two configurations",
+    )
+    observation = ScenarioObservation(
+        "distinguishable",
+        0,
+        {"plain-forwarding": [1_000], "netem-delay-6ms": [2_000]},
+        {"plain-forwarding": 0.0, "netem-delay-6ms": 0.0},
+        [],
+    )
+    row = _evaluate(
+        scenario,
+        observation,
+        RegimeInference(verdict="multiple-regimes", regime_count=2),
+    )
+    assert row["latent_variation_claim_licensed"] is True
+    assert row["discrete_state_claim_licensed"] is False

@@ -444,9 +444,11 @@ def _evaluate(
     observation: ScenarioObservation,
     prediction: RegimeInference,
 ) -> dict[str, Any]:
+    # A latent-variation claim requires a structural result. An inconclusive verdict, or a run
+    # with no delivered observations, has not established a partition; the evidence must say so.
     evidence = AttributionEvidence(
         controlled_apparatus=scenario.apparatus_controlled,
-        structural_analysis=True,
+        structural_analysis=prediction.verdict != "inconclusive",
         transition_shape_checked=False,
     )
     return {

@@ -116,6 +116,9 @@ def test_analyse_reports_every_requested_quantity_on_synthetic_trials():
     assert result["baseline"]["trials"] == 20
     assert result["baseline"]["nominal_packets_per_trial"] == 100
     assert result["delays"]["1000"]["detected"] is True
+    assert result["delays"]["1000"]["baseline_sd_ns"] > 0
+    assert result["delays"]["1000"]["planning_mde_us"] is not None
+    assert result["delays"]["1000"]["block_bootstrap_ci_ns"] is not None
     assert result["empirical_mde_us"] is not None
     assert result["null_calibration"]["trial_level_splits"] == 20
     assert result["observation_count"] == 20 * 100 + 5 * 10 * 100 + 5 * 10 * 100
