@@ -1,6 +1,6 @@
 {
   "description": "Real IPv6 packets through three isolated Linux namespaces and two veth pairs; software forwarding behaviours only; no hardware claim.",
-  "duration_seconds": 106.218,
+  "duration_seconds": 105.274,
   "environment": {
     "hardware_timestamping": false,
     "kernel": "6.8.0-149-generic",
@@ -28,7 +28,7 @@
       "expected_measurement": "two non-overlapping latency groups",
       "expected_verdict": "multiple-regimes",
       "ground_truth": "the DUT configuration changes from plain forwarding to netem-delayed forwarding",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "netem-delay-6ms": 0.0,
         "plain-forwarding": 0.0
@@ -36,12 +36,12 @@
       "matches_expected_verdict": false,
       "measurement": {
         "left_count": 100,
-        "left_median_ns": 148186.0,
-        "median_ratio": 41.6682,
+        "left_median_ns": 167088.5,
+        "median_ratio": 37.1531,
         "non_overlapping": true,
         "permutation_p": 0.0024937655860349127,
         "right_count": 100,
-        "right_median_ns": 6174647.5,
+        "right_median_ns": 6207857.5,
         "separated_at_1pct": true
       },
       "notes": [],
@@ -50,21 +50,21 @@
       "phases": {
         "netem-delay-6ms": {
           "count": 100,
-          "max": 6339511.0,
-          "mean": 6181098.97,
-          "median": 6174647.5,
-          "min": 6117705.0,
-          "p95": 6244711.0,
-          "stdev": 43026.202145668154
+          "max": 7107814.0,
+          "mean": 6239415.51,
+          "median": 6207857.5,
+          "min": 6123688.0,
+          "p95": 6396229.0,
+          "stdev": 135116.77926676665
         },
         "plain-forwarding": {
           "count": 100,
-          "max": 379142.0,
-          "mean": 155185.94,
-          "median": 148186.0,
-          "min": 99449.0,
-          "p95": 232893.0,
-          "stdev": 40542.902271325154
+          "max": 356249.0,
+          "mean": 184844.37,
+          "median": 167088.5,
+          "min": 107460.0,
+          "p95": 270469.0,
+          "stdev": 53242.58373350502
         }
       },
       "repetition": 0,
@@ -77,7 +77,7 @@
       "expected_measurement": "two non-overlapping latency groups",
       "expected_verdict": "multiple-regimes",
       "ground_truth": "the DUT configuration changes from plain forwarding to netem-delayed forwarding",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "netem-delay-6ms": 0.0,
         "plain-forwarding": 0.0
@@ -85,12 +85,12 @@
       "matches_expected_verdict": false,
       "measurement": {
         "left_count": 100,
-        "left_median_ns": 172206.5,
-        "median_ratio": 35.9827,
+        "left_median_ns": 143394.0,
+        "median_ratio": 43.5862,
         "non_overlapping": true,
         "permutation_p": 0.0024937655860349127,
         "right_count": 100,
-        "right_median_ns": 6196460.0,
+        "right_median_ns": 6249993.0,
         "separated_at_1pct": true
       },
       "notes": [],
@@ -99,21 +99,21 @@
       "phases": {
         "netem-delay-6ms": {
           "count": 100,
-          "max": 7202684.0,
-          "mean": 6251069.34,
-          "median": 6196460.0,
-          "min": 6130425.0,
-          "p95": 6572750.0,
-          "stdev": 178284.86900646085
+          "max": 6485358.0,
+          "mean": 6252917.82,
+          "median": 6249993.0,
+          "min": 6132012.0,
+          "p95": 6373516.0,
+          "stdev": 70685.46464663514
         },
         "plain-forwarding": {
           "count": 100,
-          "max": 388908.0,
-          "mean": 184347.19,
-          "median": 172206.5,
-          "min": 113938.0,
-          "p95": 271441.0,
-          "stdev": 50597.183998516135
+          "max": 499456.0,
+          "mean": 163004.85,
+          "median": 143394.0,
+          "min": 108164.0,
+          "p95": 238189.0,
+          "stdev": 53371.9493820102
         }
       },
       "repetition": 1,
@@ -126,7 +126,7 @@
       "expected_measurement": "two non-overlapping latency groups",
       "expected_verdict": "multiple-regimes",
       "ground_truth": "the DUT configuration changes from plain forwarding to netem-delayed forwarding",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "netem-delay-6ms": 0.0,
         "plain-forwarding": 0.0
@@ -134,12 +134,12 @@
       "matches_expected_verdict": false,
       "measurement": {
         "left_count": 100,
-        "left_median_ns": 141215.5,
-        "median_ratio": 44.006,
+        "left_median_ns": 175072.0,
+        "median_ratio": 35.3037,
         "non_overlapping": true,
         "permutation_p": 0.0024937655860349127,
         "right_count": 100,
-        "right_median_ns": 6214330.5,
+        "right_median_ns": 6180694.0,
         "separated_at_1pct": true
       },
       "notes": [],
@@ -148,21 +148,21 @@
       "phases": {
         "netem-delay-6ms": {
           "count": 100,
-          "max": 8001173.0,
-          "mean": 6297417.6,
-          "median": 6214330.5,
-          "min": 6127243.0,
-          "p95": 6832396.0,
-          "stdev": 266139.88089538575
+          "max": 9101266.0,
+          "mean": 6219422.85,
+          "median": 6180694.0,
+          "min": 6108140.0,
+          "p95": 6325121.0,
+          "stdev": 298937.03100047895
         },
         "plain-forwarding": {
           "count": 100,
-          "max": 422590.0,
-          "mean": 154256.7,
-          "median": 141215.5,
-          "min": 104531.0,
-          "p95": 217537.0,
-          "stdev": 44879.7231435806
+          "max": 338721.0,
+          "mean": 183042.9,
+          "median": 175072.0,
+          "min": 102117.0,
+          "p95": 268905.0,
+          "stdev": 46959.23279459073
         }
       },
       "repetition": 2,
@@ -175,500 +175,500 @@
       "expected_measurement": "heavily overlapping latency groups",
       "expected_verdict": "not-multiple",
       "ground_truth": "two different qdisc configurations with deliberately close timing",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "delay-5ms": 0.0,
         "delay-5ms-rate-1gbit": 0.0
       },
-      "matches_expected_verdict": false,
+      "matches_expected_verdict": true,
       "measurement": {
         "left_count": 100,
-        "left_median_ns": 5172728.0,
-        "median_ratio": 1.0061,
+        "left_median_ns": 5176576.5,
+        "median_ratio": 1.0076,
         "non_overlapping": false,
         "permutation_p": 0.0024937655860349127,
         "right_count": 100,
-        "right_median_ns": 5204283.0,
+        "right_median_ns": 5215782.5,
         "separated_at_1pct": true
       },
       "notes": [],
-      "observed_regime_count": 3,
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "delay-5ms": {
+          "count": 100,
+          "max": 5535357.0,
+          "mean": 5194404.44,
+          "median": 5176576.5,
+          "min": 5116401.0,
+          "p95": 5306484.0,
+          "stdev": 70935.99643088711
+        },
+        "delay-5ms-rate-1gbit": {
+          "count": 100,
+          "max": 5636609.0,
+          "mean": 5236542.79,
+          "median": 5215782.5,
+          "min": 5123999.0,
+          "p95": 5367381.0,
+          "stdev": 85075.59689248157
+        }
+      },
+      "repetition": 0,
+      "scenario": "indistinguishable"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "5 ms netem delay versus the same delay with a non-binding 1 Gbit/s rate",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "heavily overlapping latency groups",
+      "expected_verdict": "not-multiple",
+      "ground_truth": "two different qdisc configurations with deliberately close timing",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "delay-5ms": 0.0,
+        "delay-5ms-rate-1gbit": 0.0
+      },
+      "matches_expected_verdict": true,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 5183190.5,
+        "median_ratio": 1.0073,
+        "non_overlapping": false,
+        "permutation_p": 0.022443890274314215,
+        "right_count": 100,
+        "right_median_ns": 5221084.5,
+        "separated_at_1pct": false
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "delay-5ms": {
+          "count": 100,
+          "max": 5412525.0,
+          "mean": 5211495.18,
+          "median": 5183190.5,
+          "min": 5127210.0,
+          "p95": 5345446.0,
+          "stdev": 66415.23325708896
+        },
+        "delay-5ms-rate-1gbit": {
+          "count": 100,
+          "max": 5832741.0,
+          "mean": 5240572.0,
+          "median": 5221084.5,
+          "min": 5126029.0,
+          "p95": 5357205.0,
+          "stdev": 100627.2094660748
+        }
+      },
+      "repetition": 1,
+      "scenario": "indistinguishable"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "5 ms netem delay versus the same delay with a non-binding 1 Gbit/s rate",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "heavily overlapping latency groups",
+      "expected_verdict": "not-multiple",
+      "ground_truth": "two different qdisc configurations with deliberately close timing",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "delay-5ms": 0.0,
+        "delay-5ms-rate-1gbit": 0.0
+      },
+      "matches_expected_verdict": true,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 5253070.0,
+        "median_ratio": 1.0008,
+        "non_overlapping": false,
+        "permutation_p": 0.8179551122194514,
+        "right_count": 100,
+        "right_median_ns": 5249002.0,
+        "separated_at_1pct": false
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "delay-5ms": {
+          "count": 100,
+          "max": 5484107.0,
+          "mean": 5259979.64,
+          "median": 5253070.0,
+          "min": 5134434.0,
+          "p95": 5418484.0,
+          "stdev": 71997.29718278782
+        },
+        "delay-5ms-rate-1gbit": {
+          "count": 100,
+          "max": 5847430.0,
+          "mean": 5257257.8,
+          "median": 5249002.0,
+          "min": 5127370.0,
+          "p95": 5353059.0,
+          "stdev": 86597.02763812148
+        }
+      },
+      "repetition": 2,
+      "scenario": "indistinguishable"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "A token-bucket shaper on the DUT egress under a 1 ms offered interval",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "a within-trial latency transition and queue-overflow loss",
+      "expected_verdict": "multiple-regimes",
+      "ground_truth": "one stateful software queue, initially full then rate-limited and overflowing",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "tbf-200kbit": 0.465
+      },
+      "matches_expected_verdict": false,
+      "measurement": {
+        "delivered_count": 107,
+        "first_half_median_ns": 328486,
+        "loss_ratio": 0.465,
+        "qdisc": "tc qdisc replace dev drg root tbf rate 200kbit burst 1600b latency 10ms",
+        "reordered": 0,
+        "second_half_median_ns": 71396443.5,
+        "within_trial_ratio": 217.35
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "tbf-200kbit": {
+          "count": 107,
+          "max": 72006917.0,
+          "mean": 40847084.57009346,
+          "median": 51611683.0,
+          "min": 128540.0,
+          "p95": 71874569.0,
+          "stdev": 31428490.979445726
+        }
+      },
+      "repetition": 0,
+      "scenario": "stateful"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "A token-bucket shaper on the DUT egress under a 1 ms offered interval",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "a within-trial latency transition and queue-overflow loss",
+      "expected_verdict": "multiple-regimes",
+      "ground_truth": "one stateful software queue, initially full then rate-limited and overflowing",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "tbf-200kbit": 0.465
+      },
+      "matches_expected_verdict": false,
+      "measurement": {
+        "delivered_count": 107,
+        "first_half_median_ns": 179567,
+        "loss_ratio": 0.465,
+        "qdisc": "tc qdisc replace dev drg root tbf rate 200kbit burst 1600b latency 10ms",
+        "reordered": 0,
+        "second_half_median_ns": 71310967.0,
+        "within_trial_ratio": 397.1274
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "tbf-200kbit": {
+          "count": 107,
+          "max": 71843852.0,
+          "mean": 40757876.88785047,
+          "median": 52044759.0,
+          "min": 76042.0,
+          "p95": 71793637.0,
+          "stdev": 31446291.05125972
+        }
+      },
+      "repetition": 1,
+      "scenario": "stateful"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "A token-bucket shaper on the DUT egress under a 1 ms offered interval",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "a within-trial latency transition and queue-overflow loss",
+      "expected_verdict": "multiple-regimes",
+      "ground_truth": "one stateful software queue, initially full then rate-limited and overflowing",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "tbf-200kbit": 0.465
+      },
+      "matches_expected_verdict": false,
+      "measurement": {
+        "delivered_count": 107,
+        "first_half_median_ns": 154244,
+        "loss_ratio": 0.465,
+        "qdisc": "tc qdisc replace dev drg root tbf rate 200kbit burst 1600b latency 10ms",
+        "reordered": 0,
+        "second_half_median_ns": 71349808.0,
+        "within_trial_ratio": 462.5775
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "tbf-200kbit": {
+          "count": 107,
+          "max": 72068200.0,
+          "mean": 40782347.00934579,
+          "median": 51697058.0,
+          "min": 95656.0,
+          "p95": 71843017.0,
+          "stdev": 31455950.549503893
+        }
+      },
+      "repetition": 2,
+      "scenario": "stateful"
+    },
+    {
+      "apparatus_controlled": false,
+      "description": "The DUT is unchanged; a 6 ms delay is applied to the generator's egress",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "a measured latency shift caused only by the apparatus",
+      "expected_verdict": "any",
+      "ground_truth": "the DUT configuration is unchanged; only the measurement path changed",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "apparatus-delay-6ms": 0.0,
+        "baseline": 0.0
+      },
+      "matches_expected_verdict": true,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 257843.0,
+        "median_ratio": 24.1004,
+        "non_overlapping": true,
+        "permutation_p": 0.0024937655860349127,
+        "right_count": 100,
+        "right_median_ns": 6214132.0,
+        "separated_at_1pct": true
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "apparatus-delay-6ms": {
+          "count": 100,
+          "max": 6389925.0,
+          "mean": 6216842.52,
+          "median": 6214132.0,
+          "min": 6110443.0,
+          "p95": 6284184.0,
+          "stdev": 49350.32796355772
+        },
+        "baseline": {
+          "count": 100,
+          "max": 1209152.0,
+          "mean": 293920.05,
+          "median": 257843.0,
+          "min": 120040.0,
+          "p95": 640400.0,
+          "stdev": 176802.7387233817
+        }
+      },
+      "repetition": 0,
+      "scenario": "apparatus-change"
+    },
+    {
+      "apparatus_controlled": false,
+      "description": "The DUT is unchanged; a 6 ms delay is applied to the generator's egress",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "a measured latency shift caused only by the apparatus",
+      "expected_verdict": "any",
+      "ground_truth": "the DUT configuration is unchanged; only the measurement path changed",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "apparatus-delay-6ms": 0.0,
+        "baseline": 0.0
+      },
+      "matches_expected_verdict": true,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 169185.5,
+        "median_ratio": 36.5132,
+        "non_overlapping": true,
+        "permutation_p": 0.0024937655860349127,
+        "right_count": 100,
+        "right_median_ns": 6177503.0,
+        "separated_at_1pct": true
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "apparatus-delay-6ms": {
+          "count": 100,
+          "max": 7189072.0,
+          "mean": 6214387.27,
+          "median": 6177503.0,
+          "min": 6116140.0,
+          "p95": 6340547.0,
+          "stdev": 158297.41090335033
+        },
+        "baseline": {
+          "count": 100,
+          "max": 430010.0,
+          "mean": 181091.59,
+          "median": 169185.5,
+          "min": 115695.0,
+          "p95": 256881.0,
+          "stdev": 46582.872976983694
+        }
+      },
+      "repetition": 1,
+      "scenario": "apparatus-change"
+    },
+    {
+      "apparatus_controlled": false,
+      "description": "The DUT is unchanged; a 6 ms delay is applied to the generator's egress",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "a measured latency shift caused only by the apparatus",
+      "expected_verdict": "any",
+      "ground_truth": "the DUT configuration is unchanged; only the measurement path changed",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "apparatus-delay-6ms": 0.0,
+        "baseline": 0.0
+      },
+      "matches_expected_verdict": true,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 174255.0,
+        "median_ratio": 35.4482,
+        "non_overlapping": true,
+        "permutation_p": 0.0024937655860349127,
+        "right_count": 100,
+        "right_median_ns": 6177032.0,
+        "separated_at_1pct": true
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "apparatus-delay-6ms": {
+          "count": 100,
+          "max": 6385388.0,
+          "mean": 6184650.71,
+          "median": 6177032.0,
+          "min": 6112784.0,
+          "p95": 6251284.0,
+          "stdev": 48132.81663121788
+        },
+        "baseline": {
+          "count": 100,
+          "max": 2150460.0,
+          "mean": 233665.63,
+          "median": 174255.0,
+          "min": 105198.0,
+          "p95": 340529.0,
+          "stdev": 246554.6128687961
+        }
+      },
+      "repetition": 2,
+      "scenario": "apparatus-change"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "Two unchanged baseline trials",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "two samples of the same latency distribution",
+      "expected_verdict": "not-multiple",
+      "ground_truth": "no device or apparatus change",
+      "latent_variation_claim_licensed": false,
+      "losses": {
+        "baseline-a": 0.0,
+        "baseline-b": 0.0
+      },
+      "matches_expected_verdict": true,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 246207.0,
+        "median_ratio": 1.3512,
+        "non_overlapping": false,
+        "permutation_p": 0.0024937655860349127,
+        "right_count": 100,
+        "right_median_ns": 332670.5,
+        "separated_at_1pct": true
+      },
+      "notes": [],
+      "observed_regime_count": null,
+      "observed_verdict": "inconclusive",
+      "phases": {
+        "baseline-a": {
+          "count": 100,
+          "max": 1032286.0,
+          "mean": 278445.6,
+          "median": 246207.0,
+          "min": 125754.0,
+          "p95": 592101.0,
+          "stdev": 145246.57200405555
+        },
+        "baseline-b": {
+          "count": 100,
+          "max": 2422214.0,
+          "mean": 424701.5,
+          "median": 332670.5,
+          "min": 183218.0,
+          "p95": 1273816.0,
+          "stdev": 332020.01146272355
+        }
+      },
+      "repetition": 0,
+      "scenario": "negative-control"
+    },
+    {
+      "apparatus_controlled": true,
+      "description": "Two unchanged baseline trials",
+      "discrete_state_claim_licensed": false,
+      "expected_measurement": "two samples of the same latency distribution",
+      "expected_verdict": "not-multiple",
+      "ground_truth": "no device or apparatus change",
+      "latent_variation_claim_licensed": true,
+      "losses": {
+        "baseline-a": 0.0,
+        "baseline-b": 0.0
+      },
+      "matches_expected_verdict": false,
+      "measurement": {
+        "left_count": 100,
+        "left_median_ns": 199087.5,
+        "median_ratio": 1.0073,
+        "non_overlapping": false,
+        "permutation_p": 0.940149625935162,
+        "right_count": 100,
+        "right_median_ns": 200535.0,
+        "separated_at_1pct": false
+      },
+      "notes": [],
+      "observed_regime_count": 4,
       "observed_verdict": "multiple-regimes",
       "phases": {
-        "delay-5ms": {
-          "count": 100,
-          "max": 5706663.0,
-          "mean": 5187676.19,
-          "median": 5172728.0,
-          "min": 5117523.0,
-          "p95": 5270024.0,
-          "stdev": 64607.35657907118
-        },
-        "delay-5ms-rate-1gbit": {
-          "count": 100,
-          "max": 5377043.0,
-          "mean": 5215215.03,
-          "median": 5204283.0,
-          "min": 5125888.0,
-          "p95": 5331165.0,
-          "stdev": 59371.655640414305
-        }
-      },
-      "repetition": 0,
-      "scenario": "indistinguishable"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "5 ms netem delay versus the same delay with a non-binding 1 Gbit/s rate",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "heavily overlapping latency groups",
-      "expected_verdict": "not-multiple",
-      "ground_truth": "two different qdisc configurations with deliberately close timing",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "delay-5ms": 0.0,
-        "delay-5ms-rate-1gbit": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 5187249.0,
-        "median_ratio": 1.0027,
-        "non_overlapping": false,
-        "permutation_p": 1.0,
-        "right_count": 100,
-        "right_median_ns": 5173243.5,
-        "separated_at_1pct": false
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "delay-5ms": {
-          "count": 100,
-          "max": 5815087.0,
-          "mean": 5210230.61,
-          "median": 5187249.0,
-          "min": 5114515.0,
-          "p95": 5345723.0,
-          "stdev": 86975.66998402252
-        },
-        "delay-5ms-rate-1gbit": {
-          "count": 100,
-          "max": 8183367.0,
-          "mean": 5212552.74,
-          "median": 5173243.5,
-          "min": 5115801.0,
-          "p95": 5287187.0,
-          "stdev": 303820.7581491356
-        }
-      },
-      "repetition": 1,
-      "scenario": "indistinguishable"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "5 ms netem delay versus the same delay with a non-binding 1 Gbit/s rate",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "heavily overlapping latency groups",
-      "expected_verdict": "not-multiple",
-      "ground_truth": "two different qdisc configurations with deliberately close timing",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "delay-5ms": 0.0,
-        "delay-5ms-rate-1gbit": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 5169003.5,
-        "median_ratio": 1.0054,
-        "non_overlapping": false,
-        "permutation_p": 0.0024937655860349127,
-        "right_count": 100,
-        "right_median_ns": 5196844.5,
-        "separated_at_1pct": true
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "delay-5ms": {
-          "count": 100,
-          "max": 5532376.0,
-          "mean": 5181588.91,
-          "median": 5169003.5,
-          "min": 5097289.0,
-          "p95": 5260289.0,
-          "stdev": 54098.65846039105
-        },
-        "delay-5ms-rate-1gbit": {
-          "count": 100,
-          "max": 6833876.0,
-          "mean": 5225601.9,
-          "median": 5196844.5,
-          "min": 5117234.0,
-          "p95": 5381047.0,
-          "stdev": 182314.17483649793
-        }
-      },
-      "repetition": 2,
-      "scenario": "indistinguishable"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "A token-bucket shaper on the DUT egress under a 1 ms offered interval",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "a within-trial latency transition and queue-overflow loss",
-      "expected_verdict": "multiple-regimes",
-      "ground_truth": "one stateful software queue, initially full then rate-limited and overflowing",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "tbf-200kbit": 0.465
-      },
-      "matches_expected_verdict": false,
-      "measurement": {
-        "delivered_count": 107,
-        "first_half_median_ns": 225594,
-        "loss_ratio": 0.465,
-        "qdisc": "tc qdisc replace dev drg root tbf rate 200kbit burst 1600b latency 10ms",
-        "reordered": 0,
-        "second_half_median_ns": 71303293.5,
-        "within_trial_ratio": 316.0691
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "tbf-200kbit": {
-          "count": 107,
-          "max": 72002191.0,
-          "mean": 40773112.24299066,
-          "median": 51628791.0,
-          "min": 92088.0,
-          "p95": 71854025.0,
-          "stdev": 31430483.861493126
-        }
-      },
-      "repetition": 0,
-      "scenario": "stateful"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "A token-bucket shaper on the DUT egress under a 1 ms offered interval",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "a within-trial latency transition and queue-overflow loss",
-      "expected_verdict": "multiple-regimes",
-      "ground_truth": "one stateful software queue, initially full then rate-limited and overflowing",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "tbf-200kbit": 0.465
-      },
-      "matches_expected_verdict": false,
-      "measurement": {
-        "delivered_count": 107,
-        "first_half_median_ns": 148708,
-        "loss_ratio": 0.465,
-        "qdisc": "tc qdisc replace dev drg root tbf rate 200kbit burst 1600b latency 10ms",
-        "reordered": 0,
-        "second_half_median_ns": 71334474.5,
-        "within_trial_ratio": 479.6949
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "tbf-200kbit": {
-          "count": 107,
-          "max": 73300910.0,
-          "mean": 40799126.3271028,
-          "median": 51671677.0,
-          "min": 89189.0,
-          "p95": 71876793.0,
-          "stdev": 31474655.533882093
-        }
-      },
-      "repetition": 1,
-      "scenario": "stateful"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "A token-bucket shaper on the DUT egress under a 1 ms offered interval",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "a within-trial latency transition and queue-overflow loss",
-      "expected_verdict": "multiple-regimes",
-      "ground_truth": "one stateful software queue, initially full then rate-limited and overflowing",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "tbf-200kbit": 0.465
-      },
-      "matches_expected_verdict": false,
-      "measurement": {
-        "delivered_count": 107,
-        "first_half_median_ns": 220299,
-        "loss_ratio": 0.465,
-        "qdisc": "tc qdisc replace dev drg root tbf rate 200kbit burst 1600b latency 10ms",
-        "reordered": 0,
-        "second_half_median_ns": 71244219.0,
-        "within_trial_ratio": 323.3978
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "tbf-200kbit": {
-          "count": 107,
-          "max": 72158318.0,
-          "mean": 40749840.719626166,
-          "median": 51670873.0,
-          "min": 96342.0,
-          "p95": 71780483.0,
-          "stdev": 31408076.838475563
-        }
-      },
-      "repetition": 2,
-      "scenario": "stateful"
-    },
-    {
-      "apparatus_controlled": false,
-      "description": "The DUT is unchanged; a 6 ms delay is applied to the generator's egress",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "a measured latency shift caused only by the apparatus",
-      "expected_verdict": "any",
-      "ground_truth": "the DUT configuration is unchanged; only the measurement path changed",
-      "latent_variation_claim_licensed": false,
-      "losses": {
-        "apparatus-delay-6ms": 0.0,
-        "baseline": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 181839.5,
-        "median_ratio": 34.0827,
-        "non_overlapping": true,
-        "permutation_p": 0.0024937655860349127,
-        "right_count": 100,
-        "right_median_ns": 6197579.5,
-        "separated_at_1pct": true
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "apparatus-delay-6ms": {
-          "count": 100,
-          "max": 6352804.0,
-          "mean": 6201364.4,
-          "median": 6197579.5,
-          "min": 6124094.0,
-          "p95": 6271622.0,
-          "stdev": 42634.40203650218
-        },
-        "baseline": {
-          "count": 100,
-          "max": 1284065.0,
-          "mean": 239439.16,
-          "median": 181839.5,
-          "min": 118932.0,
-          "p95": 711539.0,
-          "stdev": 205931.70086174816
-        }
-      },
-      "repetition": 0,
-      "scenario": "apparatus-change"
-    },
-    {
-      "apparatus_controlled": false,
-      "description": "The DUT is unchanged; a 6 ms delay is applied to the generator's egress",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "a measured latency shift caused only by the apparatus",
-      "expected_verdict": "any",
-      "ground_truth": "the DUT configuration is unchanged; only the measurement path changed",
-      "latent_variation_claim_licensed": false,
-      "losses": {
-        "apparatus-delay-6ms": 0.0,
-        "baseline": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 184885.5,
-        "median_ratio": 33.6441,
-        "non_overlapping": true,
-        "permutation_p": 0.0024937655860349127,
-        "right_count": 100,
-        "right_median_ns": 6220307.5,
-        "separated_at_1pct": true
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "apparatus-delay-6ms": {
-          "count": 100,
-          "max": 8013286.0,
-          "mean": 6310826.69,
-          "median": 6220307.5,
-          "min": 6140429.0,
-          "p95": 6629956.0,
-          "stdev": 330731.7642297747
-        },
-        "baseline": {
-          "count": 100,
-          "max": 1940449.0,
-          "mean": 251174.63,
-          "median": 184885.5,
-          "min": 101769.0,
-          "p95": 665477.0,
-          "stdev": 243289.347998652
-        }
-      },
-      "repetition": 1,
-      "scenario": "apparatus-change"
-    },
-    {
-      "apparatus_controlled": false,
-      "description": "The DUT is unchanged; a 6 ms delay is applied to the generator's egress",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "a measured latency shift caused only by the apparatus",
-      "expected_verdict": "any",
-      "ground_truth": "the DUT configuration is unchanged; only the measurement path changed",
-      "latent_variation_claim_licensed": false,
-      "losses": {
-        "apparatus-delay-6ms": 0.0,
-        "baseline": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 151066.0,
-        "median_ratio": 41.1291,
-        "non_overlapping": true,
-        "permutation_p": 0.0024937655860349127,
-        "right_count": 100,
-        "right_median_ns": 6213211.0,
-        "separated_at_1pct": true
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "apparatus-delay-6ms": {
-          "count": 100,
-          "max": 6545027.0,
-          "mean": 6216790.94,
-          "median": 6213211.0,
-          "min": 6114254.0,
-          "p95": 6278441.0,
-          "stdev": 69697.35881070589
-        },
-        "baseline": {
-          "count": 100,
-          "max": 307298.0,
-          "mean": 160432.06,
-          "median": 151066.0,
-          "min": 106174.0,
-          "p95": 244491.0,
-          "stdev": 40806.15919885159
-        }
-      },
-      "repetition": 2,
-      "scenario": "apparatus-change"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "Two unchanged baseline trials",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "two samples of the same latency distribution",
-      "expected_verdict": "not-multiple",
-      "ground_truth": "no device or apparatus change",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "baseline-a": 0.0,
-        "baseline-b": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 164187.0,
-        "median_ratio": 1.1185,
-        "non_overlapping": false,
-        "permutation_p": 0.007481296758104738,
-        "right_count": 100,
-        "right_median_ns": 183636.5,
-        "separated_at_1pct": true
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
         "baseline-a": {
           "count": 100,
-          "max": 550047.0,
-          "mean": 173193.57,
-          "median": 164187.0,
-          "min": 98670.0,
-          "p95": 256072.0,
-          "stdev": 56649.730403533526
+          "max": 594998.0,
+          "mean": 212575.65,
+          "median": 199087.5,
+          "min": 114189.0,
+          "p95": 322892.0,
+          "stdev": 74518.72126206158
         },
         "baseline-b": {
           "count": 100,
-          "max": 1504683.0,
-          "mean": 213757.4,
-          "median": 183636.5,
-          "min": 119236.0,
-          "p95": 296684.0,
-          "stdev": 159534.56744080654
-        }
-      },
-      "repetition": 0,
-      "scenario": "negative-control"
-    },
-    {
-      "apparatus_controlled": true,
-      "description": "Two unchanged baseline trials",
-      "discrete_state_claim_licensed": false,
-      "expected_measurement": "two samples of the same latency distribution",
-      "expected_verdict": "not-multiple",
-      "ground_truth": "no device or apparatus change",
-      "latent_variation_claim_licensed": true,
-      "losses": {
-        "baseline-a": 0.0,
-        "baseline-b": 0.0
-      },
-      "matches_expected_verdict": true,
-      "measurement": {
-        "left_count": 100,
-        "left_median_ns": 262221.5,
-        "median_ratio": 1.7048,
-        "non_overlapping": false,
-        "permutation_p": 0.0024937655860349127,
-        "right_count": 100,
-        "right_median_ns": 153813.0,
-        "separated_at_1pct": true
-      },
-      "notes": [],
-      "observed_regime_count": null,
-      "observed_verdict": "inconclusive",
-      "phases": {
-        "baseline-a": {
-          "count": 100,
-          "max": 1881489.0,
-          "mean": 348221.96,
-          "median": 262221.5,
-          "min": 111290.0,
-          "p95": 960477.0,
-          "stdev": 318932.7344439535
-        },
-        "baseline-b": {
-          "count": 100,
-          "max": 303208.0,
-          "mean": 164141.62,
-          "median": 153813.0,
-          "min": 104160.0,
-          "p95": 250371.0,
-          "stdev": 43049.72750503982
+          "max": 406842.0,
+          "mean": 211909.14,
+          "median": 200535.0,
+          "min": 124709.0,
+          "p95": 339172.0,
+          "stdev": 60129.62530394085
         }
       },
       "repetition": 1,
@@ -681,7 +681,7 @@
       "expected_measurement": "two samples of the same latency distribution",
       "expected_verdict": "not-multiple",
       "ground_truth": "no device or apparatus change",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "baseline-a": 0.0,
         "baseline-b": 0.0
@@ -689,12 +689,12 @@
       "matches_expected_verdict": true,
       "measurement": {
         "left_count": 100,
-        "left_median_ns": 153838.0,
-        "median_ratio": 1.0482,
+        "left_median_ns": 222215.0,
+        "median_ratio": 1.0673,
         "non_overlapping": false,
-        "permutation_p": 0.513715710723192,
+        "permutation_p": 0.3491271820448878,
         "right_count": 100,
-        "right_median_ns": 161249.5,
+        "right_median_ns": 237165.0,
         "separated_at_1pct": false
       },
       "notes": [],
@@ -703,21 +703,21 @@
       "phases": {
         "baseline-a": {
           "count": 100,
-          "max": 762847.0,
-          "mean": 181705.82,
-          "median": 153838.0,
-          "min": 98395.0,
-          "p95": 307566.0,
-          "stdev": 87653.80993170252
+          "max": 824942.0,
+          "mean": 234390.6,
+          "median": 222215.0,
+          "min": 125274.0,
+          "p95": 341103.0,
+          "stdev": 82240.49747090922
         },
         "baseline-b": {
           "count": 100,
-          "max": 1043256.0,
-          "mean": 191562.12,
-          "median": 161249.5,
-          "min": 106295.0,
-          "p95": 312275.0,
-          "stdev": 106056.05342776208
+          "max": 882771.0,
+          "mean": 246360.02,
+          "median": 237165.0,
+          "min": 102651.0,
+          "p95": 338283.0,
+          "stdev": 94363.27425530239
         }
       },
       "repetition": 2,
@@ -730,7 +730,7 @@
       "expected_measurement": "every probe lost; no delivered latency samples",
       "expected_verdict": "inconclusive",
       "ground_truth": "the DUT does not forward; the apparatus is unchanged",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "forwarding-disabled": 1.0
       },
@@ -759,7 +759,7 @@
       "expected_measurement": "every probe lost; no delivered latency samples",
       "expected_verdict": "inconclusive",
       "ground_truth": "the DUT does not forward; the apparatus is unchanged",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "forwarding-disabled": 1.0
       },
@@ -788,7 +788,7 @@
       "expected_measurement": "every probe lost; no delivered latency samples",
       "expected_verdict": "inconclusive",
       "ground_truth": "the DUT does not forward; the apparatus is unchanged",
-      "latent_variation_claim_licensed": true,
+      "latent_variation_claim_licensed": false,
       "losses": {
         "forwarding-disabled": 1.0
       },
@@ -894,20 +894,20 @@
       },
       "indistinguishable": {
         "expected_verdict": "not-multiple",
-        "match_rate": 0.6667,
-        "matches": 2,
+        "match_rate": 1.0,
+        "matches": 3,
         "observed_verdicts": {
-          "inconclusive": 2,
-          "multiple-regimes": 1
+          "inconclusive": 3
         },
         "repetitions": 3
       },
       "negative-control": {
         "expected_verdict": "not-multiple",
-        "match_rate": 1.0,
-        "matches": 3,
+        "match_rate": 0.6667,
+        "matches": 2,
         "observed_verdicts": {
-          "inconclusive": 3
+          "inconclusive": 2,
+          "multiple-regimes": 1
         },
         "repetitions": 3
       },

@@ -2,7 +2,7 @@
 
 **Status:** Real packets through isolated Linux network namespaces. **Software forwarding only** — no
 physical Ethernet, no hardware timestamping, no PHY, no MT7621 and no hardware-acceleration claim.
-**Branch:** `phase2b/oracle-free-inference`. **Source commit:** `a405cbc` (manifest `dirty: false`).
+**Branch:** `phase2b/oracle-free-inference`. **Source commit:** `b862841` (manifest `dirty: false`, result hash `1c1a343d`).
 **Artifact:** `analysis/results/phase2b-linux-surrogate.json` and its manifest.
 
 ## 1. What was run
@@ -23,7 +23,7 @@ per-run tag, deletes them by exact name, and left no `fa-` namespace behind.
 | Physical Ethernet | none |
 | Trials | 18 (6 scenarios × 3 repetitions) |
 | Observations | 3,150 packet observations, 429 lost |
-| Duration | 106 s |
+| Duration | 105 s |
 
 The shared clock is a convenience that does **not** exist across physical hosts: a one-way delay is
 computable here without clock synchronisation. That convenience is precisely why these numbers cannot
@@ -54,16 +54,18 @@ No learner parameter was changed after the held-out run.
 
 | Scenario | Ground truth | Measurement effect | Verdicts (3 reps) | Expected | Match |
 |---|---|---|---|---|---|
-| distinguishable | plain forwarding vs 6 ms DUT delay | medians 141–172 µs vs 6.17–6.21 ms; ratio 36–44×; non-overlapping; p=0.0025 | `inconclusive` ×3 | `multiple-regimes` | **0/3** |
-| indistinguishable | 5 ms delay vs 5 ms + non-binding 1 Gbit/s rate | medians within 0.6 %; distributions overlap | `inconclusive` ×2, `multiple` ×1 | `not-multiple` | 2/3 |
-| stateful | token-bucket queue, initially full then overflowing | first-half 149–226 µs vs second-half 71.2–71.3 ms; ratio 316–480×; 46.5 % loss | `inconclusive` ×3 | `multiple-regimes` | **0/3** |
-| apparatus-change | DUT unchanged; 6 ms delay on generator egress | medians 151–185 µs vs 6.20–6.22 ms; ratio 34–41×; non-overlapping | `inconclusive` ×3 | any; device claim refused | 3/3 |
-| negative-control | no change | median ratios 1.05–1.70; overlapping | `inconclusive` ×3 | `not-multiple` | 3/3 |
+| distinguishable | plain forwarding vs 6 ms DUT delay | medians 143–175 µs vs 6.18–6.25 ms; ratio 35.3–43.6×; non-overlapping; p=0.0025 | `inconclusive` ×3 | `multiple-regimes` | **0/3** |
+| indistinguishable | 5 ms delay vs 5 ms + non-binding 1 Gbit/s rate | medians within 0.8 %; distributions overlap | `inconclusive` ×3 | `not-multiple` | 3/3 |
+| stateful | token-bucket queue, initially full then overflowing | first-half 154–328 µs vs second-half 71.3 ms; ratio 217–463×; 46.5 % loss | `inconclusive` ×3 | `multiple-regimes` | **0/3** |
+| apparatus-change | DUT unchanged; 6 ms delay on generator egress | medians 169–258 µs vs 6.18–6.21 ms; ratio 24.1–36.5×; non-overlapping | `inconclusive` ×3 | any; device claim refused | 3/3 |
+| negative-control | no change | median ratios 1.01–1.35; overlapping | `inconclusive` ×2, `multiple` ×1 | `not-multiple` | 2/3 |
 | forwarding-disabled | no forwarding | 50 sent, 0 received, 100 % loss, no latency samples | `inconclusive` ×3 | `inconclusive` | 3/3 |
 
 Overall 11/18 rows match, but that aggregate is misleading: it includes the apparatus `any` case and
 the two negative controls. **The two scenarios that ask the learner to detect a positive regime both
-fail, 0/3.**
+fail, 0/3.** An always-inconclusive predictor would match 12 of the 18 rows under the declared criteria
+(the `not-multiple`, `inconclusive` and `any` rows), more than the frozen learner's 11. The match rate
+is therefore not evidence of skill; the per-scenario verdicts are the result.
 
 ## 4. What the measurement establishes
 
@@ -73,14 +75,15 @@ The measurement apparatus clearly sees every effect it was asked to produce:
   not overlap: every baseline sample is below 0.5 ms and every delayed sample is above 6.1 ms. The
   median ratio is 36–44× and the permutation test is at its 400-permutation floor (p=0.0025).
 - **The stateful queue is visibly stateful.** The first half of the token-bucket trial has a median of
-  149–226 µs; the second half is 71.2–71.3 ms, a 316–480× shift, with 46.5 % loss from queue overflow.
+  154–328 µs; the second half is 71.3 ms, a 217–463× shift, with 46.5 % loss from queue overflow.
   The transition is real and large, not a noise artefact.
 - **The apparatus-only change is the same size as the device change.** A 6 ms delay on the
-  generator's egress produces a 34–41× median shift with the DUT untouched. One-way latency alone
+  generator's egress produces a 24–37× median shift with the DUT untouched. One-way latency alone
   cannot tell the two apart.
-- **The negative controls behave.** Two unchanged baseline trials stay within a 1.05–1.70× median
-  ratio and the inference does not claim multiple regimes. Disabling forwarding loses every probe, and
-  the inference returns `inconclusive` for lack of delivered samples.
+- **The negative controls mostly behave.** Two unchanged baseline trials stay within a 1.01–1.35× median
+  ratio and are inconclusive; one baseline pair is reported as multiple regimes (ratio 1.007). That is
+  one false positive in three, and it is reported rather than smoothed. Disabling forwarding loses
+  every probe, and the inference returns `inconclusive` for lack of delivered samples.
 
 These are **performance-level** statements: what was observed under a stated configuration. They are
 not latent-state or architecture claims.
@@ -90,19 +93,19 @@ not latent-state or architecture claims.
 The frozen latent-regime method does not turn the measurement effects into verdicts:
 
 - **Clear two-regime case → `inconclusive` in 3/3.** The measurement has two non-overlapping groups
-  and a 36–44× median ratio, but the change-point and mixture methods disagree about the count
+  and a 35–44× median ratio, but the change-point and mixture methods disagree about the count
   (calibration: change-point 2, mixture 4). The consensus rule therefore refuses to answer. This is a
   false negative on an effect that a simple threshold would classify perfectly.
-- **Stateful transition → `inconclusive` in 3/3.** A 316–480× within-trial shift and 46.5 % loss are
+- **Stateful transition → `inconclusive` in 3/3.** A 217–463× within-trial shift and 46.5 % loss are
   not resolved into regimes. The queue builds gradually and the latency-only method has no
   transition-shape test; the loss channel is not used by the regime inference at all.
-- **Deliberately close pair → one false positive in 3.** Two configurations whose medians differ by
-  0.3–0.6 % were reported as `multiple-regimes` (three regimes) once. The distributions overlap and
-  the difference is not behaviourally meaningful, so this is an over-split, not a discovery.
-- **Negative control → no false positive.** The held-out negative control was `inconclusive` in 3/3.
-  The calibration probe did once report multiple regimes on two baseline trials, so this is a
-  stability finding, not a guarantee: the same method can over-split baseline data depending on the
-  particular trials.
+- **Deliberately close pair → `inconclusive` in 3/3 in this run.** Two configurations whose medians
+  differ by 0.3–0.8 % were not confidently split. The negative control below shows the method can still
+  over-split baseline data.
+- **Negative control → one false positive in 3.** Two of the three held-out negative-control trials
+  were `inconclusive`; one was reported as `multiple-regimes` with medians 199.1 vs 200.5 µs (ratio
+  1.007). The calibration probe also over-split a baseline pair once, so this is a stability finding,
+  not a guarantee: the method can over-split baseline data depending on the particular trials.
 
 A log-transform sensitivity check during calibration reduced the negative-control false positive but
 did not resolve the clear-step false negative. It is **not** the frozen pipeline and is not used for
@@ -116,13 +119,15 @@ The apparatus-change scenario is the one where the policy matters most:
 
 - The measurement shows a 6 ms shift, indistinguishable in magnitude from the DUT delay.
 - The DUT configuration never changed; only the generator's egress qdisc changed.
-- `AttributionEvidence(controlled_apparatus=False, structural_analysis=True)` licenses neither a
+- `AttributionEvidence(controlled_apparatus=False, structural_analysis=False)` licenses neither a
   statistical-variation claim nor a discrete-state claim. Both are refused.
 
-For every other scenario, `controlled_apparatus=True` licenses only a latent-variation claim; the
-discrete-state claim is refused in all 18 rows because the frozen method has no transition-shape test.
-That is the p2b_06 policy doing its job: a timing cluster is not proof of a discrete state, and a
-measured shift is not proof of a device change when the apparatus moved.
+A latent-variation claim is licensed only where the frozen method produced a non-inconclusive
+structural result and the apparatus was controlled. In this run that is the one negative-control
+`multiple-regimes` row; the inconclusive and no-observation rows license neither a variation nor a
+discrete-state claim. The discrete-state claim is refused in all 18 rows because the method has no
+transition-shape test. That is the p2b_06 policy doing its job: a timing cluster is not proof of a
+discrete state, and a measured shift is not proof of a device change when the apparatus moved.
 
 ## 7. Limitations and non-claims
 
@@ -137,8 +142,9 @@ measured shift is not proof of a device change when the apparatus moved.
 - **Three repetitions.** The rates are descriptive of these 18 rows, not estimates of a population.
 - **The close pair is statistically but not behaviourally distinguishable.** With 100 packets, a
   0.3–0.6 % median difference can have a small permutation p-value; significance is not a regime.
-- **The negative control is not a guarantee.** The calibration probe over-split two baseline trials
-  once; the held-out run did not. Stability across more repetitions remains open.
+- **The negative control is not a guarantee.** One of the three held-out negative-control trials was
+  reported as multiple regimes, and the calibration probe over-split a baseline pair once. Stability
+  across more repetitions remains open.
 - **No physical experiment has been performed.** This is software-surrogate evidence.
 
 ## 8. Reproduction and provenance
@@ -151,9 +157,9 @@ measured shift is not proof of a device change when the apparatus moved.
 .venv/bin/python -c "from forwarding_atlas.phase2b.linux_surrogate import run_experiment; run_experiment(repetitions=3)"
 ```
 
-The run manifest records `code.commit = a405cbc` and `dirty: false`: the manifest was built while the
-tree was clean, before the result files were written, so the artifact names the source snapshot that
-produced it. The result JSON and manifest live in `analysis/results/`.
+The run manifest records `code.commit = b862841`, `dirty: false` and result hash `1c1a343d`: the
+manifest was built while the tree was clean, before the result files were written, so the artifact
+names the source snapshot that produced it. The result JSON and manifest live in `analysis/results/`.
 
 No production ER-X, no physical hardware, no existing namespace, interface or unrelated resource was
 contacted or modified. Namespace cleanup was verified: zero `fa-` namespaces remained after the run.

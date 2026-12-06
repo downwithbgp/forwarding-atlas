@@ -225,14 +225,19 @@ learner is frozen at the committed raw-latency configuration; it receives only
 \texttt{PhysicalObservation} values.
 
 The measurement establishes every intended effect. The 6\,ms delay produces non-overlapping groups at a
-36--44x median ratio; the token bucket produces a 316--480x within-trial shift with 46.5\% overflow loss;
-the apparatus-only delay produces the same 34--41x shift with the DUT unchanged\evid{E18}. The inference
+35--44x median ratio; the token bucket produces a 217--463x within-trial shift with 46.5\% overflow loss;
+the apparatus-only delay produces the same 24--37x shift with the DUT unchanged\evid{E18}. The inference
 does not convert these effects into verdicts: it is inconclusive on the clear 6\,ms step in 3/3 trials
-and on the stateful queue in 3/3, and it reports multiple regimes once on the deliberately close pair
-whose medians differ by 0.3--0.6\%. The negative control and the forwarding-disabled control pass 3/3.
-The apparatus-change scenario is inconclusive, and the attribution policy refuses both a
-latent-variation and a discrete-state claim because the apparatus was not controlled. This is a
-real-data limitation of the inference method, preserved rather than tuned; no hardware claim is made.
+and on the stateful queue in 3/3. The deliberately close pair is also inconclusive in 3/3; the negative
+control produces one false positive in 3, so the method can still over-split baseline data. The
+forwarding-disabled case returns inconclusive for lack of delivered samples in 3/3. A latent-variation
+claim is licensed only where the method produced a non-inconclusive structural result and the apparatus
+was controlled. The apparatus-change scenario is inconclusive, and the attribution policy refuses both
+a latent-variation and a discrete-state claim because the apparatus was not controlled.
+
+An always-inconclusive predictor would match 12 of the 18 rows under the declared criteria, more than
+the frozen learner's 11; the match rate is not evidence of skill. This is a real-data limitation of the
+inference method, preserved rather than tuned; no hardware claim is made.
 
 \subsection{Measurement detection limits}
 
