@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-06T15:07:07Z",
+  "generated_at": "2026-12-06T15:20:51Z",
   "scenarios": {
     "ambiguous": {
-      "elapsed_seconds": 1.651,
+      "elapsed_seconds": 1.596,
       "final_hypothesis_count": 2,
       "hypothesis_class": "core",
       "status": "ambiguous",
       "unknown_observations": 0
     },
     "baseline": {
-      "elapsed_seconds": 1.676,
+      "elapsed_seconds": 1.711,
       "final_hypothesis_count": 1,
       "hypothesis_class": "core",
       "status": "identified",
       "unknown_observations": 0
     },
     "hash": {
-      "elapsed_seconds": 0.029,
+      "elapsed_seconds": 0.023,
       "final_hypothesis_count": 2,
       "hypothesis_class": "resource",
       "status": "ambiguous",
       "unknown_observations": 0
     },
     "lstar": {
-      "elapsed_seconds": 0.023,
+      "elapsed_seconds": 0.024,
       "held_out_accuracy": 1.0,
       "state_count": 4,
       "status": "learned"
     },
     "misspecified": {
-      "elapsed_seconds": 1.75,
+      "elapsed_seconds": 1.706,
       "final_hypothesis_count": 0,
       "hypothesis_class": "core",
       "status": "inconsistent",
       "unknown_observations": 0
     },
     "noisy": {
-      "elapsed_seconds": 1.584,
+      "elapsed_seconds": 1.543,
       "final_hypothesis_count": 2,
       "hypothesis_class": "core",
       "status": "ambiguous",

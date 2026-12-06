@@ -1,6 +1,6 @@
 {
   "discriminating_candidates": [],
-  "elapsed_seconds": 1.651,
+  "elapsed_seconds": 1.596,
   "final_hypothesis_count": 2,
   "hypotheses": [
     {
@@ -47,13 +47,13 @@
   "learner": "rule",
   "manifest": {
     "code": {
-      "commit": "0a1c71109ffefe202d557e27d5ea8d2e90ae40a6",
+      "commit": "ba4f0e31fec04ca8eb19651e5074e44812b69e95",
       "dirty": true,
       "package_version": "0.1.0",
-      "short_commit": "0a1c71109ffe",
+      "short_commit": "ba4f0e31fec0",
       "status_hash": "6a591a85ec17980db348a106f0f73d4a9b74c45c26aef9317a951cc4197a760a"
     },
-    "created_at": "2026-12-06T15:07:03Z",
+    "created_at": "2026-12-06T15:20:47Z",
     "environment": {
       "cpu_count": 20,
       "host_label": "redacted",
@@ -75,7 +75,7 @@
     },
     "result": {
       "observation_count": 20,
-      "result_hash": "cfe3827c7e8f66a415e70d7cd6ad784365067d06eb267789a255dfea6cfae339",
+      "result_hash": "07f25e5dcab9404d9162a00e5525e9f9ecbc44532d3d7fd33c906f11381e6456",
       "status": "ambiguous",
       "unknown_count": 0
     },

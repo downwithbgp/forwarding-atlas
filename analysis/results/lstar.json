@@ -1,5 +1,5 @@
 {
-  "elapsed_seconds": 0.023,
+  "elapsed_seconds": 0.024,
   "held_out": {
     "accuracy": 1.0,
     "matched": 150,
@@ -524,13 +524,13 @@
   },
   "manifest": {
     "code": {
-      "commit": "0a1c71109ffefe202d557e27d5ea8d2e90ae40a6",
+      "commit": "ba4f0e31fec04ca8eb19651e5074e44812b69e95",
       "dirty": true,
       "package_version": "0.1.0",
-      "short_commit": "0a1c71109ffe",
+      "short_commit": "ba4f0e31fec0",
       "status_hash": "af7755e7508e2a4b7fc46015ac07374fddadefd69129ed00f319a56eb43d12e1"
     },
-    "created_at": "2026-12-06T15:07:07Z",
+    "created_at": "2026-12-06T15:20:51Z",
     "environment": {
       "cpu_count": 20,
       "host_label": "redacted",
@@ -552,7 +552,7 @@
     },
     "result": {
       "observation_count": 0,
-      "result_hash": "fd71637f4f4820c7c8dbe5234fc5154c749c477c654a7d69544abd05ecf7249d",
+      "result_hash": "ccec38a1fad58085a3b8dfe93f1a5fe2570e9ed615544c43dc888aea6e6dbb43",
       "status": "learned",
       "unknown_count": 0
     },

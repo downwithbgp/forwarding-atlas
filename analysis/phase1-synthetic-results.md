@@ -1,7 +1,7 @@
 # Phase I synthetic results
 
 **Status:** Synthetic, off-device evidence only. **No physical experiment has been performed.**
-**Code commit:** `0a1c711` (the manifests record this commit)
+**Code commit:** `ba4f0e3` (the manifests record this commit)
 **Run date:** 2026-12-06
 **Command:**
 
@@ -194,7 +194,7 @@ scales to timers/resource counters, or that L\* will work on a noisy physical or
 
 ## 10. Reproduction and provenance
 
-- Code commit: `0a1c711`
+- Code commit: `ba4f0e3`
 - Raw results: [`results/`](results/)
 - Summary: [`results/summary.json`](results/summary.json)
 - Run manifests: `results/*.manifest.json`
