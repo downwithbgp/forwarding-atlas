@@ -19,7 +19,7 @@ hypotheses:
       flow-table state, configuration history and elapsed time. Payload bytes do not change path
       eligibility except through length or an explicitly modelled encapsulation.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       A predictive model needs a stable input domain. If payload-dependent behaviour or hidden
       nondeterminism dominates, a header-based model is incomplete.
@@ -48,7 +48,7 @@ hypotheses:
       For a new flow that is eligible for acceleration, the first packet is processed by the
       software/slow path, and subsequent packets in the same flow may use the accelerated path.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Flow-based acceleration normally requires state installation. A first-packet effect is a
       strong candidate explanation for observed latency or counter transitions.
@@ -78,7 +78,7 @@ hypotheses:
       transition (fallback, eviction, latency change or loss) occurs as occupancy approaches or
       exceeds a boundary.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Commodity forwarding engines have bounded state. If the table is effectively unbounded for the
       tested workload, the hypothesis is uninteresting for that workload but still testable.
@@ -108,7 +108,7 @@ hypotheses:
       Flow-table placement is hash-based or set-associative enough that specific flow pairs
       interfere beyond what global occupancy alone predicts.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Hash-based flow tables can exhibit collisions and eviction patterns that are invisible in
       aggregate occupancy counters. This is a candidate explanation for non-obvious interference.
@@ -138,7 +138,7 @@ hypotheses:
       Established accelerated flow state expires after a bounded idle period, and the first packet
       after expiry is observationally distinguishable from a packet in an active flow.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Idle expiry is a common flow-table mechanism and directly affects predictions after quiet
       periods. It also constrains how long an established flow can be assumed to persist.
@@ -168,7 +168,7 @@ hypotheses:
       IPv6 extension headers and fragmentation can change accelerated-path eligibility, not merely
       packet-processing cost, and the effect is distinguishable from a pure frame-length effect.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Parsers and flow-key extractors often have limited support for extension-header chains. A
       device may validly forward a packet in software while declining to accelerate it.
@@ -197,7 +197,7 @@ hypotheses:
       VLAN tagging, VXLAN encapsulation and SRv6 segment-routing headers can change accelerated
       eligibility or path in a way that is not reducible to frame length alone.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Encapsulation changes the parser's view of the packet and may change the flow key. It is a
       likely source of implementation-specific eligibility limits.
@@ -228,7 +228,7 @@ hypotheses:
       neighbour, firewall policy, VLAN or encapsulation) can invalidate, preserve or bypass
       established accelerated state in a predictable way.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       A model that only predicts steady-state behaviour is unsafe. Configuration transitions are
       where stale state and silent bypass are most likely.
@@ -262,7 +262,7 @@ hypotheses:
       latency distributions after the measurement apparatus is calibrated and competing
       explanations are excluded.
     track: "A"
-    status: proposed
+    status: synthetic-inconclusive
     rationale: >-
       Latency is often the most accessible external signal, but it is also the easiest to
       misattribute. Calibration is the price of using it.
@@ -294,7 +294,7 @@ hypotheses:
       observations with the available instrumentation, even with unlimited repetitions in the
       allowed stimulus domain.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       A credible methodology must state its limits. Observational equivalence is a real outcome.
     competing_explanations:
@@ -351,7 +351,7 @@ hypotheses:
       selection or timing, and its effect can be measured and bounded by paired experiments with
       instrumentation on and off.
     track: "B"
-    status: proposed
+    status: synthetic-inconclusive
     rationale: >-
       Instrumented inference is only useful if the observation does not destroy the phenomenon.
     competing_explanations:
@@ -382,7 +382,7 @@ hypotheses:
       transitions in throughput, latency or loss that can be used to infer constraints, provided
       the measurement apparatus is not the limiting resource.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Resource limits are a likely source of path changes. A transition curve can constrain a model
       even when the internal resource is not directly observable.
@@ -413,7 +413,7 @@ hypotheses:
       Differential experiments can separate a behaviour required by protocol semantics from a
       behaviour caused by an implementation limitation, for at least some IPv6 features.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       A device may validly drop or slow a packet for semantic reasons. Calling every such behaviour
       an "offload limitation" is a category error.
@@ -443,7 +443,7 @@ hypotheses:
       forwarding behaviour can be represented by a finite Mealy machine with explicit outputs for
       drops, unknowns and time advances, or by a small extension with timers/resource counters.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       Active automata learning needs a finite abstraction. The hypothesis is that a useful
       abstraction exists for the tested domain, not that the device is literally a small FSM.
@@ -475,7 +475,7 @@ hypotheses:
       Positive and negative controls can distinguish "the device did not produce the expected
       output" from "the measurement path failed to observe it", for the tested observation classes.
     track: "A"
-    status: proposed
+    status: synthetic-inconclusive
     rationale: >-
       Silence is ambiguous. A capture that sees nothing may be a correct drop, a wrong mirror port,
       a lost packet or a broken receiver.
@@ -504,7 +504,7 @@ hypotheses:
       works, but it is not sufficient evidence that the same method will recover the rules of a
       physical device.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       The synthetic DUT shares a model family with the learner's hypotheses. That is a circularity
       risk. The physical device may have features outside the hypothesis class.
@@ -533,7 +533,7 @@ hypotheses:
       At low load, an accelerated path and a software path may be observationally indistinguishable
       in latency and loss; load-dependent or state-dependent stimuli are required to separate them.
     track: "A"
-    status: proposed
+    status: synthetic-inconclusive
     rationale: >-
       A fast path is not necessarily faster for a single small packet if the bottleneck is elsewhere.
       Absence of a latency difference is not evidence of a single path.
@@ -563,7 +563,7 @@ hypotheses:
       An IPv6-first stimulus and observation methodology can answer the core questions without
       requiring IPv4, and any IPv4 experiments can be treated as separately identified controls.
     track: "A"
-    status: proposed
+    status: synthetic-supported
     rationale: >-
       IPv6 offers a rich header space (traffic class, flow label, extension headers, fragmentation)
       and is the target environment. IPv4 may be useful as a control but should not be the default.

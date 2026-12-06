@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "ba994db6165beddb577a304f65bbacd22a3555bc",
+    "dirty": true,
+    "package_version": "0.1.0",
+    "short_commit": "ba994db6165b",
+    "status_hash": "af5c382c74dbd4dc85cc3245be3eacdc8e8ef47f7215fa8f5a48faeeebbc77ad"
+  },
+  "created_at": "2026-12-06T14:49:54Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "noisy",
+    "hash": "5bc12ad010385e553be4e41e45968f1dade9bc06268df54e526dc493c07bd070",
+    "id": "noisy",
+    "learner": "rule"
+  },
+  "result": {
+    "observation_count": 22,
+    "result_hash": "cc3de0086ad7b611796ca25a1e2fad2e8cc97ca1be5ce7483b866f184ab401da",
+    "status": "ambiguous",
+    "unknown_count": 1
+  },
+  "run_id": "noisy-rule-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

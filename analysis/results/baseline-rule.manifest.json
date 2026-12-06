@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "ba994db6165beddb577a304f65bbacd22a3555bc",
+    "dirty": false,
+    "package_version": "0.1.0",
+    "short_commit": "ba994db6165b",
+    "status_hash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+  },
+  "created_at": "2026-12-06T14:49:48Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "baseline",
+    "hash": "2c19257f766a366f6f592a81fc6cc5b003715864766c50dc258983aeb607d7c6",
+    "id": "baseline",
+    "learner": "rule"
+  },
+  "result": {
+    "observation_count": 47,
+    "result_hash": "4181e98bd748b59e0df29e98b1e6d017c7228797eedf4f7c684200a14eb05eff",
+    "status": "identified",
+    "unknown_count": 0
+  },
+  "run_id": "baseline-rule-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

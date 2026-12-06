@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "ba994db6165beddb577a304f65bbacd22a3555bc",
+    "dirty": true,
+    "package_version": "0.1.0",
+    "short_commit": "ba994db6165b",
+    "status_hash": "af5c382c74dbd4dc85cc3245be3eacdc8e8ef47f7215fa8f5a48faeeebbc77ad"
+  },
+  "created_at": "2026-12-06T14:49:54Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "lstar-alphabet",
+    "hash": "667c4ef016f5185e81a4dadd0ad998c5e9d9db21c72d78598781fe5a3c7df19a",
+    "id": "lstar-baseline",
+    "learner": "lstar"
+  },
+  "result": {
+    "observation_count": 0,
+    "result_hash": "fd71637f4f4820c7c8dbe5234fc5154c749c477c654a7d69544abd05ecf7249d",
+    "status": "learned",
+    "unknown_count": 0
+  },
+  "run_id": "lstar-baseline-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

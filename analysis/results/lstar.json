@@ -1,0 +1,642 @@
+{
+  "elapsed_seconds": 0.023,
+  "held_out": {
+    "accuracy": 1.0,
+    "matched": 150,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "total": 150
+  },
+  "learner": "lstar",
+  "learning": {
+    "counterexamples": 2,
+    "equivalence_queries": 3,
+    "machine": {
+      "alphabet": [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "enabled": false,
+          "kind": "set_offload"
+        },
+        {
+          "enabled": true,
+          "kind": "set_offload"
+        },
+        {
+          "kind": "flush_flows"
+        }
+      ],
+      "initial_state": 0,
+      "metadata": {
+        "learner": "L*",
+        "table_rows": 4
+      },
+      "schema_version": "0.1.0",
+      "states": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "transitions": [
+        {
+          "from": 0,
+          "input": {
+            "kind": "flush_flows"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 0
+        },
+        {
+          "from": 0,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::1",
+              "dst_port": 20001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::1",
+              "src_port": 10001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "high",
+            "note": "",
+            "outcome": "forwarded_software"
+          },
+          "to": 1
+        },
+        {
+          "from": 0,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::2",
+              "dst_port": 20002,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::2",
+              "src_port": 10002,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "high",
+            "note": "",
+            "outcome": "forwarded_software"
+          },
+          "to": 2
+        },
+        {
+          "from": 0,
+          "input": {
+            "enabled": false,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 3
+        },
+        {
+          "from": 0,
+          "input": {
+            "enabled": true,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 0
+        },
+        {
+          "from": 1,
+          "input": {
+            "kind": "flush_flows"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 0
+        },
+        {
+          "from": 1,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::1",
+              "dst_port": 20001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::1",
+              "src_port": 10001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "low",
+            "note": "",
+            "outcome": "forwarded_hardware"
+          },
+          "to": 1
+        },
+        {
+          "from": 1,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::2",
+              "dst_port": 20002,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::2",
+              "src_port": 10002,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "high",
+            "note": "",
+            "outcome": "forwarded_software"
+          },
+          "to": 1
+        },
+        {
+          "from": 1,
+          "input": {
+            "enabled": false,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 3
+        },
+        {
+          "from": 1,
+          "input": {
+            "enabled": true,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 1
+        },
+        {
+          "from": 2,
+          "input": {
+            "kind": "flush_flows"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 0
+        },
+        {
+          "from": 2,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::1",
+              "dst_port": 20001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::1",
+              "src_port": 10001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "high",
+            "note": "",
+            "outcome": "forwarded_software"
+          },
+          "to": 2
+        },
+        {
+          "from": 2,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::2",
+              "dst_port": 20002,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::2",
+              "src_port": 10002,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "low",
+            "note": "",
+            "outcome": "forwarded_hardware"
+          },
+          "to": 2
+        },
+        {
+          "from": 2,
+          "input": {
+            "enabled": false,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 3
+        },
+        {
+          "from": 2,
+          "input": {
+            "enabled": true,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 2
+        },
+        {
+          "from": 3,
+          "input": {
+            "kind": "flush_flows"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 3
+        },
+        {
+          "from": 3,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::1",
+              "dst_port": 20001,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::1",
+              "src_port": 10001,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "high",
+            "note": "",
+            "outcome": "forwarded_software"
+          },
+          "to": 3
+        },
+        {
+          "from": 3,
+          "input": {
+            "kind": "send_packet",
+            "packet": {
+              "direction": "forward",
+              "dst_addr": "2001:db8:2::2",
+              "dst_port": 20002,
+              "egress_port": 2,
+              "extension_headers": [],
+              "flow_label": 0,
+              "fragmented": false,
+              "frame_len": 256,
+              "hop_limit": 64,
+              "ingress_port": 1,
+              "payload_tag": "default",
+              "protocol": "udp",
+              "src_addr": "2001:db8:1::2",
+              "src_port": 10002,
+              "srv6": false,
+              "traffic_class": 0,
+              "vlan_tags": [],
+              "vxlan": false
+            }
+          },
+          "output": {
+            "egress_port": 2,
+            "latency_bucket": "high",
+            "note": "",
+            "outcome": "forwarded_software"
+          },
+          "to": 3
+        },
+        {
+          "from": 3,
+          "input": {
+            "enabled": false,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 3
+        },
+        {
+          "from": 3,
+          "input": {
+            "enabled": true,
+            "kind": "set_offload"
+          },
+          "output": {
+            "egress_port": null,
+            "latency_bucket": "none",
+            "note": "",
+            "outcome": "no_output"
+          },
+          "to": 0
+        }
+      ]
+    },
+    "max_depth": 3,
+    "membership_queries": 240,
+    "random_walks": 40,
+    "rounds": 3,
+    "seed": 0,
+    "state_count": 4,
+    "transition_count": 20
+  },
+  "manifest": {
+    "code": {
+      "commit": "ba994db6165beddb577a304f65bbacd22a3555bc",
+      "dirty": true,
+      "package_version": "0.1.0",
+      "short_commit": "ba994db6165b",
+      "status_hash": "af5c382c74dbd4dc85cc3245be3eacdc8e8ef47f7215fa8f5a48faeeebbc77ad"
+    },
+    "created_at": "2026-12-06T14:49:54Z",
+    "environment": {
+      "cpu_count": 20,
+      "host_label": "redacted",
+      "kernel": "6.8.0-149-generic",
+      "machine": "x86_64",
+      "packages": {
+        "forwarding-atlas": "0.1.0",
+        "jsonschema": "4.26.0"
+      },
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python_implementation": "CPython",
+      "python_version": "3.12.3"
+    },
+    "experiment": {
+      "candidate_pool_id": "lstar-alphabet",
+      "hash": "667c4ef016f5185e81a4dadd0ad998c5e9d9db21c72d78598781fe5a3c7df19a",
+      "id": "lstar-baseline",
+      "learner": "lstar"
+    },
+    "result": {
+      "observation_count": 0,
+      "result_hash": "fd71637f4f4820c7c8dbe5234fc5154c749c477c654a7d69544abd05ecf7249d",
+      "status": "learned",
+      "unknown_count": 0
+    },
+    "run_id": "lstar-baseline-0",
+    "schema_version": "0.1.0",
+    "seed": 0
+  },
+  "oracle_ground_truth": {
+    "config": {
+      "allow_extension_headers": false,
+      "allow_fragmented": false,
+      "allow_srv6": false,
+      "allow_vlan": true,
+      "allow_vxlan": false,
+      "allowed_protocols": [
+        "udp",
+        "tcp"
+      ],
+      "bucket_capacity": 1,
+      "flow_table_capacity": 1,
+      "flush_on_offload_change": true,
+      "hash_buckets": 1,
+      "idle_timeout_ticks": 4,
+      "ineligible_action": "software",
+      "max_frame_len": 1518,
+      "offload_enabled": true,
+      "on_table_full": "software_fallback",
+      "payload_block_tag": "blocked",
+      "payload_dependent": false,
+      "require_bidirectional": false,
+      "warmup_packets": 1
+    },
+    "events": [
+      {
+        "flow_count": 0,
+        "outcome": "no_output",
+        "reason": "flows_flushed",
+        "stimulus": "flush_flows",
+        "tick": 0
+      },
+      {
+        "flow_count": 1,
+        "outcome": "forwarded_software",
+        "reason": "installed",
+        "stimulus": "send_packet",
+        "tick": 0
+      },
+      {
+        "flow_count": 0,
+        "outcome": "no_output",
+        "reason": "offload_set",
+        "stimulus": "set_offload",
+        "tick": 0
+      },
+      {
+        "flow_count": 0,
+        "outcome": "no_output",
+        "reason": "offload_set",
+        "stimulus": "set_offload",
+        "tick": 0
+      },
+      {
+        "flow_count": 0,
+        "outcome": "no_output",
+        "reason": "flows_flushed",
+        "stimulus": "flush_flows",
+        "tick": 0
+      },
+      {
+        "flow_count": 0,
+        "outcome": "forwarded_software",
+        "reason": "offload_disabled",
+        "stimulus": "send_packet",
+        "tick": 0
+      }
+    ],
+    "flow_count": 0,
+    "flows": [],
+    "offload_enabled": false,
+    "reset_count": 390,
+    "schema_version": "0.1.0",
+    "tick": 0
+  },
+  "scenario_id": "lstar-baseline",
+  "schema_version": "0.1.0",
+  "status": "learned"
+}

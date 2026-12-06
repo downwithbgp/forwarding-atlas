@@ -53,7 +53,8 @@ dependency, not that it is logically implied.
 
 ## Current Phase I status
 
-All hypotheses are `proposed` or `documented`. No hypothesis is `experimentally-supported` because
-no physical experiments have been executed. Synthetic results may change selected statuses to
-`synthetic-supported`, `synthetic-contradicted` or `synthetic-inconclusive`; those labels are
-strictly limited to the synthetic domain.
+The synthetic demonstration has moved selected hypotheses to `synthetic-supported` or
+`synthetic-inconclusive`; the mapping and evidence are in [`synthetic-evidence.md`](synthetic-evidence.md).
+No hypothesis is `experimentally-supported` because no physical experiments have been executed.
+Those labels are strictly limited to the synthetic domain: `synthetic-supported` is not a claim
+about the MT7621 or EdgeOS.
