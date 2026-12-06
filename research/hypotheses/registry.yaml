@@ -1,0 +1,615 @@
+schema_version: "0.1.0"
+updated: "2026-12-06"
+status_legend:
+  proposed: "Falsifiable hypothesis with no decisive evidence yet."
+  documented: "Stated in a primary public document; not necessarily tested on the specimen."
+  source-derived: "Inferred from public source code or patches; not observed on the specimen."
+  synthetic-supported: "Supported only by the synthetic DUT or namespace experiments."
+  synthetic-contradicted: "Contradicted by the synthetic DUT or namespace experiments."
+  synthetic-inconclusive: "Synthetic evidence did not discriminate the hypothesis."
+  experimentally-supported: "Supported by a controlled physical experiment with stated uncertainty."
+  contradicted: "Contradicted by reliable evidence."
+  deferred: "Not testable in the current phase or with the current equipment."
+hypotheses:
+  - id: H-001
+    title: "Header-and-state determinism"
+    statement: >-
+      For a fixed device, firmware, configuration and environment, the externally observed
+      forwarding path is a deterministic function of packet header features, ingress context,
+      flow-table state, configuration history and elapsed time. Payload bytes do not change path
+      eligibility except through length or an explicitly modelled encapsulation.
+    track: "A"
+    status: proposed
+    rationale: >-
+      A predictive model needs a stable input domain. If payload-dependent behaviour or hidden
+      nondeterminism dominates, a header-based model is incomplete.
+    competing_explanations:
+      - "Payload-dependent classification or deep packet inspection changes the path."
+      - "Unmodelled nondeterminism (scheduling, queueing, thermal state) dominates."
+      - "The observed path depends on a hidden state not captured by the chosen flow key."
+    observables:
+      - "Path class (accelerated/software/drop) for paired packets differing only in payload."
+      - "Path class for repeated identical stimuli under matched conditions."
+      - "Path class for packets differing in one header feature."
+    falsification: >-
+      A controlled pair that differs only in payload produces a reproducible path-class difference
+      that cannot be explained by length, encapsulation, flow-key change or measurement artefact.
+    experiments:
+      - EXP-PKT-001
+      - EXP-PKT-002
+    dependencies: []
+    notes: >-
+      The synthetic DUT is deterministic by construction. Physical determinism is an empirical
+      question, not an assumption.
+
+  - id: H-002
+    title: "First packet is slow"
+    statement: >-
+      For a new flow that is eligible for acceleration, the first packet is processed by the
+      software/slow path, and subsequent packets in the same flow may use the accelerated path.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Flow-based acceleration normally requires state installation. A first-packet effect is a
+      strong candidate explanation for observed latency or counter transitions.
+    competing_explanations:
+      - "The first packet is already accelerated (for example, a stateless fast path)."
+      - "The first packet is dropped or queued, producing an apparent slow path."
+      - "The effect is a measurement artefact caused by cache warming or capture start-up."
+    observables:
+      - "Latency and path class for packets 1..N of a new flow."
+      - "Behaviour after a known flow-table flush or idle expiry."
+      - "Behaviour of a second flow with the same key but a new encapsulation context."
+    falsification: >-
+      Packet 1 and packets 2..N are observationally indistinguishable in path class and timing
+      after measurement-path warm-up, across repeated flows and configurations.
+    experiments:
+      - EXP-TEMP-001
+      - EXP-TEMP-002
+    dependencies:
+      - H-001
+    notes: >-
+      The synthetic DUT models a configurable warm-up count. The physical warm-up count is unknown.
+
+  - id: H-003
+    title: "Finite flow table with observable capacity"
+    statement: >-
+      The accelerated path is mediated by a finite flow table, and at least one observable
+      transition (fallback, eviction, latency change or loss) occurs as occupancy approaches or
+      exceeds a boundary.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Commodity forwarding engines have bounded state. If the table is effectively unbounded for the
+      tested workload, the hypothesis is uninteresting for that workload but still testable.
+    competing_explanations:
+      - "The table is large enough that the available stimulus domain cannot fill it."
+      - "A global software limit, not the accelerated table, causes the transition."
+      - "The observed transition is caused by CPU or memory contention rather than table occupancy."
+    observables:
+      - "Path class versus number of concurrently active flows."
+      - "Recovery after flows expire or after a flush."
+      - "Throughput/latency/loss transitions at candidate boundaries."
+    falsification: >-
+      No observable transition occurs across a wide range of concurrent flow counts, or the
+      transition is fully explained by a measured non-table resource.
+    experiments:
+      - EXP-RES-001
+      - EXP-RES-002
+    dependencies:
+      - H-001
+      - H-002
+    notes: >-
+      Capacity is reported as an interval or a lower bound unless the boundary is resolved.
+
+  - id: H-004
+    title: "Hash-bucket contention"
+    statement: >-
+      Flow-table placement is hash-based or set-associative enough that specific flow pairs
+      interfere beyond what global occupancy alone predicts.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Hash-based flow tables can exhibit collisions and eviction patterns that are invisible in
+      aggregate occupancy counters. This is a candidate explanation for non-obvious interference.
+    competing_explanations:
+      - "The table is fully associative or uses a different placement policy."
+      - "Interference is caused by flow-key normalization or a shared queue, not hashing."
+      - "The selected flow keys do not exercise the relevant hash bits."
+    observables:
+      - "Differential interference between systematically varied flow-key pairs."
+      - "Path class for a new flow after inserting candidate colliding flows."
+      - "Sensitivity to key fields that a candidate hash might ignore."
+    falsification: >-
+      No pair-specific interference is observed after controlling for global occupancy, flow count
+      and traffic rate, or all observed interference is explained by a non-placement resource.
+    experiments:
+      - EXP-RES-003
+      - EXP-RES-004
+    dependencies:
+      - H-003
+    notes: >-
+      The synthetic DUT uses explicit hash buckets. A physical experiment would need candidate
+      collision sets and strong controls; this is a high-difficulty inference target.
+
+  - id: H-005
+    title: "Bounded idle expiry"
+    statement: >-
+      Established accelerated flow state expires after a bounded idle period, and the first packet
+      after expiry is observationally distinguishable from a packet in an active flow.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Idle expiry is a common flow-table mechanism and directly affects predictions after quiet
+      periods. It also constrains how long an established flow can be assumed to persist.
+    competing_explanations:
+      - "State persists indefinitely for the tested duration."
+      - "Expiry is activity-driven rather than idle-driven."
+      - "The post-idle observation is dominated by measurement-path effects or route convergence."
+    observables:
+      - "Path class and latency for the first packet after idle intervals of varying length."
+      - "Repeated idle/active cycles."
+      - "Behaviour with and without intervening unrelated traffic."
+    falsification: >-
+      No expiry transition is observed within the tested idle range, or the transition time is
+      explained by a non-flow mechanism such as ARP/neighbour expiry or control-plane convergence.
+    experiments:
+      - EXP-TEMP-003
+      - EXP-TEMP-004
+    dependencies:
+      - H-002
+    notes: >-
+      The synthetic DUT uses a tick-based timeout; the physical timeout may be configured,
+      randomized, refreshed by either direction, or absent.
+
+  - id: H-006
+    title: "Extension headers and fragmentation are eligibility modifiers"
+    statement: >-
+      IPv6 extension headers and fragmentation can change accelerated-path eligibility, not merely
+      packet-processing cost, and the effect is distinguishable from a pure frame-length effect.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Parsers and flow-key extractors often have limited support for extension-header chains. A
+      device may validly forward a packet in software while declining to accelerate it.
+    competing_explanations:
+      - "The packet is dropped for a protocol-semantic reason, not an acceleration decision."
+      - "The observed difference is caused by increased frame length or MTU."
+      - "The extension header changes the flow key, so the comparison is not a single-feature change."
+    observables:
+      - "Path class for packets with matched length and differing extension-header structure."
+      - "Behaviour across hop-by-hop, routing, fragment and destination-options headers."
+      - "Behaviour of valid versus deliberately invalid header chains."
+    falsification: >-
+      Matched-length packets with and without valid extension headers are observationally
+      indistinguishable, or the difference is fully explained by a measured length/MTU effect.
+    experiments:
+      - EXP-PKT-003
+      - EXP-PKT-004
+    dependencies:
+      - H-001
+    notes: >-
+      SRv6 and VXLAN are treated separately because they change encapsulation and length.
+
+  - id: H-007
+    title: "VLAN and encapsulation change eligibility"
+    statement: >-
+      VLAN tagging, VXLAN encapsulation and SRv6 segment-routing headers can change accelerated
+      eligibility or path in a way that is not reducible to frame length alone.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Encapsulation changes the parser's view of the packet and may change the flow key. It is a
+      likely source of implementation-specific eligibility limits.
+    competing_explanations:
+      - "The encapsulation changes the effective MTU and the packet is dropped or fragmented."
+      - "The inner/outer flow key is normalized, so the observed difference is a key change."
+      - "The encapsulation path is not supported at all in the tested configuration."
+    observables:
+      - "Path class for inner packets with matched outer length and differing encapsulation."
+      - "Behaviour with and without VLAN tags at matched payload length."
+      - "Behaviour across VXLAN and SRv6 header variants."
+    falsification: >-
+      Encapsulation variants with matched effective length and key are observationally
+      indistinguishable, or all differences are explained by MTU/fragmentation.
+    experiments:
+      - EXP-PKT-005
+      - EXP-PKT-006
+    dependencies:
+      - H-001
+      - H-006
+    notes: >-
+      The synthetic DUT includes VLAN, VXLAN and SRv6 flags as candidate features.
+
+  - id: H-008
+    title: "Configuration changes invalidate established state"
+    statement: >-
+      A configuration change that affects forwarding semantics (offload enable/disable, route,
+      neighbour, firewall policy, VLAN or encapsulation) can invalidate, preserve or bypass
+      established accelerated state in a predictable way.
+    track: "A"
+    status: proposed
+    rationale: >-
+      A model that only predicts steady-state behaviour is unsafe. Configuration transitions are
+      where stale state and silent bypass are most likely.
+    competing_explanations:
+      - "The change affects only new flows; established flows continue on the old path."
+      - "The change flushes all state, but the observable effect is delayed by control-plane
+        convergence."
+      - "The change is not applied to the accelerated path at all (a correctness failure)."
+    observables:
+      - "Path class and correctness for established flows before/during/after a change."
+      - "New flows after the change."
+      - "Repeated changes and rollback."
+      - "Offload-enabled versus offload-disabled controls."
+    falsification: >-
+      The observed transition is fully predicted by a model that ignores the configuration change,
+      or the change has no observable effect on established state across all tested classes.
+    experiments:
+      - EXP-CFG-001
+      - EXP-CFG-002
+    dependencies:
+      - H-002
+      - H-003
+    notes: >-
+      Phase I does not execute configuration changes on the production device. The synthetic DUT
+      models a flush-on-offload-change option.
+
+  - id: H-009
+    title: "Calibrated latency can separate paths"
+    statement: >-
+      Under controlled load, hardware-accelerated and software-forwarded packets have distinguishable
+      latency distributions after the measurement apparatus is calibrated and competing
+      explanations are excluded.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Latency is often the most accessible external signal, but it is also the easiest to
+      misattribute. Calibration is the price of using it.
+    competing_explanations:
+      - "Host scheduling, interrupt coalescing or capture loss dominates the difference."
+      - "Queueing caused by the offered load, not the forwarding path, dominates."
+      - "The two paths have overlapping distributions and the sample size is insufficient."
+    observables:
+      - "One-way or round-trip delay distributions for matched stimuli."
+      - "Calibration residuals on a known bypass/loopback path."
+      - "Sensitivity to generator rate, packet size and host load."
+    falsification: >-
+      After calibration, the distributions are statistically indistinguishable at the achieved
+      resolution, or the difference is explained by a measured apparatus effect.
+    experiments:
+      - EXP-MEAS-001
+      - EXP-MEAS-002
+    dependencies:
+      - H-001
+    notes: >-
+      the development host has software timestamping only and is a KVM guest. No microsecond/nanosecond claim is
+      made without a calibration study.
+
+  - id: H-010
+    title: "Some properties are unidentifiable"
+    statement: >-
+      Some internal properties (for example, the exact hash function, exact eviction policy,
+      silicon-level queue occupancy or register values) are not identifiable from external
+      observations with the available instrumentation, even with unlimited repetitions in the
+      allowed stimulus domain.
+    track: "A"
+    status: proposed
+    rationale: >-
+      A credible methodology must state its limits. Observational equivalence is a real outcome.
+    competing_explanations:
+      - "The property is identifiable with a cleverer stimulus or a larger repetition budget."
+      - "The property is identifiable with Track B instrumentation, but not Track A."
+      - "The property is not well defined operationally."
+    observables:
+      - "A proof or structured argument that candidate models are observationally equivalent on the
+        allowed domain."
+      - "A measurement-uncertainty argument showing the predicted effect is below resolution."
+    falsification: >-
+      A stimulus or instrumented observation is found that distinguishes the candidate models
+      within the stated uncertainty.
+    experiments:
+      - EXP-MODEL-003
+    dependencies: []
+    notes: >-
+      "Unidentifiable" is a claim about a specified observation domain and uncertainty, not a
+      permanent metaphysical claim.
+
+  - id: H-011
+    title: "Upstream source is not EdgeOS behaviour"
+    statement: >-
+      Source-derived expectations from upstream Linux and OpenWrt can generate hypotheses about
+      EdgeOS behaviour, but upstream implementation is not equivalent to the shipped EdgeOS
+      implementation and must not be used as observational evidence.
+    track: "C"
+    status: documented
+    rationale: >-
+      EdgeOS 3.0.1 ships a vendor kernel and userspace that may diverge from upstream. Source
+      archaeology is valuable for candidate mechanisms, not for target claims.
+    competing_explanations:
+      - "The vendor kernel is a near-upstream snapshot for the relevant subsystem."
+      - "The vendor documentation is accurate for the shipped behaviour."
+      - "The divergence is immaterial to the tested feature."
+    observables:
+      - "Documented version/commit differences."
+      - "Public vendor release notes and GPL source."
+      - "Target experiments that distinguish upstream and vendor-specific predictions."
+    falsification: >-
+      A target experiment confirms an upstream prediction and the relevant source/version identity
+      is established; even then, the result is target evidence, not source evidence.
+    experiments:
+      - EXP-ARCH-001
+    dependencies: []
+    notes: >-
+      This is a methodological commitment, not a claim that upstream and EdgeOS necessarily differ
+      in any particular feature.
+
+  - id: H-012
+    title: "Observer effects are measurable and bounded"
+    statement: >-
+      Instrumentation used in Track B (counters, interrupts, CPU load, telemetry) can change path
+      selection or timing, and its effect can be measured and bounded by paired experiments with
+      instrumentation on and off.
+    track: "B"
+    status: proposed
+    rationale: >-
+      Instrumented inference is only useful if the observation does not destroy the phenomenon.
+    competing_explanations:
+      - "The instrumentation overhead is negligible at the tested rates."
+      - "The observed difference is caused by the instrumentation but is irrelevant to the Track A
+        question."
+      - "The instrumentation changes the path, so Track B cannot answer the original question."
+    observables:
+      - "Path class and timing with instrumentation enabled/disabled."
+      - "Counter overhead versus packet rate."
+      - "CPU/interrupt load and its correlation with path transitions."
+    falsification: >-
+      Enabling the instrumentation produces no measurable change in the observed variables across
+      the tested range, within the stated uncertainty.
+    experiments:
+      - EXP-MEAS-003
+      - EXP-MEAS-004
+    dependencies:
+      - H-009
+    notes: >-
+      Track B is deferred until a physical phase; the synthetic DUT can model observer effects only
+      as an explicit wrapper.
+
+  - id: H-013
+    title: "Resource contention produces observable transitions"
+    statement: >-
+      Resource contention (CPU, memory, table occupancy or queue capacity) produces measurable
+      transitions in throughput, latency or loss that can be used to infer constraints, provided
+      the measurement apparatus is not the limiting resource.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Resource limits are a likely source of path changes. A transition curve can constrain a model
+      even when the internal resource is not directly observable.
+    competing_explanations:
+      - "The measurement host is the bottleneck, not the device."
+      - "The transition is caused by a protocol timer or control-plane event."
+      - "The transition is thermal or power-state dependent."
+    observables:
+      - "Throughput/latency/loss curves versus offered rate and flow count."
+      - "Generator and receiver capacity limits measured separately."
+      - "Recovery after load removal."
+    falsification: >-
+      No transition is observed below the measured apparatus limit, or the transition is fully
+      explained by a measured non-device resource.
+    experiments:
+      - EXP-RES-005
+      - EXP-RES-006
+    dependencies:
+      - H-003
+      - H-009
+    notes: >-
+      The synthetic DUT uses a deterministic table limit; physical resource inference is future
+      work.
+
+  - id: H-014
+    title: "Protocol semantics and implementation limits are separable"
+    statement: >-
+      Differential experiments can separate a behaviour required by protocol semantics from a
+      behaviour caused by an implementation limitation, for at least some IPv6 features.
+    track: "A"
+    status: proposed
+    rationale: >-
+      A device may validly drop or slow a packet for semantic reasons. Calling every such behaviour
+      an "offload limitation" is a category error.
+    competing_explanations:
+      - "The packet is malformed and the drop is semantically required."
+      - "The packet is valid but the parser does not support it."
+      - "The packet is valid and supported, but the accelerated path declines it."
+    observables:
+      - "Valid/invalid pairs with matched length and flow key."
+      - "Semantically equivalent syntactic variants."
+      - "Boundary cases at header-chain length and fragment offsets."
+    falsification: >-
+      No valid/invalid pair produces a distinguishable response, or the observed response is fully
+      explained by a measured implementation boundary.
+    experiments:
+      - EXP-PKT-007
+      - EXP-PKT-008
+    dependencies:
+      - H-006
+    notes: >-
+      Requires careful packet construction and an independent protocol validator.
+
+  - id: H-015
+    title: "A finite Mealy abstraction is adequate for a bounded domain"
+    statement: >-
+      For a bounded stimulus alphabet and a bounded time/resource domain, the externally observable
+      forwarding behaviour can be represented by a finite Mealy machine with explicit outputs for
+      drops, unknowns and time advances, or by a small extension with timers/resource counters.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Active automata learning needs a finite abstraction. The hypothesis is that a useful
+      abstraction exists for the tested domain, not that the device is literally a small FSM.
+    competing_explanations:
+      - "The behaviour requires unbounded counters or real-time clocks."
+      - "The behaviour is nondeterministic or probabilistic."
+      - "The abstraction is finite but too large to learn with the available budget."
+    observables:
+      - "Held-out predictive accuracy of the learned machine."
+      - "Residuals that require timer/resource extensions."
+      - "Counterexamples found by equivalence testing."
+    falsification: >-
+      The learned machine fails on held-out sequences in a way that cannot be repaired by a bounded
+      timer/resource extension within the stated domain.
+    experiments:
+      - EXP-MODEL-001
+      - EXP-MODEL-002
+    dependencies:
+      - H-001
+      - H-002
+      - H-005
+    notes: >-
+      The synthetic DUT is finite by construction. The physical device may not be; the abstraction
+      is a modelling choice with a stated domain.
+
+  - id: H-016
+    title: "Controls distinguish absence of behaviour from absence of observation"
+    statement: >-
+      Positive and negative controls can distinguish "the device did not produce the expected
+      output" from "the measurement path failed to observe it", for the tested observation classes.
+    track: "A"
+    status: proposed
+    rationale: >-
+      Silence is ambiguous. A capture that sees nothing may be a correct drop, a wrong mirror port,
+      a lost packet or a broken receiver.
+    competing_explanations:
+      - "The negative control itself is broken."
+      - "The positive control exercises a different path than the experiment."
+      - "The capture loss is data-dependent and not measured by the control."
+    observables:
+      - "Known-good probe observed at the expected capture point."
+      - "Deliberate wrong-path probe not observed where it should not appear."
+      - "Capture-loss counters and sequence-gap analysis."
+    falsification: >-
+      A control fails to behave as specified, or the control's observation path differs materially
+      from the experiment's observation path.
+    experiments:
+      - EXP-CTRL-001
+      - EXP-CTRL-002
+    dependencies: []
+    notes: >-
+      Every experiment specification must name at least one positive and one negative control.
+
+  - id: H-017
+    title: "Synthetic success is necessary but not sufficient"
+    statement: >-
+      Successful rule recovery on a synthetic DUT is necessary evidence that the inference machinery
+      works, but it is not sufficient evidence that the same method will recover the rules of a
+      physical device.
+    track: "A"
+    status: proposed
+    rationale: >-
+      The synthetic DUT shares a model family with the learner's hypotheses. That is a circularity
+      risk. The physical device may have features outside the hypothesis class.
+    competing_explanations:
+      - "The synthetic benchmark is representative enough that success transfers."
+      - "The physical device is simpler than the synthetic DUT."
+      - "The method's misspecification checks are strong enough to detect the difference."
+    observables:
+      - "Performance on a misspecified synthetic DUT."
+      - "Held-out accuracy and ambiguity reports on physical data."
+      - "Model residuals that indicate missing structure."
+    falsification: >-
+      A physical experiment shows that the method recovers a predictive model within the stated
+      uncertainty, and independent replication confirms it. Even then, the synthetic result is not
+      the evidence.
+    experiments:
+      - EXP-MODEL-004
+    dependencies:
+      - H-015
+    notes: >-
+      This hypothesis is a guard against overclaiming from the synthetic demonstration.
+
+  - id: H-018
+    title: "Low-load paths may be indistinguishable"
+    statement: >-
+      At low load, an accelerated path and a software path may be observationally indistinguishable
+      in latency and loss; load-dependent or state-dependent stimuli are required to separate them.
+    track: "A"
+    status: proposed
+    rationale: >-
+      A fast path is not necessarily faster for a single small packet if the bottleneck is elsewhere.
+      Absence of a latency difference is not evidence of a single path.
+    competing_explanations:
+      - "The paths are genuinely identical for the tested packet class."
+      - "The measurement resolution is too coarse."
+      - "The load required to separate the paths exceeds the safe test envelope."
+    observables:
+      - "Latency/loss versus offered load for candidate path classes."
+      - "CPU/interrupt utilisation versus load (Track B)."
+      - "Path-class transitions under burst or many-flow conditions."
+    falsification: >-
+      A calibrated low-load experiment separates the paths, or a load-dependent experiment shows no
+      separation below the safety limit.
+    experiments:
+      - EXP-MEAS-005
+      - EXP-RES-007
+    dependencies:
+      - H-009
+      - H-013
+    notes: >-
+      Physical load experiments are Phase II and require a safety envelope.
+
+  - id: H-019
+    title: "IPv6-first methodology is feasible"
+    statement: >-
+      An IPv6-first stimulus and observation methodology can answer the core questions without
+      requiring IPv4, and any IPv4 experiments can be treated as separately identified controls.
+    track: "A"
+    status: proposed
+    rationale: >-
+      IPv6 offers a rich header space (traffic class, flow label, extension headers, fragmentation)
+      and is the target environment. IPv4 may be useful as a control but should not be the default.
+    competing_explanations:
+      - "The device's IPv6 support is too limited or too different for the method to generalise."
+      - "A required control feature is only available in IPv4."
+      - "IPv6 extension-header complexity makes the stimulus domain intractable."
+    observables:
+      - "Successful execution of the IPv6 stimulus matrix on the synthetic DUT and, later, the
+        target."
+      - "Coverage of the research questions using IPv6-only experiments."
+    falsification: >-
+      A core question cannot be answered with IPv6-only stimuli and requires an IPv4 control that
+      changes the interpretation of the result.
+    experiments:
+      - EXP-PKT-009
+    dependencies: []
+    notes: >-
+      IPv4 controls, if used, are labelled separately and never silently mixed with IPv6 results.
+
+  - id: H-020
+    title: "Device behaviour is not silicon behaviour"
+    statement: >-
+      Observations of the complete device include control-plane, driver, firmware and configuration
+      effects. A claim about a specific silicon block requires evidence that isolates that block
+      from the rest of the system.
+    track: "A+B+C"
+    status: documented
+    rationale: >-
+      The research question concerns forwarding behaviour, but readers may over-interpret a path
+      label as a silicon claim. The project must maintain the distinction.
+    competing_explanations:
+      - "The observed behaviour is dominated by the silicon and the rest is negligible."
+      - "The source code identifies the silicon block unambiguously."
+      - "The vendor documentation assigns the behaviour to a named block."
+    observables:
+      - "Target experiments that vary only the candidate block's configuration."
+      - "Source/documentation evidence with version identity."
+      - "Independent replication on a second platform."
+    falsification: >-
+      A combination of controlled experiments, source identity and documentation isolates the block
+      to the stated confidence. Even then, the claim is labelled with its evidence class.
+    experiments:
+      - EXP-ARCH-002
+    dependencies:
+      - H-011
+    notes: >-
+      This is a claim-discipline hypothesis. The default is to describe device-level behaviour and
+      label silicon attribution as unknown or hypothesised.
