@@ -1,0 +1,207 @@
+# Forwarding Atlas
+
+**A reproducible, open research programme for inferring the forwarding behaviour of commodity network hardware from externally observable evidence.**
+
+[![Status: Phase I research foundation](https://img.shields.io/badge/status-Phase%20I%20research%20foundation-blue)](#status)
+[![No hardware execution](https://img.shields.io/badge/hardware-no%20execution%20authorized-red)](#safety-boundary)
+[![License: Apache--2.0 / CC BY 4.0 / CC0--1.0](https://img.shields.io/badge/license-Apache--2.0%20%7C%20CC%20BY%204.0%20%7C%20CC0--1.0-lightgrey)](#licensing)
+
+---
+
+## Status
+
+This repository contains the **Phase I research foundation** of Forwarding Atlas. It is a
+scientific investigation, not a router optimisation project and not a product.
+
+- **No physical experiments have been executed.** The production Ubiquiti EdgeRouter X has not
+  been contacted, logged into, interrogated, reconfigured or used to generate traffic.
+- **No results from the production device are reported.** All executable results in this
+  repository are from a synthetic device under test (DUT) and from isolated Linux network
+  namespaces.
+- **Publication is gated.** The local repository is prepared for review, but the owner has not
+  authorized publication of this research package or the creation of a release.
+- **The remote repository is empty and untouched.** A public remote with the proposed name exists,
+  but no commits have been pushed to it from this work.
+
+The first specimen is the MediaTek MT7621-based Ubiquiti EdgeRouter X running EdgeOS 3.0.1. The
+long-term question is broader: can the internal forwarding behaviour of commodity hardware be
+predicted from external observations without vendor documentation, SDKs or privileged
+instrumentation?
+
+## Research question
+
+> To what extent can a predictive behavioural model of a commodity forwarding system be constructed
+> using controlled packet stimuli and externally observable responses?
+
+Subsidiary questions include whether switching, accelerated routing and software forwarding can be
+distinguished; whether hardware-acceleration eligibility predicates can be inferred; whether flow
+establishment and expiration can be modelled; whether resource limits and hashing behaviour leave
+observable traces; and which architectural properties are fundamentally unidentifiable with the
+available instrumentation. See [`research/questions.md`](research/questions.md).
+
+## Why this is not ordinary benchmarking
+
+Benchmarking standards answer questions such as "what throughput does this device sustain under a
+defined load?" They do not, by themselves, answer "under which packet and state conditions does this
+device take a different internal forwarding path, and what happens when those conditions change?"
+
+Forwarding Atlas treats the device as a **stateful black-box system**. It separates three evidence
+tracks:
+
+| Track | Question | Allowed evidence |
+|---|---|---|
+| **A — Black-box inference** | What can be inferred from packet inputs, packet outputs and timing alone? | External stimuli and observations only; no counters, registers or driver internals |
+| **B — Instrumented inference** | What additional knowledge do supported counters, interrupts and telemetry provide, and what observer effects do they introduce? | Device-supported telemetry, explicitly separated from Track A |
+| **C — Implementation archaeology** | What do public drivers, patches and documentation say about the architecture? | Lawful public sources; never treated as equivalent to EdgeOS behaviour |
+
+The tracks are deliberately kept distinguishable. A source-derived hypothesis is not an observation,
+and a synthetic result is not a hardware result.
+
+## Phase I deliverables
+
+| # | Deliverable | Where |
+|---|---|---|
+| 1 | Initialised local repository with meaningful commits | this repository |
+| 2 | Research charter and precise scope | [`research/charter.md`](research/charter.md) |
+| 3 | Literature review and bibliography | [`research/literature/`](research/literature/) |
+| 4 | Preliminary research-gap analysis | [`research/literature/gap-analysis.md`](research/literature/gap-analysis.md) |
+| 5 | Sourced MT7621 architectural inventory | [`platforms/mediatek/mt7621/`](platforms/mediatek/mt7621/) |
+| 6 | Hypothesis registry | [`research/hypotheses/registry.yaml`](research/hypotheses/registry.yaml) |
+| 7 | Experimental stimulus and control matrix | [`experiments/specifications/`](experiments/specifications/) |
+| 8 | Instrumentation feasibility assessment | [`research/methodology/instrumentation-feasibility.md`](research/methodology/instrumentation-feasibility.md) |
+| 9 | Measurement uncertainty and calibration plan | [`research/methodology/measurement-plan.md`](research/methodology/measurement-plan.md) |
+| 10 | Behavioural modelling ADRs | [`docs/adr/`](docs/adr/) |
+| 11 | Synthetic DUT and inference demonstration | [`src/forwarding_atlas/`](src/forwarding_atlas/), [`analysis/phase1-synthetic-results.md`](analysis/phase1-synthetic-results.md) |
+| 12 | Automated validation and regression tests | [`tests/`](tests/), [`schemas/`](schemas/) |
+| 13 | Physical experimentation safety framework | [`docs/safety/physical-execution-gate.md`](docs/safety/physical-execution-gate.md) |
+| 14 | Public publication readiness report | [`docs/publication-readiness.md`](docs/publication-readiness.md) |
+| 15 | Proposed Phase II roadmap | [`docs/phase2-roadmap.md`](docs/phase2-roadmap.md) |
+
+## What the Phase I software does
+
+The software is deliberately foundational and off-device. It provides:
+
+- versioned, schema-validated experiment definitions, stimuli, observations and run manifests;
+- a deterministic **synthetic DUT** with hidden forwarding-eligibility rules, a finite flow table,
+  hash-bucket contention, idle expiry and configuration transitions;
+- two inference demonstrations:
+  - a finite-hypothesis **rule identification** engine that selects discriminating experiments and
+    reports ambiguity instead of fabricating a conclusion;
+  - an **active Mealy-machine learner** (L\*) that recovers stateful input/output behaviour without
+    being told the DUT's rule structure;
+- deliberately ambiguous and misspecified scenarios, including a noisy observer that returns
+  `unknown` observations;
+- automated evidence validation, document-link checks, deterministic seeds and run manifests;
+- an isolated Linux network-namespace integration test for the measurement path.
+
+The synthetic DUT is **not** a model of the MT7621. It is an instrumented test article for the
+inference methodology. Recovering its rules does not establish that the real device has the same
+rules.
+
+## Quick start
+
+Requirements: Python 3.11 or newer, `make`, and (for the optional namespace test) Linux with
+`CAP_NET_ADMIN`.
+
+```bash
+git clone https://github.com/downwithbgp/forwarding-atlas.git  # once publication is authorised
+cd forwarding-atlas
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -e '.[dev]'
+
+make test          # unit, property, schema and document checks
+make lint          # ruff check + format check
+make demo          # run the synthetic inference demonstrations
+make netns-test    # optional: isolated Linux namespace probe
+```
+
+If `make demo` is run before the committed example results are regenerated, it writes fresh JSON
+results under `analysis/results/`. Committed examples identify the commit and environment that
+produced them.
+
+## Repository map
+
+```text
+research/            charter, questions, hypotheses, literature, methodology, limitations
+platforms/           sourced platform inventories (MediaTek MT7621 first)
+experiments/         experiment specifications, controls, synthetic scenarios
+models/              learned-model artifacts and model documentation
+schemas/             JSON Schemas for experiments, observations, manifests and models
+src/forwarding_atlas package: DUT, inference, validation, manifests, CLI
+tests/               unit, property, schema, integration and documentation tests
+data/                small synthetic inputs and example manifests (no production data)
+analysis/            reproducible synthetic results and analysis notes
+papers/              publication planning and LaTeX source, when authorised
+docs/                ADRs, safety gates, publication readiness, roadmap
+tools/               small repository-maintenance utilities
+```
+
+The layout is intentionally small. Empty directories are not created merely to match a template.
+
+## Evidence labels
+
+Every non-obvious claim in this repository is expected to carry one of these labels:
+
+| Label | Meaning |
+|---|---|
+| **Documented** | Stated in a primary public document (standard, datasheet, vendor manual, kernel documentation). |
+| **Source-derived** | Inferred from public source code or patches; not observed on the target. |
+| **Experimentally supported** | Observed in a controlled experiment; the environment and uncertainty are stated. |
+| **Synthetic** | Observed only in the synthetic DUT or another explicitly artificial system. |
+| **Hypothesised** | A falsifiable conjecture with no decisive evidence yet. |
+| **Contradicted** | Public or experimental evidence conflicts with the claim. |
+| **Unknown** | Not established; a named experiment or source is required. |
+
+Owner-provided platform facts that have not been independently verified are labelled
+**owner-reported** and are not treated as measurements.
+
+## Safety boundary
+
+The production ER-X is not an expendable research specimen. Phase I prohibits router login, remote
+interrogation, production packet generation, port or VLAN changes, firmware installation, kernel
+module loading, register access, offload reconfiguration, production traffic capture, stress testing
+and service interruption. Physical experimentation requires a separate, explicit authorization gate:
+[`docs/safety/physical-execution-gate.md`](docs/safety/physical-execution-gate.md).
+
+If you are reading this repository and have network access: do not point any experiment at a device
+you do not own or have explicit permission to test. The synthetic and namespace paths are the only
+executable paths in Phase I.
+
+## Licensing
+
+This repository uses three licenses, by artifact type:
+
+| Artifact | License |
+|---|---|
+| Software (`src/`, `tests/`, `tools/`, `schemas/`, CI configuration) | **Apache-2.0** |
+| Original research documentation (`research/`, `platforms/`, `docs/`, `papers/`, top-level prose) | **CC BY 4.0** |
+| Original publishable experimental data (`data/`, `analysis/results/`) | **CC0-1.0** |
+
+See [`LICENSES/README.md`](LICENSES/README.md) for the exact scope and the full license texts.
+Third-party references, quoted RFC text and cited figures remain under their own terms; they are
+cited, not relicensed.
+
+## Citation
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff). Until a DOI is assigned, cite the repository
+and the specific commit. Please do not cite synthetic results as hardware findings.
+
+## Independence
+
+This is an independent personal research project by **Vadim Petrov**. It is not sponsored by,
+endorsed by, affiliated with, or conducted on behalf of ESnet, Lawrence Berkeley National
+Laboratory, the U.S. Department of Energy, Ubiquiti Inc., MediaTek Inc., or any other organisation.
+Any errors are the author's own.
+
+## Contributing and security
+
+Contributions are welcome within the Phase I scope. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first.
+Security-sensitive findings should follow [`SECURITY.md`](SECURITY.md); do not test them against
+production infrastructure.
+
+## Contact
+
+- Maintainer: Vadim Petrov `<vadim@vadimpetrov.com>`
+- Repository: <https://github.com/downwithbgp/forwarding-atlas>
+- Issues: use the public issue tracker for non-sensitive research and engineering questions.

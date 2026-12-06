@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this research package, please cite the repository and the specific commit. Do not cite synthetic results as hardware findings."
+title: "Forwarding Atlas: inferring commodity forwarding behaviour from external observations"
+abstract: >-
+  Forwarding Atlas is an open research programme investigating whether the internal forwarding
+  behaviour of commodity networking hardware can be inferred from externally observable packet
+  responses. Phase I establishes the research charter, literature review, MT7621 architectural
+  inventory, experimental methodology, measurement-calibration plan, safety gate and a synthetic
+  inference demonstration. No physical experiments are reported in this version.
+authors:
+  - family-names: Petrov
+    given-names: Vadim
+    email: vadim@vadimpetrov.com
+    affiliation: "Independent researcher"
+    website: "https://github.com/downwithbgp"
+version: 0.1.0
+date-released: "2026-12-06"
+license: Apache-2.0
+license-url: "https://github.com/downwithbgp/forwarding-atlas/blob/main/LICENSES/README.md"
+repository-code: "https://github.com/downwithbgp/forwarding-atlas"
+url: "https://github.com/downwithbgp/forwarding-atlas"
+type: software
+keywords:
+  - network measurement
+  - forwarding behaviour
+  - active automata learning
+  - hardware offload
+  - MT7621
+  - EdgeRouter X
+  - reproducibility
+  - measurement uncertainty
