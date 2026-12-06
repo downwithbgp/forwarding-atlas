@@ -1,7 +1,7 @@
 # Phase I synthetic results
 
 **Status:** Synthetic, off-device evidence only. **No physical experiment has been performed.**
-**Code commit:** `ba994db` (the manifests record this commit)
+**Code commit:** `0a1c711` (the manifests record this commit)
 **Run date:** 2026-12-06
 **Command:**
 
@@ -59,6 +59,11 @@ exactly one hypothesis:
 The learner used discriminating experiments, then validated the sole survivor against all unqueried
 candidate sequences (8 validation checks). The result is an exact match to the hidden configuration.
 
+Four parameters — `hash_buckets`, `bucket_capacity`, `on_table_full` and
+`flush_on_offload_change` — are fixed by the core hypothesis class rather than inferred in this
+scenario. The resource scenario addresses hash/bucket placement; table policy remains unexercised in
+the core scenario.
+
 **What this shows:** the inference machinery can recover a rule from black-box observations when the
 true rule is in the hypothesis class and the candidate pool exercises the relevant features.
 
@@ -106,6 +111,10 @@ The noisy observer hides every fourth packet observation *within a query*, so th
 converted into negative outcomes. The learner reduced the version space to two hypotheses that differ
 only in `flow_table_capacity` (2 vs 4). The hidden value is 4; the missing observation was one that
 would have discriminated the capacity.
+
+The single unknown is the fourth observation of candidate 15 (`a,b,c,c`), the only core-pool
+sequence that installs at least three flows and can separate capacity 2 from 4. This demonstrates
+correct handling of a hidden observation, not general robustness to arbitrary unknown observations.
 
 **What this shows:** the framework preserves epistemic uncertainty caused by missing observations. A
 more aggressive noise model would produce more unknowns and larger ambiguity sets; that is a Phase II
@@ -185,7 +194,7 @@ scales to timers/resource counters, or that L\* will work on a noisy physical or
 
 ## 10. Reproduction and provenance
 
-- Code commit: `ba994db`
+- Code commit: `0a1c711`
 - Raw results: [`results/`](results/)
 - Summary: [`results/summary.json`](results/summary.json)
 - Run manifests: `results/*.manifest.json`
@@ -196,6 +205,12 @@ scales to timers/resource counters, or that L\* will work on a noisy physical or
 
 To reproduce, install the package and run the command at the top of this page. The result JSON
 includes the oracle ground truth for post-hoc comparison; the learner never reads it.
+
+`result_hash` is computed over the full result object including `elapsed_seconds`; it is a
+record-integrity hash, not a bit-for-bit reproduction check. The observations, status and hypothesis
+sets are the reproducibility targets. The baseline manifest has `dirty: false`; later manifests have
+`dirty: true` because earlier result files were modified or untracked when those manifests were
+created.
 
 ## 11. Hypothesis impact
 

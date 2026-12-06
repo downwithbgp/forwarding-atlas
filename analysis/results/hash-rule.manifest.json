@@ -1,12 +1,12 @@
 {
   "code": {
-    "commit": "ba994db6165beddb577a304f65bbacd22a3555bc",
+    "commit": "0a1c71109ffefe202d557e27d5ea8d2e90ae40a6",
     "dirty": true,
     "package_version": "0.1.0",
-    "short_commit": "ba994db6165b",
-    "status_hash": "af5c382c74dbd4dc85cc3245be3eacdc8e8ef47f7215fa8f5a48faeeebbc77ad"
+    "short_commit": "0a1c71109ffe",
+    "status_hash": "eb3992aab5814fb6390eeaf73bd60c23645787d85a8ad2744a7dcaff4eaf0d8c"
   },
-  "created_at": "2026-12-06T14:49:54Z",
+  "created_at": "2026-12-06T15:07:07Z",
   "environment": {
     "cpu_count": 20,
     "host_label": "redacted",
@@ -28,7 +28,7 @@
   },
   "result": {
     "observation_count": 10,
-    "result_hash": "f62e14ca8de28017cd5786e5a7a1d6c06b268a16ed12250a2ed3f9418bc0f7b5",
+    "result_hash": "96c737e9fca59913a710f655b743d217a085023dc6e6742d5ae1b569f6df11ee",
     "status": "ambiguous",
     "unknown_count": 0
   },
