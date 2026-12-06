@@ -62,11 +62,11 @@ artifacts, verification commands and the next executable action. Update after ev
 - **Cost is not error.** The cheapest validations are the least safe; the trade-off is reported as a
   dial (risk threshold, stimulus budget), not as a single best method.
 - **Independent trials are the replication unit.** Packets within a trial are autocorrelated; the
-  packet-level test is reported only to expose its 75% false-positive rate, not as evidence.
-- **Offered load must be matched.** Baseline latency changes 2.35× between 1 ms and 20 ms offered
+  packet-level test is reported only to expose its 59% false-positive rate, not as evidence.
+- **Offered load must be matched.** Baseline latency changes 2.33× between 1 ms and 20 ms offered
   intervals; a load difference can mimic a device effect.
-- **The nominal delay is not the measured effect.** The measured shift exceeds the injected delay by
-  12–35 µs; power and coverage target the measured effect, and nominal-delay coverage is a bias
+- **The nominal delay is not the measured effect.** The measured shift differs from the injected delay
+  by −6 to +37 µs; power and coverage target the measured effect, and nominal-delay coverage is a bias
   diagnostic.
 - **One production unit is a scoping constraint, not a purchase dependency.** The roadmap classifies
   experiments by intrusion and states what a future authorized window could address; questions that
@@ -80,7 +80,7 @@ artifacts, verification commands and the next executable action. Update after ev
   performance level; the frozen latent-regime method fails to convert them into verdicts. The failure
   is reported as the principal negative finding, not tuned away.
 - **Real-data failures are preserved.** The clear-step false negative, the stateful false negative and
-  the close-pair false positive are documented; a log-transform sensitivity did not resolve them and is
+  the negative-control false positive are documented; a log-transform sensitivity did not resolve them and is
   not the frozen pipeline.
 - **Apparatus control is enforced.** When the generator-side qdisc changes and the DUT does not, the
   attribution policy refuses both latent-variation and discrete-state claims.
