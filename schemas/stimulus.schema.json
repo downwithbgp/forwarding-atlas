@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/stimulus.schema.json",
+  "title": "Forwarding Atlas stimulus",
+  "description": "A single externally specified stimulus for the synthetic DUT.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["kind", "packet"],
+      "properties": {
+        "kind": {"const": "send_packet"},
+        "packet": {
+          "type": "object",
+          "required": ["frame_len", "protocol", "src_addr", "dst_addr", "src_port", "dst_port"],
+          "properties": {
+            "frame_len": {"type": "integer", "minimum": 64, "maximum": 9000},
+            "protocol": {"enum": ["udp", "tcp", "icmpv6", "other"]},
+            "src_addr": {"type": "string", "minLength": 2},
+            "dst_addr": {"type": "string", "minLength": 2},
+            "src_port": {"type": "integer", "minimum": 0, "maximum": 65535},
+            "dst_port": {"type": "integer", "minimum": 0, "maximum": 65535},
+            "flow_label": {"type": "integer", "minimum": 0, "maximum": 1048575},
+            "traffic_class": {"type": "integer", "minimum": 0, "maximum": 255},
+            "hop_limit": {"type": "integer", "minimum": 0, "maximum": 255},
+            "extension_headers": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "hop_by_hop",
+                  "destination_options",
+                  "routing",
+                  "fragment",
+                  "authentication",
+                  "esp"
+                ]
+              },
+              "maxItems": 8
+            },
+            "fragmented": {"type": "boolean"},
+            "vlan_tags": {
+              "type": "array",
+              "items": {"type": "integer", "minimum": 0, "maximum": 4095},
+              "maxItems": 2
+            },
+            "vxlan": {"type": "boolean"},
+            "srv6": {"type": "boolean"},
+            "payload_tag": {"type": "string", "minLength": 1},
+            "ingress_port": {"type": "integer", "minimum": 0, "maximum": 7},
+            "egress_port": {"type": "integer", "minimum": 0, "maximum": 7},
+            "direction": {"enum": ["forward", "reverse"]}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["kind", "ticks"],
+      "properties": {
+        "kind": {"const": "advance_time"},
+        "ticks": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["kind", "enabled"],
+      "properties": {
+        "kind": {"const": "set_offload"},
+        "enabled": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"const": "flush_flows"}
+      },
+      "additionalProperties": false
+    }
+  ]
+}

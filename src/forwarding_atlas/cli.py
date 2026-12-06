@@ -1,0 +1,117 @@
+"""Command-line interface for the Phase I research software."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from . import __version__
+from .experiments import candidate_pool_document, run_demo
+from .manifest import write_json
+from .validation import SchemaValidationError, validate_committed_data
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="forwarding-atlas",
+        description="Off-device research tools for Forwarding Atlas Phase I.",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    demo = subparsers.add_parser(
+        "demo",
+        help="run the synthetic rule-identification and Mealy-learning demonstrations",
+    )
+    demo.add_argument("--out", default="analysis/results", help="output directory")
+    demo.add_argument("--seed", type=int, default=0, help="scenario seed (recorded in manifests)")
+    demo.add_argument(
+        "--host-label",
+        default="redacted",
+        help="non-sensitive host label stored in manifests (do not use a hostname by default)",
+    )
+    demo.add_argument(
+        "--root",
+        default=".",
+        help="repository root used for scenario and manifest paths",
+    )
+
+    validate = subparsers.add_parser(
+        "validate-data",
+        help="validate committed JSON/YAML artifacts against the schemas",
+    )
+    validate.add_argument(
+        "--root",
+        default=".",
+        help="repository root (defaults to the current directory)",
+    )
+
+    export = subparsers.add_parser(
+        "export-candidates",
+        help="write the deterministic synthetic candidate pools to JSON",
+    )
+    export.add_argument(
+        "--out",
+        default="data/synthetic/candidate-pools.json",
+        help="output path",
+    )
+
+    return parser
+
+
+def _cmd_demo(args: argparse.Namespace) -> int:
+    summary = run_demo(
+        out_dir=args.out,
+        seed=args.seed,
+        host_label=args.host_label,
+        root=args.root,
+    )
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_validate(args: argparse.Namespace) -> int:
+    root = Path(args.root).resolve()
+    original = Path.cwd()
+    try:
+        # validate_committed_data resolves schemas relative to the package; data paths relative to
+        # the repository root. Running from the root keeps both consistent.
+        import os
+
+        os.chdir(root)
+        validated = validate_committed_data()
+    except SchemaValidationError as exc:
+        print(f"validation failed: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        os.chdir(original)
+    print(f"validated {len(validated)} artifact(s)")
+    for path, schema in validated:
+        print(f"  {path} -> {schema}")
+    return 0
+
+
+def _cmd_export_candidates(args: argparse.Namespace) -> int:
+    write_json(args.out, candidate_pool_document())
+    print(f"wrote {args.out}")
+    return 0
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if args.command == "demo":
+        return _cmd_demo(args)
+    if args.command == "validate-data":
+        return _cmd_validate(args)
+    if args.command == "export-candidates":
+        return _cmd_export_candidates(args)
+    parser.error(f"unknown command: {args.command}")
+    return 2
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

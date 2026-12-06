@@ -1,0 +1,41 @@
+{
+  "candidate_pool_id": "misspecified",
+  "description": "The DUT makes eligibility depend on payload, a feature outside the learner's hypothesis class. The learner should report inconsistency, not a confident exact match.",
+  "dut_config": {
+    "allow_extension_headers": false,
+    "allow_fragmented": false,
+    "allow_srv6": false,
+    "allow_vlan": true,
+    "allow_vxlan": false,
+    "allowed_protocols": [
+      "udp",
+      "tcp"
+    ],
+    "bucket_capacity": 2,
+    "flow_table_capacity": 4,
+    "flush_on_offload_change": true,
+    "hash_buckets": 2,
+    "idle_timeout_ticks": 4,
+    "ineligible_action": "software",
+    "max_frame_len": 1518,
+    "offload_enabled": true,
+    "on_table_full": "software_fallback",
+    "payload_block_tag": "blocked",
+    "payload_dependent": true,
+    "require_bidirectional": false,
+    "warmup_packets": 1
+  },
+  "hypothesis_class": "core",
+  "id": "misspecified",
+  "learner": {
+    "max_queries": 10,
+    "type": "rule"
+  },
+  "notes": "",
+  "observer": {
+    "type": "clean"
+  },
+  "schema_version": "0.1.0",
+  "seed": 0,
+  "title": "Misspecified synthetic rule"
+}

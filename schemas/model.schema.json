@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/model.schema.json",
+  "title": "Forwarding Atlas learned Mealy machine",
+  "type": "object",
+  "required": ["schema_version", "states", "initial_state", "alphabet", "transitions"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "states": {"type": "array", "items": {"type": "integer"}, "minItems": 1},
+    "initial_state": {"type": "integer"},
+    "alphabet": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {"kind": {"enum": ["send_packet", "advance_time", "set_offload", "flush_flows"]}}
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "input", "to", "output"],
+        "properties": {
+          "from": {"type": "integer"},
+          "to": {"type": "integer"},
+          "input": {"type": "object", "required": ["kind"]},
+          "output": {
+            "type": "object",
+            "required": ["outcome", "latency_bucket"],
+            "properties": {
+              "outcome": {"enum": ["forwarded_hardware", "forwarded_software", "dropped", "no_output", "unknown"]},
+              "latency_bucket": {"enum": ["low", "high", "none", "unknown"]}
+            }
+          }
+        }
+      }
+    },
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

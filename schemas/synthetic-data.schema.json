@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/synthetic-data.schema.json",
+  "title": "Forwarding Atlas synthetic candidate pools",
+  "type": "object",
+  "required": ["schema_version", "pools"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "description": {"type": "string"},
+    "pools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": {"enum": ["send_packet", "advance_time", "set_offload", "flush_flows"]}
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

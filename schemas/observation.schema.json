@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/observation.schema.json",
+  "title": "Forwarding Atlas observation",
+  "description": "An externally observable outcome. Internal drop reasons and state are not part of this object.",
+  "type": "object",
+  "required": ["outcome", "latency_bucket"],
+  "properties": {
+    "outcome": {
+      "enum": ["forwarded_hardware", "forwarded_software", "dropped", "no_output", "unknown"]
+    },
+    "egress_port": {
+      "oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 7}]
+    },
+    "latency_bucket": {"enum": ["low", "high", "none", "unknown"]},
+    "note": {"type": "string"}
+  },
+  "additionalProperties": false
+}

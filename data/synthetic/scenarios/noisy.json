@@ -1,0 +1,43 @@
+{
+  "candidate_pool_id": "noisy",
+  "description": "Every fourth packet observation is hidden as UNKNOWN. The learner must preserve the unknowns rather than convert them into negative outcomes.",
+  "dut_config": {
+    "allow_extension_headers": false,
+    "allow_fragmented": false,
+    "allow_srv6": false,
+    "allow_vlan": true,
+    "allow_vxlan": false,
+    "allowed_protocols": [
+      "udp",
+      "tcp"
+    ],
+    "bucket_capacity": 2,
+    "flow_table_capacity": 4,
+    "flush_on_offload_change": true,
+    "hash_buckets": 2,
+    "idle_timeout_ticks": 4,
+    "ineligible_action": "software",
+    "max_frame_len": 1518,
+    "offload_enabled": true,
+    "on_table_full": "software_fallback",
+    "payload_block_tag": "blocked",
+    "payload_dependent": false,
+    "require_bidirectional": false,
+    "warmup_packets": 1
+  },
+  "hypothesis_class": "core",
+  "id": "noisy",
+  "learner": {
+    "max_queries": 20,
+    "type": "rule"
+  },
+  "notes": "",
+  "observer": {
+    "seed": 0,
+    "type": "noisy",
+    "unknown_every": 4
+  },
+  "schema_version": "0.1.0",
+  "seed": 0,
+  "title": "Baseline rule with a noisy observer"
+}

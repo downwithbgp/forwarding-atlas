@@ -1,0 +1,62 @@
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+EXCLUDED_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache"}
+
+
+def _markdown_files(root: Path):
+    for path in root.rglob("*.md"):
+        if any(part in EXCLUDED_DIRS for part in path.parts):
+            continue
+        yield path
+
+
+def test_relative_links_resolve(repo_root: Path):
+    missing: list[str] = []
+    for path in _markdown_files(repo_root):
+        text = path.read_text(encoding="utf-8")
+        for target in LINK_RE.findall(text):
+            target = target.strip()
+            if not target or target.startswith(("http://", "https://", "mailto:", "#", "tel:")):
+                continue
+            clean = target.split("#", 1)[0]
+            if not clean:
+                continue
+            resolved = (path.parent / clean).resolve()
+            if not resolved.exists():
+                missing.append(f"{path.relative_to(repo_root)} -> {target}")
+    assert not missing, "missing relative links:\n" + "\n".join(missing)
+
+
+def test_no_absolute_home_paths(repo_root: Path):
+    forbidden = ("/home/USER", "/Users/", "C:\\Users\\")
+    offenders: list[str] = []
+    for path in _markdown_files(repo_root):
+        text = path.read_text(encoding="utf-8")
+        for needle in forbidden:
+            if needle in text:
+                offenders.append(f"{path.relative_to(repo_root)} contains {needle}")
+    assert not offenders, "\n".join(offenders)
+
+
+def test_no_private_key_material(repo_root: Path):
+    patterns = [
+        re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"),
+        re.compile(r"AKIA[0-9A-Z]{16}"),
+    ]
+    offenders: list[str] = []
+    for path in _markdown_files(repo_root):
+        text = path.read_text(encoding="utf-8")
+        for pattern in patterns:
+            if pattern.search(text):
+                offenders.append(str(path.relative_to(repo_root)))
+    assert not offenders, offenders
+
+
+def test_readme_safety_statement(repo_root: Path):
+    readme = (repo_root / "README.md").read_text(encoding="utf-8")
+    assert "No physical experiments have been executed" in readme
+    assert "production ER-X" in readme.lower()

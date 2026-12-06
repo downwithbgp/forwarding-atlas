@@ -1,0 +1,41 @@
+{
+  "candidate_pool_id": "hash",
+  "description": "The DUT has a finite flow table with two hash buckets and two slots per bucket. The candidate pool focuses on flow placement, bucket contention and table policy.",
+  "dut_config": {
+    "allow_extension_headers": false,
+    "allow_fragmented": false,
+    "allow_srv6": false,
+    "allow_vlan": true,
+    "allow_vxlan": false,
+    "allowed_protocols": [
+      "udp",
+      "tcp"
+    ],
+    "bucket_capacity": 1,
+    "flow_table_capacity": 2,
+    "flush_on_offload_change": true,
+    "hash_buckets": 2,
+    "idle_timeout_ticks": 4,
+    "ineligible_action": "software",
+    "max_frame_len": 1518,
+    "offload_enabled": true,
+    "on_table_full": "software_fallback",
+    "payload_block_tag": "blocked",
+    "payload_dependent": false,
+    "require_bidirectional": false,
+    "warmup_packets": 1
+  },
+  "hypothesis_class": "resource",
+  "id": "hash",
+  "learner": {
+    "max_queries": 10,
+    "type": "rule"
+  },
+  "notes": "The resource hypothesis class fixes eligibility and timers and varies capacity, hash buckets, bucket capacity and table policy.",
+  "observer": {
+    "type": "clean"
+  },
+  "schema_version": "0.1.0",
+  "seed": 0,
+  "title": "Resource and hash-bucket inference"
+}

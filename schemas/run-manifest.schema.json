@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/run-manifest.schema.json",
+  "title": "Forwarding Atlas run manifest",
+  "type": "object",
+  "required": ["schema_version", "run_id", "created_at", "code", "environment", "experiment", "seed", "result"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "minLength": 1},
+    "seed": {"type": "integer", "minimum": 0},
+    "code": {
+      "type": "object",
+      "required": ["package_version", "commit", "short_commit", "dirty", "status_hash"],
+      "properties": {
+        "package_version": {"type": "string"},
+        "commit": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "short_commit": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "dirty": {"type": "boolean"},
+        "status_hash": {"oneOf": [{"type": "string"}, {"type": "null"}]}
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "required": ["python_version", "python_implementation", "platform", "machine", "kernel", "cpu_count", "host_label", "packages"],
+      "properties": {
+        "python_version": {"type": "string"},
+        "python_implementation": {"type": "string"},
+        "platform": {"type": "string"},
+        "machine": {"type": "string"},
+        "kernel": {"type": "string"},
+        "cpu_count": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+        "host_label": {"type": "string"},
+        "packages": {
+          "type": "object",
+          "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "null"}]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "experiment": {
+      "type": "object",
+      "required": ["id", "hash", "candidate_pool_id", "learner"],
+      "properties": {
+        "id": {"type": "string"},
+        "hash": {"type": "string"},
+        "candidate_pool_id": {"type": "string"},
+        "learner": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": ["observation_count", "unknown_count", "status", "result_hash"],
+      "properties": {
+        "observation_count": {"type": "integer", "minimum": 0},
+        "unknown_count": {"type": "integer", "minimum": 0},
+        "status": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "result_hash": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

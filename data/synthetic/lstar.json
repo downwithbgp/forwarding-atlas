@@ -1,0 +1,96 @@
+{
+  "alphabet": [
+    {
+      "kind": "send_packet",
+      "packet": {
+        "direction": "forward",
+        "dst_addr": "2001:db8:2::1",
+        "dst_port": 20001,
+        "egress_port": 2,
+        "extension_headers": [],
+        "flow_label": 0,
+        "fragmented": false,
+        "frame_len": 256,
+        "hop_limit": 64,
+        "ingress_port": 1,
+        "payload_tag": "default",
+        "protocol": "udp",
+        "src_addr": "2001:db8:1::1",
+        "src_port": 10001,
+        "srv6": false,
+        "traffic_class": 0,
+        "vlan_tags": [],
+        "vxlan": false
+      }
+    },
+    {
+      "kind": "send_packet",
+      "packet": {
+        "direction": "forward",
+        "dst_addr": "2001:db8:2::2",
+        "dst_port": 20002,
+        "egress_port": 2,
+        "extension_headers": [],
+        "flow_label": 0,
+        "fragmented": false,
+        "frame_len": 256,
+        "hop_limit": 64,
+        "ingress_port": 1,
+        "payload_tag": "default",
+        "protocol": "udp",
+        "src_addr": "2001:db8:1::2",
+        "src_port": 10002,
+        "srv6": false,
+        "traffic_class": 0,
+        "vlan_tags": [],
+        "vxlan": false
+      }
+    },
+    {
+      "enabled": false,
+      "kind": "set_offload"
+    },
+    {
+      "enabled": true,
+      "kind": "set_offload"
+    },
+    {
+      "kind": "flush_flows"
+    }
+  ],
+  "description": "A bounded-alphabet L* experiment over a one-entry flow table with explicit offload and flush transitions. Time is intentionally absent from this alphabet; timer learning is a Phase II extension.",
+  "dut_config": {
+    "allow_extension_headers": false,
+    "allow_fragmented": false,
+    "allow_srv6": false,
+    "allow_vlan": true,
+    "allow_vxlan": false,
+    "allowed_protocols": [
+      "udp",
+      "tcp"
+    ],
+    "bucket_capacity": 1,
+    "flow_table_capacity": 1,
+    "flush_on_offload_change": true,
+    "hash_buckets": 1,
+    "idle_timeout_ticks": 4,
+    "ineligible_action": "software",
+    "max_frame_len": 1518,
+    "offload_enabled": true,
+    "on_table_full": "software_fallback",
+    "payload_block_tag": "blocked",
+    "payload_dependent": false,
+    "require_bidirectional": false,
+    "warmup_packets": 1
+  },
+  "held_out_max_length": 8,
+  "held_out_seed": 1000,
+  "held_out_walks": 150,
+  "id": "lstar-baseline",
+  "max_depth": 3,
+  "max_random_length": 6,
+  "random_walks": 40,
+  "schema_version": "0.1.0",
+  "seed": 0,
+  "title": "Active Mealy learning of a small synthetic DUT"
+}

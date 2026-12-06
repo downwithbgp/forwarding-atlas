@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/experiment-registry.schema.json",
+  "title": "Forwarding Atlas experiment registry",
+  "type": "object",
+  "required": ["schema_version", "updated", "status", "field_notes", "experiments"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "updated": {"type": "string"},
+    "status": {"type": "string"},
+    "field_notes": {"type": "object"},
+    "experiments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "family",
+          "track",
+          "phase",
+          "hypothesis_ids",
+          "question_ids",
+          "purpose",
+          "independent_variables",
+          "dependent_variables",
+          "controlled_variables",
+          "positive_control",
+          "negative_control",
+          "competing_explanations",
+          "expected_observations",
+          "falsification",
+          "measurement_limitations",
+          "safety",
+          "equipment",
+          "repetitions",
+          "statistics",
+          "authorization"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^EXP-[A-Z0-9-]+$"},
+          "title": {"type": "string", "minLength": 1},
+          "family": {
+            "enum": [
+              "packet-structure",
+              "temporal",
+              "resource",
+              "configuration",
+              "measurement",
+              "controls",
+              "model"
+            ]
+          },
+          "track": {"type": "string"},
+          "phase": {"enum": ["I-synthetic", "II-proposed"]},
+          "hypothesis_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "question_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "purpose": {"type": "string"},
+          "independent_variables": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+          "dependent_variables": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+          "controlled_variables": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "positive_control": {"type": "string", "minLength": 1},
+          "negative_control": {"type": "string", "minLength": 1},
+          "competing_explanations": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["explanation", "predicted_observations"],
+              "properties": {
+                "explanation": {"type": "string"},
+                "predicted_observations": {"type": "string"}
+              }
+            }
+          },
+          "expected_observations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "falsification": {"type": "string", "minLength": 1},
+          "measurement_limitations": {"type": "array", "items": {"type": "string"}},
+          "safety": {"type": "array", "items": {"type": "string"}},
+          "equipment": {"type": "array", "items": {"type": "string"}},
+          "repetitions": {"type": "string"},
+          "statistics": {"type": "string"},
+          "authorization": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

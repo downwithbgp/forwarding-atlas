@@ -1,0 +1,4809 @@
+{
+  "description": "Deterministic synthetic candidate pools; generated from code and versioned.",
+  "pools": {
+    "ambiguous": [
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 1
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 2
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 4
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "enabled": false,
+          "kind": "set_offload"
+        },
+        {
+          "enabled": true,
+          "kind": "set_offload"
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ]
+    ],
+    "baseline": [
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::15",
+            "dst_port": 20015,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::15",
+            "src_port": 10015,
+            "srv6": true,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::15",
+            "dst_port": 20015,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::15",
+            "src_port": 10015,
+            "srv6": true,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 1
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 2
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 4
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "enabled": false,
+          "kind": "set_offload"
+        },
+        {
+          "enabled": true,
+          "kind": "set_offload"
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ]
+    ],
+    "hash": [
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::7",
+            "dst_port": 20007,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::7",
+            "src_port": 10007,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::7",
+            "dst_port": 20007,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::7",
+            "src_port": 10007,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::7",
+            "dst_port": 20007,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::7",
+            "src_port": 10007,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::7",
+            "dst_port": 20007,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::7",
+            "src_port": 10007,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::7",
+            "dst_port": 20007,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::7",
+            "src_port": 10007,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ]
+    ],
+    "misspecified": [
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::15",
+            "dst_port": 20015,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::15",
+            "src_port": 10015,
+            "srv6": true,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::15",
+            "dst_port": 20015,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::15",
+            "src_port": 10015,
+            "srv6": true,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 1
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 2
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 4
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "enabled": false,
+          "kind": "set_offload"
+        },
+        {
+          "enabled": true,
+          "kind": "set_offload"
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ]
+    ],
+    "noisy": [
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::4",
+            "dst_port": 20004,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1200,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::4",
+            "src_port": 10004,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::5",
+            "dst_port": 20005,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 1518,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::5",
+            "src_port": 10005,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::10",
+            "dst_port": 20010,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "tcp",
+            "src_addr": "2001:db8:1::10",
+            "src_port": 10010,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::11",
+            "dst_port": 0,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "icmpv6",
+            "src_addr": "2001:db8:1::11",
+            "src_port": 0,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::12",
+            "dst_port": 20012,
+            "egress_port": 2,
+            "extension_headers": [
+              "hop_by_hop"
+            ],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::12",
+            "src_port": 10012,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::13",
+            "dst_port": 20013,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": true,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::13",
+            "src_port": 10013,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::14",
+            "dst_port": 20014,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::14",
+            "src_port": 10014,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [
+              100
+            ],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::15",
+            "dst_port": 20015,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::15",
+            "src_port": 10015,
+            "srv6": true,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::15",
+            "dst_port": 20015,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::15",
+            "src_port": 10015,
+            "srv6": true,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::16",
+            "dst_port": 20016,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::16",
+            "src_port": 10016,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": true
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 1
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 2
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "advance_time",
+          "ticks": 4
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "enabled": false,
+          "kind": "set_offload"
+        },
+        {
+          "enabled": true,
+          "kind": "set_offload"
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::2",
+            "dst_port": 20002,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::2",
+            "src_port": 10002,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::3",
+            "dst_port": 20003,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::3",
+            "src_port": 10003,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ],
+      [
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "default",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        },
+        {
+          "kind": "send_packet",
+          "packet": {
+            "direction": "forward",
+            "dst_addr": "2001:db8:2::1",
+            "dst_port": 20001,
+            "egress_port": 2,
+            "extension_headers": [],
+            "flow_label": 0,
+            "fragmented": false,
+            "frame_len": 256,
+            "hop_limit": 64,
+            "ingress_port": 1,
+            "payload_tag": "blocked",
+            "protocol": "udp",
+            "src_addr": "2001:db8:1::1",
+            "src_port": 10001,
+            "srv6": false,
+            "traffic_class": 0,
+            "vlan_tags": [],
+            "vxlan": false
+          }
+        }
+      ]
+    ]
+  },
+  "schema_version": "0.1.0"
+}
