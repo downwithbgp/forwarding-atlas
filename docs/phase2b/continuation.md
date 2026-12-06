@@ -3,14 +3,14 @@
 **Purpose.** Durable handoff for this phase: current task, exact commits, decisions, known failures,
 artifacts, verification commands and the next executable action. Update after every verified milestone.
 
-**Updated:** after p2b_07 (experimental efficiency).
+**Updated:** after p2b_08 (Linux forwarding surrogate).
 
 ## 1. Position
 
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `0c42eae` (p2b_07); previous six commits are listed below.
+- HEAD at this checkpoint: `a468a86` (p2b_08 results); previous commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -26,12 +26,10 @@ artifacts, verification commands and the next executable action. Update after ev
 | p2b_05 | `4089b13` | Eleven synthetic observation environments with measurement-channel models. 8/11 match declared expectations; the four cases carrying the scientific argument behave correctly. Three over-splitting failures preserved. Additive jitter artefact found and removed; jitter is multiplicative with CV capped at 0.5. |
 | p2b_06 | `9830829` | Architectural attribution controls. Three-level licensing policy (performance / latent state / architecture); five controls; three intervention probes. All five tempting claims refused; ambiguity preserved. No physical claim. |
 | p2b_07 | `0c42eae` | Experimental efficiency. Six validation approaches against a fixed learning phase on four scenarios, 20 paired trials each. Exhaustive is complete over the pool (25 stimuli when the model is correct); adaptive costs the same there and only saves under misspecification (7 vs 13.1). Random k=5 falsely accepts 40% of misspecified trials; risk 0.35 20%; cost-aware budget 10 100%, budget 12 0%. In refute-all, random reports false ambiguity 35% and cost-aware 100% although one unanimous stimulus refutes both survivors. All six preserve in-class ambiguity 20/20. |
+| p2b_08 | `18b3faa`, `a405cbc`, `a468a86` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 36–44× non-overlapping; stateful 316–480× within-trial shift with 46.5% loss; apparatus-only delay 34–41×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the deliberately close pair. Negative and forwarding-disabled controls pass 3/3; apparatus-change claims refused. Manifest `dirty:false`, source `a405cbc`; no `fa-` namespaces left. |
 
 ## 3. Outstanding work
 
-- **p2b_08** — Linux forwarding surrogate: isolated netns + veth, independently controlled software
-  forwarding behaviours, oracle-free observations, frozen learner, separately maintained ground truth;
-  record execution environment and limitations.
 - **p2b_09** — measurement detection limits: stability, autocorrelation, minimum detectable effect,
   sample size, false-positive rate, power, confidence-interval coverage, offered-load sensitivity,
   run-to-run variability; do not assume independent samples; no extrapolation to physical hardware.
@@ -70,6 +68,14 @@ artifacts, verification commands and the next executable action. Update after ev
   survivor; a split-only search never asks it. p2b_07 measures the resulting false ambiguity.
 - **Cost is not error.** The cheapest validations are the least safe; the trade-off is reported as a
   dial (risk threshold, stimulus budget), not as a single best method.
+- **Measurement and inference are separate claims.** The Linux surrogate establishes the effects at the
+  performance level; the frozen latent-regime method fails to convert them into verdicts. The failure
+  is reported as the principal negative finding, not tuned away.
+- **Real-data failures are preserved.** The clear-step false negative, the stateful false negative and
+  the close-pair false positive are documented; a log-transform sensitivity did not resolve them and is
+  not the frozen pipeline.
+- **Apparatus control is enforced.** When the generator-side qdisc changes and the DUT does not, the
+  attribution policy refuses both latent-variation and discrete-state claims.
 
 ## 5. Known failures and limitations
 
@@ -86,11 +92,22 @@ artifacts, verification commands and the next executable action. Update after ev
 - Random k=5 has a 45.1% one-sided 95% upper bound on the counterexample rate, too weak for a unique
   identity claim. Risk 0.20 needs 14 clean tests but only 8 remain, so it is exhaustive in practice,
   not a confidence-bound result.
+- Linux surrogate: veth on one kernel, software timestamps, shared `CLOCK_MONOTONIC`, no PHY or
+  hardware timestamping; kernel 6.8.0-149-generic, x86_64, 3 repetitions.
+- Frozen raw-latency inference on real veth data: clear 6 ms step → `inconclusive` 3/3 (change-point
+  vs mixture disagreement); stateful TBF transition → `inconclusive` 3/3; close pair → 1/3 false
+  positive; negative control 3/3 pass but calibration once over-split, so it is not a guarantee.
 - No physical experiment has been performed. Nothing here establishes a physical architecture, path or
   component.
 
 ## 6. Artifacts
 
+- `src/forwarding_atlas/phase2b/linux_surrogate.py` — frozen experiment, six scenarios, oracle-free trace.
+- `tests/test_linux_surrogate.py` — unit tests + gated end-to-end netns test.
+- `analysis/phase2b-linux-surrogate.md` — results, negative findings, limitations.
+- `analysis/results/phase2b-linux-surrogate.json` + `.manifest.json` — held-out artifact (source
+  `a405cbc`, `dirty:false`).
+- `src/forwarding_atlas/measurement/harness.py` — opt-in packet trace, TBF helper, generic qdisc clear.
 - `src/forwarding_atlas/phase2b/efficiency.py` — six validation approaches, prediction table, scenarios.
 - `tests/test_efficiency_phase2b.py` — 11 tests pinning the guarantees and trade-offs.
 - `analysis/phase2b-efficiency.md` — 20-trial results and the cost/error dial.
@@ -113,6 +130,8 @@ artifacts, verification commands and the next executable action. Update after ev
 .venv/bin/python -m forwarding_atlas.phase2b.environments
 .venv/bin/python -m forwarding_atlas.phase2b.attribution
 .venv/bin/python -m forwarding_atlas.phase2b.efficiency
+FORWARDING_ATLAS_NETNS=1 .venv/bin/python -m pytest tests/test_linux_surrogate.py -q
+.venv/bin/python -c "from forwarding_atlas.phase2b.linux_surrogate import run_experiment; run_experiment(repetitions=3)"
 git log --format='%H %G?' -8
 git status --short
 ```
@@ -122,6 +141,8 @@ status rather than a truncated summary.
 
 ## 8. Next executable action
 
-Begin **p2b_08** on the clean tree at `0c42eae`: build the Linux namespace + veth forwarding surrogate
-with independently controlled software behaviours, collect oracle-free packet observations, freeze the
-learner before held-out evaluation, and record the exact execution environment and limitations.
+Begin **p2b_09** on the clean tree at `a468a86`: characterise the measurement environment's detection
+limits using independently repeated trials — baseline stability, autocorrelation, minimum detectable
+effect, sample size, false-positive rate, power, confidence-interval coverage, offered-load sensitivity
+and run-to-run variability — without assuming independent samples and without extrapolating to physical
+hardware.
