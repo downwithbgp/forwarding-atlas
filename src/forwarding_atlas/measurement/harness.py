@@ -363,7 +363,41 @@ class MeasurementHarness:
         self.setup_log.append(" ".join(parts))
         return " ".join(parts)
 
+    def apply_tbf(
+        self,
+        namespace: str,
+        interface: str,
+        *,
+        rate: str = "200kbit",
+        burst: str = "1600b",
+        latency: str = "10ms",
+    ) -> str:
+        """Install a token-bucket shaper, a stateful software queue, on egress of ``interface``."""
+
+        parts = [
+            "tc",
+            "qdisc",
+            "replace",
+            "dev",
+            interface,
+            "root",
+            "tbf",
+            "rate",
+            rate,
+            "burst",
+            burst,
+            "latency",
+            latency,
+        ]
+        command = ["ip", "netns", "exec", namespace] + parts
+        run(self.prefix, command)
+        self.setup_log.append(" ".join(parts))
+        return " ".join(parts)
+
     def clear_netem(self, namespace: str, interface: str) -> None:
+        self.clear_qdisc(namespace, interface)
+
+    def clear_qdisc(self, namespace: str, interface: str) -> None:
         run(
             self.prefix,
             ["ip", "netns", "exec", namespace, "tc", "qdisc", "del", "dev", interface, "root"],
@@ -379,6 +413,7 @@ class MeasurementHarness:
         interval_ms: float = 5.0,
         port: int = 9999,
         timeout_s: float = 10.0,
+        collect_samples: bool = False,
     ) -> dict[str, Any]:
         """Send ``count`` probed datagrams through the DUT and characterise what arrived.
 
@@ -457,6 +492,22 @@ class MeasurementHarness:
         received_records = self._read_records(recv_path)
         duration = interval_ms * count / 1000.0
         report = analyze(sent_records, received_records, duration_seconds=max(duration, 0.001))
+        if collect_samples:
+            # Raw per-packet trace. The summary in ``one_way_ns`` is enough for calibration, but
+            # regime inference needs the series, and an oracle-free observation trace needs to know
+            # which sequence numbers were lost as well as how long the delivered ones took.
+            send_time = {sequence: send_ns for sequence, send_ns in sent_records}
+            report["one_way_samples_ns"] = [
+                receive_ns - send_time[sequence]
+                for sequence, _, receive_ns in received_records
+                if sequence in send_time and receive_ns > 0
+            ]
+            report["sent_sequences"] = [sequence for sequence, _ in sent_records]
+            report["received_latencies_ns"] = [
+                [sequence, receive_ns - send_time[sequence]]
+                for sequence, _, receive_ns in received_records
+                if sequence in send_time and receive_ns > 0
+            ]
         report.update(
             {
                 "generator_returncode": generator.returncode,
