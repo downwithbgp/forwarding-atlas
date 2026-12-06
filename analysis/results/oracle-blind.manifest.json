@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "d1a57b967fc7e61836c635e8c2cb2813f0b5a7c8",
+    "dirty": true,
+    "package_version": "0.1.0",
+    "short_commit": "d1a57b967fc7",
+    "status_hash": "df775581feea98582fc80c07f55b82e6f19110d2312f5d71ec007db1e7140ed8"
+  },
+  "created_at": "2026-12-06T15:36:36Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "random-oracle-blind",
+    "hash": "bd9d0fca08324931b7f1ef7dcafcb24f15718ad455998ff2d84d621e9b47f65e",
+    "id": "oracle-blind-random",
+    "learner": "rule"
+  },
+  "result": {
+    "observation_count": 0,
+    "result_hash": "b15327d991d6bf504f75a9201f307078dda50d45e617d8a7c95b86683bd98ef7",
+    "status": "ambiguous",
+    "unknown_count": 0
+  },
+  "run_id": "oracle-blind-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

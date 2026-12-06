@@ -85,7 +85,7 @@ the scientific claims.
 7. Consider a full `git log -p` secret review rather than content scans alone. The remediation record in [`history-remediation.md`](history-remediation.md) documents the rewrite and signing verification.
 8. Consider adding per-file SPDX headers to source files for machine-readable licensing.
 9. Consider regenerating the result manifests from a clean worktree. The current manifests record
-   code commit `ba4f0e3`; the baseline manifest has `dirty: false`, while later manifests have
+   code commit `d1a57b9`; the baseline manifest has `dirty: false`, while later manifests have
    `dirty: true` because earlier result files were untracked/modified at manifest creation. The
    manifests are refreshed after the scientific-review corrections. This is disclosed in the
    analysis and does not invalidate the result hashes.

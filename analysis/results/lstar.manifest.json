@@ -1,12 +1,12 @@
 {
   "code": {
-    "commit": "ba4f0e31fec04ca8eb19651e5074e44812b69e95",
+    "commit": "d1a57b967fc7e61836c635e8c2cb2813f0b5a7c8",
     "dirty": true,
     "package_version": "0.1.0",
-    "short_commit": "ba4f0e31fec0",
-    "status_hash": "af7755e7508e2a4b7fc46015ac07374fddadefd69129ed00f319a56eb43d12e1"
+    "short_commit": "d1a57b967fc7",
+    "status_hash": "72954058c7467fb1043a0fa5acbd19c15baddb0ca02a933228fe6a45b1d6e332"
   },
-  "created_at": "2026-12-06T15:20:51Z",
+  "created_at": "2026-12-06T15:36:33Z",
   "environment": {
     "cpu_count": 20,
     "host_label": "redacted",
@@ -22,13 +22,13 @@
   },
   "experiment": {
     "candidate_pool_id": "lstar-alphabet",
-    "hash": "667c4ef016f5185e81a4dadd0ad998c5e9d9db21c72d78598781fe5a3c7df19a",
+    "hash": "f1873ea310c98eb397f0afb2354e7511720f62dee4eb41a9e893585a31a3a82a",
     "id": "lstar-baseline",
     "learner": "lstar"
   },
   "result": {
-    "observation_count": 0,
-    "result_hash": "ccec38a1fad58085a3b8dfe93f1a5fe2570e9ed615544c43dc888aea6e6dbb43",
+    "observation_count": 801,
+    "result_hash": "e7ff36784fdf566faf0dad5cd9499dc26aa4d1d96b68981f0327d445dce58b73",
     "status": "learned",
     "unknown_count": 0
   },

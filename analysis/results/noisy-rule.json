@@ -147,13 +147,13 @@
   "learner": "rule",
   "manifest": {
     "code": {
-      "commit": "ba4f0e31fec04ca8eb19651e5074e44812b69e95",
+      "commit": "d1a57b967fc7e61836c635e8c2cb2813f0b5a7c8",
       "dirty": true,
       "package_version": "0.1.0",
-      "short_commit": "ba4f0e31fec0",
-      "status_hash": "3d7e6df6804721b0022e5993061c877f6c2c2aa81c173c04d78d5387d98a28ee"
+      "short_commit": "d1a57b967fc7",
+      "status_hash": "24bde1df34a1dcd7905a89c78d48f179abc23c0cfad77869eb648d65cc3c44c5"
     },
-    "created_at": "2026-12-06T15:20:51Z",
+    "created_at": "2026-12-06T15:36:33Z",
     "environment": {
       "cpu_count": 20,
       "host_label": "redacted",
@@ -175,7 +175,7 @@
     },
     "result": {
       "observation_count": 22,
-      "result_hash": "e9c97d912b80d4e3b54589c22ad3cca7ea7cc44860062791416bc1f6b86fc54a",
+      "result_hash": "0a0711a05e279d9aba2d2313bbe99fe1836d5ca28219f579c3c66410338cdcd0",
       "status": "ambiguous",
       "unknown_count": 1
     },
@@ -188,133 +188,199 @@
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "low",
       "note": "",
-      "outcome": "forwarded_hardware"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_hardware",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": null,
       "latency_bucket": "none",
       "note": "",
-      "outcome": "no_output"
+      "observer_id": "",
+      "outcome": "no_output",
+      "path_class_source": "unknown",
+      "uncertainty": ""
     },
     {
       "egress_port": 2,
       "latency_bucket": "low",
       "note": "",
-      "outcome": "forwarded_hardware"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_hardware",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "low",
       "note": "",
-      "outcome": "forwarded_hardware"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_hardware",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "low",
       "note": "",
-      "outcome": "forwarded_hardware"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_hardware",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "low",
       "note": "",
-      "outcome": "forwarded_hardware"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_hardware",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": 2,
       "latency_bucket": "high",
       "note": "",
-      "outcome": "forwarded_software"
+      "observer_id": "synthetic-dut",
+      "outcome": "forwarded_software",
+      "path_class_source": "oracle",
+      "uncertainty": "deterministic"
     },
     {
       "egress_port": null,
       "latency_bucket": "unknown",
       "note": "observer_hidden",
-      "outcome": "unknown"
+      "observer_id": "noisy-observer",
+      "outcome": "unknown",
+      "path_class_source": "unknown",
+      "uncertainty": "hidden_observation"
     }
   ],
   "oracle_ground_truth": {
@@ -444,25 +510,37 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "low",
           "note": "",
-          "outcome": "forwarded_hardware"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_hardware",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": null,
           "latency_bucket": "none",
           "note": "",
-          "outcome": "no_output"
+          "observer_id": "",
+          "outcome": "no_output",
+          "path_class_source": "unknown",
+          "uncertainty": ""
         },
         {
           "egress_port": 2,
           "latency_bucket": "low",
           "note": "",
-          "outcome": "forwarded_hardware"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_hardware",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 12,
@@ -552,13 +630,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "low",
           "note": "",
-          "outcome": "forwarded_hardware"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_hardware",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 2,
@@ -621,13 +705,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "low",
           "note": "",
-          "outcome": "forwarded_hardware"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_hardware",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 4,
@@ -690,13 +780,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 6,
@@ -763,13 +859,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 7,
@@ -832,13 +934,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "low",
           "note": "",
-          "outcome": "forwarded_hardware"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_hardware",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 8,
@@ -905,13 +1013,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 9,
@@ -974,13 +1088,19 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         }
       ],
       "candidate_index": 10,
@@ -1043,25 +1163,37 @@
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": 2,
           "latency_bucket": "high",
           "note": "",
-          "outcome": "forwarded_software"
+          "observer_id": "synthetic-dut",
+          "outcome": "forwarded_software",
+          "path_class_source": "oracle",
+          "uncertainty": "deterministic"
         },
         {
           "egress_port": null,
           "latency_bucket": "unknown",
           "note": "observer_hidden",
-          "outcome": "unknown"
+          "observer_id": "noisy-observer",
+          "outcome": "unknown",
+          "path_class_source": "unknown",
+          "uncertainty": "hidden_observation"
         }
       ],
       "candidate_index": 15,

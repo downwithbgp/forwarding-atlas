@@ -1,7 +1,7 @@
 # Phase I synthetic results
 
 **Status:** Synthetic, off-device evidence only. **No physical experiment has been performed.**
-**Code commit:** `ba4f0e3` (the manifests record this commit)
+**Code commit:** `d1a57b9` (the manifests record this commit)
 **Run date:** 2026-12-06
 **Command:**
 
@@ -29,18 +29,19 @@ architectural attribution, or prediction of physical behaviour.
 
 | Scenario | Learner | Status | Initial → final hypotheses | Unknown observations | Time |
 |---|---|---|---:|---:|---:|
-| Baseline | Rule elimination | **identified** | 1,024 → 1 | 0 | 1.99 s |
-| Ambiguous | Rule elimination | **ambiguous** | 1,024 → 2 | 0 | 2.03 s |
-| Misspecified | Rule elimination | **inconsistent** | 1,024 → 0 | 0 | 1.77 s |
-| Noisy observer | Rule elimination | **ambiguous** | 1,024 → 2 | 1 | 1.59 s |
+| Baseline | Rule elimination | **identified** | 1,024 → 1 | 0 | 1.50 s |
+| Ambiguous | Rule elimination | **ambiguous** | 1,024 → 2 | 0 | 1.44 s |
+| Misspecified | Rule elimination | **inconsistent** | 1,024 → 0 | 0 | 1.55 s |
+| Noisy observer | Rule elimination | **ambiguous** | 1,024 → 2 | 1 | 1.54 s |
 | Hash/resource | Rule elimination | **ambiguous** | 16 → 2 | 0 | 0.03 s |
-| Oracle-blind random | Rule elimination | **ambiguous** | 1,024 → 1,024 | 0 | 2.41 s |
-| L\* baseline | Mealy L\* | **learned** | 4 states, 20 transitions | 0 | 0.02 s |
+| Oracle-blind random | Rule elimination | **ambiguous** | 1,024 → 1,024 | 0 | 2.25 s |
+| L\* baseline | Mealy L\* | **learned** | 4 states, 20 transitions | 0 | 0.04 s |
 
 The L\* model achieved **150/150** exact matches on held-out random sequences of length 4–8, which
 are disjoint from the depth-3 exhaustive equivalence test. A rule-of-three one-sided 95% lower bound
-on the success probability is 98%. The run used 240 membership queries, 3 equivalence queries and 2
-counterexamples over 3 rounds, with seed 0; cross-seed validation is planned.
+on the success probability is 98%. The run used 240 membership queries, 801 observations, 3
+equivalence queries and 2 counterexamples over 3 rounds, with seed 0; cross-seed validation is
+planned.
 
 ## 2. Baseline: in-class parameter recovery, not physical inference
 
@@ -191,7 +192,7 @@ The oracle-blind tool generates 20 random stimulus sequences (seed 0) over a bro
 space without using the hidden configuration or the hand-designed flow pairs. Most stimuli are
 packets, but each random packet is a distinct flow, so the pool lacks repeated-flow/steady-state
 contrasts. The learner found **no candidate that split the 1,024 core hypotheses** and returned
-**ambiguous** with 1,024 hypotheses remaining, 0 unknown observations, in 2.41 s.
+**ambiguous** with 1,024 hypotheses remaining, 0 unknown observations, in 2.25 s.
 
 This is a negative/qualification result, and it is important: exact recovery on the baseline is
 conditional on a **designed discriminator pool**. Random independent-packet stimuli are not a
@@ -240,7 +241,7 @@ random pool does not challenge the baseline result; it scopes it. See
 
 ## 10. Reproduction and provenance
 
-- Code commit: `ba4f0e3`
+- Code commit: `d1a57b9`
 - Raw results: [`results/`](results/)
 - Summary: [`results/summary.json`](results/summary.json)
 - Run manifests: `results/*.manifest.json`
