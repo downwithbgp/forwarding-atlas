@@ -547,7 +547,9 @@ def run_experiment(
 
     if write_artifacts:
         out = repo / "analysis" / "results"
-        write_json(out / "phase2b-linux-surrogate.json", document)
+        # Build the manifest before writing the result file. ``git_info`` then sees the clean source
+        # tree, not the not-yet-committed artifact. Writing first would record ``dirty: true`` and
+        # name a commit that does not contain the code that produced the result.
         manifest = build_run_manifest(
             run_id="phase2b-linux-surrogate-0",
             experiment={
@@ -565,6 +567,7 @@ def run_experiment(
             host_label="redacted",
             cwd=repo,
         )
+        write_json(out / "phase2b-linux-surrogate.json", document)
         write_json(out / "phase2b-linux-surrogate.manifest.json", manifest)
 
     return document
