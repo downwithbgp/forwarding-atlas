@@ -244,16 +244,17 @@ inference method, preserved rather than tuned; no hardware claim is made.
 The final off-device experiment asks what the software-timestamp environment can reliably
 distinguish\evid{E19}. Twenty baseline trials, five injected delays from 50 to 1000\,$\mu$s and five
 offered-load conditions are run with independent trials as the replication unit. Baseline median is
-190.2\,$\mu$s, between-trial SD 27.3\,$\mu$s (CV 14.3\%), lag-1 autocorrelation 0.138, and effective
-sample size 62.7 of 100 packets.
+181.1\,$\mu$s, between-trial SD 26.6\,$\mu$s (CV 14.5\%), lag-1 autocorrelation 0.141, and effective
+sample size 63.5 of 100 packets.
 
-The trial-level permutation test is calibrated: 5.2\% false positives at $\alpha=0.05$ and 96\% null
-confidence-interval coverage\evid{E19}. The packet-level test is unusable here: 75\% of unchanged
+The trial-level permutation test is calibrated: 4.3\% false positives at $\alpha=0.05$ and 95.6\% null
+confidence-interval coverage\evid{E19}. The packet-level test is unusable here: 59\% of unchanged
 baseline pairs are declared different because autocorrelation is treated as independent evidence. The
-empirical minimum detectable effect is 100\,$\mu$s with ten trials per condition; 50\,$\mu$s is detected
-but has power 0.74 and is reported as inconclusive for planning. The analytic MDE is
-56--70\,$\mu$s. Offered load changes the baseline median from 129.6\,$\mu$s at 1\,ms to
-304.5\,$\mu$s at 20\,ms (2.35x), so comparisons must be load-matched. The measured effect exceeds the
-nominal injected delay by 12--35\,$\mu$s; the nominal-delay coverage table is a bias diagnostic, while
-the null coverage is the calibration result. These are properties of the virtual environment, not of
-physical hardware.
+smallest tested delay, 50\,$\mu$s, is detected at p=0.002; the prospective planning MDE from baseline
+noise is 33.3\,$\mu$s, so the true MDE lies between 33.3 and 50\,$\mu$s because 50\,$\mu$s is the
+smallest delay tested. The 50\,$\mu$s post-hoc power is 0.909, a description of this run rather than a
+prospective guarantee; the 100\,$\mu$s and larger effects are detected at the permutation floor. Offered
+load changes the baseline median from 129.7\,$\mu$s at 1\,ms to 302.5\,$\mu$s at 20\,ms (2.33x), so
+comparisons must be load-matched. The measured effect differs from the nominal injected delay by
+$-6$ to $+37$\,$\mu$s; the nominal-delay coverage table is a bias diagnostic, while the null coverage is
+the calibration result. These are properties of the virtual environment, not of physical hardware.

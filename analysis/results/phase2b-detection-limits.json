@@ -1,73 +1,73 @@
 {
   "alpha": 0.05,
   "analytic_mde_us_range": [
-    56.266,
-    70.4
+    33.284,
+    33.284
   ],
   "baseline": {
-    "between_trial_cv": 0.1434,
-    "between_trial_sd_ns": 27276.38,
-    "effective_sample_size": 62.74,
-    "lag1_autocorrelation": 0.1378,
-    "max_trial_median_ns": 255472.5,
-    "median_of_trial_medians_ns": 190223.5,
-    "min_trial_median_ns": 147290.5,
+    "between_trial_cv": 0.1448,
+    "between_trial_sd_ns": 26565.55,
+    "effective_sample_size": 63.49,
+    "lag1_autocorrelation": 0.1409,
+    "max_trial_median_ns": 249781.0,
+    "median_of_trial_medians_ns": 181069.0,
+    "min_trial_median_ns": 150596.0,
     "nominal_packets_per_trial": 100,
     "trials": 20,
-    "within_trial_mad_ns": 30282.05
+    "within_trial_mad_ns": 29918.67
   },
   "confidence_interval_coverage": {
     "100": {
-      "coverage": 0.95,
+      "coverage": 0.96,
       "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
       "observed_ci": {
-        "high": 134733.5,
-        "low": 80860.5,
-        "median": 112261.0
+        "high": 130294.25,
+        "low": 85409.5,
+        "median": 108221.875
       },
       "simulations": 200,
       "true_delta_ns": 100000.0
     },
     "1000": {
-      "coverage": 0.18,
+      "coverage": 0.945,
       "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
       "observed_ci": {
-        "high": 1081452.25,
-        "low": 1012507.0,
-        "median": 1035894.25
+        "high": 1029320.0,
+        "low": 978731.5,
+        "median": 1004710.25
       },
       "simulations": 200,
       "true_delta_ns": 1000000.0
     },
     "250": {
-      "coverage": 0.595,
+      "coverage": 0.815,
       "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
       "observed_ci": {
-        "high": 304636.75,
-        "low": 243741.5,
-        "median": 266246.25
+        "high": 298193.25,
+        "low": 237951.0,
+        "median": 259462.625
       },
       "simulations": 200,
       "true_delta_ns": 250000.0
     },
     "50": {
-      "coverage": 0.895,
+      "coverage": 0.95,
       "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
       "observed_ci": {
-        "high": 86873.75,
-        "low": 28433.0,
-        "median": 60138.75
+        "high": 80129.25,
+        "low": 24201.5,
+        "median": 44071.5
       },
       "simulations": 200,
       "true_delta_ns": 50000.0
     },
     "500": {
-      "coverage": 0.35,
+      "coverage": 0.065,
       "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
       "observed_ci": {
-        "high": 559319.25,
-        "low": 505908.75,
-        "median": 527760.0
+        "high": 558175.0,
+        "low": 516513.5,
+        "median": 537674.5
       },
       "simulations": 200,
       "true_delta_ns": 500000.0
@@ -75,115 +75,160 @@
   },
   "delays": {
     "100": {
-      "analytic_mde_ns": 70400.45,
-      "analytic_mde_us": 70.4,
+      "analytic_mde_ns": 33284.17,
+      "analytic_mde_us": 33.284,
+      "baseline_sd_ns": 26565.55,
+      "block_bootstrap_ci_ns": {
+        "high": 111885.0,
+        "low": 92479.0,
+        "median": 102492.5
+      },
       "detected": true,
+      "effect_sd_ns": 19142.01,
       "inconclusive": false,
       "injected_delay_us": 100,
-      "median_effect_ns": 113319.5,
-      "median_effect_us": 113.32,
-      "noise_sigma_ns": 56189.69,
-      "normal_power": 0.9946,
+      "median_effect_ns": 107871.25,
+      "median_effect_us": 107.871,
+      "normal_power": 1.0,
       "packet_level_detection_rate": 1.0,
       "paired_comparisons": 10,
-      "required_trials_for_observed_effect": 4,
-      "sigma_basis": "paired-difference standard deviation",
+      "planning_mde_ns": 33284.17,
+      "planning_mde_us": 33.284,
+      "pooled_sd_ns": 24426.71,
+      "power_basis": "post-hoc pooled SD; not a prospective guarantee",
+      "required_trials_for_observed_effect": 2,
       "trial_bootstrap_ci_ns": {
-        "high": 134733.5,
-        "low": 80860.5,
-        "median": 112261.0
+        "high": 130294.25,
+        "low": 85409.5,
+        "median": 108221.875
       },
       "trial_level_detected": true,
       "trial_level_p": 0.0004997501249375312,
       "trials": 10
     },
     "1000": {
-      "analytic_mde_ns": 60607.48,
-      "analytic_mde_us": 60.607,
+      "analytic_mde_ns": 33284.17,
+      "analytic_mde_us": 33.284,
+      "baseline_sd_ns": 26565.55,
+      "block_bootstrap_ci_ns": {
+        "high": 1011525.0,
+        "low": 992782.0,
+        "median": 1002959.5
+      },
       "detected": true,
+      "effect_sd_ns": 26084.53,
       "inconclusive": false,
       "injected_delay_us": 1000,
-      "median_effect_ns": 1035300.0,
-      "median_effect_us": 1035.3,
-      "noise_sigma_ns": 48373.48,
+      "median_effect_ns": 1005612.75,
+      "median_effect_us": 1005.613,
       "normal_power": 1.0,
       "packet_level_detection_rate": 1.0,
       "paired_comparisons": 10,
+      "planning_mde_ns": 33284.17,
+      "planning_mde_us": 33.284,
+      "pooled_sd_ns": 26411.89,
+      "power_basis": "post-hoc pooled SD; not a prospective guarantee",
       "required_trials_for_observed_effect": 2,
-      "sigma_basis": "paired-difference standard deviation",
       "trial_bootstrap_ci_ns": {
-        "high": 1081452.25,
-        "low": 1012507.0,
-        "median": 1035894.25
+        "high": 1029320.0,
+        "low": 978731.5,
+        "median": 1004710.25
       },
       "trial_level_detected": true,
       "trial_level_p": 0.0004997501249375312,
       "trials": 10
     },
     "250": {
-      "analytic_mde_ns": 56265.57,
-      "analytic_mde_us": 56.266,
+      "analytic_mde_ns": 33284.17,
+      "analytic_mde_us": 33.284,
+      "baseline_sd_ns": 26565.55,
+      "block_bootstrap_ci_ns": {
+        "high": 266936.0,
+        "low": 248332.5,
+        "median": 258250.5
+      },
       "detected": true,
+      "effect_sd_ns": 28060.87,
       "inconclusive": false,
       "injected_delay_us": 250,
-      "median_effect_ns": 262195.25,
-      "median_effect_us": 262.195,
-      "noise_sigma_ns": 44908.02,
+      "median_effect_ns": 258040.0,
+      "median_effect_us": 258.04,
       "normal_power": 1.0,
       "packet_level_detection_rate": 1.0,
       "paired_comparisons": 10,
+      "planning_mde_ns": 33284.17,
+      "planning_mde_us": 33.284,
+      "pooled_sd_ns": 27055.21,
+      "power_basis": "post-hoc pooled SD; not a prospective guarantee",
       "required_trials_for_observed_effect": 2,
-      "sigma_basis": "paired-difference standard deviation",
       "trial_bootstrap_ci_ns": {
-        "high": 304636.75,
-        "low": 243741.5,
-        "median": 266246.25
+        "high": 298193.25,
+        "low": 237951.0,
+        "median": 259462.625
       },
       "trial_level_detected": true,
       "trial_level_p": 0.0004997501249375312,
       "trials": 10
     },
     "50": {
-      "analytic_mde_ns": 67008.38,
-      "analytic_mde_us": 67.008,
+      "analytic_mde_ns": 33284.17,
+      "analytic_mde_us": 33.284,
+      "baseline_sd_ns": 26565.55,
+      "block_bootstrap_ci_ns": {
+        "high": 59417.5,
+        "low": 35937.0,
+        "median": 48555.0
+      },
       "detected": true,
+      "effect_sd_ns": 35901.29,
       "inconclusive": false,
       "injected_delay_us": 50,
-      "median_effect_ns": 62254.5,
-      "median_effect_us": 62.255,
-      "noise_sigma_ns": 53482.33,
-      "normal_power": 0.7398,
-      "packet_level_detection_rate": 1.0,
+      "median_effect_ns": 44050.5,
+      "median_effect_us": 44.05,
+      "normal_power": 0.9092,
+      "packet_level_detection_rate": 0.8,
       "paired_comparisons": 10,
-      "required_trials_for_observed_effect": 12,
-      "sigma_basis": "paired-difference standard deviation",
+      "planning_mde_ns": 33284.17,
+      "planning_mde_us": 33.284,
+      "pooled_sd_ns": 29886.07,
+      "power_basis": "post-hoc pooled SD; not a prospective guarantee",
+      "required_trials_for_observed_effect": 6,
       "trial_bootstrap_ci_ns": {
-        "high": 86873.75,
-        "low": 28433.0,
-        "median": 60138.75
+        "high": 80129.25,
+        "low": 24201.5,
+        "median": 44071.5
       },
       "trial_level_detected": true,
-      "trial_level_p": 0.0009995002498750624,
+      "trial_level_p": 0.001999000499750125,
       "trials": 10
     },
     "500": {
-      "analytic_mde_ns": 57855.27,
-      "analytic_mde_us": 57.855,
+      "analytic_mde_ns": 33284.17,
+      "analytic_mde_us": 33.284,
+      "baseline_sd_ns": 26565.55,
+      "block_bootstrap_ci_ns": {
+        "high": 545409.5,
+        "low": 525224.5,
+        "median": 536228.5
+      },
       "detected": true,
+      "effect_sd_ns": 16250.01,
       "inconclusive": false,
       "injected_delay_us": 500,
-      "median_effect_ns": 527760.0,
-      "median_effect_us": 527.76,
-      "noise_sigma_ns": 46176.83,
+      "median_effect_ns": 537384.0,
+      "median_effect_us": 537.384,
       "normal_power": 1.0,
       "packet_level_detection_rate": 1.0,
       "paired_comparisons": 10,
+      "planning_mde_ns": 33284.17,
+      "planning_mde_us": 33.284,
+      "pooled_sd_ns": 23743.73,
+      "power_basis": "post-hoc pooled SD; not a prospective guarantee",
       "required_trials_for_observed_effect": 2,
-      "sigma_basis": "paired-difference standard deviation",
       "trial_bootstrap_ci_ns": {
-        "high": 559319.25,
-        "low": 505908.75,
-        "median": 527760.0
+        "high": 558175.0,
+        "low": 516513.5,
+        "median": 537674.5
       },
       "trial_level_detected": true,
       "trial_level_p": 0.0004997501249375312,
@@ -214,8 +259,9 @@
     "repetitions": 10,
     "trial_bootstrap_resamples": 1000
   },
-  "duration_seconds": 163.519,
-  "empirical_mde_us": 100,
+  "duration_seconds": 165.668,
+  "empirical_mde_definition": "smallest injected delay with trial-level p < alpha; a post-hoc detection threshold, not a prospective guarantee",
+  "empirical_mde_us": 50,
   "environment": {
     "hardware_timestamping": false,
     "kernel": "6.8.0-149-generic",
@@ -236,50 +282,50 @@
   ],
   "null_calibration": {
     "alpha": 0.05,
-    "note": "The packet-level test assumes exchangeability and is expected to exceed alpha when latency is autocorrelated; the trial-level test is the calibrated one.",
-    "null_ci_coverage": 0.96,
-    "packet_level_false_positive_rate": 0.75,
+    "note": "The packet-level test assumes exchangeability and is expected to exceed alpha when latency is autocorrelated; the trial-level test is the calibrated one. The trial-level rate (4.3%) and null CI coverage (95.6%) are resampling diagnostics over 1000 dependent resplits of the same 20 baselines, not an independent-trial binomial estimate.",
+    "null_ci_coverage": 0.956,
+    "packet_level_false_positive_rate": 0.59,
     "packet_level_pairs": 100,
-    "regime_inference_false_positive_rate": 0.0,
+    "regime_inference_false_positive_rate": 0.12,
     "regime_pairs": 50,
-    "trial_level_false_positive_rate": 0.052,
+    "trial_level_false_positive_rate": 0.043,
     "trial_level_splits": 1000
   },
   "observation_count": 12000,
   "offered_load": {
     "1.0": {
-      "between_trial_sd_ns": 13862.11,
+      "between_trial_sd_ns": 22799.43,
       "mean_loss_ratio": 0.0,
-      "mean_p95_ns": 228244.5,
-      "median_of_trial_medians_ns": 129562.5,
+      "mean_p95_ns": 205920.3,
+      "median_of_trial_medians_ns": 129719.25,
       "trials": 10
     },
     "10.0": {
-      "between_trial_sd_ns": 35820.76,
+      "between_trial_sd_ns": 28356.75,
       "mean_loss_ratio": 0.0,
-      "mean_p95_ns": 413864.4,
-      "median_of_trial_medians_ns": 263685.25,
+      "mean_p95_ns": 438429.8,
+      "median_of_trial_medians_ns": 247753.25,
       "trials": 10
     },
     "2.0": {
-      "between_trial_sd_ns": 15796.32,
+      "between_trial_sd_ns": 12391.47,
       "mean_loss_ratio": 0.0,
-      "mean_p95_ns": 290105.6,
-      "median_of_trial_medians_ns": 154380.75,
+      "mean_p95_ns": 254311.6,
+      "median_of_trial_medians_ns": 150024.0,
       "trials": 10
     },
     "20.0": {
-      "between_trial_sd_ns": 31043.16,
+      "between_trial_sd_ns": 17512.57,
       "mean_loss_ratio": 0.0,
-      "mean_p95_ns": 465935.5,
-      "median_of_trial_medians_ns": 304535.5,
+      "mean_p95_ns": 536959.5,
+      "median_of_trial_medians_ns": 302490.0,
       "trials": 10
     },
     "5.0": {
-      "between_trial_sd_ns": 45003.94,
+      "between_trial_sd_ns": 27928.04,
       "mean_loss_ratio": 0.0,
-      "mean_p95_ns": 331427.8,
-      "median_of_trial_medians_ns": 175084.5,
+      "mean_p95_ns": 350383.5,
+      "median_of_trial_medians_ns": 194312.5,
       "trials": 10
     }
   },

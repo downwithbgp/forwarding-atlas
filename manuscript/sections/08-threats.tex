@@ -97,13 +97,13 @@ to real packet data, and it is the principal negative finding of Phase~II-B. A l
 check did not resolve it and is not the frozen pipeline.
 
 \paragraph{Autocorrelation invalidates packet-level tests.} On the detection-limit data the trial-level
-test had a 5.2\% false-positive rate at $\alpha=0.05$, while the packet-level test had 75\%\evid{E19}.
-Packets within a trial are not independent; the effective sample size was 62.7 of 100. Any analysis that
+test had a 4.3\% false-positive rate at $\alpha=0.05$, while the packet-level test had 59\%\evid{E19}.
+Packets within a trial are not independent; the effective sample size was 63.5 of 100. Any analysis that
 treats packets as independent overstates its evidence by a large factor.
 
-\paragraph{Offered load and nominal-versus-measured effects.} Baseline latency changed 2.35x between
+\paragraph{Offered load and nominal-versus-measured effects.} Baseline latency changed 2.33x between
 1\,ms and 20\,ms offered intervals, so a load difference can mimic a device effect\evid{E19}. The measured
-effect also exceeded the nominal injected delay by 12--35\,$\mu$s; power and coverage must target the
+effect differed from the nominal injected delay by $-6$ to $+37$\,$\mu$s; power and coverage must target the
 measured effect, not the nominal setting.
 
 \paragraph{The Linux surrogate is not hardware.} It is veth on one kernel, with software timestamps, a

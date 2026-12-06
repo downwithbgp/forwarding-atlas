@@ -2,7 +2,8 @@
 
 **Status:** Real packets through isolated Linux namespaces. **Software timestamps / virtual Ethernet
 only** — no PHY, no hardware timestamping, no physical Ethernet, no MT7621 or ER-X claim.
-**Branch:** `phase2b/oracle-free-inference`. **Source commit:** `96599bd` (manifest `dirty:false`).
+**Branch:** `phase2b/oracle-free-inference`. **Source commit:** `f1df8d7` (manifest `dirty:false`,
+result hash `afd92132`).
 **Artifact:** `analysis/results/phase2b-detection-limits.json` and its manifest.
 
 This asks what the Linux veth/namespace measurement environment can reliably distinguish, not whether
@@ -21,78 +22,86 @@ badly anticonservative.
 | Link | veth on one kernel |
 | Clock | shared `CLOCK_MONOTONIC`; no hardware timestamping |
 | Observations | 12,000 delivered packet latencies |
-| Duration | 163.5 s |
+| Duration | 165.7 s |
 
 The delay block is bracketed by baseline blocks, and the delay order is shuffled per repetition. The
 offered-load block includes a fresh 5 ms condition rather than borrowing the baseline from a different
-time. The trial-level test treats each trial's median as one observation; a block bootstrap resamples
-contiguous blocks of packets (block size 10); a trial bootstrap resamples whole trials.
+time. The design is **unpaired**: the first baseline block precedes the delay block, so matching delay
+trials to baseline trials by repetition would carry block drift rather than a paired contrast. The
+trial-level test treats each trial's median as one observation; a block bootstrap resamples contiguous
+blocks of packets (block size 10); a trial bootstrap resamples whole trials.
 
 ## 2. Baseline stability and autocorrelation
 
 | Quantity | Value |
 |---|---|
-| Median of trial medians | 190.2 µs |
-| Between-trial SD | 27.3 µs |
-| Between-trial CV | 14.3 % |
-| Trial median range | 147.3–255.5 µs |
-| Within-trial MAD | 30.3 µs |
-| Lag-1 autocorrelation | 0.138 |
-| Effective sample size | 62.7 of 100 packets |
+| Median of trial medians | 181.1 µs |
+| Between-trial SD | 26.6 µs |
+| Between-trial CV | 14.5 % |
+| Trial median range | 150.6–249.8 µs |
+| Within-trial MAD | 29.9 µs |
+| Lag-1 autocorrelation | 0.141 |
+| Effective sample size | 63.5 of 100 packets |
 
-The baseline is not a fixed number: trial medians vary by a factor of 1.7 across 20 trials, and the
-effective sample size is about 63 packets, not 100. A packet-level test that assumes 100 independent
+The baseline is not a fixed number: trial medians vary by a factor of 1.66 across 20 trials, and the
+effective sample size is about 64 packets, not 100. A packet-level test that assumes 100 independent
 samples overstates its evidence by roughly 1.6×.
 
 ## 3. Delay detection, power and minimum detectable effect
 
-| Injected | Measured effect | Trial p | Power | Analytic MDE | Trials for 80 % | Packet-level "detection" |
+| Injected | Measured effect | Trial p | Post-hoc power | Planning MDE | Trials for observed effect | Packet-level "detection" |
 |---|---|---|---|---|---|---|
-| 50 µs | 62.3 µs | 0.0010 | 0.740 | 67.0 µs | 12 | 100 % |
-| 100 µs | 113.3 µs | 0.0005 | 0.995 | 70.4 µs | 4 | 100 % |
-| 250 µs | 262.2 µs | 0.0005 | 1.000 | 56.3 µs | 2 | 100 % |
-| 500 µs | 527.8 µs | 0.0005 | 1.000 | 57.9 µs | 2 | 100 % |
-| 1000 µs | 1035.3 µs | 0.0005 | 1.000 | 60.6 µs | 2 | 100 % |
+| 50 µs | 44.1 µs | 0.0020 | 0.909 | 33.3 µs | 6 | 100 % |
+| 100 µs | 107.9 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
+| 250 µs | 258.0 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
+| 500 µs | 537.4 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
+| 1000 µs | 1005.6 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
 
-**Empirical MDE: 100 µs** — the smallest injected delay detected with power ≥ 0.8. The analytic MDE
-is 56–70 µs depending on the paired-difference SD, consistent with the empirical result. The 50 µs
-condition is **marginal and reported as inconclusive for planning**: it was detected in this run at
-p=0.001, but the estimated power is 0.74, below the 0.8 criterion, and 12 trials per group would be
-needed to reach 0.8. A single significant p-value is not a reliable planning guarantee.
+**Empirical MDE: 50 µs** — the smallest tested delay with a trial-level p < 0.05. The true MDE lies
+between the prospective planning MDE (33.3 µs, computed from the baseline between-trial SD with ten
+trials per group) and 50 µs, because 50 µs is the smallest delay tested. The experiment did not test
+below 50 µs, so it cannot place the MDE more precisely.
 
-The measured effect exceeds the nominal injected delay by about 12–35 µs (for example, 250 µs nominal
-→ 262.2 µs measured). The nominal delay is not the true measured effect; it adds to the baseline and
-includes scheduling/queueing overhead. Power and coverage should target the measured effect.
+The 50 µs condition was detected at p=0.002; its post-hoc power using the observed pooled spread is
+0.909. That power is a post-hoc description of this run, not a prospective guarantee. The 100 µs and
+larger conditions are detected at the permutation floor (p=0.0005) with post-hoc power 1.000.
+
+The measured effect differs from the nominal injected delay by −6 to +37 µs (for example, 500 µs
+nominal → 537.4 µs measured). The nominal delay is not the true measured effect; it adds to the
+baseline and includes scheduling/queueing overhead. Power and coverage should target the measured
+effect.
 
 ## 4. Null calibration: which test is trustworthy
 
 | Test | False-positive rate (nominal 5 %) |
 |---|---|
-| Trial-level permutation on trial medians | **5.2 %** |
-| Packet-level permutation on pooled packets | **75 %** |
-| Latent-regime inference on two baseline trials | **0 / 50** |
-| Null trial-bootstrap CI coverage of zero | **96 %** |
+| Trial-level permutation on trial medians | **4.3 %** |
+| Packet-level permutation on pooled packets | **59 %** |
+| Latent-regime inference on two baseline trials | **12 % (6/50)** |
+| Null trial-bootstrap CI coverage of zero | **95.6 %** |
 
-The trial-level test is calibrated: 5.2 % at α=0.05 and 96 % coverage under the null. The packet-level
-test is not usable on this environment: 75 % of unchanged baseline pairs are declared different
-because autocorrelation and between-trial variation are treated as independent evidence.
+The trial-level test is calibrated: 4.3 % at α=0.05 and 95.6 % coverage under the null. The packet-level
+test is not usable on this environment: 59 % of unchanged baseline pairs are declared different
+because autocorrelation and between-trial variation are treated as independent evidence. The 4.3 % and
+95.6 % figures are resampling diagnostics over 1000 dependent resplits of the same 20 baselines, not an
+independent-trial binomial estimate.
 
-The regime-inference false-positive rate was 0/50 in this run. With 50 pairs the one-sided 95 % upper
-bound is about 5.8 %, so this is consistent with a small but non-zero risk, not proof of safety. The
-p2b_08 negative control (3/3 `inconclusive`) is consistent with this run.
+The regime-inference false-positive rate was 12 % (6/50) in this run. With 50 pairs the confidence
+interval is wide; this is consistent with a small but non-zero risk, not proof of safety. The p2b_08
+negative control (one false positive in three) is consistent with this run.
 
 ## 5. Offered-load sensitivity
 
 | Offered interval | Median of trial medians | p95 | Between-trial SD |
 |---|---|---|---|
-| 1 ms | 129.6 µs | 228.2 µs | 13.9 µs |
-| 2 ms | 154.4 µs | 290.1 µs | 15.8 µs |
-| 5 ms | 175.1 µs | 331.4 µs | 45.0 µs |
-| 10 ms | 263.7 µs | 413.9 µs | 35.8 µs |
-| 20 ms | 304.5 µs | 465.9 µs | 31.0 µs |
+| 1 ms | 129.7 µs | 205.9 µs | 22.8 µs |
+| 2 ms | 150.0 µs | 254.3 µs | 12.4 µs |
+| 5 ms | 194.3 µs | 350.4 µs | 27.9 µs |
+| 10 ms | 247.8 µs | 438.4 µs | 28.4 µs |
+| 20 ms | 302.5 µs | 537.0 µs | 17.5 µs |
 
-**The baseline latency depends strongly on the offered load:** 129.6 µs at 1 ms versus 304.5 µs at
-20 ms, a 2.35× difference, with p95 rising from 228 µs to 466 µs. A comparison across different
+**The baseline latency depends strongly on the offered load:** 129.7 µs at 1 ms versus 302.5 µs at
+20 ms, a 2.33× difference, with p95 rising from 206 µs to 537 µs. A comparison across different
 offered rates can therefore manufacture an apparent device effect. Every comparison in this phase
 holds the offered interval fixed; any future experiment must do the same or report the load change
 explicitly.
@@ -101,31 +110,34 @@ explicitly.
 
 | Injected | Coverage of nominal delay | Coverage of zero under null |
 |---|---|---|
-| 50 µs | 0.895 | — |
-| 100 µs | 0.950 | — |
-| 250 µs | 0.595 | — |
-| 500 µs | 0.350 | — |
-| 1000 µs | 0.180 | — |
-| null | — | **0.960** |
+| 50 µs | 0.950 | — |
+| 100 µs | 0.960 | — |
+| 250 µs | 0.815 | — |
+| 500 µs | 0.065 | — |
+| 1000 µs | 0.945 | — |
+| null | — | **0.956** |
 
-The null coverage is the calibration result: 96 % for a nominal 95 % interval. The effect coverage
-against the **nominal** injected delay falls for large delays because the measured effect is larger
-than the nominal delay by the 12–35 µs offset described above; the observed CIs do contain the measured
-effects. The table is therefore a bias diagnostic, not evidence that the bootstrap is broken. The
-parametric bootstrap assumes approximately normal trial medians; it is not a universal guarantee.
+The null coverage is the calibration result: 95.6 % for a nominal 95 % interval. The effect coverage
+against the **nominal** injected delay is a bias diagnostic, not evidence that the bootstrap is broken:
+the measured effect can be below or above the nominal delay. The 500 µs case is the clearest: the
+measured effect is 537.4 µs, 37 µs above nominal, and the observed CI [525.2, 545.4] µs excludes the
+nominal 500 µs, so the nominal-delay coverage is 0.065 even though the CI contains the measured effect.
+The 1000 µs case is close to nominal and covers 0.945. The parametric bootstrap assumes approximately
+normal trial medians; it is not a universal guarantee.
 
 ## 7. What this establishes and does not
 
-**Establishes:** the trial-level procedure is calibrated; the software-timestamp environment reliably
-detects shifts of about 100 µs and larger with 10 trials per condition; 50 µs is marginal; packet-level
-tests are invalid under the observed autocorrelation; offered load changes the baseline by more than a
-factor of two; and the nominal injected delay is not the measured effect. These are the detection
-limits a future physical experiment must respect, not a claim about any physical link.
+**Establishes:** the trial-level procedure is calibrated; the software-timestamp environment detects a
+50 µs shift with ten trials per condition (the smallest delay tested), and the prospective planning MDE
+from baseline noise is 33.3 µs, so the true MDE lies between 33.3 and 50 µs; packet-level tests are
+invalid under the observed autocorrelation; offered load changes the baseline by 2.33×; and the nominal
+injected delay is not the measured effect. These are the detection limits a future physical experiment
+must respect, not a claim about any physical link.
 
-**Does not establish:** behaviour below ~100 µs, behaviour on physical Ethernet, a Raspberry Pi, the
-MT7621 or an ER-X, or behaviour on a different kernel, host or clock. The between-trial SD and the
-offered-load dependence are properties of this virtual environment and must be re-measured for any
-other apparatus.
+**Does not establish:** behaviour below the untested 33.3–50 µs interval, behaviour on physical
+Ethernet, a Raspberry Pi, the MT7621 or an ER-X, or behaviour on a different kernel, host or clock. The
+between-trial SD and the offered-load dependence are properties of this virtual environment and must be
+re-measured for any other apparatus.
 
 ## 8. Reproduction and provenance
 
@@ -134,7 +146,7 @@ other apparatus.
 .venv/bin/python -c "from forwarding_atlas.phase2b.detection_limits import run_experiment; run_experiment()"
 ```
 
-The run manifest records `code.commit = 96599bd` and `dirty: false`: it was built while the tree was
-clean, before the result files were written. The artifact and manifest live in `analysis/results/`.
-No production ER-X, physical hardware or unrelated namespace was touched; zero `fa-` namespaces
-remained after the run.
+The run manifest records `code.commit = f1df8d7`, `dirty: false` and result hash `afd92132`: it was
+built while the tree was clean, before the result files were written. The artifact and manifest live in
+`analysis/results/`. No production ER-X, physical hardware or unrelated namespace was touched; zero
+`fa-` namespaces remained after the run.
