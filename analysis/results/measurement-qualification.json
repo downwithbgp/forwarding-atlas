@@ -1,0 +1,683 @@
+{
+  "all_controls_detected": true,
+  "baseline": {
+    "achieved_rate_pps": [
+      200.0,
+      200.0,
+      200.0
+    ],
+    "description": "no calibration applied; establishes the noise floor",
+    "loss_ratio": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "loss_ratio_max": 0.0,
+    "one_way_ns_median": [
+      241192.5,
+      352234.0,
+      228002.5
+    ],
+    "one_way_ns_median_max": 352234.0,
+    "one_way_ns_median_min": 228002.5,
+    "received": 100,
+    "repetitions": 3,
+    "sent": 100,
+    "trial": "baseline",
+    "trials": [
+      {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 6462777.0,
+          "mean": 4998606.141414141,
+          "median": 4992612.0,
+          "min": 3931752.0,
+          "p95": 5520329.0,
+          "stdev": 331263.69960325706
+        },
+        "listen_port": 9100,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 200.056,
+        "observed_span_seconds": 0.494862,
+        "one_way_ns": {
+          "count": 100,
+          "max": 1159048.0,
+          "mean": 287110.82,
+          "median": 241192.5,
+          "min": 106607.0,
+          "p95": 679765.0,
+          "stdev": 197178.2556331015
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 5606110.0,
+          "mean": 5000934.3838383835,
+          "median": 5001968.0,
+          "min": 4413862.0,
+          "p95": 5103863.0,
+          "stdev": 136182.40461374508
+        },
+        "sent": 100
+      },
+      {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 8447106.0,
+          "mean": 5001591.696969697,
+          "median": 5007204.0,
+          "min": 2916345.0,
+          "p95": 6089587.0,
+          "stdev": 717658.8777643092
+        },
+        "listen_port": 9101,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 199.936,
+        "observed_span_seconds": 0.495158,
+        "one_way_ns": {
+          "count": 100,
+          "max": 2483169.0,
+          "mean": 481252.82,
+          "median": 352234.0,
+          "min": 148538.0,
+          "p95": 1111896.0,
+          "stdev": 362379.9878882476
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 8916119.0,
+          "mean": 5001294.4949494945,
+          "median": 4999223.0,
+          "min": 2238636.0,
+          "p95": 5364783.0,
+          "stdev": 566351.2983889275
+        },
+        "sent": 100
+      },
+      {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 5697986.0,
+          "mean": 4997407.929292929,
+          "median": 5007167.0,
+          "min": 4314719.0,
+          "p95": 5360918.0,
+          "stdev": 195768.42294745005
+        },
+        "listen_port": 9102,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 200.104,
+        "observed_span_seconds": 0.494743,
+        "one_way_ns": {
+          "count": 100,
+          "max": 1035123.0,
+          "mean": 261779.13,
+          "median": 228002.5,
+          "min": 130620.0,
+          "p95": 545340.0,
+          "stdev": 139257.09115583648
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 5443176.0,
+          "mean": 5001126.171717172,
+          "median": 5000528.0,
+          "min": 4575664.0,
+          "p95": 5055594.0,
+          "stdev": 68587.64140150347
+        },
+        "sent": 100
+      }
+    ]
+  },
+  "controls": [
+    {
+      "criterion": "observed median one-way delay rises by at least 70% of the introduced delay",
+      "description": "netem delay 20ms on the DUT's egress toward the receiver",
+      "detected": true,
+      "expected_delta_ns": 20000000,
+      "introduced": {
+        "delay_ms": 20
+      },
+      "observed_delta_ns": 19907459.5,
+      "observed_owd_median_ns": 20259693.5,
+      "result": {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 5518346.0,
+          "mean": 4999649.646464647,
+          "median": 4996357.0,
+          "min": 4559911.0,
+          "p95": 5119151.0,
+          "stdev": 102521.93490905342
+        },
+        "listen_port": 9103,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 200.014,
+        "observed_span_seconds": 0.494965,
+        "one_way_ns": {
+          "count": 100,
+          "max": 20784154.0,
+          "mean": 20264102.25,
+          "median": 20259693.5,
+          "min": 20146617.0,
+          "p95": 20372712.0,
+          "stdev": 79200.01360325041
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 5149125.0,
+          "mean": 5001260.141414141,
+          "median": 5005158.0,
+          "min": 4889894.0,
+          "p95": 5045409.0,
+          "stdev": 34578.15476362712
+        },
+        "sent": 100
+      },
+      "trial": "delay"
+    },
+    {
+      "criterion": "observed loss ratio within 0.06 of the introduced loss",
+      "description": "netem loss 10.0% on the DUT's egress toward the receiver",
+      "detected": true,
+      "expected_loss_ratio": 0.1,
+      "introduced": {
+        "loss_pct": 10.0
+      },
+      "observed_delta": -0.015,
+      "observed_loss_ratio": 0.085,
+      "result": {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 0.915,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 182,
+          "max": 15288360.0,
+          "mean": 5467789.406593407,
+          "median": 5007527.5,
+          "min": 1726718.0,
+          "p95": 9981394.0,
+          "stdev": 1713555.8433896927
+        },
+        "listen_port": 9104,
+        "loss_ratio": 0.085,
+        "lost": 17,
+        "lost_sequences_sample": [
+          3,
+          4,
+          14,
+          42,
+          53,
+          69,
+          76,
+          79,
+          104,
+          120
+        ],
+        "observed_rate_pps": 182.889,
+        "observed_span_seconds": 0.995138,
+        "one_way_ns": {
+          "count": 183,
+          "max": 2009316.0,
+          "mean": 279613.5628415301,
+          "median": 227265.0,
+          "min": 102958.0,
+          "p95": 445926.0,
+          "stdev": 210996.5857880251
+        },
+        "received": 183,
+        "received_rate_pps": 183.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 183\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 199,
+          "max": 6773077.0,
+          "mean": 5000773.201005025,
+          "median": 4997884.0,
+          "min": 3229007.0,
+          "p95": 5091369.0,
+          "stdev": 334469.79719740397
+        },
+        "sent": 200
+      },
+      "trial": "loss"
+    },
+    {
+      "criterion": "at least one arrival-order inversion is observed",
+      "description": "netem delay 10ms with reorder 25.0%",
+      "detected": true,
+      "introduced": {
+        "delay_ms": 10,
+        "reorder_pct": 25.0
+      },
+      "observed_reorder_ratio": 0.06,
+      "observed_reordered_packets": 6,
+      "result": {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 10223274.0,
+          "mean": 4999189.646464647,
+          "median": 4989268.0,
+          "min": 41335.0,
+          "p95": 5505975.0,
+          "stdev": 1444065.5951695172
+        },
+        "listen_port": 9105,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 200.032,
+        "observed_span_seconds": 0.49492,
+        "one_way_ns": {
+          "count": 100,
+          "max": 11096622.0,
+          "mean": 9864496.1,
+          "median": 10232513.5,
+          "min": 224952.0,
+          "p95": 10361304.0,
+          "stdev": 1976297.2969556868
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.06,
+        "reordered": 6,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 5398735.0,
+          "mean": 5001124.868686869,
+          "median": 5003715.0,
+          "min": 4510489.0,
+          "p95": 5067172.0,
+          "stdev": 91366.76060584084
+        },
+        "sent": 100
+      },
+      "trial": "reorder"
+    },
+    {
+      "criterion": "at least one duplicated sequence number is observed",
+      "description": "netem duplicate 10.0%",
+      "detected": true,
+      "expected_duplicated": 10.0,
+      "introduced": {
+        "duplicate_pct": 10.0
+      },
+      "observed_duplicated": 8,
+      "result": {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 0.92,
+        "duplicated": 8,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 5798117.0,
+          "mean": 4596780.323232323,
+          "median": 4996795.0,
+          "min": 22252.0,
+          "p95": 5144686.0,
+          "stdev": 1367445.3296257523
+        },
+        "listen_port": 9106,
+        "loss_ratio": 0.08,
+        "lost": 8,
+        "lost_sequences_sample": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "observed_rate_pps": 217.544,
+        "observed_span_seconds": 0.455081,
+        "one_way_ns": {
+          "count": 100,
+          "max": 543284.0,
+          "mean": 209878.04,
+          "median": 202174.5,
+          "min": 117108.0,
+          "p95": 318771.0,
+          "stdev": 67853.87260245283
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 7049233.0,
+          "mean": 5003143.696969697,
+          "median": 5000539.0,
+          "min": 2955206.0,
+          "p95": 5102355.0,
+          "stdev": 321934.6691792928
+        },
+        "sent": 100
+      },
+      "trial": "duplicate"
+    },
+    {
+      "criterion": "median arrival spacing reaches at least half the spacing implied by the configured rate, and more than twice the unthrottled spacing at the same offered interval",
+      "description": "netem rate 200kbit with the same offered interval as its control",
+      "detected": true,
+      "expected_spacing_ns": 3120000.0,
+      "introduced": {
+        "offered_interval_ms": 1.0,
+        "rate": "200kbit"
+      },
+      "observed_median_inter_arrival_ns": 3118577.0,
+      "observed_rate_pps": 320.524,
+      "result": {
+        "achieved_rate_pps": 1000.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 199,
+          "max": 4369848.0,
+          "mean": 3119890.6130653266,
+          "median": 3118577.0,
+          "min": 2135660.0,
+          "p95": 3217538.0,
+          "stdev": 159061.2757448583
+        },
+        "listen_port": 9108,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 320.524,
+        "observed_span_seconds": 0.620858,
+        "one_way_ns": {
+          "count": 200,
+          "max": 425172462.0,
+          "mean": 214208951.02,
+          "median": 214240618.0,
+          "min": 3422213.0,
+          "p95": 403967950.0,
+          "stdev": 122734262.83136332
+        },
+        "received": 200,
+        "received_rate_pps": 1000.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 200\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 199,
+          "max": 3093276.0,
+          "mean": 1000542.6281407035,
+          "median": 999743.0,
+          "min": 20478.0,
+          "p95": 1039320.0,
+          "stdev": 183032.43506711698
+        },
+        "sent": 200
+      },
+      "trial": "rate",
+      "unthrottled_control": {
+        "achieved_rate_pps": 1000.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 199,
+          "max": 2676547.0,
+          "mean": 999575.7587939699,
+          "median": 1000393.0,
+          "min": 35500.0,
+          "p95": 1093602.0,
+          "stdev": 175680.47645207014
+        },
+        "listen_port": 9107,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 1000.424,
+        "observed_span_seconds": 0.198916,
+        "one_way_ns": {
+          "count": 200,
+          "max": 1737176.0,
+          "mean": 156608.64,
+          "median": 138556.5,
+          "min": 72841.0,
+          "p95": 198504.0,
+          "stdev": 139551.7285205589
+        },
+        "received": 200,
+        "received_rate_pps": 1000.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 200\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 199,
+          "max": 1104446.0,
+          "mean": 1000479.7738693467,
+          "median": 999325.0,
+          "min": 923088.0,
+          "p95": 1035717.0,
+          "stdev": 20542.880739686203
+        },
+        "sent": 200
+      },
+      "unthrottled_median_inter_arrival_ns": 1000393.0
+    },
+    {
+      "baseline_owd_median_ns": 352234.0,
+      "capture_file_bytes": 9424,
+      "criterion": "the capture produced a non-empty file, so the probe traffic was observable",
+      "description": "the baseline load with tcpdump capturing on the DUT egress",
+      "detected": true,
+      "introduced": {
+        "capture": "tcpdump -c 100 -w <file>"
+      },
+      "observed_loss_ratio": 0.0,
+      "observed_owd_median_ns": 191096.5,
+      "result": {
+        "achieved_rate_pps": 200.0,
+        "delivered_ratio": 1.0,
+        "duplicated": 0,
+        "generator_returncode": 0,
+        "generator_stderr": "",
+        "inter_arrival_ns": {
+          "count": 99,
+          "max": 5439841.0,
+          "mean": 4997795.575757576,
+          "median": 4989609.0,
+          "min": 4719883.0,
+          "p95": 5149423.0,
+          "stdev": 100517.26332023574
+        },
+        "listen_port": 9109,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "lost_sequences_sample": [],
+        "observed_rate_pps": 200.088,
+        "observed_span_seconds": 0.494782,
+        "one_way_ns": {
+          "count": 100,
+          "max": 486848.0,
+          "mean": 201831.31,
+          "median": 191096.5,
+          "min": 120276.0,
+          "p95": 286132.0,
+          "stdev": 55730.19842036843
+        },
+        "received": 100,
+        "received_rate_pps": 200.0,
+        "receiver_ready": true,
+        "receiver_returncode": 0,
+        "receiver_stderr": "received 100\n",
+        "reorder_ratio": 0.0,
+        "reordered": 0,
+        "send_interval_ns": {
+          "count": 99,
+          "max": 5361732.0,
+          "mean": 5001189.565656566,
+          "median": 4996414.0,
+          "min": 4656720.0,
+          "p95": 5097083.0,
+          "stdev": 66242.08261095021
+        },
+        "sent": 100
+      },
+      "trial": "capture_overhead"
+    }
+  ],
+  "controls_detected": 6,
+  "controls_total": 6,
+  "description": "Off-device measurement qualification with calibrated controls",
+  "elapsed_seconds": 13.009,
+  "environment": {
+    "hardware_timestamping": false,
+    "kernel": "6.8.0-149-generic",
+    "link_type": "virtual Ethernet (veth) on loopback-class kernel paths",
+    "machine": "x86_64",
+    "physical_ethernet": false,
+    "python": "3.12.3",
+    "timestamp_clock": "CLOCK_MONOTONIC shared by all namespaces on one kernel"
+  },
+  "manifest": {
+    "code": {
+      "commit": "498dab39bb864b4cc735e23a55af2a0a49b4130d",
+      "dirty": true,
+      "package_version": "0.1.0",
+      "short_commit": "498dab39bb86",
+      "status_hash": "87c1aee046776198ecb39631af2a1527b8a4740987578ee221cccdcb6cebbc84"
+    },
+    "created_at": "2026-12-06T16:45:35Z",
+    "environment": {
+      "cpu_count": 20,
+      "host_label": "redacted",
+      "kernel": "6.8.0-149-generic",
+      "machine": "x86_64",
+      "packages": {
+        "forwarding-atlas": "0.1.0",
+        "jsonschema": "4.26.0"
+      },
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "python_implementation": "CPython",
+      "python_version": "3.12.3"
+    },
+    "experiment": {
+      "candidate_pool_id": "not-applicable: measurement harness",
+      "hash": "c1fddb182b60f969c517676f57e89a63fbdd67b89bf6d1e1270d37ed12c2c56f",
+      "id": "measurement-qualification",
+      "learner": "not-applicable: no learner involved"
+    },
+    "result": {
+      "observation_count": 1083,
+      "result_hash": "f50586db22f1e946331809f97b5a9ff113feda56f7cf9a2e89849d3029a42047",
+      "status": "completed",
+      "unknown_count": 0
+    },
+    "run_id": "measurement-qualification-0",
+    "schema_version": "0.1.0",
+    "seed": 0
+  },
+  "observation_count": 1083,
+  "scenario_id": "measurement-qualification",
+  "schema_version": "0.1.0",
+  "scope": {
+    "hardware_timestamping": false,
+    "link_type": "virtual Ethernet (veth) inside one Linux kernel",
+    "physical_ethernet": false,
+    "rss_or_physical_calibration": false,
+    "statement": "Virtual Ethernet results only. Not physical Ethernet calibration, not Raspberry Pi calibration, and software timestamp accuracy here must not be extrapolated to hardware timestamping."
+  },
+  "setup_log": [
+    "created namespace fa-401ce17b-gen",
+    "created namespace fa-401ce17b-dut",
+    "created namespace fa-401ce17b-recv",
+    "created two veth pairs",
+    "assigned addresses and routes",
+    "installed permanent neighbour entries",
+    "enabled IPv6 forwarding in the DUT namespace",
+    "tc qdisc replace dev drg root netem delay 20ms",
+    "tc qdisc replace dev drg root netem loss 10.0%",
+    "tc qdisc replace dev drg root netem delay 10ms reorder 25.0% 50%",
+    "tc qdisc replace dev drg root netem duplicate 10.0%",
+    "tc qdisc replace dev drg root netem rate 200kbit"
+  ],
+  "status": "completed",
+  "unknown_count": 0
+}

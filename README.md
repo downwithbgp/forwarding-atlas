@@ -83,6 +83,7 @@ experiment must infer a path class from measured egress, timing and state histor
 | 13 | Physical experimentation safety framework | [`docs/safety/physical-execution-gate.md`](docs/safety/physical-execution-gate.md) |
 | 14 | Public publication readiness report | [`docs/publication-readiness.md`](docs/publication-readiness.md) |
 | 15 | Proposed Phase II roadmap | [`docs/phase2-roadmap.md`](docs/phase2-roadmap.md) |
+| 16 | Confirmed equipment inventory and owner questions | [`docs/equipment-inventory.md`](docs/equipment-inventory.md) |
 
 ## What the Phase I software does
 

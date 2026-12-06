@@ -94,6 +94,22 @@ def _build_parser() -> argparse.ArgumentParser:
         help="number of paired trials",
     )
 
+    measurement = subparsers.add_parser(
+        "measurement-qualification",
+        help="run the isolated-namespace measurement qualification with calibrated controls",
+    )
+    measurement.add_argument(
+        "--root",
+        default=".",
+        help="repository root (defaults to the current directory)",
+    )
+    measurement.add_argument(
+        "--repetitions",
+        type=int,
+        default=3,
+        help="baseline repetitions used to establish the noise floor",
+    )
+
     return parser
 
 
@@ -161,6 +177,25 @@ def _cmd_efficiency(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_measurement_qualification(args: argparse.Namespace) -> int:
+    from .measurement.qualification import run_all
+
+    summary = run_all(args.root, repetitions=args.repetitions)
+    print(
+        json.dumps(
+            {
+                "controls_detected": summary["controls_detected"],
+                "controls_total": summary["controls_total"],
+                "all_controls_detected": summary["all_controls_detected"],
+                "controls": {item["trial"]: item["detected"] for item in summary["controls"]},
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -176,6 +211,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_identifiability(args)
     if args.command == "efficiency":
         return _cmd_efficiency(args)
+    if args.command == "measurement-qualification":
+        return _cmd_measurement_qualification(args)
     parser.error(f"unknown command: {args.command}")
     return 2
 

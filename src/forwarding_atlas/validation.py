@@ -132,6 +132,10 @@ def validate_committed_data(root: str | Path | None = None) -> list[tuple[str, s
             validate_file(path, "efficiency-result")
             validated.append((str(path), "efficiency-result"))
             continue
+        if path.name == "measurement-qualification.json":
+            validate_file(path, "measurement-qualification")
+            validated.append((str(path), "measurement-qualification"))
+            continue
         validate_file(path, "synthetic-result")
         validated.append((str(path), "synthetic-result"))
 
