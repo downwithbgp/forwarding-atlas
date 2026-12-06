@@ -27,6 +27,22 @@ git ls-remote origin refs/heads/main
 
 after this record is pushed.
 
+## Second publication (Phase II-A)
+
+The Phase II-A work was published by a normal fast-forward push on top of the first publication. No
+force push, no rewrite, no tags and no formal release.
+
+| Item | Value |
+|---|---|
+| Published HEAD | `2169d03880786f65b528f1475eb7c8dc5bb50bca` |
+| Published tree | `c6dc4dc53d3cfd18871762fd4270567f771bbb78` |
+| Commits added | 5 (independent DUTs, identifiability, efficiency, measurement qualification, manuscript) |
+| Push mode | normal `git push origin main` (`3fd655d..2169d03`), no force |
+| Tags / releases | none |
+
+The traceability appendix of the manuscript cites commit hashes for every claim, so this publication is
+what makes those citations checkable by a reader.
+
 ## Pre-push checklist
 
 - [x] Owner authorization for publication recorded (Phase I-B/II-A).
