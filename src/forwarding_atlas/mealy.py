@@ -106,6 +106,7 @@ class LearningBudgetExceeded(RuntimeError):
 class LearningResult:
     machine: MealyMachine
     membership_queries: int
+    observations_collected: int
     equivalence_queries: int
     counterexamples: int
     rounds: int
@@ -119,6 +120,7 @@ class LearningResult:
         return {
             "machine": self.machine.to_dict(),
             "membership_queries": self.membership_queries,
+            "observations_collected": self.observations_collected,
             "equivalence_queries": self.equivalence_queries,
             "counterexamples": self.counterexamples,
             "rounds": self.rounds,
@@ -166,6 +168,7 @@ class MealyLearner:
         self._E_set: set[tuple[Stimulus, ...]] = {()}
         self._cache: dict[tuple[Stimulus, ...], ObservationSequence] = {}
         self._membership_queries = 0
+        self._observations_collected = 0
         self._equivalence_queries = 0
         self._counterexamples = 0
         self._oracle: MembershipOracle | None = None
@@ -173,6 +176,10 @@ class MealyLearner:
     @property
     def membership_queries(self) -> int:
         return self._membership_queries
+
+    @property
+    def observations_collected(self) -> int:
+        return self._observations_collected
 
     @property
     def equivalence_queries(self) -> int:
@@ -197,6 +204,7 @@ class MealyLearner:
         self._oracle.reset()
         outputs = self._oracle.execute_sequence(sequence)
         self._membership_queries += 1
+        self._observations_collected += len(outputs)
         self._cache[sequence] = outputs
         return outputs
 
@@ -346,6 +354,7 @@ class MealyLearner:
                 return LearningResult(
                     machine=hypothesis,
                     membership_queries=self._membership_queries,
+                    observations_collected=self._observations_collected,
                     equivalence_queries=self._equivalence_queries,
                     counterexamples=self._counterexamples,
                     rounds=rounds,

@@ -122,7 +122,7 @@ def main() -> int:
         scenario(
             "hash",
             "Resource and hash-bucket inference",
-            "The DUT has a finite flow table with two hash buckets and two slots per bucket. The candidate pool focuses on flow placement, bucket contention and table policy.",
+            "The DUT has a finite flow table with two hash buckets and one slot per bucket. The candidate pool focuses on flow placement, bucket contention and table policy.",
             hash_config,
             "hash",
             hypothesis_class="resource",
@@ -177,6 +177,7 @@ def main() -> int:
         "held_out_seed": 1000,
         "held_out_walks": 150,
         "held_out_max_length": 8,
+        "held_out_min_length": 4,
     }
     write_json(data_dir / "lstar.json", lstar)
     print(f"wrote fixtures under {data_dir}")

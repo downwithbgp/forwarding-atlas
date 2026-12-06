@@ -78,6 +78,19 @@ def test_traceability_graph_is_closed(repo_root: Path):
         assert experiment["question_ids"]
 
 
+def test_synthetic_status_traceability(repo_root: Path):
+    experiments = _load(repo_root / "experiments" / "specifications" / "registry.yaml")["experiments"]
+    hypotheses = _load(repo_root / "research" / "hypotheses" / "registry.yaml")["hypotheses"]
+    model = next(item for item in experiments if item["id"] == "EXP-MODEL-001")
+    assert model["phase"] == "I-synthetic"
+    class_member = [item for item in hypotheses if item["status"] == "synthetic-class-member-recovered"]
+    assert class_member
+    for hypothesis in class_member:
+        assert "EXP-MODEL-001" in hypothesis["experiments"]
+        assert hypothesis["id"] in model["hypothesis_ids"]
+    assert [item["id"] for item in hypotheses if item["status"] == "synthetic-supported"] == ["H-017"]
+
+
 def test_scenarios_are_loadable(repo_root: Path):
     expected = {
         "baseline": ("core", "baseline"),

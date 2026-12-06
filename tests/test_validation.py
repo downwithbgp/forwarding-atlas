@@ -40,6 +40,7 @@ def test_valid_observation():
             "egress_port": 2,
             "latency_bucket": "low",
             "note": "",
+            "path_class_source": "inferred_timing",
         },
         "observation",
     )

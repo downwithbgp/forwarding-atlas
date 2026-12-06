@@ -41,6 +41,17 @@ class LatencyBucket(StrEnum):
     UNKNOWN = "unknown"
 
 
+PATH_CLASS_SOURCES = frozenset(
+    {
+        "oracle",
+        "inferred_egress",
+        "inferred_timing",
+        "inferred_state",
+        "unknown",
+    }
+)
+
+
 VALID_EXTENSION_HEADERS = frozenset(
     {
         "hop_by_hop",
@@ -279,22 +290,29 @@ def sequence_to_dicts(sequence: StimulusSequence) -> list[dict[str, Any]]:
 
 @dataclass(frozen=True, slots=True)
 class Observation:
-    """An externally observable outcome.
+    """An externally observable or inferred outcome.
 
-    ``outcome`` is the only path label available to the learner. Drop reasons and internal state are
-    not part of this type.
+    In the synthetic DUT, ``forwarded_hardware``/``forwarded_software`` are oracle path labels;
+    ``path_class_source`` makes that provenance explicit. On a physical device the path class must
+    be inferred from measured egress, timing and state history, not read directly. Drop reasons and
+    internal state are not part of this type.
     """
 
     outcome: Outcome
     egress_port: int | None = None
     latency_bucket: LatencyBucket = LatencyBucket.NONE
     note: str = ""
+    path_class_source: str = "unknown"
+    observer_id: str = ""
+    uncertainty: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "outcome", _enum_value(self.outcome, Outcome, "outcome"))
         object.__setattr__(self, "latency_bucket", _enum_value(self.latency_bucket, LatencyBucket, "latency_bucket"))
         if self.egress_port is not None and not 0 <= self.egress_port <= 7:
             raise ValueError("egress_port must be between 0 and 7")
+        if self.path_class_source not in PATH_CLASS_SOURCES:
+            raise ValueError(f"path_class_source must be one of: {', '.join(sorted(PATH_CLASS_SOURCES))}")
 
     @property
     def is_unknown(self) -> bool:
@@ -317,6 +335,9 @@ class Observation:
             "egress_port": self.egress_port,
             "latency_bucket": self.latency_bucket.value,
             "note": self.note,
+            "path_class_source": self.path_class_source,
+            "observer_id": self.observer_id,
+            "uncertainty": self.uncertainty,
         }
 
     @classmethod
@@ -326,6 +347,9 @@ class Observation:
             egress_port=data.get("egress_port"),
             latency_bucket=LatencyBucket(data.get("latency_bucket", "none")),
             note=str(data.get("note", "")),
+            path_class_source=str(data.get("path_class_source", "unknown")),
+            observer_id=str(data.get("observer_id", "")),
+            uncertainty=str(data.get("uncertainty", "")),
         )
 
 

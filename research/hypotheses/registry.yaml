@@ -5,6 +5,7 @@ status_legend:
   documented: "Stated in a primary public document; not necessarily tested on the specimen."
   source-derived: "Inferred from public source code or patches; not observed on the specimen."
   synthetic-supported: "Supported only by the synthetic DUT or namespace experiments."
+  synthetic-class-member-recovered: "The synthetic DUT's design/class behaviour was recovered; this is not evidence for the physical hypothesis."
   synthetic-contradicted: "Contradicted by the synthetic DUT or namespace experiments."
   synthetic-inconclusive: "Synthetic evidence did not discriminate the hypothesis."
   experimentally-supported: "Supported by a controlled physical experiment with stated uncertainty."
@@ -19,7 +20,7 @@ hypotheses:
       flow-table state, configuration history and elapsed time. Payload bytes do not change path
       eligibility except through length or an explicitly modelled encapsulation.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       A predictive model needs a stable input domain. If payload-dependent behaviour or hidden
       nondeterminism dominates, a header-based model is incomplete.
@@ -37,6 +38,7 @@ hypotheses:
     experiments:
       - EXP-PKT-001
       - EXP-PKT-002
+      - EXP-MODEL-001
     dependencies: []
     notes: >-
       The synthetic DUT is deterministic by construction. Physical determinism is an empirical
@@ -48,7 +50,7 @@ hypotheses:
       For a new flow that is eligible for acceleration, the first packet is processed by the
       software/slow path, and subsequent packets in the same flow may use the accelerated path.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Flow-based acceleration normally requires state installation. A first-packet effect is a
       strong candidate explanation for observed latency or counter transitions.
@@ -66,6 +68,7 @@ hypotheses:
     experiments:
       - EXP-TEMP-001
       - EXP-TEMP-002
+      - EXP-MODEL-001
     dependencies:
       - H-001
     notes: >-
@@ -78,7 +81,7 @@ hypotheses:
       transition (fallback, eviction, latency change or loss) occurs as occupancy approaches or
       exceeds a boundary.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Commodity forwarding engines have bounded state. If the table is effectively unbounded for the
       tested workload, the hypothesis is uninteresting for that workload but still testable.
@@ -96,6 +99,7 @@ hypotheses:
     experiments:
       - EXP-RES-001
       - EXP-RES-002
+      - EXP-MODEL-001
     dependencies:
       - H-001
       - H-002
@@ -108,7 +112,7 @@ hypotheses:
       Flow-table placement is hash-based or set-associative enough that specific flow pairs
       interfere beyond what global occupancy alone predicts.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Hash-based flow tables can exhibit collisions and eviction patterns that are invisible in
       aggregate occupancy counters. This is a candidate explanation for non-obvious interference.
@@ -126,6 +130,7 @@ hypotheses:
     experiments:
       - EXP-RES-003
       - EXP-RES-004
+      - EXP-MODEL-001
     dependencies:
       - H-003
     notes: >-
@@ -138,7 +143,7 @@ hypotheses:
       Established accelerated flow state expires after a bounded idle period, and the first packet
       after expiry is observationally distinguishable from a packet in an active flow.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Idle expiry is a common flow-table mechanism and directly affects predictions after quiet
       periods. It also constrains how long an established flow can be assumed to persist.
@@ -156,6 +161,7 @@ hypotheses:
     experiments:
       - EXP-TEMP-003
       - EXP-TEMP-004
+      - EXP-MODEL-001
     dependencies:
       - H-002
     notes: >-
@@ -168,7 +174,7 @@ hypotheses:
       IPv6 extension headers and fragmentation can change accelerated-path eligibility, not merely
       packet-processing cost, and the effect is distinguishable from a pure frame-length effect.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Parsers and flow-key extractors often have limited support for extension-header chains. A
       device may validly forward a packet in software while declining to accelerate it.
@@ -186,6 +192,7 @@ hypotheses:
     experiments:
       - EXP-PKT-003
       - EXP-PKT-004
+      - EXP-MODEL-001
     dependencies:
       - H-001
     notes: >-
@@ -197,7 +204,7 @@ hypotheses:
       VLAN tagging, VXLAN encapsulation and SRv6 segment-routing headers can change accelerated
       eligibility or path in a way that is not reducible to frame length alone.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Encapsulation changes the parser's view of the packet and may change the flow key. It is a
       likely source of implementation-specific eligibility limits.
@@ -215,6 +222,7 @@ hypotheses:
     experiments:
       - EXP-PKT-005
       - EXP-PKT-006
+      - EXP-MODEL-001
     dependencies:
       - H-001
       - H-006
@@ -228,7 +236,7 @@ hypotheses:
       neighbour, firewall policy, VLAN or encapsulation) can invalidate, preserve or bypass
       established accelerated state in a predictable way.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       A model that only predicts steady-state behaviour is unsafe. Configuration transitions are
       where stale state and silent bypass are most likely.
@@ -248,6 +256,7 @@ hypotheses:
     experiments:
       - EXP-CFG-001
       - EXP-CFG-002
+      - EXP-MODEL-001
     dependencies:
       - H-002
       - H-003
@@ -294,7 +303,7 @@ hypotheses:
       observations with the available instrumentation, even with unlimited repetitions in the
       allowed stimulus domain.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-inconclusive
     rationale: >-
       A credible methodology must state its limits. Observational equivalence is a real outcome.
     competing_explanations:
@@ -310,6 +319,7 @@ hypotheses:
       within the stated uncertainty.
     experiments:
       - EXP-MODEL-003
+      - EXP-MODEL-001
     dependencies: []
     notes: >-
       "Unidentifiable" is a claim about a specified observation domain and uncertainty, not a
@@ -382,7 +392,7 @@ hypotheses:
       transitions in throughput, latency or loss that can be used to infer constraints, provided
       the measurement apparatus is not the limiting resource.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Resource limits are a likely source of path changes. A transition curve can constrain a model
       even when the internal resource is not directly observable.
@@ -400,6 +410,7 @@ hypotheses:
     experiments:
       - EXP-RES-005
       - EXP-RES-006
+      - EXP-MODEL-001
     dependencies:
       - H-003
       - H-009
@@ -413,7 +424,7 @@ hypotheses:
       Differential experiments can separate a behaviour required by protocol semantics from a
       behaviour caused by an implementation limitation, for at least some IPv6 features.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-inconclusive
     rationale: >-
       A device may validly drop or slow a packet for semantic reasons. Calling every such behaviour
       an "offload limitation" is a category error.
@@ -431,6 +442,7 @@ hypotheses:
     experiments:
       - EXP-PKT-007
       - EXP-PKT-008
+      - EXP-MODEL-001
     dependencies:
       - H-006
     notes: >-
@@ -443,7 +455,7 @@ hypotheses:
       forwarding behaviour can be represented by a finite Mealy machine with explicit outputs for
       drops, unknowns and time advances, or by a small extension with timers/resource counters.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       Active automata learning needs a finite abstraction. The hypothesis is that a useful
       abstraction exists for the tested domain, not that the device is literally a small FSM.
@@ -522,6 +534,7 @@ hypotheses:
       the evidence.
     experiments:
       - EXP-MODEL-004
+      - EXP-MODEL-001
     dependencies:
       - H-015
     notes: >-
@@ -563,7 +576,7 @@ hypotheses:
       An IPv6-first stimulus and observation methodology can answer the core questions without
       requiring IPv4, and any IPv4 experiments can be treated as separately identified controls.
     track: "A"
-    status: synthetic-supported
+    status: synthetic-class-member-recovered
     rationale: >-
       IPv6 offers a rich header space (traffic class, flow label, extension headers, fragmentation)
       and is the target environment. IPv4 may be useful as a control but should not be the default.
@@ -580,6 +593,7 @@ hypotheses:
       changes the interpretation of the result.
     experiments:
       - EXP-PKT-009
+      - EXP-MODEL-001
     dependencies: []
     notes: >-
       IPv4 controls, if used, are labelled separately and never silently mixed with IPv6 results.

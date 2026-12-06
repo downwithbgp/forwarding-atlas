@@ -300,12 +300,18 @@ def load_lstar_scenario(path: str | Path) -> dict[str, Any]:
 
 
 def _held_out_sequences(
-    alphabet: tuple[Stimulus, ...], seed: int, count: int, max_length: int
+    alphabet: tuple[Stimulus, ...],
+    seed: int,
+    count: int,
+    max_length: int,
+    min_length: int = 1,
 ) -> list[StimulusSequence]:
+    if min_length < 1 or min_length > max_length:
+        raise ValueError("min_length must be between 1 and max_length")
     rng = random.Random(seed)
     sequences: list[StimulusSequence] = []
     for _ in range(count):
-        length = rng.randint(1, max_length)
+        length = rng.randint(min_length, max_length)
         sequences.append(tuple(rng.choice(alphabet) for _ in range(length)))
     return sequences
 
@@ -340,19 +346,26 @@ def run_lstar_scenario(
         seed=int(effective_data.get("held_out_seed", effective_data.get("seed", 0) + 1000)),
         count=int(effective_data.get("held_out_walks", 150)),
         max_length=int(effective_data.get("held_out_max_length", 8)),
+        min_length=int(effective_data.get("held_out_min_length", 1)),
     )
     matched, total, mismatches = validate_machine_against_oracle(learning.machine, dut, held_out)
     scenario_id = effective_data.get("id", "lstar")
+    ci_low = max(0.0, 1.0 - 3.0 / total) if total and not mismatches else None
     result: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "scenario_id": scenario_id,
         "learner": "lstar",
         "status": "learned" if not mismatches else "held-out-mismatch",
+        "observation_count": learning.observations_collected,
         "learning": learning.to_dict(),
         "held_out": {
             "matched": matched,
             "total": total,
             "accuracy": matched / total if total else None,
+            "ci_low": ci_low,
+            "ci_method": "rule_of_three_one_sided_95" if ci_low is not None else None,
+            "min_length": int(effective_data.get("held_out_min_length", 1)),
+            "max_length": int(effective_data.get("held_out_max_length", 8)),
             "mismatches": mismatches[:10],
             "mismatch_count": len(mismatches),
         },

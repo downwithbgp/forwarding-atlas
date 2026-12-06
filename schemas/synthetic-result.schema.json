@@ -9,6 +9,7 @@
     "scenario_id": {"type": "string", "minLength": 1},
     "learner": {"enum": ["rule", "lstar"]},
     "status": {"type": "string", "minLength": 1},
+    "observation_count": {"type": "integer", "minimum": 0},
     "initial_hypothesis_count": {"type": "integer", "minimum": 0},
     "final_hypothesis_count": {"type": "integer", "minimum": 0},
     "unknown_observations": {"type": "integer", "minimum": 0},

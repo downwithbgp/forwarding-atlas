@@ -24,16 +24,19 @@ each claim to have:
 | `proposed` | Falsifiable, no decisive evidence yet. |
 | `documented` | Stated in a primary public document; not necessarily tested on the specimen. |
 | `source-derived` | Inferred from public source code or patches; not observed on the specimen. |
-| `synthetic-supported` | Supported only by the synthetic DUT or namespace experiments. |
+| `synthetic-supported` | Supported only by the synthetic DUT or namespace experiments; used for methodological claims that are not physical hypotheses. |
+| `synthetic-class-member-recovered` | A co-designed synthetic DUT's design/class behaviour was recovered; this is not evidence for the physical hypothesis. |
 | `synthetic-contradicted` | Contradicted by the synthetic DUT or namespace experiments. |
 | `synthetic-inconclusive` | Synthetic evidence did not discriminate the hypothesis. |
 | `experimentally-supported` | Supported by a controlled physical experiment with stated uncertainty. |
 | `contradicted` | Contradicted by reliable evidence. |
 | `deferred` | Not testable in the current phase or with the current equipment. |
 
-A status is not a truth value. `synthetic-supported` says something about the methodology and the
-synthetic article, not about the MT7621. `documented` says a source states the claim, not that the
-specimen behaves that way.
+A status is not a truth value. `synthetic-class-member-recovered` says the learner recovered a
+design parameter or in-class behaviour of a co-designed synthetic article; it is **not** evidence
+that the physical hypothesis is true. `synthetic-supported` is reserved for methodological claims
+that the synthetic experiments can actually address. `documented` says a source states the claim,
+not that the specimen behaves that way.
 
 ## How to change a status
 
@@ -53,8 +56,9 @@ dependency, not that it is logically implied.
 
 ## Current Phase I status
 
-The synthetic demonstration has moved selected hypotheses to `synthetic-supported` or
-`synthetic-inconclusive`; the mapping and evidence are in [`synthetic-evidence.md`](synthetic-evidence.md).
-No hypothesis is `experimentally-supported` because no physical experiments have been executed.
-Those labels are strictly limited to the synthetic domain: `synthetic-supported` is not a claim
-about the MT7621 or EdgeOS.
+The synthetic demonstration moved selected hypotheses to `synthetic-class-member-recovered` or
+`synthetic-inconclusive`; H-017 is `synthetic-supported` as a methodological caution. The mapping
+and evidence are in [`synthetic-evidence.md`](synthetic-evidence.md). No hypothesis is
+`experimentally-supported` because no physical experiment has been executed. The physical
+hypotheses remain untested: recovering a co-designed class member is not evidence about the MT7621
+or EdgeOS.

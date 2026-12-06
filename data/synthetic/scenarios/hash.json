@@ -1,6 +1,6 @@
 {
   "candidate_pool_id": "hash",
-  "description": "The DUT has a finite flow table with two hash buckets and two slots per bucket. The candidate pool focuses on flow placement, bucket contention and table policy.",
+  "description": "The DUT has a finite flow table with two hash buckets and one slot per bucket. The candidate pool focuses on flow placement, bucket contention and table policy.",
   "dut_config": {
     "allow_extension_headers": false,
     "allow_fragmented": false,

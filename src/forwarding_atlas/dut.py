@@ -310,6 +310,9 @@ class SyntheticDut:
             outcome=Outcome.FORWARDED_SOFTWARE,
             egress_port=packet.egress_port,
             latency_bucket=LatencyBucket.HIGH,
+            path_class_source="oracle",
+            observer_id="synthetic-dut",
+            uncertainty="deterministic",
         )
 
     def _hardware(self, packet: Packet) -> Observation:
@@ -317,10 +320,20 @@ class SyntheticDut:
             outcome=Outcome.FORWARDED_HARDWARE,
             egress_port=packet.egress_port,
             latency_bucket=LatencyBucket.LOW,
+            path_class_source="oracle",
+            observer_id="synthetic-dut",
+            uncertainty="deterministic",
         )
 
     def _drop(self) -> Observation:
-        return Observation(outcome=Outcome.DROPPED, egress_port=None, latency_bucket=LatencyBucket.NONE)
+        return Observation(
+            outcome=Outcome.DROPPED,
+            egress_port=None,
+            latency_bucket=LatencyBucket.NONE,
+            path_class_source="oracle",
+            observer_id="synthetic-dut",
+            uncertainty="deterministic",
+        )
 
     def _send_packet(self, packet: Packet) -> Observation:
         self._expire()
@@ -412,6 +425,9 @@ class NoisyObserver:
                     egress_port=None,
                     latency_bucket=LatencyBucket.UNKNOWN,
                     note="observer_hidden",
+                    path_class_source="unknown",
+                    observer_id="noisy-observer",
+                    uncertainty="hidden_observation",
                 )
         return observation
 

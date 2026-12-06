@@ -38,6 +38,7 @@
               "documented",
               "source-derived",
               "synthetic-supported",
+              "synthetic-class-member-recovered",
               "synthetic-contradicted",
               "synthetic-inconclusive",
               "experimentally-supported",

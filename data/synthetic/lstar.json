@@ -84,6 +84,7 @@
     "warmup_packets": 1
   },
   "held_out_max_length": 8,
+  "held_out_min_length": 4,
   "held_out_seed": 1000,
   "held_out_walks": 150,
   "id": "lstar-baseline",

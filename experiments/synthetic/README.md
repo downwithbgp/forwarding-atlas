@@ -3,13 +3,19 @@
 The synthetic experiments test the **inference methodology**, not the MT7621. They are off-device,
 deterministic and safe to run on the development host.
 
+**Critical scope.** The DUT emits oracle path labels and the candidate pool is oracle-informed.
+These scenarios demonstrate in-class parameter recovery, ambiguity reporting and witness-backed
+misspecification detection. They do not establish physical identifiability, architectural
+attribution or general misspecification detection. The L\* held-out set uses lengths 4-8, disjoint
+from its depth-3 exhaustive equivalence test.
+
 ## Scenarios
 
 | Scenario | Hidden ground truth | What it tests | Expected outcome |
 |---|---|---|---|
-| `baseline` | A rule inside the learner's hypothesis class | Rule recovery and stateful learning | Exact identification; high held-out accuracy |
+| `baseline` | A rule inside the learner's hypothesis class | In-class parameter recovery and stateful learning | Exact on free parameters; held-out lengths 4-8 |
 | `ambiguous` | Two rules that differ only on a feature not exercised by the allowed stimuli | Ambiguity reporting | Non-singleton ambiguity set, not a fabricated single answer |
-| `misspecified` | A rule outside the hypothesis class (for example, payload-dependent) | Model-misspecification detection | Inconsistency or a clearly bounded failure, not false confidence |
+| `misspecified` | A rule outside the hypothesis class (for example, payload-dependent) | Injected, witness-backed misspecification | Inconsistency when the witness is in the pool; not general detection |
 | `noisy` | Baseline rule with a deterministic observer that returns `unknown` | Missing-observation handling | Unknowns preserved; confidence reduced; no silent negative conversion |
 | `hash` | A finite table with two hash buckets and one slot per bucket; capacity and policy are varied | Resource placement and identifiability | Hash/bucket structure recovered; capacity reported as ambiguous when unexercised |
 
@@ -47,8 +53,8 @@ it after the run.
 ## Relationship to physical experiments
 
 The synthetic baseline tests the machinery. The ambiguous and misspecified scenarios test whether the
-machinery would overclaim on a physical device. A synthetic pass does **not** establish that the same
-method will work on the ER-X (H-017).
+machinery would overclaim on a **co-designed synthetic article**, not on a physical device. A
+synthetic pass does **not** establish that the same method will work on the ER-X (H-017).
 
 See [`../../analysis/phase1-synthetic-results.md`](../../analysis/phase1-synthetic-results.md) for
 the actual results once the software phase has run.

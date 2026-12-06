@@ -57,6 +57,11 @@ tracks:
 The tracks are deliberately kept distinguishable. A source-derived hypothesis is not an observation,
 and a synthetic result is not a hardware result.
 
+**Synthetic path-label caveat.** The Phase I synthetic DUT returns oracle
+`forwarded_hardware`/`forwarded_software` labels. The rule and L\* results therefore demonstrate
+in-class recovery on a co-designed article, not external path inference. A physical Track A
+experiment must infer a path class from measured egress, timing and state history.
+
 ## Phase I deliverables
 
 | # | Deliverable | Where |

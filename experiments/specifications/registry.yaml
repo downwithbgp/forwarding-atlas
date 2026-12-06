@@ -817,19 +817,20 @@ experiments:
     family: model
     track: A
     phase: I-synthetic
-    hypothesis_ids: [H-015, H-017]
+    hypothesis_ids: [H-001, H-002, H-003, H-004, H-005, H-006, H-007, H-008, H-010, H-013, H-014, H-015, H-017, H-019]
     question_ids: [Q0, Q10]
     purpose: >-
-      Demonstrate that the inference framework can recover a synthetic DUT's hidden eligibility
-      rules and stateful behaviour from black-box observations, and report ambiguity or
-      misspecification honestly.
+      Demonstrate that the inference framework can recover an in-class synthetic DUT's design
+      parameters from oracle path labels and a co-designed candidate pool, and report ambiguity or
+      injected misspecification honestly. The synthetic outcomes are oracle path labels, not
+      measured physical path classes.
     independent_variables:
       - name: scenario
         levels: [baseline, ambiguous, misspecified, noisy]
       - name: learner
         levels: [hypothesis-elimination, mealy-L-star]
       - name: seed
-        levels: [0, 1, 2, 3, 4]
+        levels: [0]
     dependent_variables:
       - name: identified_hypothesis
         operationalisation: "Exact parameter match or ambiguity set."
@@ -838,11 +839,11 @@ experiments:
       - name: status
         operationalisation: "identified / ambiguous / inconsistent / budget-exhausted."
     controlled_variables:
-      - "Same DUT configuration and stimulus domain across seeds."
+      - "Same DUT configuration and fixed candidate pool. The rule learner is deterministic and seed-independent; L* uses seed 0."
       - "Same query budget."
-      - "Same held-out sequence generator."
-    positive_control: "A scenario whose ground truth is in the hypothesis class must be identified exactly."
-    negative_control: "A misspecified scenario must produce an inconsistency or ambiguity report, not a confident exact match."
+      - "Held-out sequences use lengths 4-8, disjoint from the L* exhaustive equivalence depth of 3."
+    positive_control: "An in-class scenario with an oracle-informed candidate pool must be identified on its free parameters; class-fixed parameters are not inferred."
+    negative_control: "The injected payload-dependent scenario must produce an inconsistency when its witness sequence is in the pool; this does not establish general misspecification detection."
     competing_explanations:
       - explanation: "Learner works"
         predicted_observations: "Exact recovery on in-class scenarios; honest ambiguity/misspecification otherwise."
@@ -852,18 +853,25 @@ experiments:
         predicted_observations: "Status budget-exhausted with a non-singleton ambiguity set, not a false identification."
     expected_observations:
       - "Synthetic success is necessary but not sufficient for physical inference."
+      - "The candidate pool is oracle-informed; exact recovery is conditional on that pool."
+      - "Synthetic outcomes are oracle path labels, not measured physical path classes."
       - "Ambiguity reports are a feature, not a failure."
     falsification: >-
       The learner returns a single confident model on a misspecified scenario, or fails to identify
       an in-class scenario within the documented budget.
     measurement_limitations:
       - "The synthetic DUT shares a model family with the rule learner; this is a circularity risk."
-      - "L* is bounded by the input alphabet and test depth."
+      - "The candidate pool is oracle-informed, not oracle-blind."
+      - "L* is bounded by the input alphabet and test depth; held-out lengths 4-8 are disjoint from the depth-3 equivalence test."
     safety:
       - "Off-device only; no network traffic."
     equipment:
       - "the development host"
       - "Python test environment"
-    repetitions: "5 seeds per scenario; deterministic seeds recorded in run manifests."
-    statistics: "Exact recovery rate, ambiguity-set size, held-out accuracy; report per seed."
+    repetitions: "Committed Phase I: one deterministic rule-learner run per scenario (seed-independent) and one L* seed (0). Cross-seed validation is planned in EXP-MODEL-002."
+    statistics: "Rule learner: exact recovery on free parameters and ambiguity-set size on the fixed pool. L*: single-seed held-out lengths 4-8, 150/150 with a rule-of-three one-sided 95% lower bound; cross-seed distributions are planned."
     authorization: "No physical gate; off-device synthetic experiment only."
+    notes: >-
+      Synthetic-only. The DUT emits oracle path labels; the candidate pool is informed by the hidden
+      design. These results demonstrate in-class parameter recovery, ambiguity reporting and injected
+      misspecification detection, not physical identifiability or architectural attribution.

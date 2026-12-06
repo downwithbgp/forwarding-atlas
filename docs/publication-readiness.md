@@ -53,7 +53,7 @@ the scientific claims.
 | Third-party figures/tables | **Pass** | Original tables and diagrams. Any quoted text is short and attributed. No vendor datasheet figures copied. |
 | Attribution | **Pass** | Author: Vadim Petrov. No employer affiliation, sponsorship or endorsement claimed. No invented ORCID or DOI. |
 | Citation metadata | **Pass with caveat** | 71 BibTeX entries verified against DOI/RFC metadata; USENIX entries use proceedings URLs without DOIs. RFC 9004 was corrected as a benchmarking update, not an SRv6 reference. Some records are cited from metadata/abstracts rather than full-text reading; the review says so. |
-| Unsupported claims | **Pass** | Synthetic results are labelled synthetic. No physical results are claimed. The MT7621 inventory labels every assertion. The gap analysis is provisional and falsifiable. No silicon-level attribution is asserted. |
+| Unsupported claims | **Conditional; corrected after review** | Synthetic results are labelled synthetic and no physical results are claimed. The second scientific review found overclaims around oracle path labels, class-fixed parameters, the oracle-informed pool, misspecification generality and assumed-hash limits. See [`scientific-review-2.md`](scientific-review-2.md) and the corrected analysis/registry. |
 | Employer-confidential material | **Pass** | Independent personal research; no employer data, internal addresses or confidential documents. |
 | Licenses | **Pass** | Software Apache-2.0; documentation CC BY 4.0; original data CC0-1.0. Full texts in `LICENSES/`; scope map in `LICENSES/README.md`. |
 | Dependency licenses | **Pass with caveat** | Runtime `jsonschema` (MIT); development `pytest`, `ruff`, `PyYAML` (permissive). No GPL code copied. This is not a legal opinion; a dependency audit should be repeated before release. |
@@ -85,9 +85,10 @@ the scientific claims.
 7. Consider a full `git log -p` secret review rather than content scans alone. The remediation record in [`history-remediation.md`](history-remediation.md) documents the rewrite and signing verification.
 8. Consider adding per-file SPDX headers to source files for machine-readable licensing.
 9. Consider regenerating the result manifests from a clean worktree. The current manifests record
-   commit `ba994db`; the baseline manifest has `dirty: false`, while later manifests have
-   `dirty: true` because earlier result files were untracked/modified at manifest creation. This is
-   disclosed in the analysis and does not invalidate the result hashes.
+   code commit `ba4f0e3`; the baseline manifest has `dirty: false`, while later manifests have
+   `dirty: true` because earlier result files were untracked/modified at manifest creation. The
+   manifests are refreshed after the scientific-review corrections. This is disclosed in the
+   analysis and does not invalidate the result hashes.
 10. Consider a dependency license audit before a tagged release.
 11. Seek independent scientific review before making a novelty or generalisation claim.
 

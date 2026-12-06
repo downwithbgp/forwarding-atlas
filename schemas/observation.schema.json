@@ -4,7 +4,7 @@
   "title": "Forwarding Atlas observation",
   "description": "An externally observable outcome. Internal drop reasons and state are not part of this object.",
   "type": "object",
-  "required": ["outcome", "latency_bucket"],
+  "required": ["outcome", "latency_bucket", "path_class_source"],
   "properties": {
     "outcome": {
       "enum": ["forwarded_hardware", "forwarded_software", "dropped", "no_output", "unknown"]
@@ -13,7 +13,12 @@
       "oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 7}]
     },
     "latency_bucket": {"enum": ["low", "high", "none", "unknown"]},
-    "note": {"type": "string"}
+    "note": {"type": "string"},
+    "path_class_source": {
+      "enum": ["oracle", "inferred_egress", "inferred_timing", "inferred_state", "unknown"]
+    },
+    "observer_id": {"type": "string"},
+    "uncertainty": {"type": "string"}
   },
   "additionalProperties": false
 }

@@ -25,7 +25,8 @@
     "seed": {"type": "integer", "minimum": 0},
     "held_out_seed": {"type": "integer", "minimum": 0},
     "held_out_walks": {"type": "integer", "minimum": 1},
-    "held_out_max_length": {"type": "integer", "minimum": 1}
+    "held_out_max_length": {"type": "integer", "minimum": 1},
+    "held_out_min_length": {"type": "integer", "minimum": 1}
   },
   "additionalProperties": false
 }

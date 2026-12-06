@@ -73,7 +73,8 @@ run manifest.
 - **Interpretability.** Rule elimination produces a human-readable explanation and an explicit
   ambiguity set. This is valuable for scientific reporting.
 - **Generality.** L\* does not assume the DUT's rule family; it can recover a state machine that the
-  rule learner's hypothesis class does not contain. It is a check against circularity.
+  rule learner's hypothesis class does not contain. It is a check against **rule-class** circularity
+  only; the synthetic DUT/model-family circularity remains.
 - **Falsifiability.** The misspecification scenario tests whether the method would overclaim.
 - **Cost-awareness.** The selector can prefer safe/low-cost experiments, which matters for a
   production-adjacent device.
