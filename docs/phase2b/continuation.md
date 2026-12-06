@@ -3,14 +3,14 @@
 **Purpose.** Durable handoff for this phase: current task, exact commits, decisions, known failures,
 artifacts, verification commands and the next executable action. Update after every verified milestone.
 
-**Updated:** after p2b_11 (manuscript extension).
+**Updated:** after p2b_12 (full qualification and public PR).
 
 ## 1. Position
 
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `728d087` (p2b_09 corrected); previous commits are listed below.
+- HEAD at this checkpoint: `b9a48db` (PR head before this record); previous commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -29,13 +29,12 @@ artifacts, verification commands and the next executable action. Update after ev
 | p2b_08 | `18b3faa`, `a405cbc`, `a468a86`, `2e9d5bc`, `b862841`, `c0d0607` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 35–44× non-overlapping; stateful 217–463× within-trial shift with 46.5% loss; apparatus-only delay 24–37×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the negative control (close pair inconclusive 3/3). Negative control 2/3, forwarding-disabled 3/3; apparatus-change claims refused. An always-inconclusive predictor would match 12/18, above the frozen learner's 11. Manifest `dirty:false`, source `b862841`, result hash `1c1a343d`; no `fa-` namespaces left. The result is validated by a dedicated `linux-surrogate` schema; the manifest records `candidate_pool_id: not-applicable: linux namespaces`. |
 | p2b_09 | `605739c`, `96599bd`, `b862841`, `f1df8d7`, `728d087` | Measurement detection limits. Unpaired design (the pre-delay baseline block is not paired with the delay block); 20 baseline + 50 delay + 50 load trials, 12,000 observations, 165.7 s. Baseline median 181.1 µs, between-trial SD 26.6 µs (CV 14.5%), lag-1 0.141, effective sample size 63.5/100. Trial-level test calibrated (4.3% FP, 95.6% null CI coverage); packet-level test 59% FP and unusable; regime-inference null 12% (6/50). Smallest detected delay 50 µs (p=0.002, post-hoc power 0.909); prospective planning MDE 33.3 µs, so the true MDE lies between 33.3 and 50 µs. Offered load changes baseline 2.33× (129.7 µs at 1 ms vs 302.5 µs at 20 ms). Measured effect differs from nominal delay by −6 to +37 µs; nominal-delay coverage is a bias diagnostic. Artifact source `f1df8d7`, `dirty:false`, result hash `afd92132`; no `fa-` namespaces left. |
 | p2b_10 | `405a86b` | No-purchase single-ER-X roadmap. Six intrusion classes (passive, nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive, recovery-sensitive); Q0–Q7 mapped to what one production unit could address in a future authorized maintenance window with temporary physical isolation; VLAN explicitly rejected as isolation; owner-input checklist; second ER-X optional, not a dependency. No contact, no purchase, no physical claim. |
-| p2b_11 | `dc0212b` | Manuscript extension. Added oracle-free observation, selector correction, latent-regime inference, validation efficiency, eleven observation environments, attribution controls, the Linux surrogate, detection limits and the single-ER-X roadmap to sections 06–10; extended the abstract and conclusion; registered evidence tags E12–E20 with artifact/commit/result-hash entries. PDF builds at 28 pages. No physical result, no novelty claim; synthetic/software/physical separation preserved. |
+| p2b_11 | `dc0212b` | Manuscript extension. Added oracle-free observation, selector correction, latent-regime inference, validation efficiency, eleven observation environments, attribution controls, the Linux surrogate, detection limits and the single-ER-X roadmap to sections 06–10; extended the abstract and conclusion; registered evidence tags E12–E20 with artifact/commit/result-hash entries. PDF builds at 29 pages. No physical result, no novelty claim; synthetic/software/physical separation preserved. |
 
+| p2b_12 | `b9a48db` | Full qualification and public PR. Full regression suite green; privileged isolated tests green (`FORWARDING_ATLAS_NETNS=1`, `FORWARDING_ATLAS_REQUIRE_NETNS=1`); ruff, format, schema validation and the 29-page manuscript build green; all branch commits signed; no secrets, private IPv4 or host paths; zero `fa-` namespaces. Three independent review passes; blocking provenance and scientific-consistency findings fixed. PR: https://github.com/downwithbgp/forwarding-atlas/pull/1. No merge, tag or release; stops at the owner review gate. |
 ## 3. Outstanding work
-- **p2b_12** — independent review and qualification: oracle leakage, circular validation, post-hoc
-  tuning, statistical overclaims, reproducibility, artifact provenance, publication safety; run full
-  suite, privileged isolated tests, lint, format, schema validation, manuscript build; audit history;
-  verify signatures; open public PR only after gates pass; do not merge.
+- **Owner review gate** — the public PR is open; no merge, tag or release until the owner reviews
+  the Phase II-B evidence and decides. There is no automatic next code action.
 
 ## 4. Scientific decisions and rationale
 
@@ -76,6 +75,10 @@ artifacts, verification commands and the next executable action. Update after ev
 - **The manuscript keeps the evidence types apart.** Synthetic, software-surrogate and physical claims
   are labelled separately; Phase II-B adds negative findings and the measurement/inference gap rather
   than smoothing them over. No novelty claim is made.
+- **Three independent reviews closed the provenance and consistency gaps.** The first pass found
+  blocking generation-time commit and dirty-manifest issues; the second and third found stale
+  pre-regeneration numbers in the manuscript, roadmap and continuation. All are fixed and verified
+  against the committed artifacts.
 - **Measurement and inference are separate claims.** The Linux surrogate establishes the effects at the
   performance level; the frozen latent-regime method fails to convert them into verdicts. The failure
   is reported as the principal negative finding, not tuned away.
@@ -167,8 +170,7 @@ status rather than a truncated summary.
 
 ## 8. Next executable action
 
-Begin **p2b_12** on the clean tree at `dc0212b`: run the complete regression suite, the privileged
-isolated namespace tests, lint, formatting, schema validation and the manuscript build; audit the
-branch history and artifacts for unintended disclosure; verify signatures; run an independent review;
-and open a public pull request only if every gate passes. Do not merge, tag or release. Stop at the
-Phase II-B owner review gate.
+**Owner review gate.** The public PR is open at
+https://github.com/downwithbgp/forwarding-atlas/pull/1. No merge, tag or release has been created and
+none should be created until the owner reviews the Phase II-B evidence and decides. There is no
+automatic next code action.
