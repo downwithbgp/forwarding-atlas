@@ -10,7 +10,7 @@ artifacts, verification commands and the next executable action. Update after ev
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `a468a86` (p2b_08 results); previous commits are listed below.
+- HEAD at this checkpoint: `2e9d5bc` (p2b_08 schema fix); previous commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -26,7 +26,7 @@ artifacts, verification commands and the next executable action. Update after ev
 | p2b_05 | `4089b13` | Eleven synthetic observation environments with measurement-channel models. 8/11 match declared expectations; the four cases carrying the scientific argument behave correctly. Three over-splitting failures preserved. Additive jitter artefact found and removed; jitter is multiplicative with CV capped at 0.5. |
 | p2b_06 | `9830829` | Architectural attribution controls. Three-level licensing policy (performance / latent state / architecture); five controls; three intervention probes. All five tempting claims refused; ambiguity preserved. No physical claim. |
 | p2b_07 | `0c42eae` | Experimental efficiency. Six validation approaches against a fixed learning phase on four scenarios, 20 paired trials each. Exhaustive is complete over the pool (25 stimuli when the model is correct); adaptive costs the same there and only saves under misspecification (7 vs 13.1). Random k=5 falsely accepts 40% of misspecified trials; risk 0.35 20%; cost-aware budget 10 100%, budget 12 0%. In refute-all, random reports false ambiguity 35% and cost-aware 100% although one unanimous stimulus refutes both survivors. All six preserve in-class ambiguity 20/20. |
-| p2b_08 | `18b3faa`, `a405cbc`, `a468a86` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 36–44× non-overlapping; stateful 316–480× within-trial shift with 46.5% loss; apparatus-only delay 34–41×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the deliberately close pair. Negative and forwarding-disabled controls pass 3/3; apparatus-change claims refused. Manifest `dirty:false`, source `a405cbc`; no `fa-` namespaces left. |
+| p2b_08 | `18b3faa`, `a405cbc`, `a468a86`, `2e9d5bc` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 36–44× non-overlapping; stateful 316–480× within-trial shift with 46.5% loss; apparatus-only delay 34–41×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the deliberately close pair. Negative and forwarding-disabled controls pass 3/3; apparatus-change claims refused. Manifest `dirty:false`, source `a405cbc`; no `fa-` namespaces left. The result is validated by a dedicated `linux-surrogate` schema; the manifest records `candidate_pool_id: not-applicable: linux namespaces`. |
 
 ## 3. Outstanding work
 
@@ -106,7 +106,7 @@ artifacts, verification commands and the next executable action. Update after ev
 - `tests/test_linux_surrogate.py` — unit tests + gated end-to-end netns test.
 - `analysis/phase2b-linux-surrogate.md` — results, negative findings, limitations.
 - `analysis/results/phase2b-linux-surrogate.json` + `.manifest.json` — held-out artifact (source
-  `a405cbc`, `dirty:false`).
+  `a405cbc`, `dirty:false`), validated by `schemas/linux-surrogate.schema.json`.
 - `src/forwarding_atlas/measurement/harness.py` — opt-in packet trace, TBF helper, generic qdisc clear.
 - `src/forwarding_atlas/phase2b/efficiency.py` — six validation approaches, prediction table, scenarios.
 - `tests/test_efficiency_phase2b.py` — 11 tests pinning the guarantees and trade-offs.
