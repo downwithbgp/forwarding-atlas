@@ -1,0 +1,869 @@
+schema_version: "0.1.0"
+updated: "2026-12-06"
+status: "design-only; no physical experiment is authorized by this registry"
+field_notes:
+  phase: "I-synthetic (off-device only) or II-proposed (requires the physical gate)."
+  authorization: "No Phase II experiment may run without the gate in docs/safety/physical-execution-gate.md."
+  track: "A = black-box, B = instrumented, C = implementation archaeology."
+experiments:
+  - id: EXP-PKT-001
+    title: "Frame size and payload invariance"
+    family: packet-structure
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-001, H-009]
+    question_ids: [Q1, Q2, Q5]
+    purpose: >-
+      Determine whether frame length, payload content or serialization changes the observed path,
+      and separate a length/MTU effect from a payload-dependent classification effect.
+    independent_variables:
+      - name: frame_size_bytes
+        levels: [64, 128, 256, 512, 1024, 1518, 9000]
+      - name: payload_pattern
+        levels: [zeros, pseudo-random, repeating, header-like]
+    dependent_variables:
+      - name: path_class
+        operationalisation: "Model-inferred class from egress, latency and state history; not a hardware label."
+      - name: one_way_latency
+        operationalisation: "Calibrated timestamp difference or round-trip proxy; distribution, not mean only."
+      - name: loss_and_reordering
+        operationalisation: "Sequence-number accounting at the receiver."
+      - name: output_bytes
+        operationalisation: "Observed frame length and header transformations."
+    controlled_variables:
+      - "Same ingress/egress port pair and flow key family."
+      - "Same offered rate below the measured apparatus limit."
+      - "Same offload configuration and idle state."
+      - "Same measurement-host CPU affinity and NIC offload settings."
+    positive_control: "A known-good minimum and maximum frame that the receiver observes at the expected port."
+    negative_control: "A deliberately wrong-port probe that must not appear at the capture point."
+    competing_explanations:
+      - explanation: "MTU or serialization limit"
+        predicted_observations: "Transition at a specific frame length, independent of payload; no path change below the boundary."
+      - explanation: "Payload-dependent classification"
+        predicted_observations: "Path change for matched-length frames that differ only in payload."
+      - explanation: "Offload eligibility based on header features"
+        predicted_observations: "Path change for header variants at matched length and payload."
+    expected_observations:
+      - "Latency increases monotonically with serialization time; the model subtracts the calibrated serialization term."
+      - "If payload has no effect at matched length, H-001 is supported for this stimulus domain."
+      - "A length boundary may indicate MTU, parser or offload eligibility; further experiments separate them."
+    falsification: >-
+      A reproducible path-class difference for matched-length, matched-header frames differing only
+      in payload, or a length effect that remains after subtracting the calibrated serialization and
+      MTU controls.
+    measurement_limitations:
+      - "Host scheduling and NIC offload can dominate small differences."
+      - "Jumbo frames may be unsupported or fragmented; that is a finding, not a failure."
+      - "Payload patterns may affect compression or hardware parsing in ways not modelled."
+    safety:
+      - "Low-rate, isolated topology only; no production traffic."
+      - "Do not exceed the link MTU without an explicit fragmentation plan."
+    equipment:
+      - "Isolated ER-X or dedicated unit"
+      - "Two IPv6-capable endpoints with calibrated NICs"
+      - "Independent capture point"
+    repetitions: "At least 30 packets per level per run; at least 3 independent runs."
+    statistics: "ECDF/quantiles, paired comparisons, bootstrap confidence intervals; report effect sizes."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-PKT-002
+    title: "IPv6 extension headers and fragmentation"
+    family: packet-structure
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-006, H-014]
+    question_ids: [Q2, Q5]
+    purpose: >-
+      Test whether valid IPv6 extension headers and fragmentation change accelerated-path
+      eligibility, and separate protocol-semantic drops from implementation/offload limits.
+    independent_variables:
+      - name: extension_chain
+        levels: [none, hop-by-hop, destination-options, routing, fragment, hop-by-hop+destination, routing+fragment]
+      - name: fragment_case
+        levels: [atomic, first-fragment, non-first-fragment, reassembled]
+      - name: header_chain_length
+        levels: [minimum-valid, matched-length-control, maximum-valid]
+    dependent_variables:
+      - name: path_class
+        operationalisation: "Model-inferred class; drop categories kept separate."
+      - name: drop_category
+        operationalisation: "No output, ICMPv6 error, silent drop, or output with transformation."
+      - name: latency
+        operationalisation: "Calibrated distribution per level."
+    controlled_variables:
+      - "Matched effective payload length and flow key where possible."
+      - "Valid checksums and semantically valid header order."
+      - "Same ingress/egress and configuration."
+    positive_control: "A no-extension packet with the same 5-tuple and length is observed."
+    negative_control: "A deliberately malformed header that a correct implementation should reject; record the rejection mode."
+    competing_explanations:
+      - explanation: "Protocol-semantic requirement"
+        predicted_observations: "Drop or ICMPv6 error predicted by RFC 8200 for the malformed/invalid case."
+      - explanation: "Parser limitation"
+        predicted_observations: "Valid header chain is dropped or sent to the slow path while a matched no-header packet is forwarded."
+      - explanation: "Offload eligibility decline"
+        predicted_observations: "Packet is forwarded but path class changes; no semantic error; state/flow behavior differs."
+    expected_observations:
+      - "A valid extension header may be forwarded but not accelerated."
+      - "A malformed header may be dropped for semantic reasons; this is not an offload finding."
+      - "Fragmentation may force the slow path or a drop depending on the device."
+    falsification: >-
+      Matched-length valid/invalid pairs produce indistinguishable responses, or every observed
+      difference is explained by a measured length/MTU or semantic rule.
+    measurement_limitations:
+      - "Packet-crafting tools may produce invalid checksums or header orders."
+      - "Fragmentation may be handled by the endpoint, not the DUT."
+      - "ICMPv6 errors may be rate-limited or filtered."
+    safety:
+      - "Low-rate, isolated topology; no fragmentation storms."
+      - "Do not test malformed packets against production infrastructure."
+    equipment:
+      - "Isolated DUT"
+      - "Packet-crafting host with IPv6 extension-header support"
+      - "Independent capture and protocol validator"
+    repetitions: "At least 20 packets per level; repeat with 3 header-order permutations."
+    statistics: "Categorical path/drop tables with exact confidence intervals; paired tests where possible."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-PKT-003
+    title: "VLAN, VXLAN and SRv6 encapsulation"
+    family: packet-structure
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-007, H-006]
+    question_ids: [Q2, Q5]
+    purpose: >-
+      Determine whether tagging and encapsulation change eligibility or path beyond effective frame
+      length and flow-key changes.
+    independent_variables:
+      - name: vlan_depth
+        levels: [0, 1, 2]
+      - name: vxlan
+        levels: [none, vxlan]
+      - name: srv6
+        levels: [none, srh-1-segment, srh-2-segments, srh-4-segments]
+      - name: effective_length
+        levels: [matched-control, natural]
+    dependent_variables:
+      - name: path_class
+        operationalisation: "Model-inferred class."
+      - name: output_transformation
+        operationalisation: "Tag/header presence and values at egress."
+      - name: mtu_or_fragmentation
+        operationalisation: "ICMPv6 Packet Too Big, fragmentation, or drop."
+    controlled_variables:
+      - "Matched inner packet and effective length where possible."
+      - "Same outer endpoints and configuration."
+      - "Same offload state."
+    positive_control: "Untagged, unencapsulated baseline observed at the expected egress."
+    negative_control: "A packet with an invalid encapsulation combination that should be rejected; record the mode."
+    competing_explanations:
+      - explanation: "MTU/fragmentation"
+        predicted_observations: "Effect disappears when effective length is matched; ICMPv6 PTB or fragmentation present."
+      - explanation: "Flow-key normalisation"
+        predicted_observations: "Path change correlates with inner/outer key change, not encapsulation alone."
+      - explanation: "Encapsulation unsupported by offload"
+        predicted_observations: "Packet forwarded correctly but path class changes; no semantic error."
+    expected_observations:
+      - "VLAN and encapsulation may add serialization and parser work."
+      - "SRv6/VXLAN may be excluded from offload even when routing is offloaded."
+      - "An encapsulated packet may be forwarded by software while the inner flow is accelerated or vice versa."
+    falsification: >-
+      Encapsulation variants with matched effective length and key are indistinguishable, or all
+      differences are explained by measured MTU/fragmentation.
+    measurement_limitations:
+      - "Encapsulation changes the observable packet; the observer must distinguish inner and outer."
+      - "VXLAN/SRv6 support may be absent at the endpoints."
+      - "MTU interactions can dominate."
+    safety:
+      - "Isolated topology; no tunnel to production networks."
+      - "Do not configure production VXLAN/SRv6."
+    equipment:
+      - "Isolated DUT"
+      - "Encapsulation-capable endpoints"
+      - "Independent capture at inner and outer points"
+    repetitions: "At least 20 packets per level; 3 independent runs."
+    statistics: "Categorical and distributional comparisons; report MTU/fragmentation as a separate factor."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-PKT-004
+    title: "Protocol, traffic class, flow label and hop limit"
+    family: packet-structure
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-001, H-005, H-014]
+    question_ids: [Q2, Q3, Q5]
+    purpose: >-
+      Test whether L4 protocol, IPv6 traffic class, flow label and hop limit change eligibility or
+      state, and whether any effect is semantic or implementation-specific.
+    independent_variables:
+      - name: l4_protocol
+        levels: [UDP, TCP, ICMPv6]
+      - name: traffic_class
+        levels: [0, 46, 255]
+      - name: flow_label
+        levels: [0, 1, pseudo-random, constant]
+      - name: hop_limit
+        levels: [1, 2, 64, 255]
+    dependent_variables:
+      - name: path_class
+        operationalisation: "Model-inferred class."
+      - name: icmpv6_response
+        operationalisation: "Presence/type/code of ICMPv6 error."
+      - name: flow_state_transition
+        operationalisation: "First-packet vs subsequent-packet behaviour for each key variant."
+    controlled_variables:
+      - "Same endpoints, port pair, payload size and rate."
+      - "Same offload state."
+      - "Checksums and protocol semantics valid."
+    positive_control: "A UDP flow with no special fields is observed and shows the expected baseline."
+    negative_control: "Hop limit 1 at a router should produce ICMPv6 Time Exceeded or a drop; record which."
+    competing_explanations:
+      - explanation: "Protocol semantics"
+        predicted_observations: "ICMPv6 error or drop predicted by RFC 8200/4443; no path-state change."
+      - explanation: "Flow-key normalisation"
+        predicted_observations: "Flow-label changes that should not alter the 5-tuple do or do not alter the path; determine the actual key."
+      - explanation: "Offload eligibility by protocol"
+        predicted_observations: "UDP/TCP and ICMPv6 differ in steady-state path while forwarding correctly."
+    expected_observations:
+      - "ICMPv6 may be treated differently from UDP/TCP."
+      - "Flow label may or may not be part of the flow key."
+      - "Hop limit 1 may generate an ICMPv6 error rather than a forwarding-path effect."
+    falsification: >-
+      No protocol/field effect remains after semantic controls, or every effect is explained by a
+      measured semantic rule.
+    measurement_limitations:
+      - "ICMPv6 error generation may be rate-limited."
+      - "TCP state machines and retransmissions complicate steady-state measurement."
+      - "Traffic class may be remarked by the network."
+    safety:
+      - "Low-rate, isolated topology; no ICMPv6 floods."
+      - "No production traffic."
+    equipment:
+      - "Isolated DUT"
+      - "IPv6 packet-crafting and capture hosts"
+      - "Endpoint TCP/UDP stacks"
+    repetitions: "At least 20 packets per level; TCP flows repeated independently."
+    statistics: "Categorical tables, paired tests, and survival-style analysis for flow-state transitions."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-TEMP-001
+    title: "First-packet effect and warm-up"
+    family: temporal
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-002, H-015]
+    question_ids: [Q1, Q3]
+    purpose: >-
+      Determine whether the first packet of a new flow is observably slower or takes a different
+      path from later packets, and how many packets constitute warm-up.
+    independent_variables:
+      - name: packet_index
+        levels: [1, 2, 3, 4, 8, 16]
+      - name: inter_packet_interval
+        levels: [minimum-safe, 1ms, 10ms, 100ms]
+      - name: flow_age
+        levels: [new, recently-expired, active]
+    dependent_variables:
+      - name: path_class_by_index
+        operationalisation: "Model-inferred class per packet."
+      - name: latency_by_index
+        operationalisation: "Calibrated distribution per index."
+      - name: output_correctness
+        operationalisation: "Packet observed at the expected egress with the expected bytes."
+    controlled_variables:
+      - "Same flow key and packet features."
+      - "Same rate and measurement-host state."
+      - "Apparatus warmed up before packet 1."
+    positive_control: "A repeated flow with known warm-up shows the same first-packet signature."
+    negative_control: "A flow that is ineligible by construction (if known) should not show a warm-up transition."
+    competing_explanations:
+      - explanation: "Flow-state installation"
+        predicted_observations: "Packet 1 differs; packets 2..N stabilise; effect recurs after expiry/flush."
+      - explanation: "Measurement-path warm-up"
+        predicted_observations: "Effect appears even with offload disabled or with a repeated identical flow; disappears after apparatus warm-up."
+      - explanation: "Queueing/burst effect"
+        predicted_observations: "Effect depends on rate and burst, not packet index alone."
+    expected_observations:
+      - "A first-packet penalty is consistent with flow installation, but not proof of it."
+      - "The number of warm-up packets is a model parameter, not a hardware fact."
+    falsification: >-
+      No index-dependent effect after apparatus warm-up and repeated flows, or the effect is fully
+      explained by a measured queueing/measurement artefact.
+    measurement_limitations:
+      - "Host cache warming and interrupt coalescing can mimic a first-packet effect."
+      - "The first packet may be dropped by the receiver or capture."
+      - "Flow state may be refreshed by control traffic."
+    safety:
+      - "Low-rate, isolated topology; no bursts beyond the safe envelope."
+    equipment:
+      - "Isolated DUT"
+      - "Calibrated sender/receiver"
+      - "Independent capture"
+    repetitions: "At least 50 new flows per level; 3 independent runs."
+    statistics: "Paired per-index distributions; bootstrap CIs; change-point analysis for warm-up count."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-TEMP-002
+    title: "Idle expiry and reestablishment"
+    family: temporal
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-005, H-015]
+    question_ids: [Q3, Q6]
+    purpose: >-
+      Estimate the idle interval after which established flow state no longer affects the next
+      packet, and test whether reestablishment reproduces the first-packet signature.
+    independent_variables:
+      - name: idle_interval
+        levels: [1ms, 10ms, 100ms, 1s, 10s, 60s, 300s]
+      - name: activity_during_idle
+        levels: [none, unrelated-flow, same-flow-reverse, control-plane]
+      - name: direction
+        levels: [forward-only, bidirectional]
+    dependent_variables:
+      - name: first_post_idle_path
+        operationalisation: "Model-inferred class for the first packet after idle."
+      - name: first_post_idle_latency
+        operationalisation: "Calibrated distribution."
+      - name: state_persistence
+        operationalisation: "Whether subsequent packets return to the pre-idle path."
+    controlled_variables:
+      - "Same flow key, packet features and configuration."
+      - "Neighbour/route state verified before the idle period."
+      - "No unrelated traffic that could refresh the same state."
+    positive_control: "An active-flow packet before the idle period shows the established path."
+    negative_control: "A deliberately expired/never-established flow shows the new-flow signature."
+    competing_explanations:
+      - explanation: "Flow-table idle expiry"
+        predicted_observations: "Transition after a bounded idle interval; reestablishment reproduces warm-up."
+      - explanation: "Neighbour/route expiry"
+        predicted_observations: "Transition correlates with ND/route state; may not reproduce the same warm-up."
+      - explanation: "Measurement-path drift"
+        predicted_observations: "Effect appears in offload-disabled controls or is not reproducible across runs."
+    expected_observations:
+      - "A transition time or interval is an estimate, not a configured timeout, unless corroborated."
+      - "Bidirectional traffic may refresh state differently from unidirectional traffic."
+    falsification: >-
+      No transition within the tested range, or the transition is fully explained by a measured
+      non-flow timer or measurement artefact.
+    measurement_limitations:
+      - "Long idle tests require stable clock and no control-plane interference."
+      - "The actual timeout may be randomized, refreshed, or much longer than the test window."
+      - "ND/ARP and route caches have their own timers."
+    safety:
+      - "Low-rate, isolated topology; long runs bounded by the authorization window."
+    equipment:
+      - "Isolated DUT"
+      - "Calibrated endpoints"
+      - "Control-plane traffic monitor"
+    repetitions: "At least 20 transitions per idle level; 3 runs."
+    statistics: "Survival analysis / interval censoring; report uncertainty in the transition interval."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-TEMP-003
+    title: "Inter-packet interval, bursts and bidirectional traffic"
+    family: temporal
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-002, H-005, H-018]
+    question_ids: [Q1, Q3]
+    purpose: >-
+      Test whether packet spacing, burst size and reverse traffic change path selection, state
+      establishment or measured latency.
+    independent_variables:
+      - name: inter_packet_interval
+        levels: [minimum-safe, 1us, 10us, 100us, 1ms, 10ms]
+      - name: burst_size
+        levels: [1, 2, 8, 32, 128]
+      - name: reverse_traffic
+        levels: [none, matched-rate, low-rate]
+    dependent_variables:
+      - name: path_class
+        operationalisation: "Model-inferred class per packet/burst."
+      - name: latency_distribution
+        operationalisation: "Calibrated per-packet distribution."
+      - name: loss_reordering
+        operationalisation: "Sequence accounting."
+    controlled_variables:
+      - "Same total offered load where comparing burst shapes."
+      - "Same flow key and packet size."
+      - "Same measurement-host configuration."
+    positive_control: "A known-rate direct-link baseline demonstrates the apparatus can generate/observe the burst."
+    negative_control: "A burst above the calibrated apparatus limit should reveal apparatus loss, not device loss."
+    competing_explanations:
+      - explanation: "Flow-state establishment/refresh"
+        predicted_observations: "Path changes with spacing/burst; reverse traffic refreshes state."
+      - explanation: "Queueing/serialization"
+        predicted_observations: "Latency increases with burst/rate; no path-class change."
+      - explanation: "Measurement-host limit"
+        predicted_observations: "Loss/reordering appears at the same rate on a direct-link baseline."
+    expected_observations:
+      - "Bidirectional traffic may establish state differently from unidirectional."
+      - "Bursts can expose queue limits that single packets do not."
+    falsification: >-
+      No spacing/burst/direction effect after apparatus calibration, or all effects are explained by
+      measured queueing/host limits.
+    measurement_limitations:
+      - "Microsecond spacing is below the calibrated resolution on the development host."
+      - "Bursts can overflow capture buffers."
+    safety:
+      - "Bounded bursts only; no saturation of production or shared infrastructure."
+    equipment:
+      - "Isolated DUT"
+      - "Traffic generator with calibrated rate"
+      - "Independent receiver/capture"
+    repetitions: "At least 30 bursts per level; 3 runs."
+    statistics: "Distributions and loss/reordering counts; report apparatus baseline alongside DUT results."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-RES-001
+    title: "Flow-count capacity and occupancy"
+    family: resource
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-003, H-013]
+    question_ids: [Q4, Q7]
+    purpose: >-
+      Determine whether increasing the number of concurrent flows produces an observable capacity
+      transition, and distinguish table occupancy from CPU/memory contention.
+    independent_variables:
+      - name: concurrent_flows
+        levels: [1, 4, 16, 64, 256, 1024, 4096, 16384]
+      - name: flow_key_family
+        levels: [distinct-5-tuple, distinct-flow-label, distinct-destination]
+      - name: activity_ratio
+        levels: [all-active, half-active, mostly-idle]
+    dependent_variables:
+      - name: probe_flow_path
+        operationalisation: "Path class of a fixed probe flow before/after filling the table."
+      - name: latency
+        operationalisation: "Probe-flow distribution."
+      - name: loss
+        operationalisation: "Probe-flow loss."
+      - name: recovery
+        operationalisation: "Probe behaviour after flows expire or after a flush."
+    controlled_variables:
+      - "Constant probe-flow rate and features."
+      - "Filler flows matched in size/rate."
+      - "Same configuration and offload state."
+    positive_control: "A low-flow baseline where the probe is established and observed."
+    negative_control: "A filler workload that does not create distinct flow state (e.g., repeated same flow) should not consume table entries."
+    competing_explanations:
+      - explanation: "Finite flow table"
+        predicted_observations: "Probe path changes at a flow-count boundary; recovery after expiry/flush."
+      - explanation: "CPU/memory contention"
+        predicted_observations: "Probe latency/loss changes with load even when flow count is held constant."
+      - explanation: "Measurement-host limit"
+        predicted_observations: "Same transition on a direct-link baseline or at the generator limit."
+    expected_observations:
+      - "A boundary may be a lower bound if the table is larger than the tested range."
+      - "Eviction may affect a probe flow that was established first."
+    falsification: >-
+      No transition across the tested range, or the transition is fully explained by a measured
+      CPU/memory/apparatus limit.
+    measurement_limitations:
+      - "Generating 16k concurrent flows may exceed endpoint capacity."
+      - "Flow-key collisions may confound occupancy."
+      - "The device may use multiple tables or per-direction state."
+    safety:
+      - "Bounded flow counts; watch CPU/memory; abort on service degradation."
+    equipment:
+      - "Isolated DUT"
+      - "High-flow-count capable endpoints"
+      - "Track B counters if available"
+    repetitions: "3 independent sweeps per flow family."
+    statistics: "Change-point/segmented regression; report interval, not just a point."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-RES-002
+    title: "Candidate hash collisions and key sensitivity"
+    family: resource
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-004, H-003]
+    question_ids: [Q4]
+    purpose: >-
+      Test whether specific flow-key pairs interfere more than global occupancy predicts, as
+      expected from a set-associative or hash-based table.
+    independent_variables:
+      - name: candidate_pair_type
+        levels: [candidate-collision, matched-non-collision, same-bucket-candidate, different-bucket-candidate]
+      - name: key_field_variation
+        levels: [source-port, destination-port, source-address, destination-address, flow-label, protocol]
+      - name: insertion_order
+        levels: [probe-first, filler-first, interleaved]
+    dependent_variables:
+      - name: probe_interference
+        operationalisation: "Change in probe path/latency/loss after inserting the candidate filler relative to a matched control."
+      - name: eviction
+        operationalisation: "Whether the probe or filler loses accelerated state."
+    controlled_variables:
+      - "Same total flow count and rate for collision and non-collision pairs."
+      - "Same probe and filler packet features except the varied key field."
+      - "Same configuration/offload state."
+    positive_control: "A known non-colliding pair at the same occupancy shows no interference."
+    negative_control: "A filler flow that is ineligible for offload should not consume an accelerated table entry."
+    competing_explanations:
+      - explanation: "Hash-bucket contention"
+        predicted_observations: "Candidate pairs interfere more than matched non-colliding pairs at equal occupancy; key-field sensitivity follows the hash."
+      - explanation: "Global table occupancy"
+        predicted_observations: "Interference depends on total flow count, not pair identity."
+      - explanation: "Queueing/CPU contention"
+        predicted_observations: "Interference appears with the same flow count regardless of key values."
+    expected_observations:
+      - "A positive result requires pair-specific interference beyond the global-occupancy control."
+      - "A negative result is informative: the table may be fully associative, or the candidate hash is wrong."
+    falsification: >-
+      No pair-specific interference after controlling for occupancy, rate and key-field changes, or
+      all interference is explained by a non-placement resource.
+    measurement_limitations:
+      - "The candidate hash may be wrong; negative results do not prove the table is not hashed."
+      - "Eviction policy may depend on age/order, not just bucket occupancy."
+    safety:
+      - "Bounded flow counts and rates; no traffic beyond the isolated lab."
+    equipment:
+      - "Isolated DUT"
+      - "Flow-key-controlled endpoints"
+      - "Track B counters if available"
+    repetitions: "At least 10 candidate pairs per type; 3 insertion orders."
+    statistics: "Paired difference-in-differences against matched controls; exact/permutation tests."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-RES-003
+    title: "Load-dependent transitions, loss and reordering"
+    family: resource
+    track: A/B
+    phase: II-proposed
+    hypothesis_ids: [H-009, H-013, H-018]
+    question_ids: [Q1, Q4]
+    purpose: >-
+      Measure throughput/latency/loss/reordering transitions as offered load increases, and
+      distinguish device limits from generator/receiver limits.
+    independent_variables:
+      - name: offered_rate
+        levels: [1%, 10%, 50%, 90%, 100%, 110% of calibrated link rate]
+      - name: frame_size
+        levels: [64, 512, 1518]
+      - name: flow_count
+        levels: [1, 16, 256]
+    dependent_variables:
+      - name: throughput
+        operationalisation: "Received bytes/packets per unit time."
+      - name: latency_distribution
+        operationalisation: "Quantiles and ECDF."
+      - name: loss_reordering
+        operationalisation: "Sequence-number accounting."
+      - name: cpu_interrupt
+        operationalisation: "Track B counters, if available."
+    controlled_variables:
+      - "Same topology and port pair."
+      - "Same offload configuration."
+      - "Same measurement-host settings."
+    positive_control: "A direct-link bypass at the same rate demonstrates the apparatus can sustain the load."
+    negative_control: "A rate above the calibrated apparatus limit should show apparatus loss, not device loss."
+    competing_explanations:
+      - explanation: "Device forwarding limit"
+        predicted_observations: "Transition occurs below the apparatus limit and is reproducible; CPU/interrupt evidence may corroborate."
+      - explanation: "Apparatus limit"
+        predicted_observations: "Same transition on the bypass baseline."
+      - explanation: "Queueing/measurement artefact"
+        predicted_observations: "Latency grows without loss or path change; capture loss explains apparent drops."
+    expected_observations:
+      - "A throughput ceiling is not by itself evidence of a hardware path."
+      - "The shape of the latency distribution matters more than a single mean."
+    falsification: >-
+      The transition occurs at the calibrated apparatus limit, or no device-attributable transition
+      is observed below that limit.
+    measurement_limitations:
+      - "the development host is a VM with software timestamping; microsecond claims are not supported."
+      - "Capture and generation compete for CPU."
+    safety:
+      - "Bounded load; do not saturate shared or production links."
+      - "Abort on device or endpoint degradation."
+    equipment:
+      - "Isolated DUT"
+      - "Calibrated generator/receiver"
+      - "Bypass path"
+    repetitions: "3 runs per rate/size/flow point; randomized order."
+    statistics: "Throughput/latency curves with bootstrap CIs; change-point analysis; report apparatus baseline."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-CFG-001
+    title: "Offload enable/disable and established state"
+    family: configuration
+    track: A/B
+    phase: II-proposed
+    hypothesis_ids: [H-008, H-002, H-003]
+    question_ids: [Q6]
+    purpose: >-
+      Test whether changing the offload configuration invalidates, preserves or bypasses established
+      flow state, and whether new flows behave differently from established ones.
+    independent_variables:
+      - name: offload_state
+        levels: [enabled, disabled]
+      - name: change_timing
+        levels: [before-establishment, after-establishment, during-traffic]
+      - name: flow_class
+        levels: [candidate-eligible, candidate-ineligible, unknown]
+    dependent_variables:
+      - name: established_flow_path
+        operationalisation: "Path class and correctness for packets before/during/after the change."
+      - name: new_flow_path
+        operationalisation: "Path class for flows created after the change."
+      - name: state_recovery
+        operationalisation: "Whether the established flow returns to the pre-change path."
+    controlled_variables:
+      - "Same routes, neighbours, firewall and VLANs except the intended change."
+      - "Same probe flow and rate."
+      - "No unrelated configuration changes."
+    positive_control: "A no-op commit/control interval leaves the established flow unchanged."
+    negative_control: "A known-ineligible flow should not change path when offload is toggled (or the result must explain why)."
+    competing_explanations:
+      - explanation: "Offload state flush"
+        predicted_observations: "Established flow loses acceleration at the change; new flow shows warm-up; recovery after reestablishment."
+      - explanation: "New flows only"
+        predicted_observations: "Established flow keeps its path; new flows differ."
+      - explanation: "Control-plane/convergence effect"
+        predicted_observations: "Effect timing follows routing/neighbour convergence, not the offload change."
+    expected_observations:
+      - "The change may affect established state immediately, gradually or not at all."
+      - "A correctness failure (wrong egress) is a different finding from a path change."
+    falsification: >-
+      The change has no observable effect on established or new flows, or the effect is fully
+      explained by a measured control-plane change.
+    measurement_limitations:
+      - "Configuration commits may be non-atomic and have delayed effects."
+      - "The vendor CLI semantics may differ from the assumed toggle."
+    safety:
+      - "Only on an isolated device with independent management and rollback."
+      - "Do not change offload on the production router."
+    equipment:
+      - "Isolated DUT with console/independent management"
+      - "Configuration backup and rollback plan"
+      - "Probe endpoints and independent capture"
+    repetitions: "At least 5 transitions per condition; randomized order."
+    statistics: "Paired before/after comparisons; report transition latency and correctness separately."
+    authorization: "High-risk physical gate; isolated device only."
+
+  - id: EXP-CFG-002
+    title: "Route, neighbour, firewall, VLAN and encapsulation changes"
+    family: configuration
+    track: A/B
+    phase: II-proposed
+    hypothesis_ids: [H-008, H-007]
+    question_ids: [Q6, Q5]
+    purpose: >-
+      Test whether semantically relevant configuration changes invalidate or preserve established
+      forwarding state, and whether the effect is immediate or delayed.
+    independent_variables:
+      - name: change_type
+        levels: [route, neighbour, firewall, VLAN, encapsulation]
+      - name: flow_timing
+        levels: [established, new, idle]
+      - name: rollback
+        levels: [none, immediate, delayed]
+    dependent_variables:
+      - name: path_class
+        operationalisation: "Model-inferred class for affected/unaffected flows."
+      - name: correctness
+        operationalisation: "Expected egress/transform vs observed."
+      - name: state_recovery
+        operationalisation: "Whether old state is reused after rollback."
+    controlled_variables:
+      - "No-op control and unrelated-change control."
+      - "Same endpoints and probe traffic."
+      - "Isolated topology."
+    positive_control: "A known route change that must alter the egress demonstrates the change is observable."
+    negative_control: "A change that should not affect the probe (unrelated prefix/flow) leaves it unchanged."
+    competing_explanations:
+      - explanation: "Established-state invalidation"
+        predicted_observations: "Affected flow changes path/correctness; unaffected flow does not."
+      - explanation: "Control-plane convergence"
+        predicted_observations: "Effect timing tracks routing/neighbour protocol, not the dataplane state."
+      - explanation: "No state coupling"
+        predicted_observations: "Old flow continues on the old path after the change (potential stale-state finding)."
+    expected_observations:
+      - "A stale accelerated flow may violate the new policy; this is a correctness finding."
+      - "Rollback may or may not restore the old accelerated state."
+    falsification: >-
+      The change has no observable effect on any tested flow, or the effect is fully explained by a
+      measured control-plane transition.
+    measurement_limitations:
+      - "Multiple control-plane protocols may react simultaneously."
+      - "Firewall changes can alter both policy and offload eligibility."
+    safety:
+      - "Isolated device only; exact configuration backups; rollback owner."
+      - "No production router; no production prefixes."
+    equipment:
+      - "Isolated DUT"
+      - "Independent management and capture"
+      - "Configuration backup/rollback tools"
+    repetitions: "5 transitions per change type; randomized order."
+    statistics: "Paired before/after and affected/unaffected comparisons; exact tests."
+    authorization: "High-risk physical gate; isolated device only."
+
+  - id: EXP-MEAS-001
+    title: "Measurement calibration and observer effects"
+    family: measurement
+    track: B
+    phase: II-proposed
+    hypothesis_ids: [H-009, H-012, H-013]
+    question_ids: [Q9, Q10]
+    purpose: >-
+      Quantify generator/receiver capacity, timestamp resolution, clock offset/drift, capture loss,
+      host jitter, NIC offload and instrumentation overhead before using any timing signal to infer
+      a path.
+    independent_variables:
+      - name: path
+        levels: [loopback, direct-link, DUT-path]
+      - name: instrumentation
+        levels: [off, counters, capture, counters+capture]
+      - name: host_load
+        levels: [idle, busy, isolated-cpu]
+    dependent_variables:
+      - name: latency_distribution
+        operationalisation: "Timestamped packets; report resolution and uncertainty."
+      - name: loss
+        operationalisation: "Sequence accounting and capture counters."
+      - name: cpu_interrupt
+        operationalisation: "Host and device counters where available."
+    controlled_variables:
+      - "Same packet sizes/rates across paths."
+      - "Same NIC offload settings, recorded."
+      - "Same clock synchronization method."
+    positive_control: "A loopback/direct-link path with known serialization demonstrates the apparatus can observe the expected delay."
+    negative_control: "A deliberately induced host load should change host timing but not the direct-link serialization baseline in a predictable way."
+    competing_explanations:
+      - explanation: "Device effect"
+        predicted_observations: "Difference remains after subtracting the calibrated apparatus baseline and is reproducible."
+      - explanation: "Apparatus effect"
+        predicted_observations: "Difference appears on the bypass path or scales with host load/instrumentation."
+      - explanation: "Clock/timestamp error"
+        predicted_observations: "Offset/drift explains the difference; same-host measurements cancel it."
+    expected_observations:
+      - "A measurement plan without a bypass baseline cannot attribute a timing difference to the DUT."
+      - "Instrumentation-on/off differences bound the observer effect."
+    falsification: >-
+      The apparatus baseline is not stable enough to resolve the predicted effect, or the observed
+      difference is fully explained by a measured apparatus term.
+    measurement_limitations:
+      - "the development host has software timestamping only and is a VM."
+      - "Pi 4 hardware timestamping is not assumed."
+    safety:
+      - "Calibration traffic stays on isolated links/namespaces."
+    equipment:
+      - "the development host and isolated namespaces"
+      - "Direct-link/loopback baseline"
+      - "Optional Pi 4 if its timestamping capability is verified"
+    repetitions: "At least 1000 packets per condition; 3 runs."
+    statistics: "Uncertainty budget, ECDFs, bootstrap CIs, paired instrumentation-on/off tests."
+    authorization: "Namespace/direct-link calibration may run off-device; DUT path requires the physical gate."
+
+  - id: EXP-CTRL-001
+    title: "Positive and negative controls for observation validity"
+    family: controls
+    track: A
+    phase: II-proposed
+    hypothesis_ids: [H-016]
+    question_ids: [Q9]
+    purpose: >-
+      Ensure that every experiment can distinguish "the device did not emit the packet" from "the
+      observer did not see it", and that the wrong path is not silently accepted.
+    independent_variables:
+      - name: control_type
+        levels: [positive-known-good, negative-wrong-port, capture-loss, sequence-gap]
+      - name: observation_point
+        levels: [expected-egress, wrong-egress, ingress-mirror]
+    dependent_variables:
+      - name: observed
+        operationalisation: "Packet present/absent at each observation point."
+      - name: capture_loss
+        operationalisation: "Sequence gaps and capture counters."
+    controlled_variables:
+      - "Same capture configuration and filters."
+      - "Same packet size/rate."
+    positive_control: "A known-good packet appears at the expected egress with the expected bytes."
+    negative_control: "A packet sent to a different port/flow does not appear at the expected egress."
+    competing_explanations:
+      - explanation: "Device drop"
+        predicted_observations: "Absent at all observation points; positive control still works."
+      - explanation: "Capture failure"
+        predicted_observations: "Absent at one point but present at another; capture counters show loss."
+      - explanation: "Filter error"
+        predicted_observations: "Negative control also absent; filter/config mismatch."
+    expected_observations:
+      - "A positive control validates the observation path; a negative control validates discrimination."
+      - "Absence of evidence is not evidence of absence without both controls."
+    falsification: >-
+      A control fails to behave as specified, or the control's observation path differs materially
+      from the experiment's path.
+    measurement_limitations:
+      - "A finite control set is not a proof of no leakage."
+      - "Mirror ports may alter timing or drop under load."
+    safety:
+      - "Isolated lab only; no production mirror or capture."
+    equipment:
+      - "Isolated DUT"
+      - "Independent capture points"
+      - "Packet sequence/accounting tools"
+    repetitions: "Every experiment includes at least one positive and one negative control per run."
+    statistics: "Pass/fail with exact counts; capture-loss rate reported."
+    authorization: "Physical gate required; no production router."
+
+  - id: EXP-MODEL-001
+    title: "Synthetic rule identification and Mealy learning"
+    family: model
+    track: A
+    phase: I-synthetic
+    hypothesis_ids: [H-015, H-017]
+    question_ids: [Q0, Q10]
+    purpose: >-
+      Demonstrate that the inference framework can recover a synthetic DUT's hidden eligibility
+      rules and stateful behaviour from black-box observations, and report ambiguity or
+      misspecification honestly.
+    independent_variables:
+      - name: scenario
+        levels: [baseline, ambiguous, misspecified, noisy]
+      - name: learner
+        levels: [hypothesis-elimination, mealy-L-star]
+      - name: seed
+        levels: [0, 1, 2, 3, 4]
+    dependent_variables:
+      - name: identified_hypothesis
+        operationalisation: "Exact parameter match or ambiguity set."
+      - name: held_out_accuracy
+        operationalisation: "Fraction of held-out stimulus sequences predicted exactly."
+      - name: status
+        operationalisation: "identified / ambiguous / inconsistent / budget-exhausted."
+    controlled_variables:
+      - "Same DUT configuration and stimulus domain across seeds."
+      - "Same query budget."
+      - "Same held-out sequence generator."
+    positive_control: "A scenario whose ground truth is in the hypothesis class must be identified exactly."
+    negative_control: "A misspecified scenario must produce an inconsistency or ambiguity report, not a confident exact match."
+    competing_explanations:
+      - explanation: "Learner works"
+        predicted_observations: "Exact recovery on in-class scenarios; honest ambiguity/misspecification otherwise."
+      - explanation: "Learner overfits"
+        predicted_observations: "Exact training fit but poor held-out accuracy or false confidence on misspecified scenarios."
+      - explanation: "Search budget too small"
+        predicted_observations: "Status budget-exhausted with a non-singleton ambiguity set, not a false identification."
+    expected_observations:
+      - "Synthetic success is necessary but not sufficient for physical inference."
+      - "Ambiguity reports are a feature, not a failure."
+    falsification: >-
+      The learner returns a single confident model on a misspecified scenario, or fails to identify
+      an in-class scenario within the documented budget.
+    measurement_limitations:
+      - "The synthetic DUT shares a model family with the rule learner; this is a circularity risk."
+      - "L* is bounded by the input alphabet and test depth."
+    safety:
+      - "Off-device only; no network traffic."
+    equipment:
+      - "the development host"
+      - "Python test environment"
+    repetitions: "5 seeds per scenario; deterministic seeds recorded in run manifests."
+    statistics: "Exact recovery rate, ambiguity-set size, held-out accuracy; report per seed."
+    authorization: "No physical gate; off-device synthetic experiment only."
