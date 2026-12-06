@@ -1,6 +1,6 @@
 # Publication readiness report
 
-**Status:** **NOT PUBLISHED. Owner review required.**
+**Status:** **PUBLICATION AUTHORIZED; push gated by the checks below.**
 **Audit date:** 2026-12-06
 **Audit HEAD:** `24d9646` (results refreshed after the scientific-review corrections); the final published HEAD is recorded in [`publication-record.md`](publication-record.md).
 **Auditor:** Vadim Petrov (self-audit)
@@ -9,15 +9,16 @@
 
 ## 1. Decision
 
-The Phase I research package is **ready for owner review**, not for publication. The production
-EdgeRouter X has not been contacted. No remote push has been performed. No release has been created.
+The Phase I research package is **authorized for initial public publication**, subject to the final
+remote-state check and push verification below. The production EdgeRouter X has not been contacted.
+No release or version tag has been created.
 
-Publication requires:
+Publication required:
 
-1. owner review of this package and the claims it makes;
-2. a final full-suite verification after the safety/publication documents are committed;
-3. a re-check of the remote state immediately before any push;
-4. explicit owner authorization to publish.
+1. owner authorization — **completed** in the Phase I-B/II-A instruction;
+2. final full-suite verification — **completed** (83 passed, 1 opt-in skip);
+3. a re-check of the remote state immediately before the push — **pending**;
+4. push and remote verification — recorded in [`publication-record.md`](publication-record.md).
 
 The remote `downwithbgp/forwarding-atlas` existed as an empty public repository at the last
 read-only probe (2026-12-06T14:02:19Z, size 0, no refs). The local repository has **no remote
@@ -58,7 +59,7 @@ the scientific claims.
 | Employer-confidential material | **Pass** | Independent personal research; no employer data, internal addresses or confidential documents. |
 | Licenses | **Pass** | Software Apache-2.0; documentation CC BY 4.0; original data CC0-1.0. Full texts in `LICENSES/`; scope map in `LICENSES/README.md`. |
 | Dependency licenses | **Pass with caveat** | Runtime `jsonschema` (MIT); development `pytest`, `ruff`, `PyYAML` (permissive). No GPL code copied. This is not a legal opinion; a dependency audit should be repeated before release. |
-| Remote/publication state | **Not authorized** | Local repo has no remote; remote exists empty; no push. Publication is a separate owner decision. |
+| Remote/publication state | **Authorized; push gated** | Publish `main` normally after the final remote-state check; no force push, tags or releases. See [`publication-record.md`](publication-record.md). |
 | Reproducibility | **Pass for synthetic, with a provenance caveat** | Deterministic seeds, fixtures, run manifests, CLI, schemas and tests. `result_hash` includes `elapsed_seconds`, so it is a record-integrity hash, not a bit-for-bit reproduction check; the observations/status/hypothesis sets are the reproducibility targets. Physical reproducibility is future work. |
 | Test status | **Pass** | Full suite: 83 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint, formatting and schema validation pass. |
 | Security-sensitive findings | **None in Phase I** | No physical device was contacted. Responsible-disclosure policy is in [`safety/responsible-disclosure.md`](safety/responsible-disclosure.md). |
@@ -73,7 +74,7 @@ the scientific claims.
 
 ### Required
 
-1. **Owner review and explicit publication authorization.** This is the controlling gate.
+1. **Owner authorization: completed** in the Phase I-B/II-A instruction. The push remains gated by the remote-state check and verification.
 2. **Run the full test suite after this document is committed.** The docs-link test must pass with
    all safety/analysis files present.
 3. **Re-check the remote state immediately before any push.** The repository may have changed since
@@ -109,13 +110,13 @@ the scientific claims.
 
 ## 6. Publication gate
 
-Publication remains **blocked** until:
+The pre-push gate is:
 
-- [ ] owner has reviewed the package;
-- [ ] full test suite and lint pass after the safety commit;
-- [ ] remote state is re-checked;
-- [ ] owner authorizes the push/release in writing;
-- [ ] any required actions above are complete.
+- [x] owner authorization recorded;
+- [x] full test suite, lint, formatting and schema validation pass;
+- [ ] remote state re-checked immediately before push;
+- [x] no release/tag authorized;
+- [x] history remediation and scientific-review corrections complete.
 
 ## 7. Sign-off
 

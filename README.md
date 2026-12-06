@@ -18,10 +18,11 @@ scientific investigation, not a router optimisation project and not a product.
 - **No results from the production device are reported.** All executable results in this
   repository are from a synthetic device under test (DUT) and from isolated Linux network
   namespaces.
-- **Publication is gated.** The local repository is prepared for review, but the owner has not
-  authorized publication of this research package or the creation of a release.
-- **The remote repository is empty and untouched.** A public remote with the proposed name exists,
-  but no commits have been pushed to it from this work.
+- **Initial public publication is authorized.** The owner authorized the initial public research
+  package in the Phase I-B/II-A instruction. No formal software release or version tag is created.
+- **Publication is gated by evidence, not secrecy.** The push is performed only after history
+  remediation, independent scientific review, publication audit and full regression. The published
+  state is recorded in [`docs/publication-record.md`](docs/publication-record.md).
 
 The first specimen is the MediaTek MT7621-based Ubiquiti EdgeRouter X running EdgeOS 3.0.1. The
 long-term question is broader: can the internal forwarding behaviour of commodity hardware be
@@ -103,13 +104,68 @@ The synthetic DUT is **not** a model of the MT7621. It is an instrumented test a
 inference methodology. Recovering its rules does not establish that the real device has the same
 rules.
 
+## Current synthetic results
+
+All results below are **synthetic, off-device evidence**. The synthetic DUT emits oracle path labels;
+the candidate pool is designed around the synthetic features. No physical MT7621 result exists.
+
+| Scenario | Synthetic result |
+|---|---|
+| Baseline rule | Identified on the 10 free parameters of the core class; four parameters are class-fixed and five DUT fields are unrepresented. |
+| Ambiguous | Two hypotheses remain, differing only in SRv6 eligibility. This is pool-limited ambiguity, not unidentifiability. |
+| Misspecified | The injected, witness-backed payload-dependent case is rejected as inconsistent. General misspecification detection is not claimed. |
+| Noisy observer | Two hypotheses remain after one hidden observation; uncertainty is preserved. |
+| Resource/hash | Bucket count and bucket capacity recovered under the assumed FNV-1a hash; global capacity remains ambiguous. |
+| L\* | 4-state, 20-transition Mealy machine; 150/150 held-out matches for lengths 4–8, with a 98% rule-of-three lower bound. |
+| Oracle-blind random pool | No candidate split the 1,024 core hypotheses. Exact recovery is conditional on a designed pool. |
+
+See [`analysis/phase1-synthetic-results.md`](analysis/phase1-synthetic-results.md) for the full
+results, manifests, negative results and limitations.
+
+## Conceptual architecture (with uncertainty)
+
+Solid components are documented or source-derived. Dashed components are hypothesised or unknown for
+EdgeOS 3.0.1. This is a conceptual uncertainty diagram, not a vendor block diagram.
+
+```mermaid
+flowchart LR
+    subgraph EXT["External ports (ER-X)"]
+        ETH0["eth0"]
+        ETH14["eth1-eth4"]
+    end
+    subgraph KNOWN["Documented / source-derived"]
+        GMAC1["gmac1<br/>direct MAC"]
+        SW["Embedded 5-port GbE switch"]
+        GMAC0["gmac0<br/>switch conduit"]
+        FE["Frame Engine / DMA"]
+        CPU["2x MIPS 1004Kc<br/>880 MHz"]
+    end
+    subgraph UNK["Hypothesised / unknown for EdgeOS 3.0.1"]
+        PPE["PPE / FOE flow offload"]
+        TBL["table size, hash,<br/>eviction, timers"]
+        FW["vendor patches /<br/>offload CLI"]
+    end
+    ETH0 <--> GMAC1
+    ETH14 <--> SW
+    SW <--> GMAC0
+    GMAC0 <--> FE
+    GMAC1 <--> FE
+    FE <--> CPU
+    FE -.-> PPE
+    PPE -.-> TBL
+    FW -.-> PPE
+```
+
+The full inventory, source anchors and uncertainty boundaries are in
+[`platforms/mediatek/mt7621/architecture.md`](platforms/mediatek/mt7621/architecture.md).
+
 ## Quick start
 
 Requirements: Python 3.11 or newer, `make`, and (for the optional namespace test) Linux with
 `CAP_NET_ADMIN`.
 
 ```bash
-git clone https://github.com/downwithbgp/forwarding-atlas.git  # once publication is authorised
+git clone https://github.com/downwithbgp/forwarding-atlas.git
 cd forwarding-atlas
 python3 -m venv .venv
 . .venv/bin/activate
