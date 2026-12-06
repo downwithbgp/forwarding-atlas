@@ -89,3 +89,64 @@ the pool: repeated runs produce an identical result hash, differing only in the 
 identifiability and efficiency experiments additionally record a \emph{learner fingerprint} --- a hash over
 the learner's source files --- so a result can be attributed to the exact learner that produced it, and a
 changed learner invalidates the comparison rather than silently reusing it\evid{E2,E3}.
+
+\subsection{Oracle-free observation}
+
+Phase~II-A exposed the device's own path label as an outcome: the learner was handed
+\texttt{forwarded\_hardware} or \texttt{forwarded\_software}. That is not an observation; it is the
+answer. Phase~II-B replaces it with a closed observation alphabet\evid{E12}. A
+\texttt{PhysicalObservation} records delivery, egress port, payload tag, measured latency and sequence
+number. It has no field that can carry a path class, not even an optional or blank one: adding such a
+field is a test failure rather than a code-review item.
+
+The device and the apparatus are separate objects. The device contributes an inherent latency and an
+internal decision; a measurement channel adds jitter, capture loss, timestamp quantisation and clock
+drift. Keeping them apart makes the diagnostic cases expressible: two architectures with identical
+observations, an apparent regime change caused only by the apparatus, and a gradual transition with no
+boundary. Labels still exist for evaluation, but they live in a write-only log that the inference-facing
+observer cannot reach; the observer holds two closures and nothing else.
+
+\subsection{Selector correction and refutation}
+
+The Phase~I/II-A selector assumes a stimulus is useful only if it \emph{splits} the surviving
+hypotheses. A stimulus on which every survivor agrees can still refute them all at once, and the selector
+never asks it\evid{E13}. On the frozen \texttt{blind\_port\_parity} case the refuting stimulus sat at
+pool index~1 while the learner stopped after six of thirty queries.
+
+The correction is a separate, versioned learner with a refutation phase, not an in-place edit: the
+published learner and its fingerprint remain reproducible. The corrected learner distinguishes six
+termination causes instead of a bare \emph{ambiguous}, including model-class inconsistency, genuine
+observational ambiguity, insufficient coverage and selector failure. Against 14 frozen cases, 13 verdicts
+are preserved, exactly one changes and that change is the intended fix; there are no false refutations of
+in-class devices, and the result is stable when the refutation repeat count is varied.
+
+\subsection{Latent processing-regime inference}
+
+The regime question is deliberately narrower than ``was this packet hardware-accelerated?'': do the
+observations fall into statistically distinguishable groups?\evid{E14} Four interpretable methods are
+used: binary segmentation with a BIC-style penalty, a one-dimensional Gaussian mixture with BIC model
+selection, a permutation test for two-sample separation, and a CUSUM change detector. The number of
+regimes is estimated from one to four, not assumed to be two.
+
+Labels are statistical (\texttt{regime-0}, \texttt{regime-1}) and carry no mechanism semantics.
+\emph{Inconclusive} is a first-class result, returned when the methods disagree. The CUSUM detector
+replaced a Wald sequential ratio test after a test showed that the ratio test, applied to a series that
+starts in control, correctly settles on the null and never reports a later shift: it answers the wrong
+question for a streaming change detector.
+
+\subsection{Validation efficiency}
+
+The learner's endgame is what sets total measurement cost, so Phase~II-B compares six validation rules
+against a fixed learning phase\evid{E15}: exhaustive conformance testing, randomized held-out validation,
+adaptive counterexample search, coverage-guided validation, risk-bounded sequential stopping, and
+cost-aware selection.
+
+Two failure modes are measured against evaluator-side ground truth, not assumed away. \emph{False
+acceptance} is accepting a hypothesis that the pool can refute; \emph{false ambiguity} is stopping with
+survivors although a stimulus exists that would split them or refute them all. Exhaustive validation is
+complete over the pool and costs 25 stimuli in the correct-model case. Adaptive search costs the same
+there and only saves when a counterexample exists (7 versus 13.1 stimuli). Random $k=5$ falsely accepts
+40\% of misspecified trials; risk-bounded stopping at 0.35 misses 20\%; a 10-stimulus cost budget accepts
+100\%, while a 12-stimulus budget refutes 100\%. In the refute-all case random reports false ambiguity
+35\% of the time and cost-aware selection 100\%, although one unanimous stimulus refutes both survivors.
+All six rules preserve in-class ambiguity, so cheap validation does not manufacture certainty.

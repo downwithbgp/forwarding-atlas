@@ -178,3 +178,77 @@ Baseline: zero loss across 300 probes, median one-way delay 228--352\,$\mu$s ove
 Raspberry Pi calibration, and its software timestamp accuracy must not be extrapolated to hardware. The
 three namespaces share one \texttt{CLOCK\_MONOTONIC}, which makes one-way delay computable without clock
 synchronisation --- a convenience that does not exist across physical hosts.
+
+\subsection{Phase II-B: observation environments}
+
+Eleven synthetic environments pair a device (which regimes exist, when each serves a packet) with a
+separate apparatus (jitter, capture loss, clock drift, quantisation)\evid{E16}. Expectations are declared
+before the run. Eight of eleven match. The four cases carrying the scientific argument behave correctly:
+identical timing is not separated, an apparatus-only change yields no confident regime claim, overlapping
+distributions are inconclusive, and 20\% capture loss creates no structure.
+
+The three failures are preserved as findings. A single-regime series is called inconclusive because the
+change-point method accepts a short tail segment while the mixture reports one component; a gradual ramp
+is reported as two regimes because a piecewise-constant model can approximate a slope; and a three-block
+series is called inconclusive because the mixture over-splits to four components. All three are
+over-splitting, and all three are reported rather than tuned away. The environments also caught a
+measurement artefact: additive jitter clipped at zero manufactured a point mass that the mixture
+faithfully reported as a third regime. Jitter is now multiplicative with its coefficient of variation
+capped.
+
+\subsection{Architectural attribution controls}
+
+A timing cluster is not proof of a forwarding path, and a forwarding path is not proof of a physical
+component\evid{E17}. Phase~II-B formalises three claim levels and a conjunctive licensing policy:
+performance description (always licensed by observation), latent statistical variation (requires a
+controlled apparatus and a validated structural analysis), discrete states (also requires a
+transition-shape test), forwarding path (also requires a discriminating intervention and elimination of
+alternatives), and physical component (also requires component-isolating evidence).
+
+Five controls construct the confusions the policy must refuse. A single-path and a dual-path architecture
+emit byte-identical traces; one cache architecture produces two statistical regimes; two architectures
+20\,ns apart at 20\% coefficient of variation are not separable (nearest-mean accuracy 0.529); a 20\%
+mid-run clock-drift step makes the method report two regimes on a device that never changed; and the
+committed gradual-transition failure is preserved verbatim\evid{E17}. All five tempting claims are
+refused and the ambiguity is recorded. Three intervention probes test what could separate candidates:
+cache priming (5.0x effect) and burst sharing (2.94x) license a forwarding-path claim for the modelled
+alternatives only, never a physical component; a reset negative control separates nothing and licenses
+nothing.
+
+\subsection{Linux forwarding surrogate}
+
+Phase~II-B also runs real IPv6 packets through three isolated namespaces and two veth pairs, with the
+middle namespace forwarding between the other two\evid{E18}. Six scenarios are declared before the
+held-out run: a clear 6\,ms DUT delay, a deliberately close 5\,ms pair, a stateful token-bucket shaper,
+an apparatus-only generator-side delay, two unchanged baseline trials, and forwarding disabled. The
+learner is frozen at the committed raw-latency configuration; it receives only
+\texttt{PhysicalObservation} values.
+
+The measurement establishes every intended effect. The 6\,ms delay produces non-overlapping groups at a
+36--44x median ratio; the token bucket produces a 316--480x within-trial shift with 46.5\% overflow loss;
+the apparatus-only delay produces the same 34--41x shift with the DUT unchanged\evid{E18}. The inference
+does not convert these effects into verdicts: it is inconclusive on the clear 6\,ms step in 3/3 trials
+and on the stateful queue in 3/3, and it reports multiple regimes once on the deliberately close pair
+whose medians differ by 0.3--0.6\%. The negative control and the forwarding-disabled control pass 3/3.
+The apparatus-change scenario is inconclusive, and the attribution policy refuses both a
+latent-variation and a discrete-state claim because the apparatus was not controlled. This is a
+real-data limitation of the inference method, preserved rather than tuned; no hardware claim is made.
+
+\subsection{Measurement detection limits}
+
+The final off-device experiment asks what the software-timestamp environment can reliably
+distinguish\evid{E19}. Twenty baseline trials, five injected delays from 50 to 1000\,$\mu$s and five
+offered-load conditions are run with independent trials as the replication unit. Baseline median is
+190.2\,$\mu$s, between-trial SD 27.3\,$\mu$s (CV 14.3\%), lag-1 autocorrelation 0.138, and effective
+sample size 62.7 of 100 packets.
+
+The trial-level permutation test is calibrated: 5.2\% false positives at $\alpha=0.05$ and 96\% null
+confidence-interval coverage\evid{E19}. The packet-level test is unusable here: 75\% of unchanged
+baseline pairs are declared different because autocorrelation is treated as independent evidence. The
+empirical minimum detectable effect is 100\,$\mu$s with ten trials per condition; 50\,$\mu$s is detected
+but has power 0.74 and is reported as inconclusive for planning. The analytic MDE is
+56--70\,$\mu$s. Offered load changes the baseline median from 129.6\,$\mu$s at 1\,ms to
+304.5\,$\mu$s at 20\,ms (2.35x), so comparisons must be load-matched. The measured effect exceeds the
+nominal injected delay by 12--35\,$\mu$s; the nominal-delay coverage table is a bias diagnostic, while
+the null coverage is the calibration result. These are properties of the virtual environment, not of
+physical hardware.

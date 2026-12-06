@@ -5,6 +5,11 @@ only — no physical device has been measured.
 
 **Title:** Active Behavioural Identification of Commodity Network Forwarding Systems
 
+**Phase II-B:** adds an oracle-free observation interface, the versioned selector correction, latent
+processing-regime inference, attribution controls, validation efficiency, a Linux namespace forwarding
+surrogate and measurement detection limits. All are synthetic or software-surrogate evidence; no
+physical device has been measured.
+
 ## Building
 
 ```bash

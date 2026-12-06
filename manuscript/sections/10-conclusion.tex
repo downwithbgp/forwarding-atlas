@@ -73,3 +73,34 @@ to make when the interface is left implicit.
 If the method is eventually applied to real hardware, the useful result may well be a statement of what
 cannot be determined with the available instrumentation. That is a result, and the plan is written so that
 it can be reported as one.
+
+\subsection{What Phase II-B adds}
+
+Phase~II-B makes the observation contract oracle-free and tests it against synthetic and software
+surrogates\evid{E12}. It corrects the selector defect with a versioned refutation phase\evid{E13}, adds
+latent-regime inference that can say \emph{inconclusive}\evid{E14}, formalises three attribution levels
+with controls and interventions\evid{E17}, and compares six validation rules by cost and
+error\evid{E15}.
+
+The results are again largely negative. Eleven observation environments match eight of eleven declared
+expectations; the three failures are over-splitting and are preserved\evid{E16}. The Linux surrogate sees
+every intended effect but the frozen inference fails both positive-detection scenarios 0/3 and
+false-positives once on a deliberately close pair\evid{E18}. The detection-limit study calibrates the
+trial-level test (5.2\% false positives, 96\% null coverage) while showing the packet-level test is
+unusable (75\%), places the reliable MDE at 100\,$\mu$s, and measures a 2.35x offered-load
+dependence\evid{E19}. The single-ER-X roadmap classifies what one production unit could do in a future
+authorized window without making a purchase a dependency\evid{E20}.
+
+The measurement/inference distinction is the main lesson: a measurement can establish an effect that the
+inference method fails to convert into a verdict. Reporting that gap is more useful than tuning the method
+until the scenarios pass.
+
+\subsection{Updated next steps}
+
+The physical programme remains blocked on owner authorization and on a device that can be treated as
+expendable\evid{E7}. The off-device work that does not need a DUT is complete for this phase: the oracle
+interface, the selector correction, the regime inference, the attribution controls, the efficiency
+comparison, the Linux surrogate and the detection limits are committed with reproducible artifacts. The
+next scientific step is a generalisable correction for real-data regime inference ---
+autocorrelation-aware, heavy-tail-aware, with a real transition-shape test --- evaluated on the frozen
+Linux surrogate data, not tuned after the fact.
