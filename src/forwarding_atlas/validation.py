@@ -144,6 +144,10 @@ def validate_committed_data(root: str | Path | None = None) -> list[tuple[str, s
             validate_file(path, "linux-surrogate")
             validated.append((str(path), "linux-surrogate"))
             continue
+        if path.name == "phase2b-detection-limits.json":
+            validate_file(path, "detection-limits")
+            validated.append((str(path), "detection-limits"))
+            continue
         validate_file(path, "synthetic-result")
         validated.append((str(path), "synthetic-result"))
 

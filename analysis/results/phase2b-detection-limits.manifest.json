@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "96599bd069829fea097f2528dff1db5b9da1f700",
+    "dirty": false,
+    "package_version": "0.1.0",
+    "short_commit": "96599bd06982",
+    "status_hash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+  },
+  "created_at": "2026-12-06T23:00:04Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "not-applicable: linux namespaces",
+    "hash": "b4fef722e7f3dee344fe6af73a6008c9b165e0accb46cf170511585af22b04c4",
+    "id": "phase2b-detection-limits",
+    "learner": "not-applicable: measurement-only"
+  },
+  "result": {
+    "observation_count": 12000,
+    "result_hash": "eeb05ddddc026b527dc700e72ac3db6dd2c8fd78190514878393318f0e0b55c8",
+    "status": "completed",
+    "unknown_count": 0
+  },
+  "run_id": "phase2b-detection-limits-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

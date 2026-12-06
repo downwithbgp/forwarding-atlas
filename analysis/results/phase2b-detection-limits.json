@@ -1,0 +1,288 @@
+{
+  "alpha": 0.05,
+  "analytic_mde_us_range": [
+    56.266,
+    70.4
+  ],
+  "baseline": {
+    "between_trial_cv": 0.1434,
+    "between_trial_sd_ns": 27276.38,
+    "effective_sample_size": 62.74,
+    "lag1_autocorrelation": 0.1378,
+    "max_trial_median_ns": 255472.5,
+    "median_of_trial_medians_ns": 190223.5,
+    "min_trial_median_ns": 147290.5,
+    "nominal_packets_per_trial": 100,
+    "trials": 20,
+    "within_trial_mad_ns": 30282.05
+  },
+  "confidence_interval_coverage": {
+    "100": {
+      "coverage": 0.95,
+      "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
+      "observed_ci": {
+        "high": 134733.5,
+        "low": 80860.5,
+        "median": 112261.0
+      },
+      "simulations": 200,
+      "true_delta_ns": 100000.0
+    },
+    "1000": {
+      "coverage": 0.18,
+      "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
+      "observed_ci": {
+        "high": 1081452.25,
+        "low": 1012507.0,
+        "median": 1035894.25
+      },
+      "simulations": 200,
+      "true_delta_ns": 1000000.0
+    },
+    "250": {
+      "coverage": 0.595,
+      "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
+      "observed_ci": {
+        "high": 304636.75,
+        "low": 243741.5,
+        "median": 266246.25
+      },
+      "simulations": 200,
+      "true_delta_ns": 250000.0
+    },
+    "50": {
+      "coverage": 0.895,
+      "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
+      "observed_ci": {
+        "high": 86873.75,
+        "low": 28433.0,
+        "median": 60138.75
+      },
+      "simulations": 200,
+      "true_delta_ns": 50000.0
+    },
+    "500": {
+      "coverage": 0.35,
+      "note": "normal-approximation parametric bootstrap of trial medians; not a universal guarantee",
+      "observed_ci": {
+        "high": 559319.25,
+        "low": 505908.75,
+        "median": 527760.0
+      },
+      "simulations": 200,
+      "true_delta_ns": 500000.0
+    }
+  },
+  "delays": {
+    "100": {
+      "analytic_mde_ns": 70400.45,
+      "analytic_mde_us": 70.4,
+      "detected": true,
+      "inconclusive": false,
+      "injected_delay_us": 100,
+      "median_effect_ns": 113319.5,
+      "median_effect_us": 113.32,
+      "noise_sigma_ns": 56189.69,
+      "normal_power": 0.9946,
+      "packet_level_detection_rate": 1.0,
+      "paired_comparisons": 10,
+      "required_trials_for_observed_effect": 4,
+      "sigma_basis": "paired-difference standard deviation",
+      "trial_bootstrap_ci_ns": {
+        "high": 134733.5,
+        "low": 80860.5,
+        "median": 112261.0
+      },
+      "trial_level_detected": true,
+      "trial_level_p": 0.0004997501249375312,
+      "trials": 10
+    },
+    "1000": {
+      "analytic_mde_ns": 60607.48,
+      "analytic_mde_us": 60.607,
+      "detected": true,
+      "inconclusive": false,
+      "injected_delay_us": 1000,
+      "median_effect_ns": 1035300.0,
+      "median_effect_us": 1035.3,
+      "noise_sigma_ns": 48373.48,
+      "normal_power": 1.0,
+      "packet_level_detection_rate": 1.0,
+      "paired_comparisons": 10,
+      "required_trials_for_observed_effect": 2,
+      "sigma_basis": "paired-difference standard deviation",
+      "trial_bootstrap_ci_ns": {
+        "high": 1081452.25,
+        "low": 1012507.0,
+        "median": 1035894.25
+      },
+      "trial_level_detected": true,
+      "trial_level_p": 0.0004997501249375312,
+      "trials": 10
+    },
+    "250": {
+      "analytic_mde_ns": 56265.57,
+      "analytic_mde_us": 56.266,
+      "detected": true,
+      "inconclusive": false,
+      "injected_delay_us": 250,
+      "median_effect_ns": 262195.25,
+      "median_effect_us": 262.195,
+      "noise_sigma_ns": 44908.02,
+      "normal_power": 1.0,
+      "packet_level_detection_rate": 1.0,
+      "paired_comparisons": 10,
+      "required_trials_for_observed_effect": 2,
+      "sigma_basis": "paired-difference standard deviation",
+      "trial_bootstrap_ci_ns": {
+        "high": 304636.75,
+        "low": 243741.5,
+        "median": 266246.25
+      },
+      "trial_level_detected": true,
+      "trial_level_p": 0.0004997501249375312,
+      "trials": 10
+    },
+    "50": {
+      "analytic_mde_ns": 67008.38,
+      "analytic_mde_us": 67.008,
+      "detected": true,
+      "inconclusive": false,
+      "injected_delay_us": 50,
+      "median_effect_ns": 62254.5,
+      "median_effect_us": 62.255,
+      "noise_sigma_ns": 53482.33,
+      "normal_power": 0.7398,
+      "packet_level_detection_rate": 1.0,
+      "paired_comparisons": 10,
+      "required_trials_for_observed_effect": 12,
+      "sigma_basis": "paired-difference standard deviation",
+      "trial_bootstrap_ci_ns": {
+        "high": 86873.75,
+        "low": 28433.0,
+        "median": 60138.75
+      },
+      "trial_level_detected": true,
+      "trial_level_p": 0.0009995002498750624,
+      "trials": 10
+    },
+    "500": {
+      "analytic_mde_ns": 57855.27,
+      "analytic_mde_us": 57.855,
+      "detected": true,
+      "inconclusive": false,
+      "injected_delay_us": 500,
+      "median_effect_ns": 527760.0,
+      "median_effect_us": 527.76,
+      "noise_sigma_ns": 46176.83,
+      "normal_power": 1.0,
+      "packet_level_detection_rate": 1.0,
+      "paired_comparisons": 10,
+      "required_trials_for_observed_effect": 2,
+      "sigma_basis": "paired-difference standard deviation",
+      "trial_bootstrap_ci_ns": {
+        "high": 559319.25,
+        "low": 505908.75,
+        "median": 527760.0
+      },
+      "trial_level_detected": true,
+      "trial_level_p": 0.0004997501249375312,
+      "trials": 10
+    }
+  },
+  "description": "Repeated-trial detection limits in the Linux software-timestamp/veth environment; no physical Ethernet, hardware timestamp or hardware-acceleration claim.",
+  "design": {
+    "alpha": 0.05,
+    "baseline_interval_ms": 5.0,
+    "baseline_trials": 20,
+    "block_bootstrap_block_size": 10,
+    "delays_us": [
+      50,
+      100,
+      250,
+      500,
+      1000
+    ],
+    "offered_intervals_ms": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "packets_per_trial": 100,
+    "repetitions": 10,
+    "trial_bootstrap_resamples": 1000
+  },
+  "duration_seconds": 163.519,
+  "empirical_mde_us": 100,
+  "environment": {
+    "hardware_timestamping": false,
+    "kernel": "6.8.0-149-generic",
+    "link_type": "virtual Ethernet (veth) on loopback-class kernel paths",
+    "machine": "x86_64",
+    "physical_ethernet": false,
+    "python": "3.12.3",
+    "timestamp_clock": "CLOCK_MONOTONIC shared by all namespaces on one kernel"
+  },
+  "experiment": "phase2b-detection-limits",
+  "limitations": [
+    "virtual Ethernet on one kernel; no PHY, NIC or physical calibration",
+    "software timestamps and a shared CLOCK_MONOTONIC",
+    "ten to twenty independent trials per condition; rates describe this run",
+    "trial-level normal-approximation power assumes approximately normal trial medians",
+    "packet-level tests are anticonservative under autocorrelation and are reported only for comparison",
+    "no extrapolation to physical Ethernet, Raspberry Pi hardware or the MT7621"
+  ],
+  "null_calibration": {
+    "alpha": 0.05,
+    "note": "The packet-level test assumes exchangeability and is expected to exceed alpha when latency is autocorrelated; the trial-level test is the calibrated one.",
+    "null_ci_coverage": 0.96,
+    "packet_level_false_positive_rate": 0.75,
+    "packet_level_pairs": 100,
+    "regime_inference_false_positive_rate": 0.0,
+    "regime_pairs": 50,
+    "trial_level_false_positive_rate": 0.052,
+    "trial_level_splits": 1000
+  },
+  "observation_count": 12000,
+  "offered_load": {
+    "1.0": {
+      "between_trial_sd_ns": 13862.11,
+      "mean_loss_ratio": 0.0,
+      "mean_p95_ns": 228244.5,
+      "median_of_trial_medians_ns": 129562.5,
+      "trials": 10
+    },
+    "10.0": {
+      "between_trial_sd_ns": 35820.76,
+      "mean_loss_ratio": 0.0,
+      "mean_p95_ns": 413864.4,
+      "median_of_trial_medians_ns": 263685.25,
+      "trials": 10
+    },
+    "2.0": {
+      "between_trial_sd_ns": 15796.32,
+      "mean_loss_ratio": 0.0,
+      "mean_p95_ns": 290105.6,
+      "median_of_trial_medians_ns": 154380.75,
+      "trials": 10
+    },
+    "20.0": {
+      "between_trial_sd_ns": 31043.16,
+      "mean_loss_ratio": 0.0,
+      "mean_p95_ns": 465935.5,
+      "median_of_trial_medians_ns": 304535.5,
+      "trials": 10
+    },
+    "5.0": {
+      "between_trial_sd_ns": 45003.94,
+      "mean_loss_ratio": 0.0,
+      "mean_p95_ns": 331427.8,
+      "median_of_trial_medians_ns": 175084.5,
+      "trials": 10
+    }
+  },
+  "schema_version": "0.1.0",
+  "status": "completed"
+}
