@@ -98,8 +98,17 @@ class MeasurementChannel:
         latency = decision.inherent_latency_ns
         latency *= 1.0 + cfg.clock_drift_ppm / 1_000_000.0
         if cfg.jitter_ns_sigma:
-            latency += self._rng.gauss(0.0, cfg.jitter_ns_sigma)
-        latency = max(0.0, latency)
+            # Multiplicative (log-normal) jitter, not additive. Additive jitter clipped at zero
+            # manufactures a point mass of "zero-latency" observations, which a mixture model then
+            # faithfully reports as a third regime. That is a measurement artefact, not a device
+            # property, so the channel must not create it.
+            # Jitter is expressed in absolute nanoseconds but applied multiplicatively, so its
+            # coefficient of variation is jitter / inherent latency. That ratio is capped: a channel
+            # whose CV exceeds 0.5 is not a measurement of anything, and an unbounded CV produces
+            # absurd tails that a mixture model then reports as extra regimes.
+            scale = min(0.5, cfg.jitter_ns_sigma / max(decision.inherent_latency_ns, 1.0))
+            if scale > 1e-9:
+                latency *= self._rng.lognormvariate(0.0, scale)
         quantised = int(round(latency / cfg.quantisation_ns)) * cfg.quantisation_ns
         return PhysicalObservation(
             delivered=True,
