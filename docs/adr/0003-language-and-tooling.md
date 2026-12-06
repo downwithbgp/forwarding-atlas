@@ -104,6 +104,9 @@ reproducibility strategy.
   are mandatory.
 - A future physical harness may need a compiled packet path; the architecture keeps the inference
   layer separate so this is an adapter change, not a rewrite.
+- Phase I is documented and tested as an editable/source-tree install (`pip install -e .`). The
+  top-level JSON Schemas are not packaged into a wheel; a non-editable wheel install would not find
+  them. Packaging the schemas (or moving them under `src/forwarding_atlas/`) is a Phase II task.
 
 ## Validation
 

@@ -114,6 +114,20 @@ def test_bucket_capacity_collision():
     assert dut.execute(send(3)).outcome is Outcome.FORWARDED_SOFTWARE
 
 
+def test_a_d_bucket_collision():
+    config = SyntheticDutConfig(
+        flow_table_capacity=4,
+        hash_buckets=2,
+        bucket_capacity=1,
+    )
+    dut = SyntheticDut(config)
+    # Flows 1 and 7 share the synthetic bucket under two buckets.
+    assert dut.execute(send(1)).outcome is Outcome.FORWARDED_SOFTWARE
+    assert dut.execute(send(1)).outcome is Outcome.FORWARDED_HARDWARE
+    assert dut.execute(send(7)).outcome is Outcome.FORWARDED_SOFTWARE
+    assert dut.execute(send(7)).outcome is Outcome.FORWARDED_SOFTWARE
+
+
 def test_offload_change_flush_true():
     dut = SyntheticDut(SyntheticDutConfig(flush_on_offload_change=True))
     dut.execute(send(1))

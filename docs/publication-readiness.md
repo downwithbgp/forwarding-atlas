@@ -2,7 +2,7 @@
 
 **Status:** **NOT PUBLISHED. Owner review required.**
 **Audit date:** 2026-12-06
-**Audit HEAD:** `dd7f957` (the safety/publication commit follows this audit)
+**Audit HEAD:** `ac9cc58` (safety/publication commit; the review-fix commit follows)
 **Auditor:** Vadim Petrov (self-audit)
 
 ---
@@ -58,14 +58,14 @@ the scientific claims.
 | Licenses | **Pass** | Software Apache-2.0; documentation CC BY 4.0; original data CC0-1.0. Full texts in `LICENSES/`; scope map in `LICENSES/README.md`. |
 | Dependency licenses | **Pass with caveat** | Runtime `jsonschema` (MIT); development `pytest`, `ruff`, `PyYAML` (permissive). No GPL code copied. This is not a legal opinion; a dependency audit should be repeated before release. |
 | Remote/publication state | **Not authorized** | Local repo has no remote; remote exists empty; no push. Publication is a separate owner decision. |
-| Reproducibility | **Pass for synthetic** | Deterministic seeds, fixtures, run manifests, CLI, schemas and tests. Physical reproducibility is future work. |
-| Test status | **Pass** | Full suite: 80 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint and schema validation pass. |
+| Reproducibility | **Pass for synthetic, with a provenance caveat** | Deterministic seeds, fixtures, run manifests, CLI, schemas and tests. `result_hash` includes `elapsed_seconds`, so it is a record-integrity hash, not a bit-for-bit reproduction check; the observations/status/hypothesis sets are the reproducibility targets. Physical reproducibility is future work. |
+| Test status | **Pass** | Full suite: 82 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint and schema validation pass. |
 | Security-sensitive findings | **None in Phase I** | No physical device was contacted. Responsible-disclosure policy is in [`safety/responsible-disclosure.md`](safety/responsible-disclosure.md). |
-| Absolute local paths | **Pass after correction** | The reconnaissance note's absolute home path was replaced with a local-workspace label. `tests/test_docs.py` checks for absolute home paths. |
-| Host identifiers | **Pass after correction** | The development hostname was replaced in public prose. Manifests use `host_label: redacted`. |
+| Absolute local paths | **Pass at HEAD; history caveat** | The working tree no longer contains the absolute home path. Earlier commits still contain it; rewrite history or disclose before push. |
+| Host identifiers | **Pass at HEAD; history caveat** | The working tree redacts the development hostname and manifests use `host_label: redacted`. Earlier commits still contain the hostname; rewrite history or disclose before push. |
 | Large/binary artifacts | **Pass** | No binaries or captures. Largest committed files are synthetic JSON fixtures (~193 KB) and result JSON (~50 KB each). |
 | Build artifacts | **Pass** | `.venv`, caches, build/dist and egg-info are ignored. No compiled or generated build artifacts committed. |
-| Git history | **Pass** | Commits are SSH-signed and scoped. No secrets in history by content scan. A full `git log -p` review is recommended before push. |
+| Git history | **Conditional** | Commits are SSH-signed and scoped. HEAD scans clean, but earlier commits contain the redacted host identifiers. Rewrite history or disclose before push; a full `git log -p` review is recommended. |
 | Commit identity | **Pass** | Git identity is the maintainer's public name/email. |
 
 ## 4. Findings requiring action before publication
@@ -81,15 +81,15 @@ the scientific claims.
 
 ### Recommended
 
-5. Decide whether to add an ORCID (only if the owner has one) and a DOI (after a release).
-6. Consider a full `git log -p` secret review rather than content scans alone.
-7. Consider adding per-file SPDX headers to source files for machine-readable licensing.
-8. Consider regenerating the result manifests from a clean worktree. The current manifests record
+5. Rewrite the Git history to remove the redacted host identifiers, or explicitly disclose them before push.\n6. Decide whether to add an ORCID (only if the owner has one) and a DOI (after a release).
+7. Consider a full `git log -p` secret review rather than content scans alone.
+8. Consider adding per-file SPDX headers to source files for machine-readable licensing.
+9. Consider regenerating the result manifests from a clean worktree. The current manifests record
    commit `ba994db`; the baseline manifest has `dirty: false`, while later manifests have
    `dirty: true` because earlier result files were untracked/modified at manifest creation. This is
    disclosed in the analysis and does not invalidate the result hashes.
-9. Consider a dependency license audit before a tagged release.
-10. Seek independent scientific review before making a novelty or generalisation claim.
+10. Consider a dependency license audit before a tagged release.
+11. Seek independent scientific review before making a novelty or generalisation claim.
 
 ## 5. Claims and evidence summary
 

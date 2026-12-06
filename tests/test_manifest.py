@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from forwarding_atlas.manifest import (
@@ -23,6 +24,10 @@ def test_environment_fingerprint_is_publishable():
     assert "path" not in fingerprint
     assert isinstance(fingerprint["python_version"], str)
     assert isinstance(fingerprint["kernel"], str)
+    encoded = json.dumps(fingerprint, sort_keys=True)
+    assert "/home/" not in encoded
+    assert "hostname" not in encoded.lower()
+    assert "username" not in encoded.lower()
 
 
 def test_stable_hash_is_deterministic_and_sensitive():

@@ -1,0 +1,223 @@
+schema_version: 0.1.0
+updated: '2026-12-06'
+status: Planned experiment backlog. These are not executed and do not authorize any physical work.
+experiments:
+- id: EXP-ARCH-001
+  title: Source-to-target divergence audit
+  status: planned
+  hypothesis_ids:
+  - H-011
+  question_ids:
+  - Q7
+  - Q8
+  purpose: Compare upstream Linux/OpenWrt artifacts with public vendor materials to identify candidate
+    divergences.
+  why_planned: No device contact; source and version identity work only.
+  next_step: Build a versioned divergence table and freeze source-derived predictions.
+- id: EXP-ARCH-002
+  title: Silicon-attribution evidence matrix
+  status: planned
+  hypothesis_ids:
+  - H-020
+  question_ids:
+  - Q7
+  - Q8
+  purpose: Define the evidence needed to attribute a behavior to a specific block and identify what remains
+    device-level.
+  why_planned: Requires physical evidence and source identity; not executable in Phase I.
+  next_step: Write the attribution matrix and require independent evidence before a silicon claim.
+- id: EXP-CTRL-002
+  title: Wrong-path and capture-loss control suite
+  status: planned
+  hypothesis_ids:
+  - H-016
+  question_ids:
+  - Q9
+  purpose: Exercise positive/negative capture controls and sequence-gap accounting before drop inference.
+  why_planned: Requires an isolated physical topology and independent capture.
+  next_step: Instantiate the controls in the physical gate preflight.
+- id: EXP-MEAS-002
+  title: Clock-offset and drift calibration
+  status: planned
+  hypothesis_ids:
+  - H-009
+  question_ids:
+  - Q9
+  - Q1
+  purpose: Measure offset and drift for one-host and two-host timing designs.
+  why_planned: Requires a calibrated clock path; the development host lacks hardware timestamping.
+  next_step: Define the two-host PTP/NTP calibration procedure and acceptance bounds.
+- id: EXP-MEAS-003
+  title: Instrumentation observer-effect bounds
+  status: planned
+  hypothesis_ids:
+  - H-012
+  question_ids:
+  - Q9
+  - Q1
+  purpose: Measure path/timing changes caused by counters, capture and CPU load.
+  why_planned: Requires Track B instrumentation on a physical device.
+  next_step: Pair instrumentation-on/off runs and report the bound.
+- id: EXP-MEAS-004
+  title: NIC offload and coalescing sensitivity
+  status: planned
+  hypothesis_ids:
+  - H-012
+  question_ids:
+  - Q9
+  - Q1
+  purpose: Quantify how GRO/LRO, checksum offload and interrupt coalescing change observations.
+  why_planned: Requires a controllable NIC and recorded settings.
+  next_step: Add paired on/off conditions to the physical calibration plan.
+- id: EXP-MEAS-005
+  title: Latency-distribution path separation
+  status: planned
+  hypothesis_ids:
+  - H-018
+  question_ids:
+  - Q1
+  - Q9
+  purpose: Test whether calibrated latency distributions separate candidate paths at low and high load.
+  why_planned: Requires calibrated physical timing; no Phase I execution.
+  next_step: Run the bypass/DUT comparison after calibration.
+- id: EXP-MODEL-002
+  title: Held-out L* validation across seeds
+  status: planned
+  hypothesis_ids:
+  - H-015
+  question_ids:
+  - Q0
+  - Q10
+  purpose: Repeat the L* demonstration across seeds and alphabet variants and report stability.
+  why_planned: Off-device but beyond the Phase I committed run.
+  next_step: Extend the synthetic suite with more seeds and held-out generators.
+- id: EXP-MODEL-003
+  title: Unidentifiability study
+  status: planned
+  hypothesis_ids:
+  - H-010
+  question_ids:
+  - Q7
+  - Q10
+  purpose: Construct observational-equivalence arguments and synthetic scenarios that demonstrate unidentifiability.
+  why_planned: Requires a formal observation model and a bounded stimulus domain.
+  next_step: Document the equivalence classes and the experiments that cannot distinguish them.
+- id: EXP-MODEL-004
+  title: Physical model-misspecification test
+  status: planned
+  hypothesis_ids:
+  - H-017
+  question_ids:
+  - Q0
+  - Q10
+  purpose: Apply a frozen model to physical held-out stimuli and report residuals/misspecification.
+  why_planned: Requires a physical experiment and frozen predictions.
+  next_step: Freeze the model before the first physical observation.
+- id: EXP-PKT-005
+  title: VLAN depth and MTU interaction
+  status: planned
+  hypothesis_ids:
+  - H-007
+  question_ids:
+  - Q2
+  - Q5
+  purpose: Separate VLAN-depth effects from effective-length/MTU effects.
+  why_planned: Requires isolated physical traffic and matched-length controls.
+  next_step: Add matched-length VLAN levels to the packet-structure matrix.
+- id: EXP-PKT-006
+  title: VXLAN inner/outer key behavior
+  status: planned
+  hypothesis_ids:
+  - H-007
+  question_ids:
+  - Q2
+  - Q5
+  purpose: Test whether VXLAN encapsulation changes the flow key or eligibility beyond length.
+  why_planned: Requires encapsulation-capable endpoints and an isolated topology.
+  next_step: Design inner/outer key controls and MTU matching.
+- id: EXP-PKT-007
+  title: SRv6/SRH segment-count boundary
+  status: planned
+  hypothesis_ids:
+  - H-014
+  question_ids:
+  - Q2
+  - Q5
+  purpose: Test whether SRH presence and segment count change eligibility at matched length.
+  why_planned: Requires SRv6-capable endpoints and an isolated topology.
+  next_step: Add SRH variants and a protocol validator.
+- id: EXP-PKT-008
+  title: Valid/invalid extension-header semantics
+  status: planned
+  hypothesis_ids:
+  - H-014
+  question_ids:
+  - Q5
+  purpose: Separate protocol-mandated drops from implementation/offload limits.
+  why_planned: Requires an independent protocol validator and careful packet construction.
+  next_step: Pair valid/invalid headers at matched length and flow key.
+- id: EXP-PKT-009
+  title: IPv6-first coverage and IPv4 control decision
+  status: planned
+  hypothesis_ids:
+  - H-019
+  question_ids:
+  - Q5
+  - Q8
+  purpose: Audit whether all core questions are covered by IPv6-only stimuli; decide whether an IPv4 control
+    is needed.
+  why_planned: Requires the full physical stimulus matrix.
+  next_step: Document coverage and label any IPv4 control separately.
+- id: EXP-RES-004
+  title: Hash-key field sensitivity
+  status: planned
+  hypothesis_ids:
+  - H-004
+  question_ids:
+  - Q4
+  purpose: Vary key fields systematically to test candidate hash/placement behaviour.
+  why_planned: Requires high-flow-count endpoints and a candidate hash model.
+  next_step: Run the key-field sweep with matched-occupancy controls.
+- id: EXP-RES-005
+  title: Table occupancy and eviction boundary
+  status: planned
+  hypothesis_ids:
+  - H-013
+  question_ids:
+  - Q4
+  purpose: Resolve table capacity/eviction boundaries with a fixed probe flow.
+  why_planned: Requires high-flow-count traffic and Track B counters if available.
+  next_step: Add a flow-count sweep with probe and recovery controls.
+- id: EXP-RES-006
+  title: Load-dependent loss and reordering
+  status: planned
+  hypothesis_ids:
+  - H-013
+  question_ids:
+  - Q1
+  - Q4
+  purpose: Measure throughput/latency/loss/reordering transitions against a bypass baseline.
+  why_planned: Requires a calibrated generator/receiver and a safe load envelope.
+  next_step: Add rate/size/flow-count curves and apparatus baselines.
+- id: EXP-RES-007
+  title: CPU/interrupt saturation corroboration
+  status: planned
+  hypothesis_ids:
+  - H-018
+  question_ids:
+  - Q1
+  - Q4
+  purpose: Use Track B counters to test whether resource transitions are device- or host-limited.
+  why_planned: Requires supported device counters and an isolated topology.
+  next_step: Inventory the counters and design paired load runs.
+- id: EXP-TEMP-004
+  title: Post-configuration reestablishment
+  status: planned
+  hypothesis_ids:
+  - H-005
+  question_ids:
+  - Q3
+  - Q6
+  purpose: Test whether flow state reestablishes predictably after a configuration change.
+  why_planned: Requires an isolated device and configuration rollback.
+  next_step: Add post-change warm-up/expiry probes to the configuration canary.

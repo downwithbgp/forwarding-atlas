@@ -11,6 +11,7 @@ deterministic and safe to run on the development host.
 | `ambiguous` | Two rules that differ only on a feature not exercised by the allowed stimuli | Ambiguity reporting | Non-singleton ambiguity set, not a fabricated single answer |
 | `misspecified` | A rule outside the hypothesis class (for example, payload-dependent) | Model-misspecification detection | Inconsistency or a clearly bounded failure, not false confidence |
 | `noisy` | Baseline rule with a deterministic observer that returns `unknown` | Missing-observation handling | Unknowns preserved; confidence reduced; no silent negative conversion |
+| `hash` | A finite table with two hash buckets and one slot per bucket; capacity and policy are varied | Resource placement and identifiability | Hash/bucket structure recovered; capacity reported as ambiguous when unexercised |
 
 ## What the synthetic DUT models
 

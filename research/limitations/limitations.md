@@ -40,7 +40,7 @@ Implications:
 
 ### 1.4 Measurement-host limitations
 
-the development host is a virtual machine with a virtio network device. Virtualisation adds scheduling and I/O
+The development host is a virtual machine with a virtio network device. Virtualisation adds scheduling and I/O
 paths that can dominate sub-millisecond timing. The available timestamping capabilities are
 software-only. Therefore:
 

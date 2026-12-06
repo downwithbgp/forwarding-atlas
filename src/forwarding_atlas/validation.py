@@ -8,6 +8,9 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
+from .core import stimulus_from_dict
+from .dut import SyntheticDutConfig
+
 
 class SchemaValidationError(ValueError):
     """Raised when an instance does not satisfy its schema."""
@@ -60,23 +63,80 @@ def validate_yaml_file(path: str | Path, schema_name: str) -> None:
         raise SchemaValidationError(f"{path}: {exc}") from exc
 
 
-def validate_committed_data() -> list[tuple[str, str]]:
-    """Validate committed JSON/YAML artifacts. Return (path, schema) pairs on success."""
+def _validate_stimulus_objects(path: Path, sequences: list[list[dict[str, Any]]]) -> None:
+    for sequence_index, sequence in enumerate(sequences):
+        for stimulus_index, item in enumerate(sequence):
+            try:
+                stimulus_from_dict(item)
+            except Exception as exc:  # noqa: BLE001 - convert to a validation error
+                raise SchemaValidationError(
+                    f"{path}: stimulus {sequence_index}/{stimulus_index} is invalid: {exc}"
+                ) from exc
 
+
+def validate_committed_data(root: str | Path | None = None) -> list[tuple[str, str]]:
+    """Validate committed JSON/YAML artifacts under ``root``.
+
+    ``root`` defaults to the repository root inferred from the package location. The function
+    validates schemas and also constructs the synthetic configuration/stimuli so that typos which
+    the coarse schemas cannot express are caught before publication.
+    """
+
+    base = Path(root) if root is not None else SCHEMA_DIR.parent
     validated: list[tuple[str, str]] = []
-    root = SCHEMA_DIR.parent
-    for path in sorted((root / "data" / "synthetic" / "scenarios").glob("*.json")):
+
+    for path in sorted((base / "data" / "synthetic" / "scenarios").glob("*.json")):
         validate_file(path, "synthetic-scenario")
+        document = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            SyntheticDutConfig.from_dict(document["dut_config"])
+        except Exception as exc:  # noqa: BLE001 - convert to a validation error
+            raise SchemaValidationError(f"{path}: invalid dut_config: {exc}") from exc
         validated.append((str(path), "synthetic-scenario"))
-    for path in sorted((root / "data" / "manifests").glob("*.json")):
-        validate_file(path, "run-manifest")
-        validated.append((str(path), "run-manifest"))
-    candidate_pools = root / "data" / "synthetic" / "candidate-pools.json"
+
+    candidate_pools = base / "data" / "synthetic" / "candidate-pools.json"
     if candidate_pools.exists():
         validate_file(candidate_pools, "synthetic-data")
+        document = json.loads(candidate_pools.read_text(encoding="utf-8"))
+        _validate_stimulus_objects(
+            candidate_pools,
+            [sequence for sequences in document["pools"].values() for sequence in sequences],
+        )
         validated.append((str(candidate_pools), "synthetic-data"))
-    lstar = root / "data" / "synthetic" / "lstar.json"
+
+    lstar = base / "data" / "synthetic" / "lstar.json"
     if lstar.exists():
         validate_file(lstar, "lstar-scenario")
+        document = json.loads(lstar.read_text(encoding="utf-8"))
+        try:
+            SyntheticDutConfig.from_dict(document["dut_config"])
+            _validate_stimulus_objects(lstar, [document["alphabet"]])
+        except SchemaValidationError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - convert to a validation error
+            raise SchemaValidationError(f"{lstar}: invalid L* scenario: {exc}") from exc
         validated.append((str(lstar), "lstar-scenario"))
+
+    analysis_results = base / "analysis" / "results"
+    for path in sorted(analysis_results.glob("*.manifest.json")):
+        validate_file(path, "run-manifest")
+        validated.append((str(path), "run-manifest"))
+    for path in sorted(analysis_results.glob("*.json")):
+        if path.name.endswith(".manifest.json") or path.name == "summary.json":
+            continue
+        validate_file(path, "synthetic-result")
+        validated.append((str(path), "synthetic-result"))
+
+    lstar_result = analysis_results / "lstar.json"
+    if lstar_result.exists():
+        document = json.loads(lstar_result.read_text(encoding="utf-8"))
+        validate_instance(document["learning"]["machine"], "model")
+        validated.append((str(lstar_result) + "#learning.machine", "model"))
+
+    manifests = base / "data" / "manifests"
+    if manifests.exists():
+        for path in sorted(manifests.glob("*.json")):
+            validate_file(path, "run-manifest")
+            validated.append((str(path), "run-manifest"))
+
     return validated

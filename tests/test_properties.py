@@ -13,6 +13,7 @@ from forwarding_atlas.core import (
     Protocol,
     SendPacket,
     SetOffload,
+    observations_compatible,
 )
 from forwarding_atlas.dut import SyntheticDut, SyntheticDutConfig
 from forwarding_atlas.experiments import load_candidate_pool, load_scenario
@@ -120,7 +121,8 @@ def test_unknown_compatibility_is_one_sided():
     known = Observation(Outcome.FORWARDED_HARDWARE, egress_port=2, latency_bucket=LatencyBucket.LOW)
     unknown = Observation(Outcome.UNKNOWN, latency_bucket=LatencyBucket.UNKNOWN)
     assert unknown.is_unknown
-    assert known.outcome is Outcome.FORWARDED_HARDWARE
+    assert observations_compatible(known, unknown)
+    assert not observations_compatible(unknown, known)
 
 
 def test_flow_hash_range():

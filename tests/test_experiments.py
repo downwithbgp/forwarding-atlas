@@ -9,17 +9,18 @@ from forwarding_atlas.inference import core_hypotheses, resource_hypotheses
 from forwarding_atlas.validation import validate_yaml_file
 
 
+def _load(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
 def test_experiment_registry(repo_root: Path):
     path = repo_root / "experiments" / "specifications" / "registry.yaml"
     validate_yaml_file(path, "experiment-registry")
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    experiments = data["experiments"]
+    experiments = _load(path)["experiments"]
     ids = [item["id"] for item in experiments]
     assert len(ids) == len(set(ids))
     assert len(experiments) == 15
-    hypothesis_data = yaml.safe_load(
-        (repo_root / "research" / "hypotheses" / "registry.yaml").read_text(encoding="utf-8")
-    )
+    hypothesis_data = _load(repo_root / "research" / "hypotheses" / "registry.yaml")
     hypothesis_ids = {item["id"] for item in hypothesis_data["hypotheses"]}
     for experiment in experiments:
         assert set(experiment["hypothesis_ids"]) <= hypothesis_ids
@@ -33,10 +34,20 @@ def test_experiment_registry(repo_root: Path):
     assert len(resource_hypotheses()) == 16
 
 
+def test_planned_experiment_backlog(repo_root: Path):
+    path = repo_root / "experiments" / "specifications" / "planned.yaml"
+    validate_yaml_file(path, "planned-experiment-registry")
+    planned = _load(path)["experiments"]
+    planned_ids = [item["id"] for item in planned]
+    assert len(planned) == 20
+    assert len(planned_ids) == len(set(planned_ids))
+    assert all(item["status"] == "planned" for item in planned)
+
+
 def test_hypothesis_registry(repo_root: Path):
     path = repo_root / "research" / "hypotheses" / "registry.yaml"
     validate_yaml_file(path, "hypothesis-registry")
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = _load(path)
     hypotheses = data["hypotheses"]
     ids = [item["id"] for item in hypotheses]
     assert len(ids) == len(set(ids))
@@ -45,6 +56,26 @@ def test_hypothesis_registry(repo_root: Path):
         assert hypothesis["status"] in data["status_legend"]
         assert hypothesis["falsification"].strip()
         assert hypothesis["experiments"]
+
+
+def test_traceability_graph_is_closed(repo_root: Path):
+    experiments = _load(repo_root / "experiments" / "specifications" / "registry.yaml")["experiments"]
+    planned = _load(repo_root / "experiments" / "specifications" / "planned.yaml")["experiments"]
+    hypotheses = _load(repo_root / "research" / "hypotheses" / "registry.yaml")["hypotheses"]
+    existing_ids = {item["id"] for item in experiments}
+    planned_ids = {item["id"] for item in planned}
+    assert not (existing_ids & planned_ids)
+    all_ids = existing_ids | planned_ids
+    hypothesis_ids = {item["id"] for item in hypotheses}
+
+    for hypothesis in hypotheses:
+        for experiment_id in hypothesis["experiments"]:
+            assert experiment_id in all_ids, f"{hypothesis['id']} -> {experiment_id}"
+    for experiment in experiments:
+        assert set(experiment["hypothesis_ids"]) <= hypothesis_ids
+    for experiment in planned:
+        assert set(experiment["hypothesis_ids"]) <= hypothesis_ids
+        assert experiment["question_ids"]
 
 
 def test_scenarios_are_loadable(repo_root: Path):

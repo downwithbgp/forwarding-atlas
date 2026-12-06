@@ -6,7 +6,6 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
-from pathlib import Path
 
 from . import __version__
 from .experiments import candidate_pool_document, run_demo
@@ -74,20 +73,11 @@ def _cmd_demo(args: argparse.Namespace) -> int:
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    original = Path.cwd()
     try:
-        # validate_committed_data resolves schemas relative to the package; data paths relative to
-        # the repository root. Running from the root keeps both consistent.
-        import os
-
-        os.chdir(root)
-        validated = validate_committed_data()
+        validated = validate_committed_data(root=args.root)
     except SchemaValidationError as exc:
         print(f"validation failed: {exc}", file=sys.stderr)
         return 1
-    finally:
-        os.chdir(original)
     print(f"validated {len(validated)} artifact(s)")
     for path, schema in validated:
         print(f"  {path} -> {schema}")

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from forwarding_atlas.dut import SyntheticDutConfig
+from forwarding_atlas.experiments import load_scenario
 from forwarding_atlas.inference import (
     all_hypotheses,
     core_hypotheses,
@@ -37,7 +38,7 @@ def test_hypothesis_from_config():
     assert hypothesis in core_hypotheses()
 
 
-def test_baseline_identified(rule_results):
+def test_baseline_identified(rule_results, repo_root):
     result = rule_results["baseline"]
     assert result["status"] == "identified"
     assert result["final_hypothesis_count"] == 1
@@ -50,6 +51,10 @@ def test_baseline_identified(rule_results):
     assert identified["flow_table_capacity"] == 4
     assert identified["idle_timeout_ticks"] == 4
     assert identified["warmup_packets"] == 1
+    scenario = load_scenario(repo_root / "data" / "synthetic" / "scenarios" / "baseline.json")
+    truth = hypothesis_from_config(scenario.dut_config)
+    assert truth is not None
+    assert identified == truth.to_dict()
 
 
 def test_ambiguous_reports_two_srv6_hypotheses(rule_results):

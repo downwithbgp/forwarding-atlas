@@ -95,8 +95,8 @@ class SyntheticDutConfig:
             raise ValueError("bucket_capacity must be at least 1")
         if self.idle_timeout_ticks < 1:
             raise ValueError("idle_timeout_ticks must be at least 1")
-        if self.warmup_packets < 0:
-            raise ValueError("warmup_packets must be non-negative")
+        if self.warmup_packets < 1:
+            raise ValueError("warmup_packets must be at least 1")
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -222,6 +222,16 @@ class SyntheticDut:
             del self.flows[key]
         if expired:
             self.last_reason = "idle_expiry"
+            if self.record_events:
+                self.events.append(
+                    {
+                        "tick": self.tick,
+                        "stimulus": "idle_expiry",
+                        "outcome": "no_output",
+                        "reason": "idle_expiry",
+                        "flow_count": len(self.flows),
+                    }
+                )
 
     def _bucket(self, key: tuple[Any, ...]) -> int:
         return flow_hash(key, self.config.hash_buckets)
@@ -379,7 +389,7 @@ class NoisyObserver:
         self.dut = dut
         self.unknown_every = unknown_every
         self.seed = seed
-        self.packet_counter = 0
+        self.packet_counter = self.seed % self.unknown_every
         self.unknown_count = 0
 
     @property
@@ -388,7 +398,7 @@ class NoisyObserver:
 
     def reset(self) -> None:
         self.dut.reset()
-        self.packet_counter = 0
+        self.packet_counter = self.seed % self.unknown_every
         self.unknown_count = 0
 
     def execute(self, stimulus: Stimulus) -> Observation:

@@ -231,7 +231,7 @@ generalisation.
 timestamp resolution; clock drift; capture loss; host scheduling jitter; NIC offload effects;
 interrupt coalescing; serialisation overhead.
 
-**Status:** plan only. the development host has no hardware timestamping and is a virtual machine; this is a named
+**Status:** plan only. The development host has no hardware timestamping and is a virtual machine; this is a named
 limitation, not a hidden assumption.
 
 ### Q10 — Model selection and uncertainty

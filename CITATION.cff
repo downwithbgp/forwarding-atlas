@@ -13,8 +13,7 @@ authors:
     email: vadim@vadimpetrov.com
     affiliation: "Independent researcher"
     website: "https://github.com/downwithbgp"
-version: 0.1.0
-date-released: "2026-12-06"
+version: "0.1.0-dev"
 license: Apache-2.0
 license-url: "https://github.com/downwithbgp/forwarding-atlas/blob/main/LICENSES/README.md"
 repository-code: "https://github.com/downwithbgp/forwarding-atlas"

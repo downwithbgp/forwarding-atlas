@@ -249,6 +249,7 @@ def run_rule_scenario(
     candidate_path: str | Path | None = None,
     host_label: str = "redacted",
     cwd: str | Path | None = None,
+    seed: int | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     if scenario.learner.get("type", "rule") != "rule":
         raise ValueError(f"{scenario.id}: expected a rule learner scenario")
@@ -280,11 +281,12 @@ def run_rule_scenario(
         "oracle_ground_truth": observer.oracle_snapshot(),
         "elapsed_seconds": round(elapsed, 3),
     }
+    effective_seed = scenario.seed if seed is None else seed
     manifest = _manifest_for(
         scenario,
         result,
         learner_name="rule",
-        seed=scenario.seed,
+        seed=effective_seed,
         host_label=host_label,
         cwd=cwd,
     )
@@ -313,16 +315,21 @@ def run_lstar_scenario(
     *,
     host_label: str = "redacted",
     cwd: str | Path | None = None,
+    seed: int | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    config = SyntheticDutConfig.from_dict(data["dut_config"])
+    effective_data = dict(data)
+    if seed is not None:
+        effective_data["seed"] = seed
+        effective_data["held_out_seed"] = seed + 1000
+    config = SyntheticDutConfig.from_dict(effective_data["dut_config"])
     dut = SyntheticDut(config, record_events=False)
-    alphabet = tuple(sequence_from_dicts([item])[0] for item in data["alphabet"])
+    alphabet = tuple(sequence_from_dicts([item])[0] for item in effective_data["alphabet"])
     learner = MealyLearner(
         alphabet=alphabet,
-        max_depth=int(data.get("max_depth", 3)),
-        random_walks=int(data.get("random_walks", 80)),
-        max_random_length=int(data.get("max_random_length", 8)),
-        seed=int(data.get("seed", 0)),
+        max_depth=int(effective_data.get("max_depth", 3)),
+        random_walks=int(effective_data.get("random_walks", 80)),
+        max_random_length=int(effective_data.get("max_random_length", 8)),
+        seed=int(effective_data.get("seed", 0)),
     )
     started = time.monotonic()
     learning = learner.learn(dut)
@@ -330,12 +337,12 @@ def run_lstar_scenario(
 
     held_out = _held_out_sequences(
         alphabet,
-        seed=int(data.get("held_out_seed", data.get("seed", 0) + 1000)),
-        count=int(data.get("held_out_walks", 150)),
-        max_length=int(data.get("held_out_max_length", 8)),
+        seed=int(effective_data.get("held_out_seed", effective_data.get("seed", 0) + 1000)),
+        count=int(effective_data.get("held_out_walks", 150)),
+        max_length=int(effective_data.get("held_out_max_length", 8)),
     )
     matched, total, mismatches = validate_machine_against_oracle(learning.machine, dut, held_out)
-    scenario_id = data.get("id", "lstar")
+    scenario_id = effective_data.get("id", "lstar")
     result: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "scenario_id": scenario_id,
@@ -354,14 +361,14 @@ def run_lstar_scenario(
     }
     experiment = {
         "id": scenario_id,
-        "hash": stable_hash(data),
+        "hash": stable_hash(effective_data),
         "candidate_pool_id": "lstar-alphabet",
         "learner": "lstar",
     }
     manifest = build_run_manifest(
-        run_id=f"{scenario_id}-{int(data.get('seed', 0))}",
+        run_id=f"{scenario_id}-{int(effective_data.get('seed', 0))}",
         experiment=experiment,
-        seed=int(data.get("seed", 0)),
+        seed=int(effective_data.get("seed", 0)),
         result=result,
         host_label=host_label,
         cwd=cwd,
@@ -401,7 +408,7 @@ def run_demo(
         }
 
     lstar_data = load_lstar_scenario(repo / "data" / "synthetic" / "lstar.json")
-    lstar_result, lstar_manifest = run_lstar_scenario(lstar_data, host_label=host_label, cwd=repo)
+    lstar_result, lstar_manifest = run_lstar_scenario(lstar_data, host_label=host_label, cwd=repo, seed=seed)
     write_json(out / "lstar.json", lstar_result)
     write_json(out / "lstar.manifest.json", lstar_manifest)
     summary["scenarios"]["lstar"] = {
@@ -412,6 +419,7 @@ def run_demo(
     }
     from .manifest import utc_now
 
+    summary["seed"] = seed
     summary["generated_at"] = utc_now()
     write_json(out / "summary.json", summary)
     return summary

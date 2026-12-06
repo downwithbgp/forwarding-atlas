@@ -174,7 +174,7 @@ The selection is based on fitness for the research question, not familiarity:
 - **pktgen** is selected for load because it is in-kernel and can saturate a link, but not for
   feature matrices because its crafting is limited.
 - **libpcap** is retained for portable capture and evidence, not as a precision timer.
-- **Hardware timestamping/PTP** are deferred until a verified NIC/clock is available. the development host cannot
+- **Hardware timestamping/PTP** are deferred until a verified NIC/clock is available. The development host cannot
   provide them.
 
 ## 8. Unresolved instrumentation questions

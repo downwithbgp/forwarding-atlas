@@ -333,8 +333,13 @@ class MealyLearner:
             if rounds >= self.max_rounds:
                 raise LearningBudgetExceeded(f"learning did not converge within {self.max_rounds} rounds")
             rounds += 1
-            self._close()
-            self._make_consistent()
+            for _ in range(1000):
+                self._close()
+                if self._is_closed() and self._consistent():
+                    break
+                self._make_consistent()
+            else:
+                raise LearningBudgetExceeded("observation table did not stabilise")
             hypothesis = self._build_hypothesis()
             counterexample = self._equivalence_query(hypothesis)
             if counterexample is None:
