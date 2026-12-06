@@ -59,4 +59,4 @@ def test_no_private_key_material(repo_root: Path):
 def test_readme_safety_statement(repo_root: Path):
     readme = (repo_root / "README.md").read_text(encoding="utf-8")
     assert "No physical experiments have been executed" in readme
-    assert "production ER-X" in readme.lower()
+    assert "production er-x" in readme.lower()

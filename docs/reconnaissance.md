@@ -8,7 +8,7 @@ No production device was contacted.
 
 | Item | Observation |
 |---|---|
-| Workspace | `~/forwarding-atlas` |
+| Workspace | `~/forwarding-atlas` (local workspace) |
 | Initial state | Empty directory; not a Git repository |
 | Git identity | `Vadim Petrov <vadim@vadimpetrov.com>` |
 | Commit signing | SSH signing configured globally; initial commit verified with ED25519 key |
