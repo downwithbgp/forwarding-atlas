@@ -134,7 +134,7 @@ def audit_ambiguity(
 
 
 def classify_cause(result_cause: str, audit: AmbiguityAudit | None) -> str:
-    """Combine the learner's cause with the audit verdict into the final six-way taxonomy."""
+    """Combine the learner's cause with the audit verdict into the final eight-way taxonomy."""
 
     if result_cause == "identified":
         return "identified"

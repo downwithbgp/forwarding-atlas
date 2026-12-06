@@ -279,7 +279,7 @@ def collect(
                 delay_us=delay_us,
             )
 
-        # Baseline block A: paired with the delay repetitions.
+        # Baseline block A: precedes the delay block; the comparison is unpaired.
         for index in range(baseline_trials // 2):
             trials.append(run("baseline", index, BASELINE_INTERVAL_MS))
 

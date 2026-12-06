@@ -91,10 +91,11 @@ corrected.
 
 \paragraph{The inference does not survive real measurement data.} In the Linux surrogate the frozen
 latent-regime method was inconclusive on a clear 6\,ms step and on a stateful queue transition, both
-0/3, and reported multiple regimes once on a deliberately close pair\evid{E18}. The measurement saw the
-effects; the inference did not. This is a threat to any claim that the synthetic regime results transfer
-to real packet data, and it is the principal negative finding of Phase~II-B. A log-transform sensitivity
-check did not resolve it and is not the frozen pipeline.
+0/3, and it reported multiple regimes on one of three unchanged negative-control pairs (medians 199.1
+vs 200.5\,$\mu$s, ratio 1.007), while the deliberately close pair was inconclusive 3/3\evid{E18}. The
+measurement saw the effects; the inference did not. This is a threat to any claim that the synthetic
+regime results transfer to real packet data, and it is the principal negative finding of Phase~II-B. A
+log-transform sensitivity check did not resolve it and is not the frozen pipeline.
 
 \paragraph{Autocorrelation invalidates packet-level tests.} On the detection-limit data the trial-level
 test had a 4.3\% false-positive rate at $\alpha=0.05$, while the packet-level test had 59\%\evid{E19}.

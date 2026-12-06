@@ -16,13 +16,14 @@ assuming a purchase.
 The off-device work narrows the physical programme in three ways:
 
 - **Measurement noise is now a number, not an assumption.** On the software-timestamp veth
-  environment the reliable minimum detectable effect was 100 µs with ten trials per condition;
-  50 µs was marginal (power 0.74). The null trial-level false-positive rate was 5.2 %, but a
-  packet-level test produced 75 % false positives under autocorrelation. Any physical plan must use
+  environment the smallest detected delay was 50 µs with ten trials per condition (p=0.002); the
+  prospective planning MDE from baseline noise was 33.3 µs, so the true MDE lies between 33.3 and
+  50 µs. The null trial-level false-positive rate was 4.3 %, but a packet-level test produced 59 %
+  false positives under autocorrelation. Any physical plan must use
   trial-level replication and a calibrated noise floor. See
   [`../phase2b-detection-limits.md`](../../analysis/phase2b-detection-limits.md).
-- **Offered load changes the baseline.** The veth baseline median moved from 129.6 µs at a 1 ms
-  offered interval to 304.5 µs at 20 ms. A physical comparison must hold the offered load fixed, or
+- **Offered load changes the baseline.** The veth baseline median moved from 129.7 µs at a 1 ms
+  offered interval to 302.5 µs at 20 ms (2.33×). A physical comparison must hold the offered load fixed, or
   the load change can masquerade as a device effect.
 - **A software surrogate is not the device.** The Linux namespace surrogate established that a
   measurement can see a controlled effect while the latent-regime learner fails to convert it into a

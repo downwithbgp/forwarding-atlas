@@ -103,32 +103,35 @@ artifacts, verification commands and the next executable action. Update after ev
 - Linux surrogate: veth on one kernel, software timestamps, shared `CLOCK_MONOTONIC`, no PHY or
   hardware timestamping; kernel 6.8.0-149-generic, x86_64, 3 repetitions.
 - Frozen raw-latency inference on real veth data: clear 6 ms step → `inconclusive` 3/3 (change-point
-  vs mixture disagreement); stateful TBF transition → `inconclusive` 3/3; close pair → 1/3 false
-  positive; negative control 3/3 pass but calibration once over-split, so it is not a guarantee.
-- Detection limits: with 10 trials per condition the reliable MDE is 100 µs; 50 µs is marginal
-  (power 0.74) and reported as inconclusive for planning. The analytic MDE is 56–70 µs.
-- Packet-level permutation tests are invalid here: 75% false positives on unchanged baseline pairs
-  under α=0.05. The trial-level test is calibrated (5.2%, null CI coverage 96%).
-- Regime-inference null rate was 0/50 (95% upper bound ≈5.8%), not proof of zero risk.
-- The veth environment's baseline depends on offered load; all comparisons here are load-matched.
+  vs mixture disagreement); stateful TBF transition → `inconclusive` 3/3; close pair → inconclusive
+  3/3; negative control → one false positive in 3 (2/3 inconclusive). The method can still over-split
+  baseline data, so the control is not a guarantee.
+- Detection limits: with 10 trials per condition the smallest detected delay is 50 µs (p=0.002,
+  post-hoc power 0.909); the prospective planning MDE from baseline noise is 33.3 µs, so the true
+  MDE lies between 33.3 and 50 µs. The experiment did not test below 50 µs.
+- Packet-level permutation tests are invalid here: 59% false positives on unchanged baseline pairs
+  under α=0.05. The trial-level test is calibrated (4.3%, null CI coverage 95.6%).
+- Regime-inference null rate was 12% (6/50), not proof of zero risk.
+- The veth environment's baseline depends on offered load (2.33× from 1 ms to 20 ms); all
+  comparisons here are load-matched.
 - No physical experiment has been performed. Nothing here establishes a physical architecture, path or
   component.
 
 ## 6. Artifacts
 
 - `manuscript/main.tex`, `manuscript/sections/06`–`10`, `appendix-traceability.tex`, `README.md` —
-  Phase II-B manuscript extension (28-page build).
+  Phase II-B manuscript extension (29-page build).
 - `docs/phase2b/single-er-x-roadmap.md` — no-purchase single-ER-X roadmap.
 - `src/forwarding_atlas/phase2b/detection_limits.py` — repeated-trial study and statistics.
 - `tests/test_detection_limits.py` — statistics unit tests + gated end-to-end test.
 - `analysis/phase2b-detection-limits.md` — detection-limit results and interpretation.
-- `analysis/results/phase2b-detection-limits.json` + `.manifest.json` — artifact (source `96599bd`,
-  `dirty:false`), validated by `schemas/detection-limits.schema.json`.
+- `analysis/results/phase2b-detection-limits.json` + `.manifest.json` — artifact (source `f1df8d7`,
+  `dirty:false`, result hash `afd92132`), validated by `schemas/detection-limits.schema.json`.
 - `src/forwarding_atlas/phase2b/linux_surrogate.py` — frozen experiment, six scenarios, oracle-free trace.
 - `tests/test_linux_surrogate.py` — unit tests + gated end-to-end netns test.
 - `analysis/phase2b-linux-surrogate.md` — results, negative findings, limitations.
 - `analysis/results/phase2b-linux-surrogate.json` + `.manifest.json` — held-out artifact (source
-  `a405cbc`, `dirty:false`), validated by `schemas/linux-surrogate.schema.json`.
+  `b862841`, `dirty:false`, result hash `1c1a343d`), validated by `schemas/linux-surrogate.schema.json`.
 - `src/forwarding_atlas/measurement/harness.py` — opt-in packet trace, TBF helper, generic qdisc clear.
 - `src/forwarding_atlas/phase2b/efficiency.py` — six validation approaches, prediction table, scenarios.
 - `tests/test_efficiency_phase2b.py` — 11 tests pinning the guarantees and trade-offs.
