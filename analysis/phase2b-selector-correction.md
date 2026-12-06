@@ -40,9 +40,9 @@ published Phase II-A results stay exactly as published. The correction is a sepa
 fingerprint (`corrected.py` hashed together with `core.py`, `dut.py`, `inference.py`), and the artifacts
 record both.
 
-## 3. Six causes, not one word
+## 3. Eight termination causes, not one word
 
-An `ambiguous` status conflates six different situations. The corrected learner reports which one, and
+An `ambiguous` status conflates seven non-identified situations (the taxonomy has eight causes, including `identified`). The corrected learner reports which one, and
 splits the one case the learner cannot decide by itself into an evaluation-side audit:
 
 | Cause | Meaning | How it is established |
@@ -119,7 +119,7 @@ effect from requiring repeated mismatches on a deterministic device, and no depe
   reproducible defect on 14 frozen cases.
 - It does not resolve the two coverage-limited cases. They remain ambiguous with respect to the Phase II-A
   pool; the audit only explains why.
-- It does not establish that the six-way taxonomy is complete. `selector-failure` is a guard that never
+- It does not establish that the eight-way taxonomy is complete. `selector-failure` is a guard that never
   fired in these 14 cases, which is weak evidence that the corrected selector has no *splitting* defect —
   not proof.
 - A finite reference universe cannot prove equivalence. `ambiguity-unresolved` is the honest verdict when
@@ -130,3 +130,13 @@ effect from requiring repeated mismatches on a deterministic device, and no depe
 The correction changes what "ambiguity" means in every later experiment. From here on, an ambiguous
 result must carry a cause, and a coverage claim must name the universe in which the witness was sought.
 That is the discipline the latent-state and attribution work depends on.
+
+## Provenance
+
+The result manifest records the generation-time commit `0f76d80` and `dirty: true`, because it was
+written before the artifact-ordering fix used in the later Phase II-B experiments. The result file
+itself was committed at `418fdc2`; its result hash is `76934109...`. The code snapshot that produced
+the result is `418fdc2`. This is the generation-time/dirty-worktree caveat identified in the baseline
+reconciliation; it does not mean the result is unreproducible, because the command and the frozen cases
+are committed. The later `phase2b-linux-surrogate` and `phase2b-detection-limits` artifacts were
+generated on clean trees with `dirty: false`.

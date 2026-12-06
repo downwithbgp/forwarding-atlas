@@ -79,8 +79,11 @@ reported as a device property.
 result. All three failures are over-splitting by one method, which suggests the next step is a
 model-selection guard rather than a new method.
 
-**Not yet done:** the held-out qualification required by §5 (freeze the learner, generate cases in an
-independent context) and the attribution controls of §6. Those are pending.
+**Later work:** the attribution controls landed in p2b_06
+(`analysis/phase2b-attribution-controls.md`) and the Linux surrogate held-out evaluation landed in
+p2b_08 (`analysis/phase2b-linux-surrogate.md`). The synthetic held-out qualification of the eleven
+environments themselves was not repeated; the three failures above remain the committed method's
+limitation.
 
 ## 5. Reproduction
 

@@ -201,3 +201,12 @@ comparison assumes deterministic observations; under noise, compatibility semant
 probes would change every number.
 
 **No physical claim is made.** This is a synthetic, deterministic, off-device experiment.
+
+## 8. Scope of the device under test
+
+The devices are synthetic `SyntheticDut` configurations from the same rule family the learner predicts
+over: the identifiable case is a hypothesis-class member and the misspecified case is a
+re-parameterisation outside the class on the pool. This compares search and validation rules over a
+known model family, not inference over an independently implemented device. The Phase II-A independent
+devices are the stronger test; the Phase II-B Linux surrogate is the real-packet test.
+

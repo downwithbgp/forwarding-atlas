@@ -10,7 +10,7 @@ artifacts, verification commands and the next executable action. Update after ev
 - Repository: `forwarding-atlas`
 - Branch: `phase2b/oracle-free-inference`
 - Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `dc0212b` (p2b_11 manuscript); previous commits are listed below.
+- HEAD at this checkpoint: `60a9009` (p2b_11 continuation); previous commits are listed below.
 - Working tree: clean.
 - All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
 
@@ -20,19 +20,18 @@ artifacts, verification commands and the next executable action. Update after ev
 |---|---|---|
 | p2b_00 | branch only | Development branch from published baseline `629e693`. |
 | p2b_01 | `0f76d80` | Baseline reconciled. Published = local = `629e693`; Phase II-A artifact recomputes byte-for-byte. The 16-vs-14 count is explained: 16 case records = 10 first-pass + 4 blind + 2 controlled coverage probes; only 14 are scored because the 2 probes evaluate one device against two pools. Provenance caveat recorded: result manifests name the generation-time commit and `dirty: true`. |
-| p2b_02 | `418fdc2` | Versioned selector correction. Root cause: selector only queried stimuli that split survivors, so a stimulus on which all survivors agree — and which can refute them all — was never queried. `CorrectedLearner` adds a refutation phase; `RuleLearner` untouched. Bare `ambiguous` replaced by an explicit cause taxonomy. 13/14 verdicts preserved, exactly 1 intended change, 0 false refutations. |
-| p2b_03 | `239f873` | Oracle-free observation interface. `PhysicalObservation` has no field that can carry a path class. Device separated from apparatus. Labels quarantined in a write-only `OracleLabelLog` the inference-facing observer cannot reach. |
+| p2b_02 | `418fdc2` | Versioned selector correction. Root cause: selector only queried stimuli that split survivors, so a stimulus on which all survivors agree — and which can refute them all — was never queried. `CorrectedLearner` adds a refutation phase; `RuleLearner` untouched. Bare `ambiguous` replaced by an eight-cause taxonomy (seven non-identified). 13/14 verdicts preserved, exactly 1 intended change, 0 false refutations. |
+| p2b_03 | `239f873` | Oracle-free observation interface. `PhysicalObservation` has no field that can carry a path class. Device separated from apparatus. Labels are not exposed in the observer's two-callable surface; the closures append to the log, an API-level quarantine with a documented closure residual risk. |
 | p2b_04 | `a48fc68` | Latent processing-regime inference. Four interpretable methods; labels statistical only; count estimated 1–4; `inconclusive` first-class. CUSUM replaces Wald SPRT after a test showed SPRT settles on the null and never reports a later shift. |
 | p2b_05 | `4089b13` | Eleven synthetic observation environments with measurement-channel models. 8/11 match declared expectations; the four cases carrying the scientific argument behave correctly. Three over-splitting failures preserved. Additive jitter artefact found and removed; jitter is multiplicative with CV capped at 0.5. |
 | p2b_06 | `9830829` | Architectural attribution controls. Three-level licensing policy (performance / latent state / architecture); five controls; three intervention probes. All five tempting claims refused; ambiguity preserved. No physical claim. |
 | p2b_07 | `0c42eae` | Experimental efficiency. Six validation approaches against a fixed learning phase on four scenarios, 20 paired trials each. Exhaustive is complete over the pool (25 stimuli when the model is correct); adaptive costs the same there and only saves under misspecification (7 vs 13.1). Random k=5 falsely accepts 40% of misspecified trials; risk 0.35 20%; cost-aware budget 10 100%, budget 12 0%. In refute-all, random reports false ambiguity 35% and cost-aware 100% although one unanimous stimulus refutes both survivors. All six preserve in-class ambiguity 20/20. |
 | p2b_08 | `18b3faa`, `a405cbc`, `a468a86`, `2e9d5bc` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 36–44× non-overlapping; stateful 316–480× within-trial shift with 46.5% loss; apparatus-only delay 34–41×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the deliberately close pair. Negative and forwarding-disabled controls pass 3/3; apparatus-change claims refused. Manifest `dirty:false`, source `a405cbc`; no `fa-` namespaces left. The result is validated by a dedicated `linux-surrogate` schema; the manifest records `candidate_pool_id: not-applicable: linux namespaces`. |
-
 | p2b_09 | `605739c`, `96599bd`, `89e0ce5` | Measurement detection limits. 20 baseline + 50 delay + 50 load trials, 12,000 observations, 163.5 s. Baseline median 190.2 µs, between-trial SD 27.3 µs (CV 14.3%), lag-1 0.138, effective sample size 62.7/100. Trial-level test calibrated (5.2% FP, 96% null CI coverage); packet-level test 75% FP and unusable; regime-inference null 0/50 (95% upper bound ≈5.8%). Empirical MDE 100 µs; 50 µs marginal (power 0.74); analytic MDE 56–70 µs. Offered load changes baseline 2.35× (129.6 µs at 1 ms vs 304.5 µs at 20 ms). Measured effect exceeds nominal delay by 12–35 µs. Artifact source `96599bd`, `dirty:false`; no `fa-` namespaces left. |
-
-| p2b_10 | `405a86b` | No-purchase single-ER-X roadmap. Six intrusion classes (passive, nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive, recovery-sensitive); Q0–Q7 mapped to what one production unit could address in a future authorized maintenance window with temporary physical isolation; VLAN explicitly rejected as isolation; owner-input checklist; second ER-X optional, not a dependency. No contact, no purchase, no physical claim. |## 3. Outstanding work
-
+| p2b_10 | `405a86b` | No-purchase single-ER-X roadmap. Six intrusion classes (passive, nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive, recovery-sensitive); Q0–Q7 mapped to what one production unit could address in a future authorized maintenance window with temporary physical isolation; VLAN explicitly rejected as isolation; owner-input checklist; second ER-X optional, not a dependency. No contact, no purchase, no physical claim. |
 | p2b_11 | `dc0212b` | Manuscript extension. Added oracle-free observation, selector correction, latent-regime inference, validation efficiency, eleven observation environments, attribution controls, the Linux surrogate, detection limits and the single-ER-X roadmap to sections 06–10; extended the abstract and conclusion; registered evidence tags E12–E20 with artifact/commit/result-hash entries. PDF builds at 28 pages. No physical result, no novelty claim; synthetic/software/physical separation preserved. |
+
+## 3. Outstanding work
 - **p2b_12** — independent review and qualification: oracle leakage, circular validation, post-hoc
   tuning, statistical overclaims, reproducibility, artifact provenance, publication safety; run full
   suite, privileged isolated tests, lint, format, schema validation, manuscript build; audit history;
@@ -141,7 +140,7 @@ artifacts, verification commands and the next executable action. Update after ev
 - `analysis/phase2b-observation-environments.md` — 8/11 result and the three preserved failures.
 - `src/forwarding_atlas/oracle_free/` — observation alphabet, channel, quarantine, observer.
 - `src/forwarding_atlas/regimes/` — regime inference.
-- `docs/phase2b/baseline-reconciliation.md`, `docs/phase2b/phase2b-selector-correction.md` — earlier
+- `docs/phase2b/baseline-reconciliation.md`, `../../analysis/phase2b-selector-correction.md` — earlier
   Phase II-B records.
 
 ## 7. Verification commands

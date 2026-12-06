@@ -8,8 +8,9 @@ This is enforced structurally rather than by convention:
 
 * the observer returned to inference captures only two closures and references no log;
 * :class:`OracleLabelLog` is passed to the renderer and to the evaluator, and to nothing else;
-* a test asserts the observer's ``vars()`` contains exactly those two callables and that the log is
-  not reachable from it.
+* a test asserts the observer's ``vars()`` contains exactly those two callables. The closures still
+  reference the log in order to append records, so this is an API-level quarantine, not a security
+  boundary; the residual closure risk is documented in the test.
 
 A label log is a *write-only* channel from the renderer's perspective. Nothing in the inference path
 can read it, so "do not look at the label" is not a rule anyone has to follow correctly.

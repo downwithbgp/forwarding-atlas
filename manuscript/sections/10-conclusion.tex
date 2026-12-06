@@ -55,9 +55,10 @@ Three specific gaps are worth naming because they bound the results most sharply
   \item \textbf{Stage 0 and Stage 1 calibration, which need no DUT} --- direct-link baseline, timestamp
   resolution, capture-loss ceiling, scheduler jitter, offload state. These can proceed under the current
   authorization because no device is involved.
-  \item \textbf{Fix the selection defect and re-evaluate against frozen cases.} The false-ambiguity result
-  is a concrete, reproducible defect\evid{E2}. Fixing it changes the learner fingerprint, so it must be a
-  new learner version evaluated against the same frozen case set, not a silent edit.
+  \item \textbf{Correct the real-data regime inference.} The Linux surrogate exposed a false negative on
+  a clear 6\,ms step and on a stateful queue, and one false positive on a close pair\evid{E18}. The next
+  scientific step is an autocorrelation-aware, heavy-tail-aware correction with a transition-shape test,
+  evaluated on the frozen surrogate data, not tuned after the fact.
   \item \textbf{Extend the identifiability pairs} beyond time representation and timer sets, to table
   structure, hashing and queueing. Two axes is a demonstration, not a characterisation.
 \end{enumerate}

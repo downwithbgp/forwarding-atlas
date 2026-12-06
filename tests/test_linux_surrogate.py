@@ -93,6 +93,18 @@ def test_six_scenarios_are_declared_with_ground_truth_before_the_run():
         assert scenario.ground_truth
     assert [scenario.id for scenario in declared if not scenario.apparatus_controlled] == ["apparatus-change"]
 
+    pinned = {
+        scenario.id: (scenario.expected_verdict, scenario.apparatus_controlled) for scenario in declared
+    }
+    assert pinned == {
+        "distinguishable": ("multiple-regimes", True),
+        "indistinguishable": ("not-multiple", True),
+        "stateful": ("multiple-regimes", True),
+        "apparatus-change": ("any", False),
+        "negative-control": ("not-multiple", True),
+        "forwarding-disabled": ("inconclusive", True),
+    }
+
 
 def test_expected_verdict_matching_is_explicit():
     assert _matches_expected("multiple-regimes", "multiple-regimes")

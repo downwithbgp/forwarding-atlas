@@ -21,8 +21,8 @@ generalised from one hypothesis to the whole surviving set.
 fingerprint, and changing it would silently invalidate them. The correction is a separate learner with
 its own fingerprint, evaluated against the same frozen cases and published as a comparative result.
 
-**Termination causes.** The corrected learner reports *why* it stopped, using a taxonomy that keeps six
-situations apart that a bare ``ambiguous`` status conflates.
+**Termination causes.** The corrected learner reports *why* it stopped, using a taxonomy that keeps
+eight termination causes apart (seven non-identified) that a bare ``ambiguous`` status conflates.
 """
 
 from __future__ import annotations

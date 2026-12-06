@@ -11,6 +11,12 @@ file --- the recorded result hash. A reader can verify a claim by opening the ar
 and confirming the hash. The run manifests also record the code commit, environment, seed and
 experiment hashes, so a result can be reproduced rather than merely inspected.
 
+The Commit column names the commit that contains the artifact in the row. A run manifest may also
+record the generation-time source commit and a dirty-worktree flag. E13's manifest records
+generation-time commit \texttt{0f76d80} with \texttt{dirty:true}; the result file is at
+\texttt{418fdc2}. The new Phase~II-B experimental artifacts E18 and E19 were generated on clean trees
+and record \texttt{dirty:false}.
+
 \subsection*{Register}
 
 \begin{center}
@@ -42,7 +48,7 @@ E12 & \texttt{src/forwarding\_atlas/oracle\_free/}, \texttt{tests/test\_oracle\_
 \texttt{239f873} & --- & method \\
 E13 & \texttt{analysis/phase2b-selector-correction.md},
 \texttt{analysis/results/phase2b-selector-correction.json},
-\texttt{src/forwarding\_atlas/corrected.py} & \texttt{418fdc2} & \texttt{76934109} & synthetic \\
+\texttt{src/forwarding\_atlas/corrected.py} (manifest: generation commit \texttt{0f76d80}, \texttt{dirty:true}) & \texttt{418fdc2} & \texttt{76934109} & synthetic \\
 E14 & \texttt{src/forwarding\_atlas/regimes/}, \texttt{tests/test\_regimes.py} & \texttt{a48fc68} & --- &
 method \\
 E15 & \texttt{analysis/phase2b-efficiency.md},
@@ -55,11 +61,11 @@ E17 & \texttt{analysis/phase2b-attribution-controls.md},
 \texttt{9830829} & --- & synthetic \\
 E18 & \texttt{analysis/phase2b-linux-surrogate.md},
 \texttt{analysis/results/phase2b-linux-surrogate.json},
-\texttt{src/forwarding\_atlas/phase2b/linux\_surrogate.py} & \texttt{18b3faa} & \texttt{e44915ab} &
+\texttt{src/forwarding\_atlas/phase2b/linux\_surrogate.py} & \texttt{a468a86} & \texttt{e44915ab} &
 software surrogate \\
 E19 & \texttt{analysis/phase2b-detection-limits.md},
 \texttt{analysis/results/phase2b-detection-limits.json},
-\texttt{src/forwarding\_atlas/phase2b/detection\_limits.py} & \texttt{605739c} & \texttt{eeb05ddd} &
+\texttt{src/forwarding\_atlas/phase2b/detection\_limits.py} & \texttt{89e0ce5} & \texttt{eeb05ddd} &
 software surrogate \\
 E20 & \texttt{docs/phase2b/single-er-x-roadmap.md} & \texttt{405a86b} & --- & plan \\
 \bottomrule
@@ -86,6 +92,12 @@ A tag supports only the kind of claim its artifact contains. The distinctions th
   documentation say. It is not a measurement of the specimen, and the platform inventory marks each row
   with its own provenance label.
   \item \textbf{Review (E11)} supports statements about which claims were examined and corrected.
+  \item \textbf{Method (E12, E14)} supports statements about the observation contract and the inference
+  algorithm. It is not a measurement.
+  \item \textbf{Software surrogate (E18, E19)} supports statements about real packets on virtual
+  Ethernet with software timestamps. It does not support physical Ethernet or hardware claims.
+  \item \textbf{Plan (E20)} supports statements about what one production unit could be used for under
+  a future authorization. It is not evidence that anything was done.
 \end{itemize}
 
 \subsection*{Known weaknesses of this register}

@@ -30,7 +30,7 @@ support, not what a different experiment might support.
 |---|---|---|---|---|
 | identical-observations | single-path vs dual-path, identical latency law | traces exactly equal; inference `inconclusive` | forwarding path | no |
 | one-architecture-multiple-regimes | one cache, cold then warm | `multiple-regimes`, count 2 | forwarding path | no |
-| overlapping-architectures | software vs dedicated, 20 ns apart at 20 % CV | nearest-mean accuracy 0.529; per-device `inconclusive`; sample-mean permutation p=0.082 | forwarding path | no |
+| overlapping-architectures | software vs dedicated, 20 ns apart at 20 % CV | best-case nearest-mean accuracy at the oracle midpoint 0.529; per-device `inconclusive`; sample-mean permutation p=0.082 | forwarding path | no |
 | apparatus-change | one device regime, 20 % clock-drift step mid-run | method reports `multiple-regimes`, count 2; device never changed | discrete states | no |
 | gradual-transition | one device, monotone ramp, no boundary | method reports `multiple-regimes`, count 2 | discrete states | no |
 
@@ -56,7 +56,7 @@ paths, and the policy refuses the path claim even though the structural analysis
 ### Overlapping architectures
 
 Two different architectures, a software path at 3.0 µs and a dedicated path at 3.02 µs, with 20 %
-per-packet variation. A nearest-mean classifier assigns a single packet correctly 52.9 % of the time,
+per-packet variation. A nearest-mean classifier using the oracle midpoint assigns a single packet correctly 52.9 % of the time; a real classifier does not know the midpoint, so this is an upper bound,
 against a 50 % chance baseline. At 120 packets per architecture the sample means are not separated at
 the 1 % level (permutation p=0.082), and the structural method returns `inconclusive` for each device
 individually. The control does not choose the more flattering label; it records that the interface
