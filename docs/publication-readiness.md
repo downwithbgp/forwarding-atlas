@@ -2,7 +2,7 @@
 
 **Status:** **NOT PUBLISHED. Owner review required.**
 **Audit date:** 2026-12-06
-**Audit HEAD:** rewritten history; final signed hashes are recorded in [`history-remediation.md`](history-remediation.md).
+**Audit HEAD:** `24d9646` (results refreshed after the scientific-review corrections); the final published HEAD is recorded in [`publication-record.md`](publication-record.md).
 **Auditor:** Vadim Petrov (self-audit)
 
 ---
@@ -53,13 +53,14 @@ the scientific claims.
 | Third-party figures/tables | **Pass** | Original tables and diagrams. Any quoted text is short and attributed. No vendor datasheet figures copied. |
 | Attribution | **Pass** | Author: Vadim Petrov. No employer affiliation, sponsorship or endorsement claimed. No invented ORCID or DOI. |
 | Citation metadata | **Pass with caveat** | 71 BibTeX entries verified against DOI/RFC metadata; USENIX entries use proceedings URLs without DOIs. RFC 9004 was corrected as a benchmarking update, not an SRv6 reference. Some records are cited from metadata/abstracts rather than full-text reading; the review says so. |
-| Unsupported claims | **Conditional; corrected after review** | Synthetic results are labelled synthetic and no physical results are claimed. The second scientific review found overclaims around oracle path labels, class-fixed parameters, the oracle-informed pool, misspecification generality and assumed-hash limits. See [`scientific-review-2.md`](scientific-review-2.md) and the corrected analysis/registry. |
+| Independent scientific review | **Pass with corrections** | The second scientific review found overclaims around oracle path labels, class-fixed parameters, the oracle-informed pool, misspecification generality and assumed-hash limits. Corrected in `d1a57b9`; results refreshed in `24d9646`. Remaining limitations are documented in [`scientific-review-2.md`](scientific-review-2.md). |
+| Unsupported claims | **Pass with documented limitations** | Synthetic results are labelled synthetic and no physical results are claimed. Oracle labels, class-fixed parameters, oracle-informed pool, witness-backed misspecification and assumed-hash limits are explicitly scoped. No silicon-level attribution is asserted. |
 | Employer-confidential material | **Pass** | Independent personal research; no employer data, internal addresses or confidential documents. |
 | Licenses | **Pass** | Software Apache-2.0; documentation CC BY 4.0; original data CC0-1.0. Full texts in `LICENSES/`; scope map in `LICENSES/README.md`. |
 | Dependency licenses | **Pass with caveat** | Runtime `jsonschema` (MIT); development `pytest`, `ruff`, `PyYAML` (permissive). No GPL code copied. This is not a legal opinion; a dependency audit should be repeated before release. |
 | Remote/publication state | **Not authorized** | Local repo has no remote; remote exists empty; no push. Publication is a separate owner decision. |
 | Reproducibility | **Pass for synthetic, with a provenance caveat** | Deterministic seeds, fixtures, run manifests, CLI, schemas and tests. `result_hash` includes `elapsed_seconds`, so it is a record-integrity hash, not a bit-for-bit reproduction check; the observations/status/hypothesis sets are the reproducibility targets. Physical reproducibility is future work. |
-| Test status | **Pass** | Full suite: 82 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint and schema validation pass. |
+| Test status | **Pass** | Full suite: 83 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint, formatting and schema validation pass. |
 | Security-sensitive findings | **None in Phase I** | No physical device was contacted. Responsible-disclosure policy is in [`safety/responsible-disclosure.md`](safety/responsible-disclosure.md). |
 | Absolute local paths | **Pass** | History rewritten; no absolute home path remains in reachable commits. See [`history-remediation.md`](history-remediation.md). |
 | Host identifiers | **Pass** | History rewritten; no development hostname remains in reachable commits. Manifests use `host_label: redacted`. See [`history-remediation.md`](history-remediation.md). |
