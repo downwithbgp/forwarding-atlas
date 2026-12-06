@@ -1,23 +1,23 @@
 # Publication readiness report
 
-**Status:** **PUBLICATION AUTHORIZED; push gated by the checks below.**
+**Status:** **PUBLISHED.**
 **Audit date:** 2026-12-06
-**Audit HEAD:** `24d9646` (results refreshed after the scientific-review corrections); the final published HEAD is recorded in [`publication-record.md`](publication-record.md).
+**First published HEAD:** `332bf2a` (results refreshed after the scientific-review corrections); the publication record and final remote HEAD are in [`publication-record.md`](publication-record.md).
 **Auditor:** Vadim Petrov (self-audit)
 
 ---
 
 ## 1. Decision
 
-The Phase I research package is **authorized for initial public publication**, subject to the final
-remote-state check and push verification below. The production EdgeRouter X has not been contacted.
-No release or version tag has been created.
+The Phase I research package has been **published** at
+<https://github.com/downwithbgp/forwarding-atlas>. The production EdgeRouter X has not been
+contacted. No release or version tag has been created.
 
 Publication required:
 
 1. owner authorization — **completed** in the Phase I-B/II-A instruction;
 2. final full-suite verification — **completed** (83 passed, 1 opt-in skip);
-3. a re-check of the remote state immediately before the push — **pending**;
+3. a re-check of the remote state immediately before the push — **completed**;
 4. push and remote verification — recorded in [`publication-record.md`](publication-record.md).
 
 The remote `downwithbgp/forwarding-atlas` existed as an empty public repository at the last
@@ -59,7 +59,7 @@ the scientific claims.
 | Employer-confidential material | **Pass** | Independent personal research; no employer data, internal addresses or confidential documents. |
 | Licenses | **Pass** | Software Apache-2.0; documentation CC BY 4.0; original data CC0-1.0. Full texts in `LICENSES/`; scope map in `LICENSES/README.md`. |
 | Dependency licenses | **Pass with caveat** | Runtime `jsonschema` (MIT); development `pytest`, `ruff`, `PyYAML` (permissive). No GPL code copied. This is not a legal opinion; a dependency audit should be repeated before release. |
-| Remote/publication state | **Authorized; push gated** | Publish `main` normally after the final remote-state check; no force push, tags or releases. See [`publication-record.md`](publication-record.md). |
+| Remote/publication state | **Published** | `main` was published normally; no force push, tags or releases. See [`publication-record.md`](publication-record.md). |
 | Reproducibility | **Pass for synthetic, with a provenance caveat** | Deterministic seeds, fixtures, run manifests, CLI, schemas and tests. `result_hash` includes `elapsed_seconds`, so it is a record-integrity hash, not a bit-for-bit reproduction check; the observations/status/hypothesis sets are the reproducibility targets. Physical reproducibility is future work. |
 | Test status | **Pass** | Full suite: 83 passed, 1 skipped (namespace test requires opt-in). Namespace probe: 1 passed when run with `FORWARDING_ATLAS_NETNS=1`. Lint, formatting and schema validation pass. |
 | Security-sensitive findings | **None in Phase I** | No physical device was contacted. Responsible-disclosure policy is in [`safety/responsible-disclosure.md`](safety/responsible-disclosure.md). |
@@ -114,7 +114,7 @@ The pre-push gate is:
 
 - [x] owner authorization recorded;
 - [x] full test suite, lint, formatting and schema validation pass;
-- [ ] remote state re-checked immediately before push;
+- [x] remote state re-checked immediately before push;
 - [x] no release/tag authorized;
 - [x] history remediation and scientific-review corrections complete.
 

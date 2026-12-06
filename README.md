@@ -18,11 +18,12 @@ scientific investigation, not a router optimisation project and not a product.
 - **No results from the production device are reported.** All executable results in this
   repository are from a synthetic device under test (DUT) and from isolated Linux network
   namespaces.
-- **Initial public publication is authorized.** The owner authorized the initial public research
-  package in the Phase I-B/II-A instruction. No formal software release or version tag is created.
-- **Publication is gated by evidence, not secrecy.** The push is performed only after history
-  remediation, independent scientific review, publication audit and full regression. The published
-  state is recorded in [`docs/publication-record.md`](docs/publication-record.md).
+- **Initial public publication is complete.** The public repository is
+  [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
+  release or version tag is created.
+- **Publication was gated by evidence.** The push followed history remediation, independent
+  scientific review, publication audit and full regression. The published state is recorded in
+  [`docs/publication-record.md`](docs/publication-record.md).
 
 The first specimen is the MediaTek MT7621-based Ubiquiti EdgeRouter X running EdgeOS 3.0.1. The
 long-term question is broader: can the internal forwarding behaviour of commodity hardware be
