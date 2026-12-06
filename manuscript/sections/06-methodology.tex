@@ -1,0 +1,91 @@
+\section{Experimental methodology}
+\label{sec:methodology}
+
+\subsection{Two learners, deliberately different}
+
+The programme uses two learners because they answer different questions.
+
+\textbf{Rule elimination (version space).} A hypothesis is a parameterised forwarding rule: frame-length
+limit, allowed protocols, treatment of fragmentation and extension headers, VLAN/SR-v6/VXLAN handling,
+flow-table capacity, hash-bucket geometry, idle timeout, warm-up, and full-table policy. The core class
+has 1{,}024 members. The learner maintains the set of hypotheses consistent with the observations and
+selects the stimulus that minimises the largest remaining group, which is a worst-case-split rule. It
+reports \emph{inconsistent} (all members refuted), \emph{identified} (one member, then validated against
+every unqueried stimulus), or \emph{ambiguous} (a surviving set) --- and it reports the surviving set
+rather than guessing\evid{E1}.
+
+\textbf{Mealy $L^{*}$.} A finite-state machine is learned over a small alphabet by membership and
+equivalence queries, with a bounded-depth exhaustive equivalence check plus random walks. This answers a
+different question: whether the device is behaviourally finite-state on the tested alphabet, independent
+of any parameterised rule family\evid{E1}.
+
+Using both is a check on the results, not a decoration. A rule learner can be exactly right about a
+co-designed device for the wrong reason; an $L^{*}$ model can match behaviour without any mechanism
+claim. Where they agree, confidence is higher; where they diverge, the divergence is informative.
+
+\subsection{Independence, enforced rather than asserted}
+
+Phase~I's synthetic device was co-designed with the learner, which makes in-class recovery partly
+circular. The Phase~II-A evaluation therefore uses a second device family that
+
+\begin{itemize}
+  \item imports \emph{only} the shared stimulus and observation types and the standard library --- never
+  the learner's device model, eligibility predicates or hypothesis construction, enforced by a test that
+  greps the import block\evid{E2};
+  \item stores state in a linear list rather than the learner's hash-bucket model, so a shared
+  representation cannot silently do the work;
+  \item includes four devices authored in a \emph{separate agent context} that was given only the shared
+  types and explicitly denied the learner, the hypothesis class and the stimulus pools\evid{E2}.
+\end{itemize}
+
+The learner sees the device through a closure-based observer holding only \texttt{reset} and
+\texttt{execute\_sequence}: it has no reference through which to reach the device, its parameters or its
+ground truth. The observation channel carries a constant device identifier and an empty note, so device
+identity cannot leak\evid{E2}. Both properties are enforced by tests.
+
+This is procedural independence, not a clean-room proof. It is stated as such in
+Section~\ref{sec:threats}.
+
+\subsection{Cost instrumentation}
+
+Two costs are recorded separately, because they are paid by different people\evid{E4}.
+
+\begin{description}[leftmargin=1.6em,style=nextline]
+  \item[Physical cost] stimuli presented to the device, resets, observations collected. On a real device
+  this is what access, risk and laboratory time buy.
+  \item[Computational cost] hypothesis simulations, CPU seconds, peak memory. A device never sees this.
+\end{description}
+
+Collapsing them into one number would hide the trade-off the efficiency experiment exists to measure, and
+in fact the two rankings turn out to be opposed (Section~\ref{sec:synthetic}).
+
+Timing and memory are measured in separate passes. \texttt{tracemalloc} inflates CPU time by roughly a
+factor of four on this workload (2.09\,s clean against 8.73\,s instrumented on one run), so timing a run
+inside a \texttt{tracemalloc} block would misreport the very quantity being compared\evid{E4}.
+
+\subsection{Measurement harness}
+
+A separate harness qualifies the measurement framework itself, on isolated Linux network namespaces
+connected by virtual Ethernet, with a software forwarding device in the middle\evid{E5}. Each trial sends
+sequence-numbered UDP datagrams carrying a monotonic send timestamp; the receiver timestamps arrivals.
+Loss is computed on sequence numbers rather than counts, so a duplicated packet cannot conceal a lost one.
+
+The harness is qualified by introducing known effects with \texttt{netem} and asking whether the
+measurement recovers them. Six controls are used: delay, loss, reordering, duplication, rate limiting, and
+a live capture. A control counts as detected only when the measured effect matches the introduced one
+within a pre-declared tolerance.
+
+Two harness defects were found this way and fixed\evid{E5}: an IPv6 neighbour-discovery artefact that
+first appeared as an 865\,ms delay when the true figure was 175\,$\mu$s, and a rate control that reported
+a false negative because its criterion compared against a baseline recorded at a different offered
+interval. Both are reported in full because a calibration procedure that has never caught anything has
+not been tested.
+
+\subsection{Reproducibility}
+
+Every result carries a run manifest recording the package version, commit, environment, seed, and hashes
+of the experiment definition and the result\evid{E1}. The synthetic evaluations are deterministic given
+the pool: repeated runs produce an identical result hash, differing only in the manifest timestamp. The
+identifiability and efficiency experiments additionally record a \emph{learner fingerprint} --- a hash over
+the learner's source files --- so a result can be attributed to the exact learner that produced it, and a
+changed learner invalidates the comparison rather than silently reusing it\evid{E2,E3}.

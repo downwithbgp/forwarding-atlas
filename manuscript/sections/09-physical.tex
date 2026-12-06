@@ -1,0 +1,105 @@
+\section{Planned physical evaluation}
+\label{sec:physical}
+
+\subsection{Status}
+
+\textbf{No physical experiment has been performed and none is authorized.} The production EdgeRouter X
+has never been contacted. This section describes what would be done under what conditions; it is a plan,
+and it is written so that it can be rejected.
+
+The physical programme is blocked on two things: owner authorization under the physical execution
+gate\evid{E9}, and a device that can be treated as expendable\evid{E7}. The second does not currently
+exist: hardware purchases are not authorized, and the only available unit is the production router.
+
+\subsection{Why a separate VLAN is not sufficient isolation}
+
+It is tempting to propose that an isolated VLAN on the production router provides a safe test
+environment. It does not, and the plan does not rely on it. A VLAN is a logical partition: traffic on it
+still traverses the same switch fabric, the same forwarding engine, the same SoC, the same memory
+bandwidth and the same queues. The resources that the hypotheses are \emph{about} --- table capacity,
+hashing, offload state, buffer occupancy --- are exactly the resources that remain shared. An isolated
+VLAN protects against addressing mistakes and route leakage. It does not protect production service from
+table pressure, CPU load or a misbehaving offload path.
+
+\subsection{Stage ordering}
+
+The ordering is chosen so that each stage's result is a precondition for the next, and so that the
+cheapest falsification happens first\evid{E7}.
+
+\begin{enumerate}[label=\textbf{Stage \arabic*.},leftmargin=2.6em]
+  \item \textbf{Measurement-host calibration, no DUT.} Direct-link baseline between the two endpoints
+  with no device between them: one-way delay distribution, loss, reordering, offered-load accuracy. Then
+  timestamp resolution and clock behaviour, capture-loss characterisation at increasing rates, scheduler
+  jitter, and NIC offload state (GRO can coalesce packets and destroy per-packet observations). Exit
+  criterion: a committed calibration record stating the noise floor, timestamp resolution, capture-loss
+  ceiling and drift budget.
+  \item \textbf{Direct-link and bypass controls, no DUT.} Repeat Stage~1 through the exact cabling that
+  will later carry the DUT. Positive control: a known-good forwarder in place of the DUT must be measured
+  as forwarding. Negative control: a deliberately broken path must be measured as no delivery.
+  \item \textbf{Port-pair differentiation, first DUT contact, traffic only.} The ER-X is not a symmetric
+  five-port switch: \texttt{eth1}$\leftrightarrow$\texttt{eth2} can be switched in the embedded switch,
+  while \texttt{eth0}$\leftrightarrow$\texttt{eth1} must traverse the SoC MACs\evid{E10}. Matched L2 and
+  matched routed L3 traffic on both pairs, compared by distribution. Exit criterion: the
+  switch-versus-SoC contrast is understood well enough that a later fast-path result cannot be attributed
+  to the wrong block. If it cannot be established, every later claim is scoped to ``the device as a
+  whole'' and no silicon attribution is made.
+  \item \textbf{First packet versus established flow.} One probe per flow with state cleared between
+  probes; then packet $n$ for increasing $n$ to locate warm-up; then idle sweeps with interval-censored
+  analysis. These are different mechanisms and different hypotheses and are measured separately.
+  \item \textbf{Low-rate IPv6 forwarding characterisation.} The packet-structure matrix: extension
+  headers, fragmentation, VLAN, ICMPv6, frame sizes, matched-length controls. This is the lowest-risk
+  experiment that can still falsify a hypothesis, and it produces the baseline that later work compares
+  against.
+  \item \textbf{Configuration canaries, only if separately authorized.} Offload toggles, route and
+  neighbour changes, capacity sweeps at load. Each requires its own authorization; planning them in
+  detail here would imply they are expected to run.
+\end{enumerate}
+
+\subsection{Requirements}
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Stage & Dedicated & Physical & Maintenance & Config & Independent \\
+ & hardware & isolation & window & change & recovery \\
+\midrule
+0 Calibration & no & no & no & no & no \\
+1 Direct-link & no & no & no & no & no \\
+2 Port-pair & preferred & if shared & if shared & no & preferred \\
+3 First-packet & \textbf{yes} & yes & yes & no & yes \\
+4 IPv6 characterisation & \textbf{yes} & yes & yes & no & yes \\
+5 Config canaries & \textbf{required} & yes & yes & \textbf{yes} & \textbf{required} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+``Dedicated hardware'' in Stages 3--4 means a unit that may be stressed without regard to production
+service. ``Independent recovery access'' means a management path that does not traverse the device under
+test.
+
+\subsection{Attribution discipline}
+
+Every physical claim must name the block it is attributed to, or explicitly decline to attribute it. The
+permitted labels are: link/PHY level (established by calibration and direct-link controls), embedded
+switch (established by the port-pair differential), SoC forwarding path (established only after the
+switch path is ruled out), or \emph{device as a whole} (the default, and the only honest label when the
+differential fails). A result labelled ``the ER-X is fast'' without one of these is not a result.
+
+\subsection{What we would do with one device, if forced}
+
+If the owner were to authorize work on the single production unit, the minimum defensible programme is
+Stage~0 and Stage~1 off-device, then a read-only inventory of the production unit, then a bounded
+traffic-only experiment on isolated ports during a maintenance window with tested rollback and
+independent recovery access. That programme cannot support attribution, cannot support capacity claims,
+and cannot support any conclusion that depends on the device being unloaded. We state this rather than
+design it in detail, because designing it in detail would make it look safer than it is.
+
+\subsection{Equipment questions for the owner}
+
+Six questions remain open and only the owner can answer them\evid{E6}: Raspberry Pi availability and
+whether one may be attached point-to-point; whether a second host exists for two-host timing; whether a
+hardware-timestamping NIC can be installed; which form of physical isolation is acceptable, if any;
+what maintenance window and rollback conditions would be acceptable; and whether an independent
+management path exists.
+
+None of these blocks the work reported in this document. All of them block the physical programme.

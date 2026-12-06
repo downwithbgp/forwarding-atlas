@@ -1,0 +1,72 @@
+\section{Related work}
+\label{sec:related}
+
+We summarise the four bodies of work this study draws on. The purpose is to locate the question, not to
+claim a gap: absence of prior work is not evidence of novelty, and we make no novelty claim.
+
+\subsection{Active automata learning}
+
+Angluin's $L^{*}$ learns a regular language from membership and equivalence queries
+\citep{angluin1987}; the framework and its descendants model a system as a Mealy machine and learn it by
+active querying \citep{steffen2011,isberner2014ttt,raffelt2009}. I/O automata and Mealy formulations suit
+protocols whose outputs depend on inputs and state \citep{aarts2010io,aarts2013mealy}, and timers extend
+the model class to systems whose behaviour depends on elapsed time
+\citep{vaandrager2023timer,bruyere2025timers}. Scalability and test-suite minimisation are active
+concerns \citep{dierl2024scalable,kruger2024small}, as is the choice between active and passive
+paradigms \citep{aichernig2022active}. Symbolic and NetKAT-based variants target network programs
+directly \citep{drews2017symbolic,moeller2025netkat}.
+
+This literature supplies the learning machinery and, importantly, the notion of an equivalence query. It
+generally assumes the system \emph{is} representable in the model class, or that a conformance relation
+is given. Our interest is in what happens when that assumption is false and when the observable alphabet
+is impoverished by the measurement apparatus. The identifiability framing in
+Section~\ref{sec:identifiability} is what we use to keep those cases separate.
+
+\subsection{Network forwarding internals and their measurement}
+
+Switch and router internals have been measured from outside using timing, packet-pair and
+active-probing techniques \citep{rotsos2012oflops,rotsos2014open,oudin2018oflops}, and data-plane
+programmability has made some of those internals inspectable \citep{molnar2016dataplane,yu2023lumina}.
+Benchmarking practice for network devices is standardised \citep{rfc1242,rfc2544,rfc2889,rfc4814,rfc5180}
+and packet-classification workloads have canonical generators
+\citep{taylor2005survey,taylor2007classbench,matousek2022classbenchng}. Hash-table design and eviction
+policy are classical subjects \citep{pagh2004cuckoo,challa2016eviction}, and packet classification in
+hardware has a long literature \citep{qi2009packet,kazemian2012header,zeng2014libra}.
+
+Two lessons carry over. First, an external measurement of a forwarding device is always a measurement of
+the device \emph{plus} the apparatus, and the apparatus must be calibrated before the device is
+\citep{rfc2544,jcggm2008gum}. Second, a throughput or latency number without a stated load, packet mix
+and attribution is not interpretable \citep{rotsos2014open}.
+
+\subsection{Timing, clocks and measurement validity}
+
+One-way delay measurement requires either a shared clock or a synchronisation budget
+\citep{devito2008oneway,angrisani2013ipdv,rfc5905}. Hardware timestamping changes what is measurable
+relative to software timestamping \citep{rfc7679,rfc7680}. Measurement studies in systems venues have
+documented how often results fail to reproduce when the apparatus is not characterised
+\citep{frachtenberg2022artifacts,collberg2014measuring,acm2020badging}.
+
+The consequence we adopt is that every timing claim in this programme is scoped to the timestamp
+resolution actually available. On the development host that is software timestamping only; see
+Section~\ref{sec:methodology} and the equipment record\evid{E6}.
+
+\subsection{Identifiability and experiment design}
+
+The question ``can this parameter be recovered from these observations'' is the classical
+identifiability question, treated formally in statistics and control \citep{chaloner1995bayesian}, and
+information-gain criteria for choosing experiments go back to
+\citep{mackay1992information}. Recent treatments for simulation-based inference restate the
+same concern: a posterior over mechanisms can be broad even when predictions are sharp
+\citep{rainforth2024modern}.
+
+This is the body of work our identifiability section draws on most directly. Our contribution there is
+not the theory but its application: we make the experimental interface explicit and then exhibit device
+pairs whose internal difference provably cannot be observed through it\evid{E3}.
+
+\subsection{What this study does not claim}
+
+We do not claim that active learning of network devices is new, that measuring forwarding paths from
+outside is new, or that identifiability is a new concern. We claim only that the specific combination
+--- an explicit interface definition, a positive demonstration of architectural non-identifiability, and
+a negative result about search strategy --- is reported here with reproducible artifacts, and we invite
+correction.

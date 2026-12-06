@@ -1,0 +1,87 @@
+% Forwarding Atlas — working research manuscript.
+%
+% This is a WORKING research document, not a submission-ready paper. It contains:
+%   * synthetic and off-device results only;
+%   * no physical measurements, no performance claims about any real device;
+%   * no novelty claims.
+%
+% Every substantive assertion carries an evidence tag such as [E2]. Appendix A maps each tag to a
+% committed artifact and its recorded result hash, so a reader can check any claim against the
+% repository rather than trusting the prose.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[round]{natbib}
+
+% Evidence tags: \evid{E2} renders as [E2] and is resolved in Appendix A.
+\newcommand{\evid}[1]{\textsuperscript{\textsf{[#1]}}}
+% Mark a statement that is a plan, not a result.
+\newcommand{\planned}[1]{\textcolor{black}{\emph{#1}}}
+
+\title{\textbf{Active Behavioural Identification of Commodity\\Network Forwarding Systems}\\[0.6em]
+\large A working research document\\[0.4em]
+\normalsize Synthetic and off-device evidence only --- no physical device has been measured}
+
+\author{}
+\date{Working draft, 2026-12-06}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Commodity routers expose a forwarding path that is described by vendor documentation but rarely
+observable as a mechanism. This document reports work in progress on a narrower and more defensible
+question: given only external stimuli and observations, what can be established about such a device,
+what remains ambiguous, and what is not identifiable in principle under a stated experimental
+interface?
+
+The contribution so far is methodological and negative. We formalise an experimental interface as an
+input alphabet, an output alphabet and a bounded intervention length; we define observational
+equivalence, behavioural identifiability and architectural identifiability relative to that interface;
+and we show on synthetic devices that architectural identifiability fails for at least two natural
+implementation differences that no external observation can separate\evid{E3}. We report a
+held-out evaluation against devices implemented independently of the inference machinery, in which
+refutation succeeds on 9 of 13 out-of-class devices but three verdicts are \emph{false ambiguities}
+caused by the search strategy rather than by the hypothesis class\evid{E2}. We measure the cost of four
+stimulus-selection strategies and find that they cannot reduce total measurement cost under the current
+learner design, because its validation pass dominates that cost\evid{E4}. An off-device measurement
+harness is qualified against calibrated controls\evid{E5}.
+
+\medskip
+\noindent
+\textbf{No physical experiment has been performed.} The production device has never been contacted.
+Every number in this document is synthetic or off-device. The physical programme is planned and
+blocked\evid{E7}.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/01-problem}
+\input{sections/02-related}
+\input{sections/03-questions}
+\input{sections/04-observation}
+\input{sections/05-identifiability}
+\input{sections/06-methodology}
+\input{sections/07-synthetic}
+\input{sections/08-threats}
+\input{sections/09-physical}
+\input{sections/10-conclusion}
+
+\appendix
+\input{sections/appendix-traceability}
+
+\bibliographystyle{plainnat}
+\bibliography{../research/literature/references}
+
+\end{document}

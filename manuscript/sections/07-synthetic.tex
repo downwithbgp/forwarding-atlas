@@ -1,0 +1,180 @@
+\section{Synthetic evaluation}
+\label{sec:synthetic}
+
+Every number in this section is from a synthetic device or a virtual-Ethernet harness. None is a
+measurement of the production router, and none transfers to hardware without the measurement layer that
+Section~\ref{sec:physical} describes as absent.
+
+\subsection{Phase I: in-class recovery and honest ambiguity}
+
+Against the co-designed synthetic device, the rule learner identified the hidden rule exactly from a
+1{,}024-member class, and the $L^{*}$ learner produced a 4-state, 20-transition machine that matched
+150 of 150 held-out random sequences of length 4--8, disjoint from its depth-3 exhaustive equivalence
+test\evid{E1}. A rule-of-three one-sided 95\% lower bound on that success probability is 98\%.
+
+The results that matter more are the negative ones. A deliberately misspecified device produced
+\emph{inconsistent} rather than a confident wrong answer. A scenario in which no stimulus could
+distinguish two SR-v6 hypotheses produced an ambiguity set of two. A resource scenario recovered
+hash-bucket geometry but left global capacity ambiguous. In every case the learner reported the surviving
+set instead of resolving it\evid{E1}.
+
+\subsection{Phase II-A: devices implemented independently}
+
+Sixteen cases were evaluated against independently implemented devices: ten from the first authoring pass
+and four authored blind, plus two controlled pool-coverage cases\evid{E2}. 699 observations, no unknown
+observations.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Outcome class & Count & Meaning \\
+\midrule
+Recovered & 1 & in-class device, model identified and validated \\
+Refuted & 9 & a stimulus refuting \emph{every} class member was produced \\
+Ambiguity preserved & 3 & learner declined to choose, but proved nothing \\
+Behaviourally equivalent & 1 & one in-class model fitted every held-out observation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 9 refutations cover an unseen eligibility predicate (ICMPv6 allowed, VLAN rejected, 1300-byte limit),
+payload-dependent eligibility, history dependence, multiple timers, non-LRU eviction, multiple interacting
+tables, nondeterminism, and an absolute-lifetime timer. Each carries a concrete refuting stimulus.
+
+\paragraph{A controlled pool-coverage experiment.} To separate ``the learner cannot detect this'' from
+``this pool cannot detect this'', one device --- identical to the in-class device except for a
+\texttt{traffic\_class} gate --- was evaluated against two pools. On the designed pool, which never varies
+that field, the learner correctly reported a model that fits every observation (accuracy 1.0). Adding two
+stimuli that vary the field caused refutation\evid{E2}. The verdict changed only because the pool gained
+one dimension.
+
+\paragraph{A corrected overclaim.} The same experiment nearly produced a false positive. A blind-authored
+device gated on \texttt{traffic\_class} \emph{was} refuted, but not because of the gate: the pool holds
+that field constant, so the gate is unreachable, and the device was refuted by its \emph{eviction policy}
+instead. On 7 of 30 pool sequences the gated device and an ungated linear device disagree, all traceable
+to eviction\evid{E2}. Reporting ``the learner detected a traffic-class gate'' would have been false. The
+controlled pair above is what makes the difference visible.
+
+\subsection{The negative result about search}
+
+All three ambiguous verdicts are \emph{false ambiguities}. The learner stops when no remaining candidate
+splits its version space --- a statement about its own pool, not about the device. A post-hoc audit
+checks every candidate the learner did \emph{not} query and reports whether any would have refuted all
+survivors\evid{E2}:
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & Refuting candidate & Survivors & Queries used / available \\
+\midrule
+asymmetric-bidirectional & index 1, length 3 & 8 & 6 / 30 \\
+blind warm-up-3 & index 1, length 3 & 8 & 6 / 30 \\
+blind port-parity & index 1, length 3 & 8 & 6 / 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each case a single unqueried three-stimulus sequence would have refuted every survivor. The query
+budget was not the constraint (6 of 12). The mechanism is structural: a candidate that refutes
+\emph{everything} cannot split the survivors into multiple groups, so a worst-case-split selector never
+picks it. The learner optimises for \emph{which} survivor is right and never asks whether the class is
+right at all\evid{E2}.
+
+This is a defect in experiment selection, not in the hypothesis class, and it is reported as a negative
+result rather than fixed silently, because fixing it changes the learner whose fingerprint the results
+depend on.
+
+\subsection{One device the evidence cannot separate}
+
+A device with a destination table (capacity 2) and a flow table (capacity 4) was modelled as a single
+table with capacity 2, and that model reproduced \emph{every} held-out observation (15 of 15 sequences,
+accuracy 1.0)\evid{E2}. Because a flow cannot install without a destination entry, the second table's
+limit is never binding on this domain. Externally visible capacity is 2, and ``two interacting tables''
+is not recoverable from these observations.
+
+This is the cleanest demonstration in the programme that behavioural adequacy and structural truth are
+different achievements. It is not a learner failure; it is the world declining to reveal itself through
+this interface.
+
+\subsection{Identifiability pairs}
+
+Two device pairs were searched exhaustively under declared interfaces\evid{E3}. 76{,}940 sequences in
+total.
+
+\begin{center}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Pair & Interface & Space & Tested & Verdict \\
+\midrule
+countdown vs timestamp & bounded (5, $k{=}4$) & 780 & 780 & equivalent \\
+countdown vs timestamp & extended (9, $k{=}5$) & 66{,}429 & 66{,}429 & equivalent \\
+idle-only vs absolute & bounded (3, $k{=}6$) & 1{,}092 & 1{,}092 & equivalent \\
+idle-only vs absolute & extended (3, $k{=}8$) & 9{,}840 & 1{,}639 & \textbf{separated at length 7} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second pair is the important one: the same devices are indistinguishable at $k=6$ and trivially
+separated at $k=7$. Equivalence is a property of the budget.
+
+\subsection{Experimental efficiency}
+
+Four selection strategies --- exhaustive, random, greedy worst-case split, and expected-information-gain
+--- were compared over 12 paired trials on the same instances\evid{E4}. All 12 identified under every
+strategy, so no comparison is confounded by failure.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Strategy & Learning stimuli & Validation & \textbf{Total stimuli} & Simulations & CPU (s) \\
+\midrule
+exhaustive & 23.5 (22--27) & 23.5 & \textbf{47} & 2{,}648 & 0.216 \\
+random & 25.0 (22--27) & 22.0 & \textbf{47} & 2{,}617 & 0.215 \\
+greedy & 22.0 & 25.0 & \textbf{47} & 25{,}082 & 1.794 \\
+information & 22.0 & 25.0 & \textbf{47} & 25{,}082 & 1.766 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Every strategy presents exactly 47 stimuli in every trial.} The reason is structural: the
+learner's validation pass checks the surviving hypothesis against every unqueried candidate, so total
+stimuli equal the whole pool regardless of selection. Learning cost and validation cost are perfectly
+anti-correlated. Selection redistributes measurement cost between phases; it cannot reduce it.
+
+The two rankings are therefore \emph{opposed}: by simulations, random is cheapest; by stimuli, exhaustive
+is. Greedy and information-gain selection buy roughly a 12\% reduction in learning stimuli for about
+$9.5\times$ the simulations and $8\times$ the CPU.
+
+One incidental observation, reported as a property of this pool rather than as a general equivalence:
+greedy and information-gain selected identical stimuli in all 12 trials, which is what one expects when
+the surviving partition is already near-uniform. A pool with skewed group sizes would separate them.
+
+The actionable finding is negative: under this learner design, tuning selection cannot reduce total
+physical cost. The lever is the validation rule.
+
+\subsection{Off-device measurement qualification}
+
+A virtual-Ethernet harness with a software forwarding device was qualified against six calibrated
+controls\evid{E5}:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Control & Introduced & Measured & Detected \\
+\midrule
+delay & 20\,ms & $+19.91$\,ms on median one-way delay & yes \\
+loss & 10\,\% & 8.5\,\% of 200 probes & yes \\
+reorder & 25\,\% (10\,ms delay) & 6 inversions (6\,\%) & yes \\
+duplicate & 10\,\% & 8 duplicates of 100 & yes \\
+rate & 200\,kbit/s & 3.118\,ms spacing vs 3.120\,ms implied & yes \\
+capture & live \texttt{tcpdump} & 9{,}424-byte file, 0\,\% loss & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Baseline: zero loss across 300 probes, median one-way delay 228--352\,$\mu$s over three repetitions.
+
+\textbf{Scope.} This is virtual Ethernet on one kernel. It is not physical Ethernet calibration, not
+Raspberry Pi calibration, and its software timestamp accuracy must not be extrapolated to hardware. The
+three namespaces share one \texttt{CLOCK\_MONOTONIC}, which makes one-way delay computable without clock
+synchronisation --- a convenience that does not exist across physical hosts.

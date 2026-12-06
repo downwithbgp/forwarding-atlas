@@ -1,0 +1,59 @@
+\section{Observation model}
+\label{sec:observation}
+
+\subsection{What the experimenter may do}
+
+Observations are defined relative to an explicit \emph{experimental interface}, which is the triple
+$I = (\Sigma, O, k)$:
+
+\begin{description}[leftmargin=1.8em,style=nextline]
+  \item[Input alphabet $\Sigma$.] The finite set of stimuli the experimenter may apply. In this
+  programme a stimulus is one of: send a described packet, advance internal time by a number of ticks,
+  set the offload state, or flush flow state. A concrete experiment declares its own finite $\Sigma$,
+  for example $\{\textsc{Send}(A), \textsc{Send}(B), \textsc{Advance}(1), \textsc{Advance}(2),
+  \textsc{SetOffload}(\bot)\}$.
+  \item[Output alphabet $O$.] The projection of an observation that the experimenter may read. We use
+  the triple (outcome, egress port, latency bucket). Apparatus metadata --- device identifier, free-text
+  note, uncertainty string, path-class provenance --- is deliberately \emph{excluded}\evid{E3}. Two
+  devices must not be distinguishable merely because they were instrumented differently.
+  \item[Intervention bound $k$.] The maximum permitted sequence length. The experimenter may present any
+  word over $\Sigma$ with $|\sigma| \le k$, and nothing longer.
+\end{description}
+
+A trial is a word $\sigma \in \Sigma^{*}$ applied after a reset, with the whole output word observed.
+
+\subsection{What is hidden}
+
+Everything not in $O$: table contents, timers, counters, flags, the internal representation of time,
+and the order in which updates happen. This is the \emph{hidden state}, and it is what any mechanism
+claim is about. The distinction matters because the interface can be rich enough to determine behaviour
+while saying nothing about hidden state --- which is precisely the situation
+Section~\ref{sec:identifiability} constructs.
+
+\subsection{Reset semantics, and why they are an assumption}
+
+The search resets the device before every trial, so each trial is independent and results do not depend
+on trial ordering. This is a \emph{modelling assumption}, not a fact about hardware:
+
+\begin{itemize}
+  \item a real device may retain state across a logical reset --- a stale flow entry, a warm cache, an
+  offload entry that survives a configuration write;
+  \item if reset is not total, two devices that are equivalent under the model could differ on the real
+  device, and the equivalence would be wrong rather than merely unproven.
+\end{itemize}
+
+The physical plan therefore tests reset totality explicitly rather than inheriting the
+assumption\evid{E7}. In the synthetic work the assumption holds by construction, and one device
+deliberately violates it: a nondeterministic device whose generator state survives \texttt{reset()} was
+still refuted by the learner\evid{E2}, which is evidence that the learner does not silently assume
+determinism even though the search does.
+
+\subsection{Path classes are labels, not locations}
+
+In the synthetic devices the outcome is an \emph{oracle label}: the device declares whether it forwarded
+on an accelerated or a software path. On a physical device no such declaration exists; a path class must
+be \emph{inferred} from egress, timing and state history, with an uncertainty budget attached.
+
+This is the single largest gap between the synthetic and physical settings, and it is why synthetic
+success cannot be transferred to hardware. Every synthetic timing statement in this document is about a
+label, not a measurement.

@@ -1,0 +1,87 @@
+\section{Identifiability limitations}
+\label{sec:identifiability}
+
+\subsection{Definitions}
+
+Let $D$ be a deterministic device with a reset input, and let $I=(\Sigma,O,k)$ be an experimental
+interface.
+
+\paragraph{Observational equivalence.} $D_1 \equiv_I D_2$ iff $D_1(\sigma) = D_2(\sigma)$ for every
+$\sigma \in \Sigma^{*}$ with $|\sigma| \le k$.
+
+\paragraph{Behavioural identifiability.} A behavioural predicate $P$ (one that refers only to
+input--output behaviour) is behaviourally identifiable under $I$ iff $P$ has the same truth value for
+all devices consistent with the observations. Behavioural predicates are usually identifiable by
+construction, because they are defined on the very map the experimenter can see.
+
+\paragraph{Architectural identifiability.} A predicate $A$ over hidden state --- ``the table is a hash
+table'', ``expiry uses an absolute timestamp'', ``there is a second table'' --- is architecturally
+identifiable under $I$ iff $A$ has the same truth value on \emph{every} device observationally
+equivalent to the device under test.
+
+This is strictly stronger than behavioural identifiability, and it is the property a mechanism claim
+needs. If two devices with different $A$ are observationally equivalent, then $A$ is \textbf{not}
+architecturally identifiable, and no amount of inference recovers it from that interface.
+
+\paragraph{Finite experimental distinguishability.} $D_1$ and $D_2$ are distinguishable under $I$ iff
+some $\sigma$ with $|\sigma| \le k$ separates them; the shortest such $\sigma$ is the cheapest
+discriminating experiment. Indistinguishability under $I$ is a statement about $I$, not proof of
+identity: enlarging $k$ or $\Sigma$ can dissolve it.
+
+The asymmetry matters. Distinguishability is established by exhibiting one intervention. Equivalence is
+\emph{not} established by failing to find one, so every equivalence claim in this programme also carries
+a hand argument, and the runner refuses to record an equivalence verdict without one\evid{E3}.
+
+\subsection{Pair 1: the same policy, two representations of time}
+
+Two devices implement identical idle-expiry behaviour:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Device A & Device B \\
+\midrule
+Hidden state & $\{$flow $\mapsto$ remaining ticks$\}$ & $\{$flow $\mapsto$ last-seen tick$\}$ + clock \\
+Expiry & eager, during time advance & lazy, on packet arrival \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Under an interface with 5 stimuli and $k=4$ (780 words) and an extended interface with 9 stimuli and
+$k=5$ (66,429 words), \textbf{no separating intervention was found}\evid{E3}.
+
+The claim does not rest on the search. Mapping
+$\mathit{remaining} = \mathit{idle} - (\mathit{now} - \mathit{last\_seen})$ commutes with every
+stimulus, and an entry is dropped under exactly the same condition on both sides. The only residual
+difference is \emph{when} stale entries are physically removed, and no stimulus observes table contents.
+The finite search corroborates the argument; it cannot replace it.
+
+\textbf{Consequence.} The internal representation of time is not architecturally identifiable from
+external observations. A model reporting a countdown and a model reporting timestamps are equally
+supported. Reporting either as ``the'' mechanism is an overclaim, however confident the model is.
+
+\subsection{Pair 2: the same interface, two different timer sets}
+
+Two devices differ in \emph{which} timers exist: one has idle expiry only; the other adds an absolute
+lifetime that activity cannot postpone.
+
+Under a bounded interface (3 stimuli, $k=6$; 1,092 words) they agreed on every intervention. Under an
+interface permitting longer interventions ($k=8$), they separated at the \textbf{shortest extension}: a
+seven-stimulus word that keeps one flow continuously active past the absolute deadline\evid{E3}.
+
+\textbf{Consequence.} This pair is the counterweight to the first. Equivalence under a declared interface
+is a statement about the \emph{experimental budget}, not about the devices. The same two devices that are
+indistinguishable at $k=6$ are trivially separated at $k=7$. Any claim of the form ``$X$ and $Y$ are
+observationally equivalent'' must carry its interface, or it is unfalsifiable.
+
+\subsection{The fourth achievement, and why it is out of reach}
+
+Return to the four achievements of Section~\ref{sec:problem}. Pair 1 shows devices for which (A1) and
+(A2) hold --- a model can be built and it predicts correctly --- while (A4) fails for a natural
+implementation predicate. The failure is not a limitation of the learner, the stimulus set or the
+budget; it is a property of the information available.
+
+This is the sense in which ``we reverse-engineered the mechanism'' is a claim that must be argued
+separately from ``we built a model that predicts''. The second is achievable. The first is achievable
+only against an interface that separates the implementations, and such an interface must be exhibited,
+not assumed.

@@ -1,0 +1,90 @@
+\section{Threats to validity}
+\label{sec:threats}
+
+We separate threats that affect the \emph{conclusion} from those that affect only its
+\emph{generality}.
+
+\subsection{Construct validity: are we measuring what we think?}
+
+\paragraph{The synthetic device is not a device.} The Phase~I synthetic DUT is a software article
+written by the same author as the learner. Its success demonstrates that the inference machinery works on
+a co-designed problem, and nothing about hardware. This is the largest threat and it is why the
+Phase~II-A work exists.
+
+\paragraph{Independence is procedural, not cryptographic.} The independently authored devices share the
+stimulus and observation types with the learner. If that shared type definition encodes an assumption the
+learner exploits, the independence is incomplete. The blind authoring was separated by instruction and
+the read set was reported, not enforced by a sandbox.
+
+\paragraph{Oracle path labels.} Synthetic devices declare whether a packet took the accelerated path. A
+physical device does not. The physical analogue must infer path class from egress, timing and state
+history with an uncertainty budget, and no result here exercises that inference.
+
+\paragraph{Cost measurements are simulator costs.} CPU seconds and peak memory are for a Python
+simulator; memory is \texttt{tracemalloc} peak for Python allocations, not process RSS. Absolute values
+will not transfer to another implementation. The \emph{ratios} are the claim.
+
+\subsection{Internal validity: could the result be an artefact?}
+
+\paragraph{The stimulus pool determines what can be found.} Half of the core hypothesis class --- 512 of
+1,024 --- is not distinguishable by the baseline pool at all: those hypotheses share an observation
+profile with another hypothesis, and no strategy can recover them\evid{E4}. Detection results are
+therefore conditional on pool coverage, and the controlled pool-coverage experiment
+(Section~\ref{sec:synthetic}) exists precisely to keep that conditional visible.
+
+\paragraph{The pool is author-designed.} It was written by the same author as the hypothesis class and
+covers the dimensions that class can express. It is not oracle-blind. A separate oracle-blind experiment
+produced an ambiguity set of the full class size rather than a recovery\evid{E1}, which is the relevant
+control and is negative.
+
+\paragraph{Search can manufacture ambiguity.} Three of sixteen verdicts are false ambiguities caused by
+the selector never trying a candidate that refutes everything\evid{E2}. A reader who takes ``ambiguous''
+to mean ``the class is adequate'' would draw the wrong conclusion.
+
+\paragraph{Measurement artefacts can look like effects.} The off-device harness first reported an 865\,ms
+delay that was an IPv6 neighbour-discovery artefact, and its rate control first reported a false negative
+because of a confounded criterion\evid{E5}. Both were caught by calibration, and both would have been
+indistinguishable from a real result without it. This is the strongest available argument for calibrating
+before measuring.
+
+\paragraph{Timing and memory contamination.} \texttt{tracemalloc} inflates CPU time by roughly $4\times$
+on this workload. Timing and memory are measured in separate passes to avoid reporting that inflation as
+a strategy difference\evid{E4}.
+
+\subsection{External validity: where do the conclusions stop?}
+
+\begin{itemize}
+  \item No physical device has been measured. Nothing here is evidence about the MT7621, EdgeOS or any
+  ER-X.
+  \item The virtual-Ethernet harness has no PHY, no wire and no switch fabric; its delays are properties
+  of a kernel path.
+  \item One pool, one hypothesis class, and for the efficiency experiment twelve trials. The rankings
+  could reorder under a pool with different group structure.
+  \item The equivalence results are for two specific device pairs. They demonstrate that architectural
+  non-identifiability \emph{occurs}; they do not characterise how often it occurs in real hardware.
+\end{itemize}
+
+\subsection{Conclusion validity: are we entitled to the claim?}
+
+The claims this document makes are deliberately narrow:
+
+\begin{center}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Claimed} & \textbf{Not claimed} \\
+\midrule
+The learner recovers an in-class synthetic device and refutes 9 of 13 out-of-class synthetic devices. &
+That it will recover or refute a real forwarding device. \\
+Two device pairs are observationally equivalent under stated interfaces, one provably so. & That any two
+real mechanisms are indistinguishable. \\
+Selection strategy cannot reduce total measurement cost under this learner design. & That no selection
+strategy can ever reduce physical cost. \\
+The off-device harness detects six calibrated effects. & That the apparatus is calibrated for physical
+measurement. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction between the left and right columns is the main result of the scientific review this
+programme underwent\evid{E11}. Several earlier statements were on the wrong side of it and were
+corrected.

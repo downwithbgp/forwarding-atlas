@@ -1,0 +1,75 @@
+\section{Conclusion and status}
+\label{sec:conclusion}
+
+\subsection{What has been established}
+
+Three results survive the threats in Section~\ref{sec:threats}. Each is narrow, and each is negative or
+conditional in an important way.
+
+\textbf{Architectural identifiability can fail outright.} Two devices that implement the same idle-expiry
+policy with different internal representations of time are observationally equivalent under every
+intervention in a 66{,}429-word search, and a state-mapping argument shows no intervention could separate
+them\evid{E3}. A model of that device is behaviourally correct and structurally undetermined. This is not
+a limitation of the learner; it is a property of the interface.
+
+\textbf{Equivalence is always relative to an experimental budget.} The same machinery applied to a second
+pair separates them at the shortest extension of the interface --- equivalent at intervention length 6,
+distinguishable at length 7\evid{E3}. Together these two pairs bracket the question: some equivalences are
+permanent, some are artefacts of the experiment, and a claim that does not state its interface cannot
+distinguish the two cases.
+
+\textbf{Selection strategy cannot reduce total measurement cost under this learner design.} All four
+strategies present exactly 47 stimuli in every one of 12 trials, because the validation pass queries every
+remaining candidate regardless of how the learning phase went\evid{E4}. The rankings by computational and
+measurement cost are opposed. The lever for physical cost is the validation rule, not the selector.
+
+Two further results are methodological. Against devices implemented independently of the inference code,
+the learner refutes 9 of 13 out-of-class devices with concrete counterexamples, and exhibits three
+\emph{false ambiguities} that a post-hoc audit resolves against it\evid{E2}. And an off-device measurement
+harness detects six of six calibrated controls, after its own defects were caught by that
+calibration\evid{E5}.
+
+\subsection{What has not been established}
+
+No physical device has been measured. The production EdgeRouter X has never been contacted, and no
+physical experiment is authorized. Nothing in this document is evidence about the MT7621, EdgeOS or any
+ER-X. The physical programme is planned and blocked on authorization and on a device that can be treated
+as expendable\evid{E7}.
+
+Three specific gaps are worth naming because they bound the results most sharply:
+
+\begin{itemize}
+  \item The synthetic devices emit \emph{oracle path labels}. A physical device does not, and inferring
+  path class from egress, timing and history is a measurement problem this programme has not solved.
+  \item Half the core hypothesis class is indistinguishable from another member by the baseline stimulus
+  pool, for any strategy\evid{E4}. Detection results are conditional on pool coverage.
+  \item The equivalence results are two device pairs. They show that architectural non-identifiability
+  occurs; they do not say how often it occurs in real forwarding hardware.
+\end{itemize}
+
+\subsection{Next steps, in order}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Owner answers to the equipment questions}\evid{E6}. Six questions, each short. Without them
+  the physical programme cannot be planned at more than the stage level.
+  \item \textbf{Stage 0 and Stage 1 calibration, which need no DUT} --- direct-link baseline, timestamp
+  resolution, capture-loss ceiling, scheduler jitter, offload state. These can proceed under the current
+  authorization because no device is involved.
+  \item \textbf{Fix the selection defect and re-evaluate against frozen cases.} The false-ambiguity result
+  is a concrete, reproducible defect\evid{E2}. Fixing it changes the learner fingerprint, so it must be a
+  new learner version evaluated against the same frozen case set, not a silent edit.
+  \item \textbf{Extend the identifiability pairs} beyond time representation and timer sets, to table
+  structure, hashing and queueing. Two axes is a demonstration, not a characterisation.
+\end{enumerate}
+
+\subsection{A closing note on what this document is for}
+
+The value of this work so far is not that it shows a method succeeding. It is that it shows, with
+reproducible artifacts, three ways in which a plausible-sounding claim would have been wrong: reporting a
+time representation as ``the'' mechanism, reporting a bounded equivalence as identity, and reporting an
+ambiguity as detection. Each of those mistakes is available to any study of this kind, and each is cheap
+to make when the interface is left implicit.
+
+If the method is eventually applied to real hardware, the useful result may well be a statement of what
+cannot be determined with the available instrumentation. That is a result, and the plan is written so that
+it can be reported as one.

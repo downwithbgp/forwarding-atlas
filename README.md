@@ -84,6 +84,8 @@ experiment must infer a path class from measured egress, timing and state histor
 | 14 | Public publication readiness report | [`docs/publication-readiness.md`](docs/publication-readiness.md) |
 | 15 | Proposed Phase II roadmap | [`docs/phase2-roadmap.md`](docs/phase2-roadmap.md) |
 | 16 | Confirmed equipment inventory and owner questions | [`docs/equipment-inventory.md`](docs/equipment-inventory.md) |
+| 17 | Physical experiment plan v2 | [`docs/physical-experiment-plan-v2.md`](docs/physical-experiment-plan-v2.md) |
+| 18 | Working research manuscript | [`manuscript/`](manuscript/) |
 
 ## What the Phase I software does
 

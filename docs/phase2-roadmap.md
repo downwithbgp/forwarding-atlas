@@ -7,6 +7,11 @@ device, topology, risk tier and window.
 Phase I produced the method, synthetic evidence, platform inventory, measurement plan and safety
 framework. Phase II asks whether the method survives contact with a real forwarding device.
 
+**Refined ordering:** [`physical-experiment-plan-v2.md`](physical-experiment-plan-v2.md) supersedes the
+stage ordering below. It moves measurement-host calibration ahead of every DUT measurement and makes
+port-pair differentiation a prerequisite for any offload claim. The gates and risk tiers in this
+document remain in force and are not relaxed.
+
 ## 1. Objective
 
 Construct and validate a predictive behavioural model of the MT7621-based EdgeRouter X using

@@ -45,3 +45,14 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# LaTeX build artifacts (the manuscript is built from source)
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.pdf

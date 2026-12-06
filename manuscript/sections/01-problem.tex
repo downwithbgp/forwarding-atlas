@@ -1,0 +1,64 @@
+\section{Problem formulation}
+\label{sec:problem}
+
+\subsection{The object of study}
+
+A commodity router forwards packets. Its vendor describes the forwarding path in terms of mechanisms:
+an embedded switch, a forwarding engine, a flow cache, an offload path. Those descriptions are
+documentation, not observations. An experimenter who is not permitted to inspect firmware, registers or
+silicon sees only packets entering, packets leaving, and timestamps.
+
+The scientific question is therefore not ``what is inside the device''. It is: \emph{what can be
+established about the device from external observations alone, and what cannot?} These are different
+questions with different answers, and the second is answerable.
+
+\subsection{Four achievements that are routinely conflated}
+
+It is common to describe a learning result as having ``identified'' a system. Four distinct
+achievements are hidden in that word:
+
+\begin{enumerate}[label=\textbf{(A\arabic*)}]
+  \item \textbf{Class-member identification.} Behaviour is assumed representable in a chosen family,
+        and the learner returns one member of that family.
+  \item \textbf{Behavioural equivalence.} A model reproduces the observations on a stated domain,
+        without claiming the system is built that way.
+  \item \textbf{Prediction of unseen behaviour.} The model generalises beyond the stimuli used to
+        construct it.
+  \item \textbf{Physical identification.} The model's structure corresponds to the system's actual
+        implementation.
+\end{enumerate}
+
+(A1) does not imply (A2): a learner can return a unique member of a class that happens to be the wrong
+model of the device. (A2) does not imply (A3): a model can fit every observation seen and diverge
+outside that domain. None of (A1)--(A3) implies (A4), and we will show that (A4) can be
+\emph{impossible} while (A1)--(A3) all hold\evid{E3}.
+
+This document reports only (A1)--(A3), on synthetic devices, and treats (A4) as a separate question with
+a largely negative answer.
+
+\subsection{Why commodity hardware}
+
+Three properties make commodity forwarding hardware an interesting object rather than a convenient one.
+
+\textbf{The documentation and the mechanism are separated.} Vendors document behaviour at the level of
+features, while the mechanisms --- table organisation, hashing, eviction, offload conditions --- are
+implementation details that vary silently between firmware versions\evid{E10}. A behavioural model is
+therefore the only kind of model an external observer can build, and the gap between it and the
+mechanism is the subject.
+
+\textbf{The resource limits are real and mostly hidden.} A flow table has finite capacity and some
+replacement policy; a hash has buckets; an offload engine has occupancy. These limits produce observable
+effects --- a flow that stops being accelerated, a collision that changes an outcome --- but the
+observable effect does not say which limit produced it. Two different resource geometries can produce
+the same external behaviour\evid{E2}.
+
+\textbf{The experiments are constrained.} A production router cannot be stressed freely. Every stimulus
+costs access, risk and time, so the number of measurements is a first-class constraint, not an
+afterthought\evid{E4}.
+
+\subsection{Scope of this document}
+
+Everything reported here is synthetic or off-device\evid{E1,E2,E3,E4,E5}. No byte has been sent to the
+production EdgeRouter X, which has never been contacted, logged into or reconfigured. The physical
+programme is planned and blocked on authorization and equipment\evid{E7}. Where the text describes a
+physical procedure, it is explicitly marked as a plan.

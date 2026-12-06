@@ -1,0 +1,77 @@
+\section{Evidence traceability}
+\label{app:traceability}
+
+Every evidence tag in this document resolves to a committed artifact. No claim rests on an
+uncommitted observation, a private conversation or an unsaved measurement.
+
+\subsection*{How to check a claim}
+
+Each entry names the artifact, the commit that introduced it, and --- where the artifact is a result
+file --- the recorded result hash. A reader can verify a claim by opening the artifact at that commit
+and confirming the hash. The run manifests also record the code commit, environment, seed and
+experiment hashes, so a result can be reproduced rather than merely inspected.
+
+\subsection*{Register}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.05\textwidth}p{0.30\textwidth}p{0.28\textwidth}p{0.13\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Tag & Artifact & Commit & Result hash & Type \\
+\midrule
+E1 & \texttt{analysis/phase1-synthetic-results.md}, \texttt{analysis/results/*.json} &
+\texttt{d1a57b9} & see manifests & synthetic \\
+E2 & \texttt{analysis/phase2a-independent-results.md}, \texttt{analysis/results/phase2a-independent.json},
+\texttt{src/forwarding\_atlas/independent/} & \texttt{2fe1ca1} & \texttt{d748ab72} & synthetic \\
+E3 & \texttt{analysis/identifiability-results.md}, \texttt{analysis/results/identifiability.json},
+\texttt{research/identifiability/}, \texttt{src/forwarding\_atlas/identifiability/} & \texttt{daeb60a} &
+\texttt{1611fbaa} & synthetic \\
+E4 & \texttt{analysis/efficiency-results.md}, \texttt{analysis/results/efficiency.json},
+\texttt{src/forwarding\_atlas/efficiency/} & \texttt{498dab3} & \texttt{916f1bed} & synthetic \\
+E5 & \texttt{analysis/measurement-qualification-results.md},
+\texttt{analysis/results/measurement-qualification.json},
+\texttt{src/forwarding\_atlas/measurement/} & \texttt{2e15706} & \texttt{f50586db} & off-device \\
+E6 & \texttt{docs/equipment-inventory.md} & \texttt{2e15706} & --- & record \\
+E7 & \texttt{docs/physical-experiment-plan-v2.md} & this document's commit & --- & plan \\
+E8 & \texttt{research/charter.md}, \texttt{research/questions.md},
+\texttt{research/hypotheses/registry.yaml} & \texttt{e4a19f0} onward & --- & record \\
+E9 & \texttt{docs/safety/physical-execution-gate.md} & \texttt{b5f3ced} & --- & policy \\
+E10 & \texttt{platforms/mediatek/mt7621/architecture.md} & \texttt{ef1194b} & --- & source-derived \\
+E11 & \texttt{docs/scientific-review-2.md} & \texttt{ed8fd6f} & --- & review \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What each tag is allowed to support}
+
+A tag supports only the kind of claim its artifact contains. The distinctions that matter:
+
+\begin{itemize}
+  \item \textbf{Synthetic (E1--E4)} supports statements about the inference method and about synthetic
+  devices. It does not support any statement about hardware.
+  \item \textbf{Off-device (E5)} supports statements about the measurement framework's ability to detect
+  an effect on virtual Ethernet. It does not support statements about physical Ethernet, timestamp
+  accuracy, or Raspberry Pi behaviour.
+  \item \textbf{Record (E6, E8)} supports statements about the environment and the research design at the
+  time of recording. It is not evidence about a device.
+  \item \textbf{Plan (E7)} supports statements about what is intended. It is not evidence that anything
+  was done.
+  \item \textbf{Policy (E9)} supports statements about what is authorized. It grants no authorization by
+  itself.
+  \item \textbf{Source-derived (E10)} supports statements about what public source code and vendor
+  documentation say. It is not a measurement of the specimen, and the platform inventory marks each row
+  with its own provenance label.
+  \item \textbf{Review (E11)} supports statements about which claims were examined and corrected.
+\end{itemize}
+
+\subsection*{Known weaknesses of this register}
+
+\begin{itemize}
+  \item E1's manifests record the commit and hashes, but the Phase~I results were refreshed after the
+  scientific review; the current files at \texttt{HEAD} are the authoritative copies, not the copies in
+  the commit that first produced them.
+  \item E7 is a plan and is committed with this manuscript; its content can change without invalidating
+  the synthetic results, but any change must be visible in version history.
+  \item The register lists tags used in this document only. Artifacts not cited here --- literature
+  matrix, ADRs, disclosure policy --- are committed but not load-bearing for any claim made above.
+\end{itemize}

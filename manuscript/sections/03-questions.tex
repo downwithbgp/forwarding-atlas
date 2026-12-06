@@ -1,0 +1,59 @@
+\section{Research questions}
+\label{sec:questions}
+
+The programme is organised around one central question and eleven subsidiary questions, each with a
+stated discrimination criterion recorded in the research charter\evid{E8}. We restate the ones this
+document reports on.
+
+\subsection{Central question}
+
+\begin{quote}
+To what extent can a predictive behavioural model of a commodity forwarding system be constructed using
+controlled packet stimuli and externally observable responses?
+\end{quote}
+
+Operationally: for a bounded stimulus domain, can a model predict held-out observations within a stated
+uncertainty, using no internal state, counters or source code as evidence?
+
+The discrimination criterion is deliberately comparative. A model is useful if it predicts held-out
+observations better than a null model under a pre-declared loss function and uncertainty interval. It is
+not useful merely because it fits the stimuli used to build it. Section~\ref{sec:synthetic} reports
+held-out results under this criterion.
+
+\subsection{The subsidiary questions this document addresses}
+
+\begin{description}[leftmargin=1.6em,style=nextline]
+  \item[Q1 --- Can switching, accelerated routing and software forwarding be distinguished from
+  external responses?]
+  This is the attribution question, and it is the reason the physical plan puts port-pair
+  differentiation before any offload experiment\evid{E7}. It is not answered here: it requires physical
+  measurement.
+  \item[Q5 --- How do finite table capacity, collisions and eviction policy manifest externally?]
+  Partially addressed synthetically. Devices with non-LRU eviction, with an absolute timer, and with two
+  interacting tables were all refuted by the learner when the table geometry was observable, while a
+  device with hidden table contention was \emph{not} separated from a smaller single table on the tested
+  domain\evid{E2}. The second result is the more informative one.
+  \item[Q6 --- What can be learned from external observations at all, and what cannot?]
+  This is the identifiability question and is treated separately in Section~\ref{sec:identifiability},
+  with two device pairs whose internal difference provably cannot be observed through the declared
+  interface\evid{E3}.
+  \item[Q9 --- Is the measurement valid?]
+  Partially addressed off-device. A namespace harness was qualified against six calibrated controls and
+  detects all six\evid{E5}. This establishes that the framework can detect a deliberately introduced
+  effect; it does not calibrate any physical link.
+  \item[Q10 --- Model selection and uncertainty.]
+  Addressed synthetically through version-space reporting: an ambiguity set of size greater than one is
+  reported as an ambiguity rather than resolved by a tie-break\evid{E1,E2}.
+  \item[Q11 --- Reproducibility and provenance.]
+  Addressed throughout. Every result carries a run manifest with code, environment, seed and result
+  hashes; the synthetic evaluations are bit-reproducible given the same inputs\evid{E1,E2,E3,E4}.
+\end{description}
+
+\subsection{Questions this document does not answer}
+
+Q2 (configuration-change effects on established state), Q3 (timing separation of paths with calibrated
+latency), Q4 (low-load indistinguishability), Q7 (source-to-device divergence) and Q8 (silicon
+attribution) all require physical or source-identity evidence that does not exist yet. They are
+recorded as open\evid{E8}. Stating this explicitly is part of the method: a research programme that
+cannot distinguish ``we did not answer this'' from ``this was answered negatively'' will eventually
+report the second when it means the first.
