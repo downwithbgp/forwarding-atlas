@@ -278,10 +278,10 @@ resources:
     name: Shipping IPv6 HNAT L4 population
     original_function: "Native IPv6 3-tuple/5-tuple flow entry construction"
     physical_implementation: "80-byte FOE entry; IPv6 SIP/DIP at 0x04/0x14; ports/protocol at 0x24"
-    current_allocation: "Parser fills IPv6 addresses; net/nat/hw_nat never writes ipv6_5t_route.sport/dport or ipv6_3t_route.prot"
-    configurability: "Source-level: add IPv6 L4 writes; hardware match semantics unverified"
-    potential_ipv6_reuse: "Functional native IPv6 5-tuple hardware forwarding"
-    evidence_label: BINARY-DERIVED
+    current_allocation: "Hardware creates the UNBIND entry and owns ipv6_5t_route.sport/dport and ipv6_3t_route.prot; the CPU binds the same entry and preserves the keys; exact pre-bind values unobserved"
+    configurability: "No CPU field-write patch; verify with a lab pre/post-bind snapshot; a speculative L4 write is withdrawn"
+    potential_ipv6_reuse: "Functional native IPv6 5T if hardware keys are confirmed; otherwise revisit B1"
+    evidence_label: INFERRED
     confidence: medium
     experiment_risk: R3
     sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
@@ -290,10 +290,12 @@ resources:
       - "PpeFillInL4Info has explicit 'do nothing' branches for IPV6_1T_ROUTE/IPV6_3T_ROUTE/IPV6_5T_ROUTE (source lines 1775-1784)."
       - 'rg -n "ipv6_(5t|3t)_route\.[A-Za-z0-9_]+[[:space:]]*=" net/nat/hw_nat returns only L2/L3 writes; no sport/dport/prot writer.'
       - "Shipping binary PpeFillInL4Info 0x8149b010 matches the source; the entry format has the fields."
+      - "Upstream c4f033d9 and the historical FoeBindToPpe both show hardware-created keys with CPU action binding; the CPU also never writes IPv4 sip/dip/sport/dport."
+      - "IPV6_5T_6RD_WITHOUT_TCP_UDP reports that the hardware parser could not find TCP/UDP ports, supporting hardware port extraction."
     verification_requirements:
-      - "Build the IPv6 L4 fill in an experimental driver and test on a recoverable lab ER-X."
-      - "Verify entry readback and PPE hit/bind behavior; no production-router mutation."
-    risk: "A completed entry may be rejected or mismatched if the hardware ignores the L4 fields."
+      - "Capture the 80-byte UNBIND entry at HIT_UNBIND_RATE_REACH before and after PpeSetEntryBind."
+      - "Do not build the IPv6 L4 fill patch unless the snapshot shows zero hardware keys."
+    risk: "A speculative CPU patch could overwrite hardware keys; a table dump/instrumentation is R3."
     status: applicability_assessed
 
 gaps:

@@ -1,64 +1,52 @@
 # Ranked native IPv6 capability candidates
 
-## Ranking
+## Phase V-A.1 corrected ranking
+
+The prior candidate B (CPU IPv6 field-write patch) is **withdrawn**: the absence of CPU
+writes is expected hardware ownership, not evidence of zero fields. The ranking below
+separates the prerequisite verification from the capability opportunities.
 
 | Rank | ID | Candidate | Class | Confidence | Risk |
 |---:|---|---|---|---|---|
-| 1 | B | Complete IPv6 L4 population in the vendor HNAT driver | B — software restriction | high (source + binary) | R2 offline / R3 lab |
-| 2 | A | MT7530 ACL reclamation for IPv6 service classification | A — dormant capability | medium (access path), low (IPv6 grammar) | R3 |
-| 3 | E | Enable IPv6 flow-label hashing (`BIT_IPV6_HASH_FLAB`) | E — undocumented mode | medium | R2 lab |
-| 4 | C | Proactive IPv6 FOE entry programming (offline codec first) | C — alternative model | medium (format), low (write path) | R3/R4 |
-| 5 | D | ACL + FOE composition for IPv6 service/tenant steering | D — novel composition | low-medium | R3/R4 |
+| — | B | Complete IPv6 L4 population (withdrawn) | B — software restriction | contradicted by hardware-owned keys | — |
+| 0 | B2 | Verify hardware-owned IPv6 keys | A — ownership verification | high architecture, medium exact | R3 lab |
+| 1 | A | MT7530 ACL reclamation for IPv6 service classification | A — dormant capability | medium (access path), low (IPv6 grammar) | R3 |
+| 2 | FL | IPv6 flow-label hash mode (`BIT_IPV6_HASH_FLAB`) | E — undocumented mode | medium | R2 lab |
+| 3 | 3T | IPv6 three-tuple route | B/A — conditional capability | low-medium | R3 lab |
+| 4 | P | Precomputed intent + hardware-triggered binding | C — alternative model | medium (architecture), low (write path) | R3/R4 |
+| 5 | C | Direct proactive FOE programming | C — alternative model | low | R4 |
+| 6 | D | ACL + FOE composition for IPv6 service/tenant steering | D — novel composition | low-medium | R3/R4 |
 | — | F | Rejected leads | F | — | — |
 
-The first three are investigated in depth; C/D are scoped as follow-ups.
+## B — withdrawn: complete IPv6 L4 population
 
-## B — Complete IPv6 L4 population
+**Status: withdrawn.** The prior hypothesis assumed `sport/dport/prot` were zero
+because the CPU never wrote them. Phase V-A.1 evidence contradicts that:
 
-**Mechanism.** In `PpeFillInL4Info`, add IPv6 branches that write
-`ipv6_5t_route.dport/sport` from `PpeParseResult.uh/th` for `IPV6_5T_ROUTE`; in
-`PpeFillInL3Info`, write `ipv6_3t_route.prot = ip6h->nexthdr` for `IPV6_3T_ROUTE`.
-The parser already extracts the values; the entry struct already has the fields.
+- Hardware creates the UNBIND entry and reports its index on
+  `HIT_UNBIND_RATE_REACH`; the CPU binds the same entry.
+- Neither the shipping `PpeFillInL4Info` nor the historical `FoeBindToPpe` writes IPv6
+  ports/protocol; the historical code is a direct CPU-binding implementation.
+- Upstream `c4f033d9` states hardware performs flow detection/entry creation and
+  software supplies egress routing.
+- The CPU never clears the entry or replaces the key fields.
 
-**Evidence.** `PpeParseLayerInfo` copies TCP/UDP source/dest into
-`PpeParseResult.th/uh` at source lines 1315-1323/1347-1355. The 80-byte
-`_ipv6_5t_route` has `dport`/`sport` at 0x24; `_ipv6_3t_route` has `prot` at 0x24.
-No assignment to `ipv6_5t_route.sport/dport` or `ipv6_3t_route.prot` exists anywhere
-in `net/nat/hw_nat`; the fields are only read by dump/ioctl code. The binary's
-`PpeFillInL4Info` has no IPv6 branch.
+A CPU field-write patch would overwrite hardware-owned keys, disturb hash/collision
+state, or be a no-op. **Do not implement it.** The exact field values remain a physical
+observation question.
 
-**Existing software behavior.** A 5T entry carries valid IPv6 addresses, L2 fields
-and type, but zero ports. A 3T entry carries a zero protocol. The hardware may treat
-the zero fields as wildcards, as a specific flow, or as an invalid entry; this is not
-established.
+## B2 — verify hardware-owned IPv6 keys (prerequisite)
 
-**Potential hardware behavior.** If the PPE matches the 5T fields, the completed entry
-would distinguish flows between the same address pair and enable native IPv6 5-tuple
-hardware forwarding. If the hardware ignores those fields for IPv6, the change is
-harmless but does not unlock 5T.
+**Mechanism.** Capture the 80-byte UNBIND entry at `HIT_UNBIND_RATE_REACH` before the
+CPU bind, and again after `PpeSetEntryBind`; compare addresses, ports, protocol,
+flow-label mode and state.
 
-**Competing explanations.** (a) The omission is an incomplete software path; (b) the
-hardware intentionally ignores ports/protocol for IPv6 route entries; (c) another
-component (firmware/microcode) fills the fields; (d) IPv6 5T is vestigial and only 3T
-is usable. No evidence supports (c); (b)/(d) require a lab test.
+**Evidence.** `lifecycle.md` and its field-ownership matrix; upstream commit
+`c4f033d9`; historical and shipping bind paths.
 
-**Native IPv6 application.** Functional native IPv6 5-tuple forwarding; per-flow
-service differentiation; hardware accounting per flow.
-
-**Required intervention.** A source-compatible experimental driver extension, built
-off-device, then tested on a recoverable lab ER-X. No live driver installation or
-production mutation in this phase.
-
-**Correctness constraints.** Port byte order; 5T vs 3T view overlap at 0x24; extension
-headers (currently downgraded to 3T); IPv6 fragments; multicast; flow-label hashing
-(disabled); the 4500/4500 UDP exception is IPv4-only.
-
-**Expected hardware benefit.** The smallest change with the largest chance of turning
-the existing IPv6 parser/entry format into actual 5T hardware execution.
-
-**Falsification.** After a lab patch, the entry readback still shows zero ports; the
-PPE reports no hit/bind for the flow; traffic falls back to CPU; or the hardware
-drops/misroutes the flow. Any of these rejects the "incomplete software" explanation.
+**Disposition.** This is a verification task, not a hardware capability. If keys are
+nonzero and unchanged, B2 is supported and B is closed. If keys are zero, revisit B1
+with a lab patch. No production instrumentation.
 
 ## A — MT7530 ACL reclamation
 
@@ -101,29 +89,80 @@ independent of the FOE/conntrack path.
 **Falsification.** ACL write/readback mismatch; no classification effect; table
 corruption or VTCR timeout; IPv6 rules rejected by the hardware.
 
-## E — IPv6 flow-label hashing
+## E — IPv6 flow-label hash mode
 
-**Mechanism.** Set `BIT_IPV6_HASH_FLAB` (1<<18) in `PPE_FLOW_SET` so IPv6 5T/6RD
-flows hash on the flow label instead of source/destination ports.
+**Mechanism.** Set `BIT_IPV6_HASH_FLAB` (1<<18) in `PPE_FLOW_SET` to use the IPv6
+flow label instead of transport source/destination ports as the **hash input** for
+5T/6RD flows. The diagnostic code reinterprets the 32-bit ports field as
+`(sport << 16 | dport) & 0xFFFFF` when the bit is set. Whether the hardware also
+changes lookup matching is unresolved.
 
-**Evidence.** `frame_engine.h` defines the bit; `PpeSetFoeEbl` comments it out and
-enables `BIT_IPV6_HASH_GREK` instead. The shipping binary's `PPE_FLOW_SET` value
-`0x1a007700` does not include bit 18.
+**Evidence.** `frame_engine.h` defines the bit and its comment; `PpeSetFoeEbl`
+comments it out and enables `BIT_IPV6_HASH_GREK` instead. The historical HNAT v2
+implementation also disables it. The shipping binary's `PPE_FLOW_SET` value
+`0x1a007700` does not include bit 18. `foe_fdb.c` and `hwnat_ioctl.c` carry the
+flow-label diagnostic interpretation.
 
-**Existing behavior.** IPv6 flows hash on ports (when populated) or on the available
-addresses; the flow label is copied to `iblk2.dscp` only partially (traffic class and
-top flow-label nibble).
+**Existing behavior.** The bit is disabled; IPv6 flows hash on the hardware-owned
+ports/addresses. The flow label contributes only the top nibble to `iblk2.dscp`.
 
-**Potential behavior.** Flow-label-based ECMP/service differentiation; useful for
-SRv6/EVPN-style identification if the label is meaningful. Flow labels are often zero,
-so the benefit is deployment-dependent.
+**Potential behavior.** Flow-label-aware ECMP/service differentiation for 5T/6RD.
+It is not established as transport-independent forwarding: the 5T/6RD parser still
+depends on TCP/UDP, and ESP/extension headers have separate exception reasons.
 
-**Competing explanations.** The bit may be unimplemented on MT7621; enabling it may
-break 5T hashing; the flow label may not be stable.
+**Competing explanations.** Hash-only selector vs lookup-key replacement; MT7621
+silicon support; interaction with `BIT_IPV6_HASH_GREK`; zero/untrusted labels.
 
-**Required intervention.** One-bit lab experiment; no production.
+**Required intervention.** Lab-only bit experiment with controlled labels; no
+production change.
 
-**Falsification.** No hash change; no traffic distribution change; 5T bind failures.
+**Falsification.** No hash/entry change; 5T bind failures; labels do not affect
+distribution; lookup mismatch under the enabled mode.
+
+## 3T — IPv6 three-tuple route
+
+**Mechanism.** Address + protocol-based hardware route entry (no ports).
+
+**Evidence.** The 80-byte 3T format and `BIT_IPV6_3T_ROUTE_EN`; `PpeFillInL3Info` writes
+addresses/DSCP but not `prot`; `PpeFillInL4Info` is a no-op.
+
+**Existing behavior.** Software parser assigns 3T to non-TCP/UDP/IPIP packets, but
+hardware may report `HAS_OPTION_HEADER` or `IPV6_5T_6RD_WITHOUT_TCP_UDP` instead of
+creating a usable 3T entry. Software classification is not hardware acceptance.
+
+**Potential behavior.** Hardware forwarding for non-TCP/UDP packets without extension
+headers (e.g. selected ICMPv6), if the hardware creates the 3T key.
+
+**Competing explanations.** Extension headers are exceptions; non-TCP/UDP may be an
+exception or a 3T fallback; `prot` ownership is hardware.
+
+**Required intervention.** Lab observation of CPU reason and pre-bind entry for
+ICMPv6, Hop-by-Hop, Fragment Header and ESP.
+
+**Falsification.** `HAS_OPTION_HEADER`/no entry for the tested packet; no 3T BIND entry.
+
+## P — Precomputed intent with hardware-triggered binding
+
+**Mechanism.** Precompute software forwarding intent (L2/action/queue/policy) for a
+known IPv6 service/tenant; let hardware create the lookup keys and trigger binding at
+its rate threshold.
+
+**Evidence.** Upstream `c4f033d9` shows hardware flow detection/creation and software
+egress routing; the shipping CPU already binds hardware-created entries.
+
+**Existing behavior.** Shipping binds reactively on `HIT_UNBIND_RATE_REACH`; it does
+not precompute per-service intent.
+
+**Potential behavior.** Proactive IPv6 service policy without direct table writes.
+
+**Competing explanations.** Hardware collision/aging ownership; binding threshold;
+software bookkeeping; whether the hardware honors the intent.
+
+**Required intervention.** Model 2 design and lab verification; do not implement a
+direct table writer.
+
+**Falsification.** Hardware ignores/evicts the intent; no binding at the expected
+threshold; action fields not applied.
 
 ## C — Proactive IPv6 FOE programming
 
@@ -133,8 +172,9 @@ controlled write path, independent of reactive conntrack.
 **Evidence.** The 80-byte layout, type field, table base and reservation scheme are
 recovered. `tools/shipping_foe.py` encodes/decodes the entries without hardware access.
 
-**Existing behavior.** The driver builds entries reactively from `PpeTxHandler`; there
-is no proactive userspace writer in the shipping software.
+**Existing behavior.** Hardware creates entries on flow detection; the CPU binds the
+hardware-selected entry. There is no proactive userspace writer in the shipping
+software.
 
 **Potential behavior.** Pre-programmed IPv6 flows for known service chains; requires
 hardware bind/aging semantics.
@@ -173,16 +213,19 @@ entry; no end-to-end service path.
 - **"The HNAT ACL policy engine is present."** Rejected: `CONFIG_HNAT_V2=y` excludes
   `acl_policy.c`/`acl_ioctl.c` from the build.
 - **"IPv6 acceleration is absent."** Rejected at the code level: the parser, packet
-  types and entry construction are present. Functional 5T is unproven because of the
-  L4 gap.
+  types and entry construction are present. Functional 5T requires physical
+  confirmation; the earlier L4-gap inference is withdrawn.
 - **"An 80-byte entry proves IPv6 5T works."** Rejected: format presence is not
-  hardware execution; the ports are zero.
+  hardware execution; the hardware owns the keys and exact values require observation.
+- **"The CPU must write IPv6 ports/protocol."** Rejected by the hardware-owned model;
+  the field-write patch is withdrawn.
 - **"The missing 115 is a shipping workaround."** Rejected: the shipping list is
   identical to the upstream list; no 115 handling exists.
 
 ## Recommendation
 
-Pursue B first. It is the smallest, best-evidenced change that could convert existing
-IPv6 parsing into actual 5T hardware execution. Keep A as the second track for
-classification-based IPv6 services. Treat E as a low-cost lab experiment and C/D as
-later work requiring a write path.
+Start with B2 verification: a lab pre/post-bind snapshot of a hardware-created UNBIND
+entry. Do not implement the withdrawn CPU field-write patch. Keep A (MT7530 ACL) as
+the concrete dormant-resource track, evaluate FL (flow-label hash mode) as a low-cost
+lab experiment, and treat 3T and P as verification/design follow-ups. Direct proactive
+FOE programming (C) remains high-risk; models 2/3 are the plausible proactive path.

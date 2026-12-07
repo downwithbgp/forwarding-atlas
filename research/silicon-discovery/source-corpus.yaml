@@ -502,6 +502,42 @@ sources:
     does_not_establish: >
       Manufacturer authenticity or hardware behaviour.
 
+  - id: linux-c4f033d9-ppe-rework
+    kind: upstream-linux
+    repository: torvalds/linux
+    commit: c4f033d9e03e99fb024b2300d61e099aa7646bb7
+    access: remote
+    access_date: "2026-12-07"
+    role: >
+      Upstream rework proving the PPE performs flow detection and entry creation;
+      software supplies egress routing and binds on HIT_UNBIND_RATE_REACHED.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 6077594e602cf2e18e810d2000ccd9b7ae75aaf1912bd597a59fb09452b10cdd}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: 6fd7a5aec618f5c891f2c369369eca5e2f61355b1ee07e53238c26de55fbd276}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 1296682dc3e9a2994fb2e788fed6df22096d33b4483b06c4739cb287c989edf0}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 5477a1094e27b4745893611eaac79c721a96f3e3525b608310d4bf7a1ba30cb9}
+    establishes: >
+      The architectural hardware-learning model: hardware-created UNBIND entries,
+      hash/collision ownership, minimum rate, and software action binding.
+    does_not_establish: >
+      That the shipping 4.14.54 vendor driver or the MT7621 silicon behaves identically.
+
+  - id: rt-n56u-hnat-v2
+    kind: vendor-linux-tree
+    repository: andy-padavan/rt-n56u
+    ref: 32a93db4026cc2cff585d7008373432d888fc1aa
+    access: remote
+    access_date: "2026-12-07"
+    role: >
+      Historical HNAT v2 comparison implementation; its FoeBindToPpe shows the same
+      absence of CPU IPv6 port/protocol writes.
+    files:
+      - {path: trunk/proprietary/rt_ppe/hw_nat/ra_nat.c, sha256: b19959f079797e0a6b14ecd00b25526430bad1f63ddf7ec983974735adccbe6c}
+    establishes: >
+      A historical CPU-binding implementation that preserves IPv6 hardware keys.
+    does_not_establish: >
+      That the shipping binary is identical or that the silicon behavior is verified.
+
   - id: u-boot-mt7621-v2024.01
     kind: bootloader
     repository: u-boot/u-boot
@@ -667,10 +703,13 @@ gaps:
       The exact MediaTek SDK HNAT release and licence are not yet pinned. The 2018 OpenWrt code is
       SDK-derived; a lawful public copy must be identified before use.
   - id: padavan
-    description: Padavan/Ralink community implementations are not yet inspected.
+    description: >
+      The rt-n56u HNAT v2 implementation is pinned and inspected (32a93db4); other
+      Padavan/Ralink variants remain uninspected.
   - id: edgeos-binaries
     description: >
-      No EdgeOS 3.0.1 firmware image or vmlinux was located locally; no binary-derived claim is made.
+      The shipping vmlinux/rootfs identities are pinned in shipping-vmlinux-3.0.1;
+      no firmware binary is redistributed.
   - id: live-device
     description: Deferred under the coexistence assessment; no live evidence is included.
 

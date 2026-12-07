@@ -71,6 +71,7 @@ IPV6_TYPES = frozenset(
 )
 
 SUPPORTED_IPV6_TYPES = frozenset({PacketType.IPV6_3T_ROUTE, PacketType.IPV6_5T_ROUTE})
+ADDRESS_BEARING_IPV6_TYPES = frozenset({PacketType.IPV6_3T_ROUTE, PacketType.IPV6_5T_ROUTE, PacketType.IPV6_6RD})
 
 
 def _word(buf: bytearray, offset: int) -> int:
@@ -166,6 +167,11 @@ class ShippingFoeEntry:
         if self.sip is None or self.dip is None:
             raise ValueError("IPv6 packet types require sip and dip")
         return self.sip, self.dip
+
+    @property
+    def view(self) -> str:
+        """Return the information-block view implied by the state."""
+        return "unbind" if self.state == EntryState.UNBIND else "bind"
 
     def encode(self) -> bytes:
         buf = bytearray(SHIPPING_ENTRY_SIZE)
@@ -294,6 +300,170 @@ def table_layout() -> dict[str, object]:
         "ppe_hash_seed": hex(PPE_HASH_SEED_ADDRESS),
         "hash_seed": hex(HASH_SEED),
     }
+
+
+FLAB_BIT = 1 << 18
+
+# Ownership is source-correlated, not physically verified. "hardware" means the PPE
+# originates/preserves the lookup-key interpretation; the CPU may mirror route
+# addresses or override DS-Lite/6RD type, but must not replace transport keys.
+FIELD_OWNERSHIP: dict[str, dict[str, str]] = {
+    "ipv6_sip": {"unbind": "hardware", "bind": "hardware (CPU mirrors route address)", "cpu_write": "PpeFillInL3Info"},
+    "ipv6_dip": {"unbind": "hardware", "bind": "hardware (CPU mirrors route address)", "cpu_write": "PpeFillInL3Info"},
+    "prot": {"unbind": "hardware", "bind": "hardware", "cpu_write": "none"},
+    "sport": {"unbind": "hardware", "bind": "hardware", "cpu_write": "none"},
+    "dport": {"unbind": "hardware", "bind": "hardware", "cpu_write": "none"},
+    "flow_label": {"unbind": "hardware/mode-dependent", "bind": "hardware/mode-dependent", "cpu_write": "none"},
+    "pkt_type": {
+        "unbind": "hardware",
+        "bind": "hardware (CPU overrides DS-Lite/6RD only)",
+        "cpu_write": "PpeFillInL3Info",
+    },
+    "state": {"unbind": "hardware", "bind": "CPU BIND, hardware FIN/age", "cpu_write": "PpeSetEntryBind"},
+    "time_stamp": {"unbind": "hardware", "bind": "CPU; hardware updates", "cpu_write": "PpeSetEntryBind"},
+    "sta": {"unbind": "table-init/hardware", "bind": "preserve", "cpu_write": "reserved table init"},
+    "dmac": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeFillInL2Info"},
+    "smac": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeFillInL2Info"},
+    "vlan": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeFillInL2Info"},
+    "act_dp": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeSetForcePortInfo/PpeSetExtIfNum"},
+    "iblk2": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeSetForcePortInfo/PpeFillInL3Info"},
+    "ttl": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeSetEntryBind"},
+    "cah": {"unbind": "unused", "bind": "CPU", "cpu_write": "PpeSetEntryBind"},
+}
+
+
+def _require_entry(raw: bytes) -> None:
+    if len(raw) != SHIPPING_ENTRY_SIZE:
+        raise ValueError(f"entry must be {SHIPPING_ENTRY_SIZE} bytes")
+
+
+def packet_type(raw: bytes) -> PacketType:
+    _require_entry(raw)
+    return PacketType(_get_field(raw, 0x00, 25, 3))
+
+
+def entry_state(raw: bytes) -> EntryState:
+    _require_entry(raw)
+    return EntryState(_get_field(raw, 0x00, 28, 2))
+
+
+def entry_view(raw: bytes) -> str:
+    return "unbind" if entry_state(raw) == EntryState.UNBIND else "bind"
+
+
+def flow_label_enabled(ppe_flow_set: int) -> bool:
+    """Return whether BIT_IPV6_HASH_FLAB is set in a PPE_FLOW_SET value."""
+    return bool(ppe_flow_set & FLAB_BIT)
+
+
+def interpret_ports(raw: bytes, ppe_flow_set: int = 0) -> dict[str, object]:
+    """Interpret the 32-bit IPv6 5T/6RD field as ports or as a flow label.
+
+    This is a representation helper. It does not claim that the hardware uses the
+    field for lookup matching when flow-label mode is enabled.
+    """
+    if len(raw) != SHIPPING_ENTRY_SIZE:
+        raise ValueError(f"entry must be {SHIPPING_ENTRY_SIZE} bytes")
+    pkt_type = packet_type(raw)
+    if pkt_type not in {PacketType.IPV6_5T_ROUTE, PacketType.IPV6_6RD}:
+        raise ValueError(f"{pkt_type.name} has no transport/flow-label port field")
+    dport, sport = struct.unpack_from("<HH", raw, 0x24)
+    raw32 = (sport << 16) | dport
+    if flow_label_enabled(ppe_flow_set):
+        return {
+            "mode": "flow_label",
+            "flow_label": raw32 & 0xFFFFF,
+            "raw32": raw32,
+            "sport": None,
+            "dport": None,
+        }
+    return {
+        "mode": "transport_ports",
+        "sport": sport,
+        "dport": dport,
+        "raw32": raw32,
+        "flow_label": None,
+    }
+
+
+def decode_hardware_view(raw: bytes, ppe_flow_set: int = 0) -> dict[str, object]:
+    """Decode the fields relevant to hardware ownership, without assuming zeros."""
+    if len(raw) != SHIPPING_ENTRY_SIZE:
+        raise ValueError(f"entry must be {SHIPPING_ENTRY_SIZE} bytes")
+    pkt_type = packet_type(raw)
+    state = entry_state(raw)
+    result: dict[str, object] = {
+        "view": "unbind" if state == EntryState.UNBIND else "bind",
+        "pkt_type": pkt_type.name,
+        "state": state.name,
+        "sip": None,
+        "dip": None,
+        "prot": raw[0x24] if pkt_type == PacketType.IPV6_3T_ROUTE else None,
+        "timestamp": _get_field(raw, 0x00, 0, 8 if state == EntryState.UNBIND else 15),
+        "pcnt": _get_field(raw, 0x00, 8, 16) if state == EntryState.UNBIND else None,
+    }
+    if pkt_type in ADDRESS_BEARING_IPV6_TYPES:
+        result["sip"] = str(_get_ipv6(raw, 0x04))
+        result["dip"] = str(_get_ipv6(raw, 0x14))
+    if pkt_type in {PacketType.IPV6_5T_ROUTE, PacketType.IPV6_6RD}:
+        result["ports"] = interpret_ports(raw, ppe_flow_set)
+    return result
+
+
+def overlay_software_fields(
+    base: bytes,
+    *,
+    dmac: bytes | None = None,
+    smac: bytes | None = None,
+    vlan1: int | None = None,
+    vlan2: int | None = None,
+    etype: int | None = None,
+    pppoe_id: int | None = None,
+    timestamp: int = 0,
+    ttl: int = 1,
+    cah: int = 1,
+    vlan_layer: int = 0,
+    psn: int = 0,
+    vpm: int = 1,
+    iblk2: int | None = None,
+    act_dp: int | None = None,
+    state: EntryState = EntryState.BIND,
+) -> bytes:
+    """Apply CPU-owned BIND fields while preserving the hardware-owned keys.
+
+    The key area 0x04-0x33 (IPv6 addresses, protocol/ports/flow label and reserved
+    words) is never written; act_dp at 0x34 is CPU-owned. This models
+    PpeFillInL2Info/PpeSetForcePortInfo/PpeSetEntryBind; it is not a table writer.
+    """
+    if len(base) != SHIPPING_ENTRY_SIZE:
+        raise ValueError(f"entry must be {SHIPPING_ENTRY_SIZE} bytes")
+    if state == EntryState.UNBIND:
+        raise ValueError("overlay_software_fields models the BIND transition")
+    buf = bytearray(base)
+    _set_field(buf, 0x00, 0, 15, timestamp)
+    _set_field(buf, 0x00, 16, 3, vlan_layer)
+    _set_field(buf, 0x00, 19, 1, psn)
+    _set_field(buf, 0x00, 20, 2, vpm)
+    _set_field(buf, 0x00, 22, 1, cah)
+    _set_field(buf, 0x00, 24, 1, ttl)
+    _set_field(buf, 0x00, 28, 2, int(state))
+    if dmac is not None:
+        _put_mac_split(buf, 0x40, 0x46, dmac)
+    if smac is not None:
+        _put_mac_split(buf, 0x48, 0x4E, smac)
+    if vlan1 is not None:
+        struct.pack_into("<H", buf, 0x3C, vlan1)
+    if etype is not None:
+        struct.pack_into("<H", buf, 0x3E, etype)
+    if vlan2 is not None:
+        struct.pack_into("<H", buf, 0x44, vlan2)
+    if pppoe_id is not None:
+        struct.pack_into("<H", buf, 0x4C, pppoe_id)
+    if iblk2 is not None:
+        _put_word(buf, 0x38, iblk2)
+    if act_dp is not None:
+        _set_field(buf, 0x34, 26, 6, act_dp)
+    return bytes(buf)
 
 
 def _cli() -> int:

@@ -110,6 +110,23 @@ The binary's `PpeInitMod` matches the `CONFIG_DTB_UBNT_ER` branch: it calls
 `/proc/mt7621/hw_nat`. The reservation list `{12,25,38,51,76,89,102}` is present in
 binary rodata at virtual address `0x814f3420`.
 
+## Phase V-A.1 pinned architecture sources
+
+| Source | Revision | Files / SHA-256 |
+|---|---|---|
+| Upstream Linux PPE rework | `c4f033d9e03e99fb024b2300d61e099aa7646bb7` | `mtk_ppe.c` `6077594e...`; `mtk_ppe.h` `6fd7a5ae...`; `mtk_ppe_offload.c` `1296682d...`; `mtk_eth_soc.c` `5477a109...` |
+| Historical HNAT v2 | `andy-padavan/rt-n56u` `32a93db4026cc2cff585d7008373432d888fc1aa` | `ra_nat.c` `b19959f0...` |
+| Shipping HNAT v2.50 | v3.0.0-rc9 GPL bundle, `net/nat/hw_nat` | `ra_nat.c` `1ff559cc...`; `foe_fdb.c` `035a1f05...`; `foe_fdb.h` `bcaca860...`; `frame_engine.h` `b2523b25...`; `hwnat_ioctl.c` `d3f30c42...`; `.config` `c2008b1d...` |
+
+The upstream patch states that the hardware performs flow detection and entry
+creation by itself and that software primarily supplies egress routing. The
+implementation handles `MTK_PPE_CPU_REASON_HIT_UNBIND_RATE_REACHED` through
+`mtk_ppe_check_skb`, matches a software flow entry against the hardware entry's
+lookup-key prefix, and commits the action data to that same hardware entry. The
+historical and shipping HNAT bind paths both omit CPU IPv6 transport-port/protocol
+writes. This is the basis for the hardware-owned key model, not a physical DMA
+observation.
+
 ## Tools and assumptions
 
 | Tool | Version / use |

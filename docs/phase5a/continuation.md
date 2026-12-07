@@ -8,51 +8,57 @@
 | Base | `2fafd232e15361fd07271046337c6f131da76e60` (`main`) |
 | Firmware | EdgeOS 3.0.1 `v3.0.1.5862409.250924.1407`, kernel `4.14.54-UBNT` |
 | Analysis mode | offline only; no vendor binary executed, no module loaded, no hardware write |
-| Commit | `5beef4ec804542ca1c2cf0f32ac159a5fa3fc3bf` (signed) |
+| Prior commit | `9875ba2` (signed; V-A) |
 | PR | #6, open and unmerged |
 
-## What was established
+## Phase V-A.1 corrections
 
-- Artifact and member hashes, uImage CRCs and SquashFS superblock verified.
-- Raw MIPS image mapped at `vaddr = 0x81001000 + file offset`; 20,609 kallsyms
-  symbols recovered.
-- Shipping implementation is the built-in `net/nat/hw_nat` HNAT v2.50 driver, not the
-  older `mtk_offload.c` lineage.
-- Control path: `system offload hwnat enable` -> `/proc/mt7621/hw_nat` ->
-  `PpeTxHandler`/`PpeRxHandler` -> `PpeSetFoeEbl(1)`.
-- IPv6 parser and 3T/5T/DSLite/6RD packet types are present. The L4 population is
-  incomplete: no writes to `ipv6_5t_route.sport/dport` or `ipv6_3t_route.prot`.
-- FOE geometry: 16,384 x 80 bytes (0x140000); reservation list
-  `{12,25,38,51,76,89,102}`; no 115-specific handling.
-- MT7530 ACL access path present via `/sbin/switch` and `fe_do_ioctl`; HNAT ACL policy
-  engine excluded by `CONFIG_HNAT_V2=y`; VTCR sequence has no dedicated lock.
-- Offline codec `tools/shipping_foe.py` and tests implemented.
+- The prior conclusion that IPv6 ports/protocol are zero because the CPU never writes
+  them is **withdrawn**. Hardware creates the UNBIND entry and its lookup keys; the CPU
+  binds that same entry and preserves them.
+- Candidate B (CPU field-write patch) is **withdrawn**. Candidate B2 (verify
+  hardware-owned keys) is the prerequisite.
+- Shipping `PpeTxHandler`/`PpeRxHandler` use the hardware-supplied FOE index directly;
+  they do not allocate, hash-search, copy or clear the entry.
+- Historical HNAT v2 `FoeBindToPpe` also omits IPv6 port/protocol writes; upstream
+  `c4f033d9` documents hardware flow detection/entry creation with software supplying
+  egress routing.
+- `BIT_IPV6_HASH_FLAB` is a disabled, source-defined **hash-input selector** for IPv6
+  5T/6RD. Whether it changes lookup matching is unresolved; it is not proven
+  transport-independent forwarding.
+- IPv6 3-tuple is software-classified, but hardware acceptance is separate:
+  `HAS_OPTION_HEADER` and `IPV6_5T_6RD_WITHOUT_TCP_UDP` are exception reasons.
+- The strongest model is hardware-managed keys + software actions (model 3), with
+  precomputed intent + hardware-triggered binding (model 2) as the plausible proactive
+  extension.
 
-## Files added
+## Files added/changed in V-A.1
 
-- `spec/phase5a/requirements.md`, `design.md`, `tasks.md`, `traceability.md`.
-- `docs/phase5a/evidence-index.md`, `component-inventory.md`, `control-path.md`,
-  `ipv6-analysis.md`, `foe-layout.md`, `switch-acl.md`, `differential.md`,
-  `atlas-and-ledger.md`, `candidates.md`, `r0-manifest.md`, `prototype.md`,
-  `executive-report.md`, `review.md`, `continuation.md`.
-- `platforms/mediatek/mt7621/shipping-registers.yaml`.
-- `tools/shipping_foe.py`, `tests/test_shipping_foe.py`.
-- Additive `shipping_evidence` block in `research/hardware-reclamation/ledger.yaml`.
+- `docs/phase5a/lifecycle.md` — FOE lifecycle and field-ownership matrix.
+- `docs/phase5a/flow-label.md` — dormant FLAB mode analysis.
+- `docs/phase5a/three-tuple.md` — 3T capability reassessment.
+- `docs/phase5a/proactive.md` — four programming models and constraints.
+- `docs/phase5a/physical-verification.md` — pre/post-bind observation proposal.
+- Updated `docs/phase5a/candidates.md`, `ipv6-analysis.md`, `executive-report.md`,
+  `evidence-index.md`, `continuation.md`.
+- `tools/shipping_foe.py` — hardware view, key-preserving overlay, flow-label
+  interpretation; no hardware writer.
+- `tests/test_shipping_foe.py` — ownership, overlay, flow-label and view tests.
+- Pinned `linux-c4f033d9-ppe-rework` and `rt-n56u-hnat-v2` in the source corpus.
 
 ## Open items
 
-1. Independent review disposition (run `/review` on the branch diff; fix blocking
-   findings).
-2. Full test/lint gate results (recorded in the final commit).
-3. Open the public PR; do not merge.
-4. Future lab experiment: build the IPv6 L4 fill in an experimental driver, install on
-   a recoverable lab ER-X, and verify entry readback/hit behavior. Not authorized in
-   this phase.
+1. Independent review of V-A.1 (challenge hardware ownership, flow-label hash-vs-match,
+   3T acceptance, codec ownership model); fix blocking findings.
+2. Full test/lint gate and signed commit/push to PR #6.
+3. Future lab experiment: one pre/post-bind snapshot of a hardware-created UNBIND entry
+   on a recoverable ER-X; no production instrumentation.
+4. Flow-label lab experiment only after source applicability is accepted.
 
 ## Next-session starting point
 
-Read `docs/phase5a/executive-report.md` and `docs/phase5a/ipv6-analysis.md` first. The
-shortest path is candidate B: add IPv6 `sport`/`dport` and `prot` writes in
-`PpeFillInL4Info`/`PpeFillInL3Info`, then test the completed entry on lab hardware.
-Do not re-investigate the older `mtk_offload.c` AF_INET6 rejection; it is a different
-lineage.
+Read `docs/phase5a/lifecycle.md`, `docs/phase5a/flow-label.md` and
+`docs/phase5a/physical-verification.md`. Do **not** implement the withdrawn CPU
+port/protocol patch. The first task is B2 verification: observe whether the hardware
+UNBIND entry already has nonzero IPv6 ports/protocol and whether the CPU bind preserves
+them. No production-router mutation is authorized.
