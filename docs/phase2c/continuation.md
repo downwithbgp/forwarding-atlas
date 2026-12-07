@@ -39,7 +39,18 @@ corrected learner.
   with deterministic reproducers in `tests/test_phase2c_diagnosis.py`.
 - Provenance finding: the committed Linux-surrogate artifact is summary-only; raw packet traces were
   not retained. Phase II-C must persist raw observations and block identifiers.
-- Next executable action: T2 literature review and methodology ADR.
+- T2 literature review and ADR: complete — [`../../research/literature/phase2c-review.md`](../../research/literature/phase2c-review.md),
+  [`../adr/0003-phase2c-methodology.md`](../adr/0003-phase2c-methodology.md).
+- T3-T7 implementation: complete at `5f24d57` — `phase2c-v1` contract, robust statistics, detector,
+  attribution, benchmarks, development scenarios and trial-level scoring. `tests/test_phase2c_core.py`
+  passes; Ruff and formatting are clean.
+- Known limitation: a monotone multi-step series can currently be labelled a trend, and some dependent
+  or very heavy-tailed cases have unresolved shape classification. Level 1 change detection is tested
+  separately from shape accuracy.
+- T8 development calibration is the next executable action. No confirmatory dataset has been
+  generated or accessed, no freeze record exists, and no Phase II-C pull request has been opened.
+- Remaining work: T8 development run and tuning record; T9 freeze; T10 independent confirmatory
+  evaluation; T11 detection-limit assessment; T12 manuscript, audit and PR.
 
 ## 5. Standing constraints
 
