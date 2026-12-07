@@ -153,7 +153,29 @@ silicon capability is absent.
 
 These gaps are recorded rather than filled by assumption.
 
-## 7. Licensing and provenance
+## 7. Phase IV-A IPv6 sources
+
+Phase IV-A adds the following pinned sources. They are indexed in the YAML companion and summarised
+in `research/ipv6-native/evidence.md`:
+
+- **Linux v5.19** (`3d7cb6b0…`, tag object `2c1ad8d2…`) and commit `817b2fdf…` — the first release
+  and merged commit containing IPv6 flow offload. The V1 IPv6 struct/offset, hash, flow-config and
+  two-stage commit path are pinned there.
+- **OpenWrt `e3166643…`** — the February 2022 master commit adding the 5.10 IPv6 routing-only patch.
+- **OpenWrt 22.03 patch `701-05-…`** (SHA-256 `1df88ae7…`) and **23.05 patch `702-v5.19-05-…`**
+  (SHA-256 `7f6732e7…`) — the patch is present in both branches; it is absent from 21.02.
+- **linux-mediatek `2022-April/038380`** — the upstream review form of the same 28-line change.
+- **OpenWrt issue #6999** — an unverified 2018 reporter claim, closed as a duplicate of FS#1763.
+- **OpenWrt issue #10572** — a 2022 software crash in `nf_flow_offload_ipv6_hook`, not a PPE or
+  hardware-erratum finding.
+- **EdgeOS 3.0.1 firmware attempt** — the official URL returned an HTML document, not a firmware
+  archive; no firmware artifact or identity is claimed.
+
+These additions do not change the Phase III rule that a source definition is never a silicon fact.
+They make the six claim scopes auditable: silicon, upstream-generic, upstream-MT7621, historical
+EdgeOS, EdgeOS 3.0.1 and owner device.
+
+## 8. Licensing and provenance
 
 - Linux and OpenWrt source is GPL-2.0-only. It is cited and compared, not copied into the
   Apache-2.0 software tree. Short attributed quotations are used for identification.
