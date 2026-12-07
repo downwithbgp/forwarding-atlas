@@ -8,7 +8,8 @@
 | Base | `2fafd232e15361fd07271046337c6f131da76e60` (`main`) |
 | Firmware | EdgeOS 3.0.1 `v3.0.1.5862409.250924.1407`, kernel `4.14.54-UBNT` |
 | Analysis mode | offline only; no vendor binary executed, no module loaded, no hardware write |
-| Prior commit | `9875ba2` (signed; V-A) |
+| V-A commit | `5beef4e` (signed) |
+| V-A.1 commit | `7487cb0` (signed) |
 | PR | #6, open and unmerged |
 
 ## Phase V-A.1 corrections
@@ -39,6 +40,7 @@
 - `docs/phase5a/three-tuple.md` — 3T capability reassessment.
 - `docs/phase5a/proactive.md` — four programming models and constraints.
 - `docs/phase5a/physical-verification.md` — pre/post-bind observation proposal.
+- `docs/phase5a/review-v51.md` — independent review disposition.
 - Updated `docs/phase5a/candidates.md`, `ipv6-analysis.md`, `executive-report.md`,
   `evidence-index.md`, `continuation.md`.
 - `tools/shipping_foe.py` — hardware view, key-preserving overlay, flow-label
@@ -48,12 +50,13 @@
 
 ## Open items
 
-1. Independent review of V-A.1 (challenge hardware ownership, flow-label hash-vs-match,
-   3T acceptance, codec ownership model); fix blocking findings.
-2. Full test/lint gate and signed commit/push to PR #6.
-3. Future lab experiment: one pre/post-bind snapshot of a hardware-created UNBIND entry
+1. Independent review of V-A.1: complete; disposition in `review-v51.md`; all blocking
+   findings fixed.
+2. Full pytest/ruff/validate-data: **ALL_OK**; V-A.1 commit `7487cb0` signed and pushed.
+3. PR #6 remains open and unmerged; do not merge.
+4. Future lab experiment: one pre/post-bind snapshot of a hardware-created UNBIND entry
    on a recoverable ER-X; no production instrumentation.
-4. Flow-label lab experiment only after source applicability is accepted.
+5. Flow-label lab experiment only after source applicability is accepted.
 
 ## Next-session starting point
 
