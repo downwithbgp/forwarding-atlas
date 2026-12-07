@@ -7,6 +7,9 @@ backend, and cannot write a FOE table. Formats are named by provenance, not by a
 - ``hnat-sdk-v1-64``: local vendor/OpenWrt 4.14.54 IPv4 HNAPT/HNAT layout.
 - ``mtk-v1-80``: upstream Linux V1 union; the IPv4 variant occupies the first 64 bytes of an
   80-byte entry.
+- ``mtk-v1-80-ipv6-3t``: upstream V1 IPv6 3-tuple route body.
+- ``mtk-v1-80-ipv6-5t``: upstream V1 IPv6 5-tuple route body.
+- ``mtk-v1-80-ipv6-6rd``: upstream V1 IPv6 6RD transformation body.
 
 The decoder preserves the original bytes, so unknown/reserved bits survive a decode/encode
 round trip. A field update only changes the bits named by that field.
@@ -174,6 +177,86 @@ _MTK_V1_FIELDS = (
     _f("src_mac_lo", 496, 16, "Source MAC low 16 bits"),
 )
 
+_IPV6_IB1_FIELDS = (
+    _f("timestamp", 0, 15, "Bind timestamp"),
+    _f("keepalive", 15, 1, "Keepalive"),
+    _f("vlan_layer", 16, 3, "VLAN layer count"),
+    _f("pppoe", 19, 1, "Egress PPPoE session"),
+    _f("vlan_tag", 20, 1, "VLAN tag"),
+    _f("packet_sample", 21, 1, "Packet sampling"),
+    _f("cache", 22, 1, "Cacheable"),
+    _f("tunnel_decap", 23, 1, "Remove tunnel IP header"),
+    _f("ttl", 24, 1, "TTL/hop-limit handling"),
+    _f("packet_type", 25, 3, "Packet type"),
+    _f("state", 28, 2, "FOE state"),
+    _f("udp", 30, 1, "UDP flow"),
+    _f("static", 31, 1, "Static entry"),
+)
+
+_IPV6_ADDRESS_FIELDS = (
+    _f("src_ip_0", 32, 32, "IPv6 source word 0"),
+    _f("src_ip_1", 64, 32, "IPv6 source word 1"),
+    _f("src_ip_2", 96, 32, "IPv6 source word 2"),
+    _f("src_ip_3", 128, 32, "IPv6 source word 3"),
+    _f("dest_ip_0", 160, 32, "IPv6 destination word 0"),
+    _f("dest_ip_1", 192, 32, "IPv6 destination word 1"),
+    _f("dest_ip_2", 224, 32, "IPv6 destination word 2"),
+    _f("dest_ip_3", 256, 32, "IPv6 destination word 3"),
+)
+
+_IPV6_3T_BODY_FIELDS = (
+    _f("protocol", 288, 8, "IPv6 next-header protocol"),
+    _f("protocol_pad", 296, 24, "0xa5a5a5 padding"),
+)
+
+_IPV6_5T_BODY_FIELDS = (
+    _f("dest_port", 288, 16, "Destination port"),
+    _f("src_port", 304, 16, "Source port"),
+)
+
+_IPV6_6RD_BODY_FIELDS = (
+    _f("dest_port", 288, 16, "Destination port"),
+    _f("src_port", 304, 16, "Source port"),
+    _f("tunnel_src_ip", 320, 32, "IPv4 tunnel source"),
+    _f("tunnel_dest_ip", 352, 32, "IPv4 tunnel destination"),
+    _f("hdr_csum", 384, 16, "Tunnel header checksum"),
+    _f("tunnel_dscp", 400, 8, "Tunnel DSCP"),
+    _f("tunnel_ttl", 408, 8, "Tunnel TTL"),
+    _f("flag", 416, 8, "6RD flags"),
+    _f("pad", 424, 8, "Padding"),
+    _f("per_flow_6rd_id", 432, 8, "Per-flow 6RD ID"),
+    _f("pad2", 440, 8, "Padding"),
+)
+
+_IPV6_RSV_UDF_FIELDS = (
+    _f("_rsv0", 320, 32, "Reserved"),
+    _f("_rsv1", 352, 32, "Reserved"),
+    _f("_rsv2", 384, 32, "Reserved"),
+    _f("udf", 416, 32, "UDF"),
+)
+
+_IPV6_IB2_FIELDS = (
+    _f("qid", 448, 4, "Queue ID"),
+    _f("pse_qos", 452, 1, "Force PSE QoS"),
+    _f("destination_port", 453, 3, "Destination port"),
+    _f("multicast", 456, 1, "Multicast"),
+    _f("mib_count", 458, 1, "MIB/accounting enable"),
+    _f("port_meter_group", 460, 6, "Port meter group"),
+    _f("port_account_group", 466, 6, "Port accounting group"),
+    _f("dscp", 472, 8, "DSCP value"),
+)
+
+_IPV6_L2_FIELDS = (
+    _f("vlan1", 480, 16, "First VLAN"),
+    _f("etype", 496, 16, "Ethertype"),
+    _f("dest_mac_hi", 512, 32, "Destination MAC high 32 bits"),
+    _f("vlan2", 544, 16, "Second VLAN"),
+    _f("dest_mac_lo", 560, 16, "Destination MAC low 16 bits"),
+    _f("src_mac_hi", 576, 32, "Source MAC high 32 bits"),
+    _f("pppoe_id", 608, 16, "PPPoE session ID"),
+    _f("src_mac_lo", 624, 16, "Source MAC low 16 bits"),
+)
+
 HNAT_SDK_V1_64 = FoeFormat(
     name="hnat-sdk-v1-64",
     size=64,
@@ -206,7 +289,54 @@ MTK_V1_80 = FoeFormat(
     body_packet_types=frozenset({0}),
 )
 
-FORMATS: dict[str, FoeFormat] = {fmt.name: fmt for fmt in (HNAT_SDK_V1_64, MTK_V1_80)}
+MTK_V1_80_IPV6_3T = FoeFormat(
+    name="mtk-v1-80-ipv6-3t",
+    size=80,
+    fields=(
+        _IPV6_IB1_FIELDS
+        + _IPV6_ADDRESS_FIELDS
+        + _IPV6_3T_BODY_FIELDS
+        + _IPV6_RSV_UDF_FIELDS
+        + _IPV6_IB2_FIELDS
+        + _IPV6_L2_FIELDS
+    ),
+    packet_types={4: "ipv6_3t"},
+    body_packet_types=frozenset({4}),
+)
+
+MTK_V1_80_IPV6_5T = FoeFormat(
+    name="mtk-v1-80-ipv6-5t",
+    size=80,
+    fields=(
+        _IPV6_IB1_FIELDS
+        + _IPV6_ADDRESS_FIELDS
+        + _IPV6_5T_BODY_FIELDS
+        + _IPV6_RSV_UDF_FIELDS
+        + _IPV6_IB2_FIELDS
+        + _IPV6_L2_FIELDS
+    ),
+    packet_types={5: "ipv6_5t"},
+    body_packet_types=frozenset({5}),
+)
+
+MTK_V1_80_IPV6_6RD = FoeFormat(
+    name="mtk-v1-80-ipv6-6rd",
+    size=80,
+    fields=(_IPV6_IB1_FIELDS + _IPV6_ADDRESS_FIELDS + _IPV6_6RD_BODY_FIELDS + _IPV6_IB2_FIELDS + _IPV6_L2_FIELDS),
+    packet_types={7: "ipv6_6rd"},
+    body_packet_types=frozenset({7}),
+)
+
+FORMATS: dict[str, FoeFormat] = {
+    fmt.name: fmt
+    for fmt in (
+        HNAT_SDK_V1_64,
+        MTK_V1_80,
+        MTK_V1_80_IPV6_3T,
+        MTK_V1_80_IPV6_5T,
+        MTK_V1_80_IPV6_6RD,
+    )
+}
 
 # IB1 and IB2 are common to every packet type. Everything else is format/type-specific body data.
 COMMON_FIELD_NAMES = {
@@ -288,9 +418,9 @@ def select_view(fmt: FoeFormat, raw: bytes, requested: str = "auto") -> str | No
 def decode(format_name: str, data: bytes, view: str = "auto") -> dict:
     """Decode an entry into a field map while preserving the original bytes.
 
-    Only the IPv4 HNAPT/HNAT body is modelled. For any other packet type, the decoder returns the
-    common IB1 and IB2 fields plus the raw bytes and sets ``body_supported`` to false; it does not
-    reinterpret an IPv6/DS-Lite/6RD body as IPv4 fields.
+    Only the IPv4 HNAPT/HNAT and the V1 IPv6 3T/5T/6RD bodies are modelled. For any other packet
+    type, the decoder returns the common IB1 and IB2 fields plus the raw bytes and sets
+    ``body_supported`` to false; it does not reinterpret a different body as the selected format.
     """
 
     fmt = get_format(format_name)
@@ -331,7 +461,7 @@ def encode(format_name: str, fields: dict[str, int], base: bytes | None = None, 
     if packet_type not in fmt.body_packet_types:
         body_fields = [name for name in fields if name not in COMMON_FIELD_NAMES]
         if body_fields:
-            raise CodecError(f"{fmt.name}: IPv4 body fields are not modelled for packet type {packet_type}")
+            raise CodecError(f"{fmt.name}: body fields are not modelled for packet type {packet_type}")
     for name, value in fields.items():
         field = fmt.field(name)
         if field.view is not None and field.view != selected:
