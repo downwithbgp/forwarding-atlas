@@ -47,10 +47,13 @@ corrected learner.
 - Known limitation: a monotone multi-step series can currently be labelled a trend, and some dependent
   or very heavy-tailed cases have unresolved shape classification. Level 1 change detection is tested
   separately from shape accuracy.
-- T8 development calibration is the next executable action. No confirmatory dataset has been
-  generated or accessed, no freeze record exists, and no Phase II-C pull request has been opened.
-- Remaining work: T8 development run and tuning record; T9 freeze; T10 independent confirmatory
-  evaluation; T11 detection-limit assessment; T12 manuscript, audit and PR.
+- T8 development calibration: complete — [`../../analysis/phase2c-development.md`](../../analysis/phase2c-development.md), commit `24e64fc`.
+- T9 freeze: complete — [`freeze.md`](freeze.md), commit `a128866`.
+- T10 confirmatory evaluation: complete and **FAILED** — spec `2c10175`, result `3da2480`;
+  sensitivity 0.85 [0.64, 0.95], false-positive rate 0.15 [0.08, 0.26]; both targets missed.
+- T11 benchmarks/detection limits: complete — [`../../analysis/phase2c-benchmarks.md`](../../analysis/phase2c-benchmarks.md), commit `a65c601`;
+  no power curve established.
+- T12 manuscript, audit and PR: in progress; the PR is the remaining action.
 
 ## 5. Standing constraints
 
