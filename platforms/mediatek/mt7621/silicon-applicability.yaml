@@ -1,0 +1,430 @@
+# MT7621 silicon applicability matrix.
+# Every feature is a claim with an evidence label and a capability status.
+# Source IDs refer to research/silicon-discovery/source-corpus.yaml.
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+scope: >
+  Features relevant to network acceleration on the MT7621/ER-X. Presence in a source does not
+  establish presence on the silicon. MT7623/MT7622/MT798x shared definitions are not promoted.
+
+features:
+  - id: fe-dma-ethernet
+    name: Frame Engine DMA and Ethernet MAC path
+    block: FE
+    sources: [linux-v4.14.54, linux-local-net-next-7.4-rc5, kernel-e50-vendor-4.14.54, openwrt-v23.05.5]
+    generations: [MT7621, MT7620, MT7628, MT7623]
+    conditions:
+      - DT compatible "mediatek,mt7621-eth"
+      - CONFIG_SOC_MT7621
+    evidence_for_mt7621:
+      - Upstream mt7621_data and vendor soc_mt7621.c define the FE/DMA path and MT7621 register table.
+      - OpenWrt ER-X DTS models gmac0/gmac1 and the embedded switch.
+    evidence_against_mt7621: []
+    unresolved:
+      - Exact EdgeOS kernel configuration and DMA descriptor use are not established.
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    confidence: high
+    next_action: Use only as the baseline path; no experiment needed.
+
+  - id: switch-mt7530
+    name: Embedded 5-port switch and DSA/MT7530 family
+    block: switch
+    sources: [openwrt-v23.05.5, linux-local-net-next-7.4-rc5, kernel-e50-vendor-4.14.54]
+    generations: [MT7621A embedded switch, external MT7530 family]
+    conditions:
+      - MT7621A variant embeds the switch; MT7621N does not.
+      - OpenWrt models switch port 6 as the gmac0 CPU conduit and ports 1-4 as eth1-eth4.
+    evidence_for_mt7621:
+      - OpenWrt ER-X DTS/DTSI and mt7530 driver.
+      - Vendor gsw_mt7621.c and mt7530.c.
+    evidence_against_mt7621: []
+    unresolved:
+      - EdgeOS switch driver and configuration.
+      - Which switch QoS/ACL/mirroring features are present on the embedded variant.
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    confidence: medium
+    next_action: Inspect the mt7530 register map and DSA offload hooks; no live switch access.
+
+  - id: ppe-ipv4-hnapt
+    name: PPE IPv4 HNAPT/HNAT flow offload
+    block: PPE/FOE
+    sources: [openwrt-424a9ae1, openwrt-2020-parent, kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - 2018 OpenWrt NET_MEDIATEK_OFFLOAD depends on NET_MEDIATEK_MT7621.
+      - Vendor NET_MEDIATEK_OFFLOAD depends on !RA_NAT_HW && NET_MEDIATEK_MT7621.
+      - Upstream mt7621_data uses offload_version 1 and the V1 entry format.
+    evidence_for_mt7621:
+      - The 2018 commit is explicitly "hardware NAT offload for MT7621".
+      - The 2018 and vendor code implement IPv4 HNAPT/HNAT and the 64-byte entry.
+      - Upstream declares MT7621/MT7623 offload_version 1.
+    evidence_against_mt7621:
+      - No live confirmation on the specimen.
+      - EdgeOS enablement and exact configuration are unknown.
+    unresolved:
+      - Does EdgeOS 3.0.1 use the vendor path, and is it enabled by default?
+      - Actual table capacity and entry size.
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    confidence: medium
+    next_action: Inspect EdgeOS-compatible source/binary and design a future low-risk confirmation.
+
+  - id: ppe-ipv6-3t-5t
+    name: PPE IPv6 3-tuple/5-tuple route offload
+    block: PPE/FOE
+    sources: [linux-v5.15, linux-local-net-next-7.4-rc5, openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Upstream V1 defines IPv6 3-tuple/5-tuple packet types (4 and 5) and enables the flow-config bits.
+      - Vendor 4.14.54 defines packet-type names but rejects AF_INET6 in mtk_flow_offload.
+    evidence_for_mt7621:
+      - Upstream mt7621_data declares the V1 format and mtk_ppe_start enables IP6_3T_ROUTE and IP6_5T_ROUTE.
+      - Upstream provides mtk_foe_entry_set_ipv6_tuple.
+      - Vendor debugfs names IPv6_3T_ROUTE and IPV6_5T_ROUTE.
+    evidence_against_mt7621:
+      - The local vendor 4.14.54 implementation has no IPv6 entry layout and returns -EINVAL for AF_INET6.
+      - No MT7621-specific IPv6 offload test exists.
+      - Upstream support may target MT7623/MT7622 despite the shared V1 declaration.
+    unresolved:
+      - Does MT7621 hardware parse IPv6 flows and write 3T/5T entries?
+      - Does EdgeOS enable any IPv6 offload path?
+    evidence_label: INFERRED
+    capability_status: applicability_uncertain
+    confidence: low
+    next_action: Compare upstream V1 IPv6 layout with vendor and MT7623 source; design a falsifiable experiment for a future campaign.
+
+  - id: ppe-dslite-6rd
+    name: PPE IPv4 DS-Lite and IPv6 6RD transformations
+    block: PPE/FOE
+    sources: [linux-v5.15, linux-local-net-next-7.4-rc5, openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Upstream V1 defines DS-Lite (type 3) and 6RD (type 7).
+      - Vendor debugfs names the types; the local vendor struct has no IPv6/6RD layout.
+    evidence_for_mt7621:
+      - Shared packet-type vocabulary and upstream flow-config bits.
+    evidence_against_mt7621:
+      - No implementation in the local vendor IPv4-only path.
+      - No MT7621 test.
+    unresolved:
+      - Whether the MT7621 parser and transformation block implement 6RD/DS-Lite.
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    confidence: low
+    next_action: Source archaeology and a future tunnel-specific experiment; no claim now.
+
+  - id: ppe-qos-queue-selection
+    name: Per-flow hardware queue selection and QoS fields
+    block: PPE/QDMA
+    sources: [openwrt-424a9ae1, openwrt-2020-parent, kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Both 2018 and vendor Kconfig gate NET_MEDIATEK_HW_QOS on NET_MEDIATEK_MT7623.
+      - The FOE IB2 defines qid (4 bits), fqos, dscp (8 bits), port_mg (6 bits) and port_ag (6 bits).
+      - Vendor mtk_offload.c contains a QDMA QTX scheduler/queue helper under the same symbol.
+    evidence_for_mt7621:
+      - The MT7621 product page advertises HQoS.
+      - The FOE fields exist in the shared header.
+      - The vendor tree contains queueing code.
+    evidence_against_mt7621:
+      - The only inspected Kconfig gates exclude MT7621.
+      - No MT7621 queue-selection implementation or test.
+      - Marketing terminology is not a block diagram.
+    unresolved:
+      - Is the MT7623 dependency a silicon limit, a missing port, a different queueing architecture, an incomplete port, a defect, or policy?
+      - Do the QTX/QDMA registers exist and function on MT7621?
+      - Can queue selection coexist with IPv6 offload?
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_dormant
+    confidence: low
+    next_action: Pin the MT7623 QoS source, compare QDMA registers, and design a minimal future queue-selection experiment.
+
+  - id: ppe-accounting-mib
+    name: Per-flow accounting groups and MIB counters
+    block: PPE/accounting
+    sources: [kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5, openwrt-424a9ae1]
+    generations: [MT7621, MT7622, MT7629, MT798x]
+    conditions:
+      - Vendor kernel_e50 has a UBNT-specific AC_BASE timer and ag_map.
+      - Upstream sets .has_accounting for MT7622/MT7629 but not MT7621.
+      - FOE IB2 has port_ag and port_mg fields.
+    evidence_for_mt7621:
+      - The vendor code programs port_ag and reads AC_BASE counters.
+      - The shared FOE layout defines the accounting fields.
+    evidence_against_mt7621:
+      - Upstream MT7621 does not enable accounting.
+      - The vendor path is UBNT-specific and may depend on board wiring.
+      - Actual AC_BASE semantics are not established.
+    unresolved:
+      - Does the MT7621 have a usable per-flow accounting block?
+      - Is AC_BASE a PPE block, a board FPGA/CPLD, or another agent?
+    evidence_label: SOURCE-DERIVED
+    capability_status: present_but_unused
+    confidence: medium-low
+    next_action: Inspect the AC_BASE register map and UBNT board code; no register reads now.
+
+  - id: foe-states
+    name: FOE invalid/unbind/bind/fin states, static entries and timestamps
+    block: PPE/FOE
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Shared MTK_FOE_STATE_* enum and IB1 timestamp/keepalive/static bits.
+    evidence_for_mt7621:
+      - The 2018 MT7621-targeted code uses the states and a 15-bit timestamp.
+      - Upstream V1 uses the same IB1 positions.
+    evidence_against_mt7621:
+      - No MT7621 lifecycle measurement.
+    unresolved:
+      - Which transitions occur autonomously in hardware.
+      - Aging units and effective timeouts.
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    confidence: medium
+    next_action: FOE atlas and codec; future lifecycle experiment.
+
+  - id: foe-cache-control
+    name: FOE cache control and cacheable-entry flag
+    block: PPE/cache
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Vendor CAH_CTRL at FE-relative 0xf20; upstream CACHE_CTL at PPE-relative 0x320.
+      - IB1 cache bit (cah/V1 bit 22).
+    evidence_for_mt7621:
+      - Both lineages program cache control.
+    evidence_against_mt7621:
+      - No MT7621 measurement; register side effects unknown.
+    unresolved:
+      - Cache size, invalidation semantics and interaction with table updates.
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    confidence: medium-low
+    next_action: Register atlas and offline modeling; no cache writes now.
+
+  - id: foe-table-and-hash
+    name: FOE table size, entry size and hash selection
+    block: PPE/FOE
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - 2018/vendor local configuration uses 0x1000 entries and 64-byte entries.
+      - Upstream MT7621 declares V1 80-byte entries and a 16,384-entry driver constant.
+      - The SDK-derived lineage reports an 8K default and accepts 1K-16K.
+    evidence_for_mt7621:
+      - The local vendor code targets MT7621 and configures 4K/64B.
+      - Upstream declares MT7621 V1 80B.
+    evidence_against_mt7621:
+      - The sources disagree; neither is a silicon measurement.
+      - Upstream 16,384 is a driver constant, not an MT7621 hardware fact.
+    unresolved:
+      - Actual MT7621/EdgeOS table capacity and entry size.
+      - Actual hash function, bucket/associativity and collision resolution.
+    evidence_label: UNKNOWN
+    capability_status: applicability_uncertain
+    confidence: low
+    next_action: Do not assume either size; design a future capacity experiment and preserve the conflict.
+
+  - id: cpu-exceptions
+    name: CPU exception reasons and packet sampling
+    block: FE/PPE exception path
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - MTK_RXD4_FOE_ENTRY, MTK_RXD4_CPU_REASON and the MTK_CPU_REASON_* enum.
+      - Packet-sampling bit and CPU reason.
+    evidence_for_mt7621:
+      - The vendor driver uses the RXD4 fields and reasons.
+      - The 2018 MT7621 code defines the same reasons.
+    evidence_against_mt7621:
+      - EdgeOS exposure is unknown.
+      - No external mapping of reason codes to observable events.
+    unresolved:
+      - Which reasons are produced on MT7621.
+      - Whether sampling can be enabled without a driver change.
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_dormant
+    confidence: medium
+    next_action: Observability assessment and a future counter/exception experiment.
+
+  - id: switch-qos-acl-mirror
+    name: Switch QoS, ACL and mirroring
+    block: switch
+    sources: [linux-local-net-next-7.4-rc5, openwrt-v23.05.5, kernel-e50-vendor-4.14.54]
+    generations: [MT7621A embedded switch, MT7530 family]
+    conditions:
+      - DSA/MT7530 driver and embedded-switch register map.
+    evidence_for_mt7621:
+      - The switch driver exposes DSA ports and bridge/VLAN operations.
+      - Vendor gsw_mt7621.c and mt7530.c exist.
+    evidence_against_mt7621:
+      - QoS/ACL/mirroring support is not established for the embedded variant.
+      - EdgeOS configuration is unknown.
+    unresolved:
+      - Which switch features are present and usable on the ER-X.
+    evidence_label: UNKNOWN
+    capability_status: applicability_uncertain
+    confidence: low
+    next_action: Inspect the mt7530 register map and DSA offload hooks; no live switch access.
+
+  - id: tunnel-transforms
+    name: Tunnel-related header transformations
+    block: PPE
+    sources: [linux-v5.15, linux-local-net-next-7.4-rc5, kernel-e50-vendor-4.14.54, openwrt-424a9ae1]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - IB1 tunnel-decap/rmt bit (vendor rmt; upstream tunnel decap).
+      - DS-Lite/6RD packet types.
+    evidence_for_mt7621:
+      - The fields/types exist in the shared lineage.
+    evidence_against_mt7621:
+      - The local vendor path has no IPv6/6RD implementation.
+      - No MT7621 tunnel test.
+    unresolved:
+      - Whether any transformation beyond the documented DS-Lite/6RD can be reused.
+      - Whether the bit is a generic header-removal primitive.
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_composable
+    confidence: low
+    next_action: Tunnel campaign analysis; separate transit IPv6 forwarding from endpoint behavior.
+
+  - id: multi-ppe
+    name: Multiple PPE instances
+    block: PPE
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Upstream mt7621_data has ppe_num = 1.
+      - Later SoCs have ppe_num 2 or 3.
+    evidence_for_mt7621:
+      - MT7621 declares one PPE instance.
+    evidence_against_mt7621:
+      - No source shows multiple PPE instances for MT7621.
+    unresolved: []
+    evidence_label: SOURCE-DERIVED
+    capability_status: demonstrably_unsupported
+    confidence: high
+    next_action: Do not pursue multi-PPE on MT7621; queue selection is a separate feature.
+
+  - id: hw-lro-checksum-vlan
+    name: Hardware LRO, checksum and VLAN offload
+    block: FE
+    sources: [kernel-e50-vendor-4.14.54, linux-v4.14.54, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7620, MT7628]
+    conditions:
+      - soc_mt7621.c feature flags and NETIF_F_* declarations.
+      - TX_DMA_INS_VLAN_MT7621.
+    evidence_for_mt7621:
+      - Vendor mt7621_init_data declares the FE features.
+      - Upstream MT7621 hw_features include checksum/LRO/VLAN capabilities.
+    evidence_against_mt7621:
+      - EdgeOS feature configuration is unknown.
+    unresolved:
+      - Which features are enabled in EdgeOS and whether they affect path inference.
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    confidence: medium
+    next_action: Offline inventory; a future R0 ethtool read only if authorized.
+
+  - id: boundary-entry-reservation
+    name: Boundary-entry reservation in every 128-entry block
+    block: PPE/FOE
+    sources: [linux-local-net-next-7.4-rc5]
+    generations: [MT7621]
+    conditions:
+      - Upstream mtk_ppe_init_foe_table applies a skip list when CONFIG_SOC_MT7621.
+    evidence_for_mt7621:
+      - The upstream workaround is explicitly compiled for MT7621.
+    evidence_against_mt7621:
+      - The vendor 4.14.54 source does not show the same skip list.
+    unresolved:
+      - Whether the reservation is a silicon requirement or a driver workaround.
+      - The exact reserved slots.
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    confidence: medium
+    next_action: Model in the FOE atlas/codec; future verification only in a safe experiment.
+
+  - id: foe-destination-selection
+    name: FOE destination-port selection (dp/act_dp)
+    block: PPE/switch
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Vendor iblk2.dp values 0:PSE, 1:GSW, 2:GMAC, 4:PPE, 5:QDMA, 7:DROP.
+      - Upstream IB2 destination-port field.
+    evidence_for_mt7621:
+      - The vendor driver sets dp for the destination device.
+    evidence_against_mt7621:
+      - The exact switch/PPE boundary and port numbering are not established.
+      - No MT7621 test.
+    unresolved:
+      - Which destinations are reachable and under what conditions.
+      - How dp interacts with the embedded switch.
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_composable
+    confidence: low
+    next_action: Architecture model and FOE atlas; no live programming.
+
+  - id: foe-metering-fields
+    name: FOE metering/accounting fields (pcpl, mlen, alen, port_mg)
+    block: PPE/accounting
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
+    generations: [MT7621, MT7623]
+    conditions:
+      - IB2 fields exist in the 2018 and vendor headers.
+    evidence_for_mt7621:
+      - The fields are present in the MT7621-targeted layout.
+    evidence_against_mt7621:
+      - The inspected code leaves pcpl/mlen/alen unused and sets port_mg to 0x3f.
+      - No use or documentation of the semantics.
+    unresolved:
+      - Whether the fields are functional on MT7621 or reserved.
+    evidence_label: SOURCE-DERIVED
+    capability_status: present_but_unused
+    confidence: low
+    next_action: Primitive catalog and QoS/metering assessment; no claim now.
+
+  - id: ppe-proactive-state
+    name: Proactive/unidirectional hardware forwarding state
+    block: PPE/FOE
+    sources: [linux-v5.15, linux-local-net-next-7.4-rc5, openwrt-424a9ae1]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Static/valid FOE states and bind entries exist.
+      - Upstream can install entries with mtk_foe_entry_commit.
+    evidence_for_mt7621:
+      - The states and entry formats exist in the shared lineage.
+    evidence_against_mt7621:
+      - No inspected implementation installs unidirectional/persistent IPv6 state proactively.
+      - Route/neighbour invalidation semantics are unknown.
+    unresolved:
+      - Can software install a valid entry before a packet arrives?
+      - Can it represent a unidirectional IPv6 route safely?
+    evidence_label: HYPOTHESIZED
+    capability_status: potentially_composable
+    confidence: low
+    next_action: Candidate ledger and IPv6 proactive feasibility assessment; design a falsifiable future experiment.
+
+  - id: hw-observability
+    name: Hardware-assisted observability without CPU forwarding
+    block: PPE/FE
+    sources: [linux-v6.12, linux-local-net-next-7.4-rc5, kernel-e50-vendor-4.14.54]
+    generations: [MT7621, MT7622, MT7629, MT798x]
+    conditions:
+      - CPU reasons, FOE index in RXD4, MIB/accounting blocks, packet sampling.
+    evidence_for_mt7621:
+      - The RXD4 reason/index fields exist in the vendor and 2018 code.
+      - The vendor accounting timer reads AC_BASE counters.
+    evidence_against_mt7621:
+      - Upstream MT7621 does not enable accounting.
+      - EdgeOS exposure and sampling control are unknown.
+    unresolved:
+      - Which counters/reasons are usable without forcing all packets to the CPU.
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_dormant
+    confidence: medium-low
+    next_action: Observability assessment; prefer counters and exception sampling over per-packet CPU paths.
