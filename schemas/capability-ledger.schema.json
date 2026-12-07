@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/downwithbgp/forwarding-atlas/schemas/capability-ledger.schema.json",
+  "title": "Capability discovery ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "generated", "ranking_method", "candidates", "false_leads"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "platform": { "type": "string", "minLength": 1 },
+    "generated": { "type": "string", "minLength": 1 },
+    "ranking_method": { "type": "string", "minLength": 1 },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/candidate" }
+    },
+    "false_leads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/false_lead" }
+    }
+  },
+  "$defs": {
+    "string_array": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rank",
+        "short_name",
+        "hardware_block",
+        "research_category",
+        "proposed_capability",
+        "existing_limitation",
+        "primary_evidence",
+        "competing_explanations",
+        "applicable_silicon",
+        "evidence_label",
+        "confidence",
+        "practical_value",
+        "novelty",
+        "required_verification",
+        "experiment_risk",
+        "required_equipment",
+        "status",
+        "next_action",
+        "sources",
+        "related_primitives",
+        "rank_reason"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^C-[0-9]{3}$" },
+        "rank": { "type": "integer", "minimum": 1 },
+        "short_name": { "type": "string", "minLength": 1 },
+        "hardware_block": { "type": "string", "minLength": 1 },
+        "research_category": { "type": "string", "minLength": 1 },
+        "proposed_capability": { "type": "string", "minLength": 1 },
+        "existing_limitation": { "type": "string", "minLength": 1 },
+        "primary_evidence": { "type": "string", "minLength": 1 },
+        "competing_explanations": { "$ref": "#/$defs/string_array", "minItems": 1 },
+        "applicable_silicon": { "type": "string", "minLength": 1 },
+        "evidence_label": {
+          "type": "string",
+          "enum": [
+            "DOCUMENTED",
+            "SOURCE-DERIVED",
+            "BINARY-DERIVED",
+            "LIVE-OBSERVED",
+            "EXPERIMENTALLY-VERIFIED",
+            "INFERRED",
+            "HYPOTHESIZED",
+            "CONTRADICTED",
+            "UNKNOWN"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium-low", "medium", "medium-high", "high"]
+        },
+        "practical_value": { "type": "string", "enum": ["high", "medium", "low"] },
+        "novelty": {
+          "type": "string",
+          "enum": [
+            "known_exposed",
+            "known_not_exposed",
+            "abandoned",
+            "new_application",
+            "potentially_undocumented",
+            "novel_composition",
+            "novel_abstraction"
+          ]
+        },
+        "required_verification": { "type": "string", "minLength": 1 },
+        "experiment_risk": { "type": "string", "enum": ["R0", "R1", "R2", "R3", "R4", "R5"] },
+        "required_equipment": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "lead_discovered",
+            "evidence_collected",
+            "applicability_assessed",
+            "mechanism_hypothesized",
+            "offline_representation_validated",
+            "experiment_designed",
+            "experiment_authorized",
+            "verified",
+            "rejected"
+          ]
+        },
+        "next_action": { "type": "string", "minLength": 1 },
+        "sources": { "$ref": "#/$defs/string_array", "minItems": 1 },
+        "related_primitives": { "$ref": "#/$defs/string_array", "minItems": 1 },
+        "rank_reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "false_lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "short_name",
+        "claim",
+        "why_rejected",
+        "evidence",
+        "residual_uncertainty",
+        "sources"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^F-[0-9]{3}$" },
+        "short_name": { "type": "string", "minLength": 1 },
+        "claim": { "type": "string", "minLength": 1 },
+        "why_rejected": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "minLength": 1 },
+        "residual_uncertainty": { "type": "string", "minLength": 1 },
+        "sources": { "$ref": "#/$defs/string_array", "minItems": 1 }
+      }
+    }
+  }
+}

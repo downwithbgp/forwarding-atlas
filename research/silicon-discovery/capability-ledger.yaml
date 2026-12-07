@@ -1,0 +1,446 @@
+# MT7621 capability discovery ledger.
+# Candidates are ranked leads, not established capabilities.
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+ranking_method: >
+  Ranked by evidence quality, potential increase in hardware functionality, novelty, IPv6 relevance,
+  performance potential, implementation effort, verification difficulty, recovery risk and
+  dependence on undocumented behavior. A high rank means "most informative next lead", not
+  "most likely to exist".
+
+candidates:
+  - id: C-001
+    rank: 1
+    short_name: Proactive IPv6 3-tuple/5-tuple FOE state
+    hardware_block: PPE/FOE
+    research_category: ipv6
+    proposed_capability: >
+      Install V1 IPv6 3-tuple/5-tuple entries proactively, potentially before ordinary flow
+      establishment and potentially unidirectionally, from route/neighbour-derived state.
+    existing_limitation: >
+      The local vendor 4.14.54 path rejects AF_INET6 and has no IPv6 entry layout. Upstream V1
+      supports IPv6 through flow offload, but no proactive interface is inspected. EdgeOS exposure
+      is unknown.
+    primary_evidence: >
+      Upstream V1 defines IPv6 3-tuple and 5-tuple packet types and an IPv6 hash; mt7621_data
+      declares offload_version 1; vendor debugfs names IPv6 3T/5T/6RD types.
+    competing_explanations:
+      - Upstream V1 IPv6 support is for MT7623/MT7622, not MT7621.
+      - MT7621 lacks the IPv6 parser.
+      - The vendor IPv6 names are dead debug strings.
+      - Proactive state would be unsafe because route/neighbour changes are not tracked.
+    applicable_silicon: MT7621 V1 (uncertain); MT7623 and later generations share or extend the format.
+    evidence_label: INFERRED
+    confidence: low
+    practical_value: high
+    novelty: known_not_exposed
+    required_verification: >
+      Source-level IPv6 layout comparison, offline codec validation, then a controlled IPv6
+      flow/lifecycle experiment with positive and negative controls.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X, independent capture, serial/console recovery.
+    status: applicability_assessed
+    next_action: Compare the upstream V1 IPv6 layout with the vendor/MT7623 source and design the first falsifiable experiment.
+    sources: [linux-v5.15, linux-v6.12, linux-local-net-next-7.4-rc5, openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
+    related_primitives: [parse-ipv6-3t, parse-ipv6-5t, match-ipv6-3tuple, match-ipv6-5tuple, foe-entry-create]
+    rank_reason: Largest useful capability gap with a concrete upstream format and high IPv6 relevance.
+
+  - id: C-002
+    rank: 2
+    short_name: Per-flow hardware queue selection / QoS
+    hardware_block: PPE/QDMA
+    research_category: qos
+    proposed_capability: Select a hardware queue or QoS port per flow using FOE qid/fqos/dscp and the QTX scheduler.
+    existing_limitation: >
+      NET_MEDIATEK_HW_QOS is gated on MT7623 in both the 2018 OpenWrt and vendor Kconfigs; the
+      MT7621 marketing term HQoS is not a block diagram.
+    primary_evidence: >
+      FOE IB2 defines qid, fqos and dscp; the vendor tree contains QTX/QDMA queue/scheduler code
+      under the same symbol; the MT7621 product page advertises HQoS.
+    competing_explanations:
+      - MT7621 silicon lacks the queueing hardware.
+      - The hardware exists but was never ported.
+      - MT7621 uses a different queueing architecture (switch/PSE).
+      - The port is incomplete; a known defect; or vendor policy.
+    applicable_silicon: MT7623 for the inspected gate; MT7621 applicability unknown.
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: high
+    novelty: known_not_exposed
+    required_verification: >
+      Pin the MT7623 QoS source, compare QDMA/QTX register maps, then a single-variable queue
+      experiment on a recoverable device.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X, independent capture, recovery console.
+    status: applicability_assessed
+    next_action: Pin the MT7623 QoS implementation and compare its QDMA/QTX registers with the MT7621 map.
+    sources: [openwrt-424a9ae1, openwrt-2020-parent, kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5]
+    related_primitives: [select-queue, dscp-remark, foe-entry-create]
+    rank_reason: High practical value and a concrete build gate, but the silicon evidence is weak.
+
+  - id: C-003
+    rank: 3
+    short_name: Per-flow/group hardware accounting
+    hardware_block: PPE/accounting
+    research_category: observability
+    proposed_capability: Use port accounting groups and hardware counters to observe accelerated flows without forcing every packet to the CPU.
+    existing_limitation: >
+      Upstream does not enable .has_accounting for MT7621; the vendor UBNT AC_BASE path is
+      board-specific and its relationship to the PPE MIB block is unknown.
+    primary_evidence: >
+      Vendor mtk_offload.c reads AC_BASE counters and sets port_ag from a 6x7 ag_map; upstream
+      defines MIB serial registers and .has_accounting for MT7622/MT7629.
+    competing_explanations:
+      - AC_BASE is a board/CPLD agent, not the PPE.
+      - The MT7621 PPE MIB block exists but is not enabled.
+      - The vendor path is dead or ER-X-specific.
+    applicable_silicon: MT7621 (vendor UBNT path); MT7622/MT7629 (upstream accounting).
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: high
+    novelty: known_not_exposed
+    required_verification: >
+      Inspect the AC_BASE register context and UBNT board code; then a read-only counter
+      experiment only if a supported interface exists.
+    experiment_risk: R0
+    required_equipment: Read-only access under a verified coexistence window; otherwise offline only.
+    status: evidence_collected
+    next_action: Determine whether AC_BASE is a PPE block, a board agent, or a different counter source.
+    sources: [kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    related_primitives: [foe-accounting, dispatch-cpu]
+    rank_reason: High observability value with a concrete vendor implementation, but unclear ownership.
+
+  - id: C-004
+    rank: 4
+    short_name: Static/prebind persistent forwarding state
+    hardware_block: PPE/FOE
+    research_category: state
+    proposed_capability: Use static/prebind FOE entries for persistent or unidirectional forwarding state.
+    existing_limitation: >
+      The static bit exists, but its expiry/lifecycle semantics are not established; upstream uses
+      it for boundary reservation, not a general persistent-entry policy.
+    primary_evidence: >
+      IB1 defines static/prebind/state fields; upstream marks MT7621 boundary entries static;
+      vendor code uses a static field but no complete policy.
+    competing_explanations:
+      - Static is only a table-management flag for reserved slots.
+      - Hardware aging still applies to static entries.
+      - Persistent state is unsafe without route/neighbour invalidation.
+    applicable_silicon: MT7621 and later generations (uncertain semantics).
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: high
+    novelty: new_application
+    required_verification: >
+      Model static/boundary slots in the FOE atlas/codec, then design a lifecycle experiment that
+      distinguishes static from aging entries.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X, independent capture, recovery console.
+    status: applicability_assessed
+    next_action: Define the static-entry lifecycle hypothesis and the boundary-slot model.
+    sources: [linux-v5.15, linux-v6.12, kernel-e50-vendor-4.14.54]
+    related_primitives: [match-static-entry, foe-entry-create, foe-aging]
+    rank_reason: Enables proactive IPv6 and persistent state; the mechanism is concrete but the semantics are uncertain.
+
+  - id: C-005
+    rank: 5
+    short_name: FOE destination and policy steering
+    hardware_block: PPE/switch
+    research_category: dispatch
+    proposed_capability: >
+      Use dp/destination_port plus port_mg/port_ag to steer flows to CPU, switch, GMAC, PPE, QDMA
+      or DROP without a full software path.
+    existing_limitation: >
+      The vendor code sets dp but the switch/PPE port numbering and loop behavior are not
+      established; no EdgeOS exposure.
+    primary_evidence: >
+      Vendor IB2 defines dp values 0 PSE, 1 GSW, 2 GMAC, 4 PPE, 5 QDMA, 7 DROP; upstream exposes
+      a destination-port field; the vendor driver sets dp from the destination device.
+    competing_explanations:
+      - The destination numbering is board-specific or switch-specific.
+      - A DROP/CPU destination may be reserved or ignored.
+      - Composing paths risks loops or duplicate delivery.
+    applicable_silicon: MT7621 and later generations (uncertain).
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: high
+    novelty: novel_composition
+    required_verification: >
+      Build a port/destination matrix from source, then a packet-semantic experiment with loop
+      prevention and independent egress observation.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X, isolated topology, independent capture.
+    status: mechanism_hypothesized
+    next_action: Map the documented destination values to the ER-X switch/GMAC topology.
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    related_primitives: [dispatch-port, dispatch-cpu, match-ipv4-5tuple]
+    rank_reason: Enables policy steering and composition, but the port semantics are unresolved.
+
+  - id: C-006
+    rank: 6
+    short_name: Hardware exception and sampling observability
+    hardware_block: FE/PPE
+    research_category: observability
+    proposed_capability: Observe accelerated flows through CPU reasons, FOE indices, packet sampling and counters without forcing all packets to the CPU.
+    existing_limitation: >
+      EdgeOS exposure is unknown; sampling control and counter availability are not established
+      on MT7621.
+    primary_evidence: >
+      RXD4 contains a FOE index and CPU reason; the CPU-reason enum includes sampling and
+      keepalive; the vendor accounting path reads counters.
+    competing_explanations:
+      - Sampling requires a driver/module change.
+      - Counters are gated or read-clear.
+      - CPU reasons are not visible without unsupported instrumentation.
+    applicable_silicon: MT7621 (source-derived); later generations extend it.
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: high
+    novelty: known_not_exposed
+    required_verification: >
+      Inventory supported counters/debugfs first; design a read-only exception/sampling experiment
+      only within an authorized R0/R1 window.
+    experiment_risk: R1
+    required_equipment: Isolated topology and independent capture; no module loading.
+    status: evidence_collected
+    next_action: Produce the observability assessment and distinguish supported counters from driver-only state.
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    related_primitives: [dispatch-cpu, foe-accounting]
+    rank_reason: High value for hardware-only observability, but the exposure path is unresolved.
+
+  - id: C-007
+    rank: 7
+    short_name: Per-flow DSCP remarking
+    hardware_block: PPE/FOE
+    research_category: qos
+    proposed_capability: Remark DSCP per flow in hardware, optionally combined with queue selection.
+    existing_limitation: >
+      The vendor path sets dscp=0; the QoS path is MT7623-gated; no EdgeOS policy mapping is known.
+    primary_evidence: IB2 defines an 8-bit DSCP field in both lineages.
+    competing_explanations:
+      - The field is ignored by MT7621 hardware.
+      - The field only affects a queue path that is not enabled.
+      - DSCP is overwritten later by the switch.
+    applicable_silicon: MT7621 (field present); semantics unknown.
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: medium
+    novelty: new_application
+    required_verification: >
+      A packet-semantic DSCP experiment with offload on/off and a queue-observation control.
+    experiment_risk: R2
+    required_equipment: Isolated topology, capture, recoverable device.
+    status: evidence_collected
+    next_action: Determine whether the switch or FE overwrites the FOE DSCP value.
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15]
+    related_primitives: [dscp-remark, select-queue]
+    rank_reason: Simple field-level test, but the practical effect depends on the QoS path.
+
+  - id: C-008
+    rank: 8
+    short_name: Boundary-aware FOE allocator
+    hardware_block: PPE/FOE
+    research_category: resources
+    proposed_capability: >
+      Allocate FOE entries around the MT7621 boundary reservation and measure usable capacity
+      without assuming a 4K or 16K table.
+    existing_limitation: >
+      Upstream reserves entries 12/25/38/51/76/89/102 per 128-entry block; the vendor code does not
+      show the same list; actual capacity is unknown.
+    primary_evidence: Upstream mtk_ppe_init_foe_table and the MT7621 skip list.
+    competing_explanations:
+      - The reservation is an upstream driver workaround, not a silicon requirement.
+      - The vendor path uses a different table layout.
+    applicable_silicon: MT7621 (source-derived).
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: medium
+    novelty: new_application
+    required_verification: >
+      Model the reserved slots in the codec/atlas; a future capacity experiment must not assume
+      the full table is usable.
+    experiment_risk: R1
+    required_equipment: Isolated topology for a future capacity probe; offline modeling now.
+    status: mechanism_hypothesized
+    next_action: Encode the boundary map in the FOE allocator model and test round-trip/occupancy logic offline.
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    related_primitives: [foe-entry-create, match-static-entry]
+    rank_reason: Important for correctness/capacity, but lower novelty than the policy candidates.
+
+  - id: C-009
+    rank: 9
+    short_name: Cache-aware FOE allocation
+    hardware_block: PPE/cache
+    research_category: resources
+    proposed_capability: Allocate and invalidate FOE entries with awareness of the hardware cache.
+    existing_limitation: >
+      Cache size, associativity and invalidation semantics are unknown; the cache-control field
+      names differ between vendor and upstream.
+    primary_evidence: IB1 cache bit; vendor CAH_CTRL and upstream CACHE_CTL exist.
+    competing_explanations:
+      - The cache is small or disabled on MT7621.
+      - Cache behavior is not software-visible.
+    applicable_silicon: MT7621 (source-derived); semantics unknown.
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: medium
+    novelty: novel_abstraction
+    required_verification: >
+      Offline modeling first; a future cache-sensitive workload only after a safe campaign design.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X.
+    status: evidence_collected
+    next_action: Determine the cache-control register semantics from vendor/upstream code and model invalidation.
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    related_primitives: [foe-cache, foe-entry-create]
+    rank_reason: Potentially important for correctness, but low observability and high uncertainty.
+
+  - id: C-010
+    rank: 10
+    short_name: Reuse of tunnel transformations
+    hardware_block: PPE/FOE
+    research_category: tunnel
+    proposed_capability: Reuse the documented DS-Lite/6RD header-removal primitives for other tunnel formats.
+    existing_limitation: >
+      Only DS-Lite and 6RD are named; no general GRE/VXLAN/SRv6 decapsulation is established.
+    primary_evidence: Upstream V1 types 3/7 and the tunnel-decap/rmt bit; vendor names only.
+    competing_explanations:
+      - The primitive is specific to 6RD/DS-Lite.
+      - The hardware parser does not recognize other encapsulations.
+    applicable_silicon: MT7621 (uncertain).
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: medium
+    novelty: novel_composition
+    required_verification: >
+      Separate ordinary IPv6 transit from endpoint behavior; design a protocol-specific
+      packet-semantic experiment only after source confirmation.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X, isolated capture.
+    status: applicability_assessed
+    next_action: Produce the tunnel campaign memo and identify any reusable primitive beyond 6RD/DS-Lite.
+    sources: [linux-v5.15, kernel-e50-vendor-4.14.54, openwrt-424a9ae1]
+    related_primitives: [tunnel-decap, parse-vlan, parse-pppoe]
+    rank_reason: Interesting composition, but the protocol scope is likely narrow.
+
+  - id: C-011
+    rank: 11
+    short_name: Switch/PPE composition
+    hardware_block: switch/PPE
+    research_category: composition
+    proposed_capability: Compose switch classification with PPE lookup and dispatch.
+    existing_limitation: >
+      The pipeline order and whether the switch can steer traffic into the PPE are not established.
+    primary_evidence: OpenWrt DSA switch model, gmac0 conduit, PPE lookup path.
+    competing_explanations:
+      - The switch only forwards L2 and does not feed the PPE.
+      - The CPU port path is the only PPE ingress.
+      - The composition is possible but not expressible in the current software.
+    applicable_silicon: MT7621 (uncertain).
+    evidence_label: HYPOTHESIZED
+    confidence: low
+    practical_value: high
+    novelty: novel_composition
+    required_verification: >
+      Architecture/source analysis first; a future experiment must exclude switch-only forwarding
+      with port-pair controls.
+    experiment_risk: R3
+    required_equipment: Dedicated/recoverable ER-X, isolated topology.
+    status: lead_discovered
+    next_action: Map switch port destinations to PPE destinations and identify any documented path.
+    sources: [openwrt-v23.05.5, linux-local-net-next-7.4-rc5, kernel-e50-vendor-4.14.54]
+    related_primitives: [dispatch-port, match-ipv4-5tuple, parse-vlan]
+    rank_reason: High potential, but the architecture is too uncertain for a near-term experiment.
+
+  - id: C-012
+    rank: 12
+    short_name: Exact-match policy ACL
+    hardware_block: PPE/FOE
+    research_category: policy
+    proposed_capability: Use exact-match FOE entries as a policy/steering primitive for selected 5-tuples.
+    existing_limitation: >
+      The table is an exact-match flow cache; no wildcard/prefix/ternary matching is established.
+    primary_evidence: FOE exact-match lookup and dp/destination fields.
+    competing_explanations:
+      - The entry is a flow-cache entry, not an ACL rule.
+      - The policy semantics are not expressible without wildcard matching.
+    applicable_silicon: MT7621 (uncertain).
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: medium
+    novelty: new_application
+    required_verification: >
+      Define a 5-tuple policy experiment with explicit negative cases and no wildcard assumption.
+    experiment_risk: R2
+    required_equipment: Isolated topology, recoverable device.
+    status: evidence_collected
+    next_action: Specify the exact-match policy semantics and its safety envelope.
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    related_primitives: [match-ipv4-5tuple, dispatch-port]
+    rank_reason: Practical but limited by exact-match semantics; lower novelty.
+
+false_leads:
+  - id: F-001
+    short_name: Multiple PPE instances on MT7621
+    claim: MT7621 has multiple PPE instances.
+    why_rejected: Upstream mt7621_data declares ppe_num = 1; multi-PPE appears on later SoCs.
+    evidence: linux-local-net-next-7.4-rc5 mtk_eth_soc.c.
+    residual_uncertainty: None material.
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+
+  - id: F-002
+    short_name: Arbitrary wildcard/prefix/ternary FOE matching
+    claim: The FOE supports arbitrary masked, prefix or ternary matching.
+    why_rejected: The inspected sources implement exact-match flow entries; no mask/prefix table is present.
+    evidence: Vendor and upstream FOE hash/prepare paths.
+    residual_uncertainty: A hidden mask mode is not established.
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+
+  - id: F-003
+    short_name: Full VXLAN/SRv6/GRE offload
+    claim: The PPE fully offloads VXLAN, SRv6 or GRE.
+    why_rejected: No inspected source implements these; only DS-Lite/6RD names exist.
+    evidence: FOE packet types and flow-config bits.
+    residual_uncertainty: Ordinary IPv6 transit forwarding is not endpoint offload.
+    sources: [linux-v5.15, kernel-e50-vendor-4.14.54]
+
+  - id: F-004
+    short_name: MT7623 QoS code proves MT7621 QoS
+    claim: The MT7623-gated QoS code proves MT7621 hardware QoS.
+    why_rejected: The gate explicitly excludes MT7621; shared code is not shared silicon.
+    evidence: 2018 and vendor Kconfig.
+    residual_uncertainty: MT7621 may have a different queue block.
+    sources: [openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
+
+  - id: F-005
+    short_name: MT7621 has a 16K-entry FOE table
+    claim: The MT7621 FOE table has 16,384 entries.
+    why_rejected: 16,384 is an upstream driver constant; the vendor config uses 4K and the SDK reports 8K.
+    evidence: Vendor/upstream table constants.
+    residual_uncertainty: Actual capacity is unknown.
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5]
+
+  - id: F-006
+    short_name: 64 B vs 80 B is a silicon discrepancy
+    claim: The MT7621 entry is either 64 or 80 bytes and the sources contradict the silicon.
+    why_rejected: 64 B is the vendor IPv4 body; 80 B is the V1 union; both formats can coexist.
+    evidence: Vendor struct and upstream V1 layout.
+    residual_uncertainty: Actual hardware entry size is unknown.
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15]
+
+  - id: F-007
+    short_name: Vendor IPv4-only path proves silicon IPv6 absence
+    claim: The vendor path rejects AF_INET6, so MT7621 cannot offload IPv6.
+    why_rejected: It proves the vendor implementation is incomplete, not the silicon.
+    evidence: Vendor mtk_flow_offload vs upstream V1 IPv6 types.
+    residual_uncertainty: IPv6 hardware support is unknown.
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, openwrt-424a9ae1]
+
+  - id: F-008
+    short_name: FOE is a general match-action engine
+    claim: The PPE can be programmed as a general match-action engine.
+    why_rejected: The evidence supports a fixed-function flow table, not arbitrary match-action.
+    evidence: FOE entry formats and flow-config bits.
+    residual_uncertainty: A constrained composition remains a hypothesis.
+    sources: [linux-v5.15, linux-local-net-next-7.4-rc5, kernel-e50-vendor-4.14.54]

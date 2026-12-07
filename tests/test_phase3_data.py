@@ -99,3 +99,42 @@ def test_hardware_primitive_source_references_exist():
         if source not in known
     ]
     assert not missing, f"unknown source references: {missing}"
+
+
+def test_capability_ledger_schema():
+    schema = json.loads((ROOT / "schemas/capability-ledger.schema.json").read_text(encoding="utf-8"))
+    data = _load_yaml("research/silicon-discovery/capability-ledger.yaml")
+    Draft202012Validator(schema).validate(data)
+
+
+def test_capability_ledger_ranks_and_ids():
+    data = _load_yaml("research/silicon-discovery/capability-ledger.yaml")
+    ids = [candidate["id"] for candidate in data["candidates"]]
+    assert len(ids) == len(set(ids)), "duplicate candidate ids"
+    ranks = sorted(candidate["rank"] for candidate in data["candidates"])
+    assert ranks == list(range(1, len(ranks) + 1)), f"ranks are not 1..N: {ranks}"
+    false_ids = [lead["id"] for lead in data["false_leads"]]
+    assert len(false_ids) == len(set(false_ids)), "duplicate false-lead ids"
+
+
+def test_capability_ledger_references_exist():
+    corpus = _load_yaml("research/silicon-discovery/source-corpus.yaml")
+    known_sources = {source["id"] for source in corpus["sources"]}
+    primitives = _load_yaml("platforms/mediatek/mt7621/primitives.yaml")
+    known_primitives = {primitive["id"] for primitive in primitives["primitives"]}
+    ledger = _load_yaml("research/silicon-discovery/capability-ledger.yaml")
+
+    bad_sources = [
+        (candidate["id"], source)
+        for candidate in ledger["candidates"] + ledger["false_leads"]
+        for source in candidate["sources"]
+        if source not in known_sources
+    ]
+    bad_primitives = [
+        (candidate["id"], primitive)
+        for candidate in ledger["candidates"]
+        for primitive in candidate["related_primitives"]
+        if primitive not in known_primitives
+    ]
+    assert not bad_sources, f"unknown source references: {bad_sources}"
+    assert not bad_primitives, f"unknown primitive references: {bad_primitives}"
