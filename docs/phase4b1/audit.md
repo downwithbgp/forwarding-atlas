@@ -80,5 +80,5 @@ Phase IV-B.1 tests.
 ## 5. Publication state
 
 The branch remains stacked on Phase IV-A `phase4a/native-ipv6-silicon`; PR #5 is open/unmerged. The
-qualification commit is recorded in the continuation record and PR body after the commit. The
-follow-up handoff commit records that hash; final HEAD is in PR #5.
+qualification commit is `b59716a` (signed); the handoff record is the following commit. Final HEAD is
+in PR #5.

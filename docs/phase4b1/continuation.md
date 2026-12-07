@@ -7,7 +7,7 @@ increment.
 
 - Branch: `phase4b/hardware-reclamation`
 - Base: Phase IV-B `8bdbfec` (PR #5, open/unmerged)
-- Qualification commit: pending at the time of writing; final HEAD is recorded in PR #5
+- Qualification commit: `b59716a` (signed); the handoff record is the following commit
 - PR #5: updated with the Phase IV-B.1 deliverables; **not merged**
 - No live action
 
