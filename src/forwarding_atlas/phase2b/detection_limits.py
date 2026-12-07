@@ -13,17 +13,18 @@ independent:
   per condition are the replication unit, so autocorrelation inside a trial cannot inflate the
   degrees of freedom.
 * **Packet-level permutation tests** are reported too, precisely to show how anticonservative they
-  are under autocorrelation: their false-positive rate on baseline-versus-baseline pairs is measured,
-  not assumed.
+  are when packet exchangeability is violated by autocorrelation, between-trial heterogeneity and
+  clustering: their false-positive rate on baseline-versus-baseline pairs is measured, not assumed.
 * **Block bootstrap** confidence intervals resample contiguous blocks of packets; the block length is
   fixed and stated, and the residual autocorrelation is reported.
 * **Trial bootstrap** confidence intervals resample whole trials, which is valid for independent
   trials and does not require packet independence.
 
 Effects are injected with ``netem delay`` on the DUT egress at 50, 100, 250, 500 and 1000 µs. The
-smallest delay the study can detect at 80 % power is the empirical minimum detectable effect; the
-analytic MDE from the observed between-trial standard deviation is reported alongside it. An effect
-that is not reliably detected is reported as inconclusive, not as a null result.
+study reports the smallest tested effect it detected, a prospective planning MDE computed from the
+observed between-trial standard deviation under stated design assumptions, and post-hoc power for the
+observed run. It does not estimate an empirical detection threshold or a power curve. An effect that
+is not reliably detected is reported as inconclusive, not as a null result.
 """
 
 from __future__ import annotations
@@ -421,7 +422,8 @@ def _null_calibration(
         "alpha": alpha,
         "note": (
             "The packet-level test assumes exchangeability and is expected to exceed alpha when "
-            "latency is autocorrelated; the trial-level test is the calibrated one. The trial-level "
+            "that assumption is violated by autocorrelation, between-trial heterogeneity or "
+            "clustering; the trial-level test is calibrated in the evaluated conditions. The trial-level "
             f"rate ({trial_false_positives / splits:.1%}) and null CI coverage "
             f"({ci_cover / splits:.1%}) are resampling diagnostics over {splits} dependent resplits "
             f"of the same {len(medians)} baselines, not an independent-trial binomial estimate."
@@ -592,7 +594,8 @@ def run_experiment(
             "software timestamps and a shared CLOCK_MONOTONIC",
             "ten to twenty independent trials per condition; rates describe this run",
             "trial-level normal-approximation power assumes approximately normal trial medians",
-            "packet-level tests are anticonservative under autocorrelation and are reported only for comparison",
+            "packet-level tests are anticonservative when exchangeability is violated and are reported "
+            "only for comparison",
             "no extrapolation to physical Ethernet, Raspberry Pi hardware or the MT7621",
         ],
     }

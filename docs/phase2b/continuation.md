@@ -27,7 +27,7 @@ artifacts, verification commands and the next executable action. Update after ev
 | p2b_06 | `9830829` | Architectural attribution controls. Three-level licensing policy (performance / latent state / architecture); five controls; three intervention probes. All five tempting claims refused; ambiguity preserved. No physical claim. |
 | p2b_07 | `0c42eae` | Experimental efficiency. Six validation approaches against a fixed learning phase on four scenarios, 20 paired trials each. Exhaustive is complete over the pool (25 stimuli when the model is correct); adaptive costs the same there and only saves under misspecification (7 vs 13.1). Random k=5 falsely accepts 40% of misspecified trials; risk 0.35 20%; cost-aware budget 10 100%, budget 12 0%. In refute-all, random reports false ambiguity 35% and cost-aware 100% although one unanimous stimulus refutes both survivors. All six preserve in-class ambiguity 20/20. |
 | p2b_08 | `18b3faa`, `a405cbc`, `a468a86`, `2e9d5bc`, `b862841`, `c0d0607` | Linux forwarding surrogate. Three isolated namespaces + two veth pairs; real IPv6 packets; 6 scenarios × 3 reps; frozen raw `infer_regimes`; oracle-free `PhysicalObservation` traces. Measurement establishes every effect (DUT delay 35–44× non-overlapping; stateful 217–463× within-trial shift with 46.5% loss; apparatus-only delay 24–37×). Inference fails both positive-detection scenarios 0/3 (inconclusive on the clear 6 ms step and the stateful queue) and reports multiple once on the negative control (close pair inconclusive 3/3). Negative control 2/3, forwarding-disabled 3/3; apparatus-change claims refused. An always-inconclusive predictor would match 12/18, above the frozen learner's 11. Manifest `dirty:false`, source `b862841`, result hash `1c1a343d`; no `fa-` namespaces left. The result is validated by a dedicated `linux-surrogate` schema; the manifest records `candidate_pool_id: not-applicable: linux namespaces`. |
-| p2b_09 | `605739c`, `96599bd`, `b862841`, `f1df8d7`, `728d087` | Measurement detection limits. Unpaired design (the pre-delay baseline block is not paired with the delay block); 20 baseline + 50 delay + 50 load trials, 12,000 observations, 165.7 s. Baseline median 181.1 µs, between-trial SD 26.6 µs (CV 14.5%), lag-1 0.141, effective sample size 63.5/100. Trial-level test calibrated (4.3% FP, 95.6% null CI coverage); packet-level test 59% FP and unusable; regime-inference null 12% (6/50). Smallest detected delay 50 µs (p=0.002, post-hoc power 0.909); prospective planning MDE 33.3 µs, so the true MDE lies between 33.3 and 50 µs. Offered load changes baseline 2.33× (129.7 µs at 1 ms vs 302.5 µs at 20 ms). Measured effect differs from nominal delay by −6 to +37 µs; nominal-delay coverage is a bias diagnostic. Artifact source `f1df8d7`, `dirty:false`, result hash `afd92132`; no `fa-` namespaces left. |
+| p2b_09 | `605739c`, `96599bd`, `b862841`, `f1df8d7`, `728d087` | Measurement detection limits. Unpaired design (the pre-delay baseline block is not paired with the delay block); 20 baseline + 50 delay + 50 load trials, 12,000 observations, 165.7 s. Baseline median 181.1 µs, between-trial SD 26.6 µs (CV 14.5%), lag-1 0.141, effective sample size 63.5/100. Trial-level test calibrated in the evaluated conditions (4.3% FP, 95.6% null CI coverage); packet-level test 59% FP and unusable under violated exchangeability; regime-inference null 12% (6/50). Smallest tested effect detected 50 µs (p=0.002, post-hoc power 0.909 for this run); prospective planning MDE 33.3 µs under stated assumptions, not a bound on the true MDE; effects below 50 µs untested and no empirical power curve. Offered load changes baseline 2.33× (129.7 µs at 1 ms vs 302.5 µs at 20 ms). Measured effect differs from nominal delay by −6 to +37 µs; nominal-delay coverage is a bias diagnostic. Artifact source `f1df8d7`, `dirty:false`, result hash `afd92132`; no `fa-` namespaces left. |
 | p2b_10 | `405a86b` | No-purchase single-ER-X roadmap. Six intrusion classes (passive, nonintrusive active, shared-resource-affecting, configuration-affecting, disruptive, recovery-sensitive); Q0–Q7 mapped to what one production unit could address in a future authorized maintenance window with temporary physical isolation; VLAN explicitly rejected as isolation; owner-input checklist; second ER-X optional, not a dependency. No contact, no purchase, no physical claim. |
 | p2b_11 | `dc0212b` | Manuscript extension. Added oracle-free observation, selector correction, latent-regime inference, validation efficiency, eleven observation environments, attribution controls, the Linux surrogate, detection limits and the single-ER-X roadmap to sections 06–10; extended the abstract and conclusion; registered evidence tags E12–E20 with artifact/commit/result-hash entries. PDF builds at 29 pages. No physical result, no novelty claim; synthetic/software/physical separation preserved. |
 
@@ -60,8 +60,10 @@ artifacts, verification commands and the next executable action. Update after ev
   survivor; a split-only search never asks it. p2b_07 measures the resulting false ambiguity.
 - **Cost is not error.** The cheapest validations are the least safe; the trade-off is reported as a
   dial (risk threshold, stimulus budget), not as a single best method.
-- **Independent trials are the replication unit.** Packets within a trial are autocorrelated; the
-  packet-level test is reported only to expose its 59% false-positive rate, not as evidence.
+- **Independent trials are the replication unit.** Packets within a trial are autocorrelated and
+  clustered by trial, and trial medians differ; the packet-level permutation assumes exchangeability
+  and is reported only to expose its 59% false-positive rate, not as evidence. The experiment does
+  not apportion that inflation among autocorrelation, trial-level heterogeneity and clustering.
 - **Offered load must be matched.** Baseline latency changes 2.33× between 1 ms and 20 ms offered
   intervals; a load difference can mimic a device effect.
 - **The nominal delay is not the measured effect.** The measured shift differs from the injected delay
@@ -72,6 +74,11 @@ artifacts, verification commands and the next executable action. Update after ev
   genuinely need dedicated hardware remain open rather than blocking the phase.
 - **A VLAN is not isolation.** Shared forwarding resources remain shared; only temporary physical
   isolation or a dedicated unit changes that.
+- **The Linux surrogate is historical evaluation data.** Its outcomes are known and will inform
+  Phase II-C development, so it is not independent confirmatory evidence for the corrected learner.
+  It may be used for diagnosis and regression testing only. The real-data inference qualification
+  failed on this evaluation (0/3 on each clear positive scenario, one false positive in three
+  negative controls), and that negative result is preserved.
 - **The manuscript keeps the evidence types apart.** Synthetic, software-surrogate and physical claims
   are labelled separately; Phase II-B adds negative findings and the measurement/inference gap rather
   than smoothing them over. No novelty claim is made.
@@ -109,11 +116,14 @@ artifacts, verification commands and the next executable action. Update after ev
   vs mixture disagreement); stateful TBF transition → `inconclusive` 3/3; close pair → inconclusive
   3/3; negative control → one false positive in 3 (2/3 inconclusive). The method can still over-split
   baseline data, so the control is not a guarantee.
-- Detection limits: with 10 trials per condition the smallest detected delay is 50 µs (p=0.002,
-  post-hoc power 0.909); the prospective planning MDE from baseline noise is 33.3 µs, so the true
-  MDE lies between 33.3 and 50 µs. The experiment did not test below 50 µs.
+- Detection limits: with 10 trials per condition the smallest tested effect detected is 50 µs (p=0.002,
+  post-hoc power 0.909 for this run). The prospective planning MDE from baseline noise is 33.3 µs
+  under the stated design assumptions; it is not a bound on the true MDE. Detection power was not
+  established as a function of effect size, and effects below 50 µs (including the 33.3–50 µs
+  region) are untested.
 - Packet-level permutation tests are invalid here: 59% false positives on unchanged baseline pairs
-  under α=0.05. The trial-level test is calibrated (4.3%, null CI coverage 95.6%).
+  under α=0.05. The trial-level test is calibrated in the evaluated conditions (4.3%, null CI coverage
+  95.6%); that is not a universal calibration.
 - Regime-inference null rate was 12% (6/50), not proof of zero risk.
 - The veth environment's baseline depends on offered load (2.33× from 1 ms to 20 ms); all
   comparisons here are load-matched.

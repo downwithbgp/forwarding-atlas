@@ -236,8 +236,9 @@ was controlled. The apparatus-change scenario is inconclusive, and the attributi
 a latent-variation and a discrete-state claim because the apparatus was not controlled.
 
 An always-inconclusive predictor would match 12 of the 18 rows under the declared criteria, more than
-the frozen learner's 11; the match rate is not evidence of skill. This is a real-data limitation of the
-inference method, preserved rather than tuned; no hardware claim is made.
+the frozen learner's 11; the match rate is not evidence of skill. The real-data inference qualification
+therefore fails on this evaluation. This is a real-data limitation of the inference method, preserved
+rather than tuned; no hardware claim is made.
 
 \subsection{Measurement detection limits}
 
@@ -247,13 +248,19 @@ offered-load conditions are run with independent trials as the replication unit.
 181.1\,$\mu$s, between-trial SD 26.6\,$\mu$s (CV 14.5\%), lag-1 autocorrelation 0.141, and effective
 sample size 63.5 of 100 packets.
 
-The trial-level permutation test is calibrated: 4.3\% false positives at $\alpha=0.05$ and 95.6\% null
-confidence-interval coverage\evid{E19}. The packet-level test is unusable here: 59\% of unchanged
-baseline pairs are declared different because autocorrelation is treated as independent evidence. The
-smallest tested delay, 50\,$\mu$s, is detected at p=0.002; the prospective planning MDE from baseline
-noise is 33.3\,$\mu$s, so the true MDE lies between 33.3 and 50\,$\mu$s because 50\,$\mu$s is the
-smallest delay tested. The 50\,$\mu$s post-hoc power is 0.909, a description of this run rather than a
-prospective guarantee; the 100\,$\mu$s and larger effects are detected at the permutation floor. Offered
+In the evaluated conditions the trial-level permutation test is calibrated: 4.3\% false positives at
+$\alpha=0.05$ and 95.6\% null confidence-interval coverage\evid{E19}; this is not a universal
+calibration. The packet-level test is unusable here: 59\% of unchanged baseline pairs are declared
+different. Its permutation assumes packet exchangeability, which fails through within-trial
+autocorrelation, between-trial heterogeneity and the clustering of packets within trials; drift may
+also contribute. The study measures the 59\% but cannot apportion it, so autocorrelation alone is not
+supported as the explanation. The smallest tested effect successfully detected is 50\,$\mu$s (measured effect
+44.1\,$\mu$s, p=0.002); this is one detection, not an established threshold. The prospective planning
+MDE from baseline noise is 33.3\,$\mu$s under the stated design assumptions (ten trials per group,
+normal approximation); it is a planning calculation, not a bound on the true MDE. No empirical power
+curve is established: the 50\,$\mu$s post-hoc power of 0.909 describes this run only, and effects
+below 50\,$\mu$s, including the 33.3--50\,$\mu$s region, are untested. The 100\,$\mu$s and larger
+effects are detected at the permutation floor. Offered
 load changes the baseline median from 129.7\,$\mu$s at 1\,ms to 302.5\,$\mu$s at 20\,ms (2.33x), so
 comparisons must be load-matched. The measured effect differs from the nominal injected delay by
 $-6$ to $+37$\,$\mu$s; the nominal-delay coverage table is a bias diagnostic, while the null coverage is

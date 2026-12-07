@@ -10,14 +10,21 @@
 
 ## Status
 
-This repository contains the **Phase I research foundation** of Forwarding Atlas. It is a
-scientific investigation, not a router optimisation project and not a product.
+This repository contains the **Phase I research foundation** and the **Phase II-B off-device
+investigation** of Forwarding Atlas. It is a scientific investigation, not a router optimisation
+project and not a product.
 
 - **No physical experiments have been executed.** The production Ubiquiti EdgeRouter X has not
   been contacted, logged into, interrogated, reconfigured or used to generate traffic.
 - **No results from the production device are reported.** All executable results in this
   repository are from a synthetic device under test (DUT) and from isolated Linux network
   namespaces.
+- **Phase II-B real-data inference qualification failed.** The oracle-free latent-regime learner
+  detected neither clear positive scenario (0/3 on the 6 ms step and 0/3 on the stateful token
+  bucket) and produced one false positive in three unchanged negative controls, although the
+  measurement apparatus detected every intended effect. The Phase II-B Linux surrogate is
+  historical evaluation data, not independent confirmatory evidence. The failure is preserved;
+  see [`analysis/phase2b-linux-surrogate.md`](analysis/phase2b-linux-surrogate.md).
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

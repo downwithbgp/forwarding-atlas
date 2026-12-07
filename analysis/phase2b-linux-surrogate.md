@@ -4,6 +4,9 @@
 physical Ethernet, no hardware timestamping, no PHY, no MT7621 and no hardware-acceleration claim.
 **Branch:** `phase2b/oracle-free-inference`. **Source commit:** `b862841` (manifest `dirty: false`, result hash `1c1a343d`).
 **Artifact:** `analysis/results/phase2b-linux-surrogate.json` and its manifest.
+**Dataset class:** **Historical evaluation data.** The outcomes are known and will inform Phase II-C
+development, so this dataset is not independent confirmatory evidence for any corrected learner. It
+may be used for diagnosis and regression testing only.
 
 ## 1. What was run
 
@@ -109,9 +112,15 @@ The frozen latent-regime method does not turn the measurement effects into verdi
 
 A log-transform sensitivity check during calibration reduced the negative-control false positive but
 did not resolve the clear-step false negative. It is **not** the frozen pipeline and is not used for
-the held-out verdicts. The generalisable correction — autocorrelation-aware, heavy-tail-aware model
+the held-out verdicts. The generalisable correction — dependence-aware (autocorrelation, trial
+heterogeneity and clustering), heavy-tail-aware model
 selection with a real transition-shape test — is left to the detection-limits work (p2b_09) and future
 inference work, rather than tuned here after seeing the held-out rows.
+
+**The real-data inference qualification therefore fails on this evaluation.** The measurement
+establishes both clear positive effects and the frozen learner returns `inconclusive` in 3/3 for each.
+This negative result is preserved. Because these outcomes are now known, the dataset is historical
+evaluation data and cannot serve as independent confirmatory evidence for the Phase II-C correction.
 
 ## 6. Attribution: the apparatus control works
 

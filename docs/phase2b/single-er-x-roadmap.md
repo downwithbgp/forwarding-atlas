@@ -16,11 +16,14 @@ assuming a purchase.
 The off-device work narrows the physical programme in three ways:
 
 - **Measurement noise is now a number, not an assumption.** On the software-timestamp veth
-  environment the smallest detected delay was 50 µs with ten trials per condition (p=0.002); the
-  prospective planning MDE from baseline noise was 33.3 µs, so the true MDE lies between 33.3 and
-  50 µs. The null trial-level false-positive rate was 4.3 %, but a packet-level test produced 59 %
-  false positives under autocorrelation. Any physical plan must use
-  trial-level replication and a calibrated noise floor. See
+  environment the smallest tested effect detected was 50 µs with ten trials per condition (p=0.002);
+  this is one detection, not an established threshold. The prospective planning MDE from baseline
+  noise was 33.3 µs under the stated design assumptions, not a bound on the true MDE. Detection power
+  was not established as a function of effect size, and effects below 50 µs are untested. The null
+  trial-level false-positive rate was 4.3 % in the evaluated conditions, but a packet-level test
+  produced 59 % false positives when exchangeability was violated by autocorrelation, between-trial
+  heterogeneity and clustering; the design does not apportion that inflation. Any physical plan must
+  use trial-level replication and a calibrated noise floor. See
   [`../phase2b-detection-limits.md`](../../analysis/phase2b-detection-limits.md).
 - **Offered load changes the baseline.** The veth baseline median moved from 129.7 µs at a 1 ms
   offered interval to 302.5 µs at 20 ms (2.33×). A physical comparison must hold the offered load fixed, or

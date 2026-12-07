@@ -58,8 +58,9 @@ Three specific gaps are worth naming because they bound the results most sharply
   \item \textbf{Correct the real-data regime inference.} The Linux surrogate exposed a false negative on
   a clear 6\,ms step and on a stateful queue, and one false positive on an unchanged negative-control
   pair; the deliberately close pair was inconclusive 3/3\evid{E18}. The next
-  scientific step is an autocorrelation-aware, heavy-tail-aware correction with a transition-shape test,
-  evaluated on the frozen surrogate data, not tuned after the fact.
+  scientific step is a dependence-aware (autocorrelation, trial heterogeneity and clustering),
+  heavy-tail-aware correction with a transition-shape test, evaluated on the frozen surrogate data,
+  not tuned after the fact.
   \item \textbf{Extend the identifiability pairs} beyond time representation and timer sets, to table
   structure, hashing and queueing. Two axes is a demonstration, not a characterisation.
 \end{enumerate}
@@ -86,11 +87,14 @@ error\evid{E15}.
 
 The results are again largely negative. Eleven observation environments match eight of eleven declared
 expectations; the three failures are over-splitting and are preserved\evid{E16}. The Linux surrogate sees
-every intended effect but the frozen inference fails both positive-detection scenarios 0/3; the
+every intended effect but the frozen inference fails both positive-detection scenarios 0/3, so the
+real-data inference qualification fails on this evaluation; the
 close pair is inconclusive 3/3 and the negative control produces one false positive in 3\evid{E18}. The detection-limit study calibrates the
-trial-level test (4.3\% false positives, 95.6\% null coverage) while showing the packet-level test is
-unusable (59\%), places the smallest detected delay at 50\,$\mu$s with a prospective planning MDE of
-33.3\,$\mu$s, and measures a 2.33x offered-load dependence\evid{E19}. The single-ER-X roadmap classifies what one production unit could do in a future
+trial-level test in the evaluated conditions (4.3\% false positives, 95.6\% null coverage) while
+showing the packet-level test is unusable (59\%) when packet exchangeability is violated by dependence
+and clustering, detects a 50\,$\mu$s shift (the smallest tested effect) without establishing a
+detection threshold, reports a 33.3\,$\mu$s prospective planning MDE under stated assumptions, and
+measures a 2.33x offered-load dependence\evid{E19}. The single-ER-X roadmap classifies what one production unit could do in a future
 authorized window without making a purchase a dependency\evid{E20}.
 
 The measurement/inference distinction is the main lesson: a measurement can establish an effect that the
@@ -104,5 +108,6 @@ expendable\evid{E7}. The off-device work that does not need a DUT is complete fo
 interface, the selector correction, the regime inference, the attribution controls, the efficiency
 comparison, the Linux surrogate and the detection limits are committed with reproducible artifacts. The
 next scientific step is a generalisable correction for real-data regime inference ---
-autocorrelation-aware, heavy-tail-aware, with a real transition-shape test --- evaluated on the frozen
+dependence-aware (autocorrelation, trial heterogeneity and clustering), heavy-tail-aware, with a real
+transition-shape test --- evaluated on the frozen
 Linux surrogate data, not tuned after the fact.

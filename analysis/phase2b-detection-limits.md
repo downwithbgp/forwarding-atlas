@@ -8,8 +8,9 @@ result hash `afd92132`).
 
 This asks what the Linux veth/namespace measurement environment can reliably distinguish, not whether
 the latent-regime learner is accurate. The replication unit is the **independent trial**, not the
-packet: packets within a trial are autocorrelated, and treating them as independent is measured to be
-badly anticonservative.
+packet: packets within a trial are autocorrelated, their parent trials differ, and pooling ignores
+that clustering. Treating packets as independent is measured to be badly anticonservative; the
+experiment does not identify how much of the inflation each dependence source contributes.
 
 ## 1. Design
 
@@ -45,11 +46,13 @@ blocks of packets (block size 10); a trial bootstrap resamples whole trials.
 
 The baseline is not a fixed number: trial medians vary by a factor of 1.66 across 20 trials, and the
 effective sample size is about 64 packets, not 100. A packet-level test that assumes 100 independent
-samples overstates its evidence by roughly 1.6×.
+samples overstates its evidence by roughly 1.6×. The effective-sample-size calculation addresses
+autocorrelation only; the between-trial spread is a separate violation of packet exchangeability and
+is not captured by that factor.
 
-## 3. Delay detection, power and minimum detectable effect
+## 3. Delay detection, power and effect-size coverage
 
-| Injected | Measured effect | Trial p | Post-hoc power | Planning MDE | Trials for observed effect | Packet-level "detection" |
+| Injected | Measured effect | Trial p | Post-hoc power | Prospective planning MDE | Trials for observed effect | Packet-level "detection" |
 |---|---|---|---|---|---|---|
 | 50 µs | 44.1 µs | 0.0020 | 0.909 | 33.3 µs | 6 | 100 % |
 | 100 µs | 107.9 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
@@ -57,14 +60,24 @@ samples overstates its evidence by roughly 1.6×.
 | 500 µs | 537.4 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
 | 1000 µs | 1005.6 µs | 0.0005 | 1.000 | 33.3 µs | 2 | 100 % |
 
-**Empirical MDE: 50 µs** — the smallest tested delay with a trial-level p < 0.05. The true MDE lies
-between the prospective planning MDE (33.3 µs, computed from the baseline between-trial SD with ten
-trials per group) and 50 µs, because 50 µs is the smallest delay tested. The experiment did not test
-below 50 µs, so it cannot place the MDE more precisely.
+**Smallest tested effect successfully detected: 50 µs.** This is the smallest delay tested; it was
+detected at p=0.002, with a measured effect of 44.1 µs. A single successful detection at one effect
+size does not establish a detection threshold or a minimum detectable effect.
 
-The 50 µs condition was detected at p=0.002; its post-hoc power using the observed pooled spread is
-0.909. That power is a post-hoc description of this run, not a prospective guarantee. The 100 µs and
-larger conditions are detected at the permutation floor (p=0.0005) with post-hoc power 1.000.
+**Prospective planning MDE: 33.3 µs.** This is a design calculation from the observed baseline
+between-trial SD (26.6 µs) with ten trials per group, a two-sided α=0.05 test and 80 % power under a
+normal approximation. It states what that design would be expected to detect if its assumptions held.
+It is not an estimate of the true MDE and does not bound the smallest effect the procedure can detect.
+
+**Empirically established detection power: none as a function of effect size.** The 50 µs condition's
+post-hoc power of 0.909 uses the observed pooled spread and describes this run only; it is not a
+prospective guarantee and does not establish the power at any other effect size. The 100 µs and larger
+conditions are detected at the permutation floor (p=0.0005) with post-hoc power 1.000, again for this
+run. No power curve was estimated.
+
+**Untested or insufficiently sampled effect sizes:** every delay below 50 µs is untested, including
+the 33.3–50 µs region. The experiment therefore cannot say whether any effect in that region would be
+detected, and it cannot place a threshold more precisely than "50 µs was detected in this run".
 
 The measured effect differs from the nominal injected delay by −6 to +37 µs (for example, 500 µs
 nominal → 537.4 µs measured). The nominal delay is not the true measured effect; it adds to the
@@ -80,11 +93,23 @@ effect.
 | Latent-regime inference on two baseline trials | **12 % (6/50)** |
 | Null trial-bootstrap CI coverage of zero | **95.6 %** |
 
-The trial-level test is calibrated: 4.3 % at α=0.05 and 95.6 % coverage under the null. The packet-level
-test is not usable on this environment: 59 % of unchanged baseline pairs are declared different
-because autocorrelation and between-trial variation are treated as independent evidence. The 4.3 % and
-95.6 % figures are resampling diagnostics over 1000 dependent resplits of the same 20 baselines, not an
-independent-trial binomial estimate.
+The trial-level test is calibrated **in the evaluated conditions** (20 baseline trials, 5 ms offered
+interval, 100 packets per trial, this host and kernel): 4.3 % false positives at α=0.05 and 95.6 %
+coverage under the null. This is not a universal calibration; a different sample size, dependence
+structure or environment need not preserve it. The 4.3 % and 95.6 % figures are resampling
+diagnostics over 1000 dependent resplits of the same 20 baselines, not an independent-trial binomial
+estimate.
+
+The packet-level test is not usable on this environment: 59 % of unchanged baseline pairs are
+declared different. The permutation assumes that packets are exchangeable between the two samples.
+That assumption fails here in at least three ways: (i) packets within a trial are autocorrelated
+(lag-1 0.141; effective sample size 63.5/100); (ii) trial medians differ substantially
+(150.6–249.8 µs, between-trial SD 26.6 µs), so packets clustered by trial are not exchangeable across
+trials; and (iii) the pooled analysis ignores the trial cluster, treating groups of dependent
+observations as independent evidence. Drift or other nonstationarity between blocks may contribute
+further. The experiment measures the resulting 59 % but does **not** apportion it among these
+contributors; a claim that autocorrelation alone explains the inflation is not supported by this
+design.
 
 The regime-inference false-positive rate was 12 % (6/50) in this run. With 50 pairs the confidence
 interval is wide; this is consistent with a small but non-zero risk, not proof of safety. The p2b_08
@@ -127,15 +152,17 @@ normal trial medians; it is not a universal guarantee.
 
 ## 7. What this establishes and does not
 
-**Establishes:** the trial-level procedure is calibrated; the software-timestamp environment detects a
-50 µs shift with ten trials per condition (the smallest delay tested), and the prospective planning MDE
-from baseline noise is 33.3 µs, so the true MDE lies between 33.3 and 50 µs; packet-level tests are
-invalid under the observed autocorrelation; offered load changes the baseline by 2.33×; and the nominal
-injected delay is not the measured effect. These are the detection limits a future physical experiment
-must respect, not a claim about any physical link.
+**Establishes:** the trial-level procedure is calibrated; a 50 µs shift was detected with ten trials
+per condition (the smallest delay tested), with a measured effect of 44.1 µs; the prospective planning
+MDE from baseline noise is 33.3 µs under the stated design assumptions; packet-level tests are invalid
+when exchangeability is violated by autocorrelation, between-trial heterogeneity and clustering (the
+59 % is measured, not apportioned); offered load changes the baseline by 2.33×; and the nominal
+injected delay is not the measured effect. These are detection-limit findings
+for this environment, not a claim about any physical link.
 
-**Does not establish:** behaviour below the untested 33.3–50 µs interval, behaviour on physical
-Ethernet, a Raspberry Pi, the MT7621 or an ER-X, or behaviour on a different kernel, host or clock. The
+**Does not establish:** detection probability below 50 µs (the 33.3–50 µs region and below are
+untested), an empirical power curve, a universal detection threshold, behaviour on physical Ethernet,
+a Raspberry Pi, the MT7621 or an ER-X, or behaviour on a different kernel, host or clock. The
 between-trial SD and the offered-load dependence are properties of this virtual environment and must be
 re-measured for any other apparatus.
 
