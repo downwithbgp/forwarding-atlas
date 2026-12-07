@@ -35,7 +35,11 @@ corrected learner.
 - Requirements: [`../../spec/phase2c/requirements.md`](../../spec/phase2c/requirements.md)
 - Design: [`../../spec/phase2c/design.md`](../../spec/phase2c/design.md)
 - Tasks: [`../../spec/phase2c/tasks.md`](../../spec/phase2c/tasks.md)
-- Next executable action: T1 root-cause replay.
+- T1 root-cause analysis: complete — [`../../analysis/phase2c-root-cause.md`](../../analysis/phase2c-root-cause.md),
+  with deterministic reproducers in `tests/test_phase2c_diagnosis.py`.
+- Provenance finding: the committed Linux-surrogate artifact is summary-only; raw packet traces were
+  not retained. Phase II-C must persist raw observations and block identifiers.
+- Next executable action: T2 literature review and methodology ADR.
 
 ## 5. Standing constraints
 
