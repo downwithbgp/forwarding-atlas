@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "0f76d8019558b716bd40c48e794fad152c1a6391",
+    "dirty": true,
+    "package_version": "0.1.0",
+    "short_commit": "0f76d8019558",
+    "status_hash": "896a9a35b52bbebc26f909d88cae5fb17bb107700a74728ca13f06bb2bda228f"
+  },
+  "created_at": "2026-12-06T21:40:39Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "independent-generic",
+    "hash": "fc28cddf058b3a8efeae5fb215bbc7c1f6460008896b78964e37e1320da6a13c",
+    "id": "phase2b-selector-correction",
+    "learner": "corrected-rule"
+  },
+  "result": {
+    "observation_count": 474,
+    "result_hash": "76934109bc1479cccc74ac0ccf579fa97b290b403f35ce1f7a982a4c8af930f0",
+    "status": "completed",
+    "unknown_count": 0
+  },
+  "run_id": "phase2b-selector-correction-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

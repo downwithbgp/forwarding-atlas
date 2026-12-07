@@ -103,3 +103,25 @@ what maintenance window and rollback conditions would be acceptable; and whether
 management path exists.
 
 None of these blocks the work reported in this document. All of them block the physical programme.
+
+\subsection{The no-purchase single-ER-X roadmap}
+
+Phase~II-B reassesses the one-unit programme without making a second ER-X a dependency\evid{E20}. Six
+intrusion classes are distinguished: passive observation; nonintrusive active measurement;
+shared-resource-affecting experiments; configuration-affecting experiments; disruptive experiments; and
+recovery-sensitive experiments. A lower class is not automatically safe on a production unit, because
+even traffic-only experiments consume shared forwarding resources.
+
+A separate VLAN remains insufficient: it does not partition the switch fabric, forwarding engine, flow
+table, hash buckets, queues, DRAM bandwidth or CPU\evid{E20}. Temporary physical isolation during an
+authorized maintenance window is the one-unit substitute for a dedicated device. In such a window,
+traffic-only work could address the port-pair differential (Q1), low-rate feature boundaries (Q2), short
+state transitions (Q3) and protocol semantics (Q5), and a bounded piece of Q0. Capacity and hashing (Q4),
+long-duration expiry (Q3), repeated configuration canaries (Q6) and disruptive or recovery-sensitive work
+genuinely need dedicated hardware. Those questions remain open; they are not made preconditions for the
+rest of the programme.
+
+The owner-input checklist covers the production role, maintenance window, temporary isolation,
+independent recovery, backup and rollback, declared device facts, optional equipment, and legal or
+contractual constraints. No contact with the production router and no purchase is authorized by the
+roadmap.

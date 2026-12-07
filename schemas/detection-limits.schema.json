@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/detection-limits.schema.json",
+  "title": "Forwarding Atlas measurement detection-limits result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment",
+    "status",
+    "description",
+    "environment",
+    "design",
+    "baseline",
+    "delays",
+    "empirical_mde_us",
+    "analytic_mde_us_range",
+    "null_calibration",
+    "offered_load",
+    "confidence_interval_coverage",
+    "alpha",
+    "observation_count",
+    "duration_seconds",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "experiment": {"const": "phase2b-detection-limits"},
+    "status": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "environment": {
+      "type": "object",
+      "required": ["kernel", "machine", "python", "physical_ethernet", "hardware_timestamping"],
+      "properties": {
+        "physical_ethernet": {"const": false},
+        "hardware_timestamping": {"const": false}
+      },
+      "additionalProperties": true
+    },
+    "design": {
+      "type": "object",
+      "required": ["delays_us", "offered_intervals_ms", "packets_per_trial", "repetitions", "baseline_trials"],
+      "additionalProperties": true
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "trials",
+        "median_of_trial_medians_ns",
+        "between_trial_sd_ns",
+        "lag1_autocorrelation",
+        "effective_sample_size"
+      ],
+      "additionalProperties": true
+    },
+    "delays": {
+      "type": "object",
+      "minProperties": 5,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["injected_delay_us", "trial_level_p", "normal_power", "detected", "inconclusive"],
+        "additionalProperties": true
+      }
+    },
+    "empirical_mde_us": {"type": ["integer", "null"]},
+    "analytic_mde_us_range": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "null_calibration": {
+      "type": "object",
+      "required": [
+        "trial_level_false_positive_rate",
+        "packet_level_false_positive_rate",
+        "regime_inference_false_positive_rate",
+        "null_ci_coverage"
+      ],
+      "additionalProperties": true
+    },
+    "offered_load": {
+      "type": "object",
+      "minProperties": 5,
+      "additionalProperties": {"type": "object", "additionalProperties": true}
+    },
+    "confidence_interval_coverage": {
+      "type": "object",
+      "minProperties": 5,
+      "additionalProperties": {"type": "object", "additionalProperties": true}
+    },
+    "alpha": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "observation_count": {"type": "integer", "minimum": 0},
+    "duration_seconds": {"type": "number", "minimum": 0},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

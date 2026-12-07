@@ -58,6 +58,22 @@ stimulus-selection strategies and find that they cannot reduce total measurement
 learner design, because its validation pass dominates that cost\evid{E4}. An off-device measurement
 harness is qualified against calibrated controls\evid{E5}.
 
+Phase~II-B removes the oracle path label from the observation alphabet and replaces it with a closed
+physical-observation type\evid{E12}; corrects a selector defect that mistook refutation for
+irrelevance\evid{E13}; adds latent-regime inference that can return \emph{inconclusive}\evid{E14};
+formalises three attribution levels with controls and interventions\evid{E17}; and compares six
+validation rules by measurement cost and error\evid{E15}. Eleven synthetic observation environments
+match eight of eleven declared expectations, with the three failures preserved\evid{E16}. A Linux
+namespace/veth surrogate sees every intended timing effect, but the frozen regime inference fails both
+positive-detection scenarios 0/3; the deliberately close pair is inconclusive 3/3, and the negative
+control produces one false positive in 3\evid{E18}. The real-data inference qualification therefore
+fails on this evaluation; the failure is preserved rather than tuned away. A
+detection-limit study calibrates the trial-level test in the evaluated conditions (4.3\% false
+positives, 95.6\% null coverage), shows the packet-level test is unusable (59\%) under violated packet
+exchangeability, detects a 50\,$\mu$s shift (the smallest tested effect)
+without establishing a threshold, reports a 33.3\,$\mu$s prospective planning MDE under stated
+assumptions, and measures a 2.33x offered-load dependence\evid{E19}.
+
 \medskip
 \noindent
 \textbf{No physical experiment has been performed.} The production device has never been contacted.

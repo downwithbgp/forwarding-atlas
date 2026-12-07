@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "b86284148f3b751d8e35d0ffe5ae300e1e2f611f",
+    "dirty": false,
+    "package_version": "0.1.0",
+    "short_commit": "b86284148f3b",
+    "status_hash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+  },
+  "created_at": "2026-12-06T23:21:10Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "not-applicable: linux namespaces",
+    "hash": "2b07463f517f329c114649443b706912be53238dbe5644cc7012c903be992061",
+    "id": "phase2b-linux-surrogate",
+    "learner": "regimes-raw"
+  },
+  "result": {
+    "observation_count": 3150,
+    "result_hash": "1c1a343d563ec838a60385c98b2e554c08eca56211e64ee3439a50a1d37a98e0",
+    "status": "completed",
+    "unknown_count": 429
+  },
+  "run_id": "phase2b-linux-surrogate-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}

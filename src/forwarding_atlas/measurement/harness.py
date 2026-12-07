@@ -337,6 +337,7 @@ class MeasurementHarness:
         interface: str,
         *,
         delay_ms: int | None = None,
+        delay_us: int | None = None,
         loss_pct: float | None = None,
         reorder_pct: float | None = None,
         duplicate_pct: float | None = None,
@@ -344,8 +345,12 @@ class MeasurementHarness:
     ) -> str:
         """Introduce a known effect on egress of ``interface``. Returns the command used."""
 
+        if delay_ms is not None and delay_us is not None:
+            raise ValueError("give delay_ms or delay_us, not both")
         parts = ["tc", "qdisc", "replace", "dev", interface, "root", "netem"]
-        if delay_ms is not None:
+        if delay_us is not None:
+            parts += ["delay", f"{delay_us}us"]
+        elif delay_ms is not None:
             parts += ["delay", f"{delay_ms}ms"]
         if loss_pct is not None:
             parts += ["loss", f"{loss_pct}%"]
@@ -353,7 +358,7 @@ class MeasurementHarness:
             parts += ["duplicate", f"{duplicate_pct}%"]
         if reorder_pct is not None:
             # netem reordering needs a delay to reorder within; use a small one if none was given.
-            if delay_ms is None:
+            if delay_ms is None and delay_us is None:
                 parts += ["delay", "10ms"]
             parts += ["reorder", f"{reorder_pct}%", "50%"]
         if rate is not None:
@@ -363,7 +368,41 @@ class MeasurementHarness:
         self.setup_log.append(" ".join(parts))
         return " ".join(parts)
 
+    def apply_tbf(
+        self,
+        namespace: str,
+        interface: str,
+        *,
+        rate: str = "200kbit",
+        burst: str = "1600b",
+        latency: str = "10ms",
+    ) -> str:
+        """Install a token-bucket shaper, a stateful software queue, on egress of ``interface``."""
+
+        parts = [
+            "tc",
+            "qdisc",
+            "replace",
+            "dev",
+            interface,
+            "root",
+            "tbf",
+            "rate",
+            rate,
+            "burst",
+            burst,
+            "latency",
+            latency,
+        ]
+        command = ["ip", "netns", "exec", namespace] + parts
+        run(self.prefix, command)
+        self.setup_log.append(" ".join(parts))
+        return " ".join(parts)
+
     def clear_netem(self, namespace: str, interface: str) -> None:
+        self.clear_qdisc(namespace, interface)
+
+    def clear_qdisc(self, namespace: str, interface: str) -> None:
         run(
             self.prefix,
             ["ip", "netns", "exec", namespace, "tc", "qdisc", "del", "dev", interface, "root"],
@@ -379,6 +418,7 @@ class MeasurementHarness:
         interval_ms: float = 5.0,
         port: int = 9999,
         timeout_s: float = 10.0,
+        collect_samples: bool = False,
     ) -> dict[str, Any]:
         """Send ``count`` probed datagrams through the DUT and characterise what arrived.
 
@@ -457,6 +497,23 @@ class MeasurementHarness:
         received_records = self._read_records(recv_path)
         duration = interval_ms * count / 1000.0
         report = analyze(sent_records, received_records, duration_seconds=max(duration, 0.001))
+        if collect_samples:
+            # Raw per-packet trace. The summary in ``one_way_ns`` is enough for calibration, but
+            # regime inference needs the series, and an oracle-free observation trace needs to know
+            # which sequence numbers were lost as well as how long the delivered ones took.
+            send_time = {sequence: send_ns for sequence, send_ns in sent_records}
+            seen: set[int] = set()
+            received_latencies: list[list[int]] = []
+            for sequence, _, receive_ns in received_records:
+                if sequence not in send_time or receive_ns <= 0 or sequence in seen:
+                    continue
+                seen.add(sequence)
+                received_latencies.append([sequence, receive_ns - send_time[sequence]])
+            report["sent_sequences"] = [sequence for sequence, _ in sent_records]
+            report["received_latencies_ns"] = received_latencies
+            # Keep the series and the per-sequence trace identical. A duplicated sequence would
+            # otherwise appear twice in the series but once in a dict keyed by sequence.
+            report["one_way_samples_ns"] = [latency for _, latency in received_latencies]
         report.update(
             {
                 "generator_returncode": generator.returncode,
