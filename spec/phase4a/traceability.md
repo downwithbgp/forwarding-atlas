@@ -38,7 +38,7 @@ artifacts that discharge them. Paths are relative to the repository root.
 | 1 Revised charter | `research/ipv6-native/charter.md` |
 | 2 Closure and PR dependency | `docs/phase4a/closure-and-dependencies.md` |
 | 3 Reconciled evidence | `research/ipv6-native/evidence.md` |
-| 4 Silicon applicability | `research/ipv6-native/applicability.yaml` |
+| 4 Silicon applicability | `platforms/mediatek/mt7621/silicon-applicability.yaml` |
 | 5 Source-pinned implementation map | `research/ipv6-native/implementation-map.md` |
 | 6 IPv6 FOE format/lifecycle | `platforms/mediatek/mt7621/ipv6-foe.md` |
 | 7 3T vs 5T | `research/ipv6-native/three-tuple-vs-five-tuple.md` |

@@ -11,9 +11,10 @@
 ## Status
 
 This repository contains the **Phase I research foundation**, the **Phase II-B off-device
-investigation**, the **Phase II-C layered-inference qualification attempt** and the **Phase III
-MT7621 silicon-discovery programme** of Forwarding Atlas. It is a scientific investigation, not a
-router optimisation project and not a product.
+investigation**, the **Phase II-C layered-inference qualification attempt**, the **Phase III
+MT7621 silicon-discovery programme** and the **Phase IV-A native IPv6 silicon exploration** of
+Forwarding Atlas. It is a scientific investigation, not a router optimisation project and not a
+product.
 
 - **No physical experiments have been executed.** The production Ubiquiti EdgeRouter X has not
   been contacted, logged into, interrogated, reconfigured or used to generate traffic.
@@ -33,6 +34,13 @@ router optimisation project and not a product.
   write, FOE write or physical experiment was performed. See
   [`research/silicon-discovery/charter.md`](research/silicon-discovery/charter.md) and
   [`research/silicon-discovery/continuation.md`](research/silicon-discovery/continuation.md).
+- **Phase IV-A native IPv6 silicon exploration is complete (offline).** The Phase IV-A branch
+  reconciles the OpenWrt/Linux IPv6 evidence, adds the V1 3T/5T/6RD FOE atlas and claim-scoped
+  applicability, campaign analyses, a ranked IPv6 ledger, an offline IPv6 codec/intent prototype,
+  and IPv6-native R1/R3 proposals. MT7621 silicon, EdgeOS 3.0.1 and owner-device behavior remain
+  unknown; no live contact, register/FOE write or physical experiment was performed. See
+  [`research/ipv6-native/charter.md`](research/ipv6-native/charter.md) and
+  [`docs/phase4a/continuation.md`](docs/phase4a/continuation.md).
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

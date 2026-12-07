@@ -56,11 +56,11 @@ features:
     conditions:
       - 2018 OpenWrt NET_MEDIATEK_OFFLOAD depends on NET_MEDIATEK_MT7621.
       - Vendor NET_MEDIATEK_OFFLOAD depends on !RA_NAT_HW && NET_MEDIATEK_MT7621.
-      - Upstream mt7621_data uses offload_version 1 and the V1 entry format.
+      - Upstream mt7621_data uses the V1 entry format; offload_version varies by release and is not the entry size.
     evidence_for_mt7621:
       - The 2018 commit is explicitly "hardware NAT offload for MT7621".
       - The 2018 and vendor code implement IPv4 HNAPT/HNAT and the 64-byte entry.
-      - Upstream declares MT7621/MT7623 offload_version 1.
+      - Upstream declares MT7621/MT7623 V1/PPE support; offload_version varies by release.
     evidence_against_mt7621:
       - No live confirmation on the specimen.
       - EdgeOS enablement and exact configuration are unknown.
@@ -75,7 +75,7 @@ features:
   - id: ppe-ipv6-3t-5t
     name: PPE IPv6 3-tuple/5-tuple route offload
     block: PPE/FOE
-    claim_scope: silicon
+    claim_scope: upstream-generic
     sources: [linux-v5.15, linux-local-net-next-7.4-rc5, openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
     generations: [MT7621, MT7623, MT7622, MT798x]
     conditions:
@@ -92,7 +92,8 @@ features:
     unresolved:
       - Does MT7621 hardware parse IPv6 flows and write 3T/5T entries?
       - Does EdgeOS enable any IPv6 offload path?
-    evidence_label: INFERRED
+      - S1 silicon remains UNKNOWN; this umbrella records driver-level definitions.
+    evidence_label: SOURCE-DERIVED
     capability_status: applicability_uncertain
     confidence: low
     next_action: Compare upstream V1 IPv6 layout with vendor and MT7623 source; design a falsifiable experiment for a future campaign.

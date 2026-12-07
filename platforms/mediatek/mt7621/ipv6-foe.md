@@ -91,7 +91,8 @@ except as evidence about reusable parser/transformation primitives.
 
 `mtk_foe_entry_set_ipv6_tuple()` converts each 32-bit address word with `be32_to_cpu`; the codec must
 model four host-order words, not a single 128-bit big-endian blob. Ports are `be16_to_cpu`. MAC halves
-are stored as raw byte-swapped chunks (`get_unaligned_be32`/`be16`). The encoder must preserve the
+are stored as the big-endian field value returned by `get_unaligned_be32`/`be16`, inserted into the
+little-endian field. The encoder must preserve the
 reserved words and only change named bits.
 
 ## 3. IB1 and IB2 for IPv6
@@ -175,6 +176,9 @@ hash ^= hash >> 16
 hash <<= 1
 hash &= 0x3fff
 ```
+
+In v5.19 the `<<= 1` is the MT7621 `hash_offset = 2` hard-coded; later releases use
+`ffs(hash_offset) - 1`.
 
 - All four 32-bit words of both addresses participate.
 - The 3T protocol byte participates through the `ports` word.

@@ -59,7 +59,7 @@ silicon claims without converging evidence.
 
 | Item | Proposed value |
 |---|---|
-| Tier | R1 (traffic only; no configuration change) |
+| Tier | R1 (traffic + physical cabling/port assignment; no router configuration change) |
 | Flows | One IPv6 TCP and one IPv6 UDP flow per class; ≤ 2 concurrent |
 | Rate | ≤ 10 Mbps per flow |
 | Duration | First packet(s) + 30 s steady state; ≤ 120 s per repetition |
@@ -90,7 +90,7 @@ isolation/recovery envelope.
 | Observation | Interpretation |
 |---|---|
 | IPv6 TCP/UDP shows a first-packet/steady-state discontinuity on the SoC path, not on the switch-only control, with converging counter/exception evidence | Consistent with IPv6 hardware binding; still not a mechanism proof |
-| No discontinuity, or the switch-only control shows the same | IPv6 hardware acceleration is not established by this experiment; the candidate weakens |
+| No discontinuity, or the switch-only control shows the same | If the offload-enabled baseline was verified, IPv6 hardware acceleration is not established; otherwise the result is inconclusive |
 | Extension-header classes exception while no-EH flows do not | Parser limitation candidate; requires a parser-specific follow-up |
 | Results explained by capture loss, timestamp resolution or generator limits | Inconclusive; fix the apparatus before drawing a path conclusion |
 
@@ -106,6 +106,8 @@ narrow the candidate set.
 5. The isolated topology, independent capture and positive/negative controls pass first.
 6. No concurrent timing-sensitive campaign is active.
 7. The device is not treated as a clean idle baseline if another project's state is present.
+8. An offload-enabled baseline is recorded and verified. If IPv6 offload is off or unavailable, R1 is
+   **inconclusive**, not a falsification of the IPv6-offload candidate.
 
 An authorization for another project does not transfer.
 

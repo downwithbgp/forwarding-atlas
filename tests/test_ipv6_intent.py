@@ -139,3 +139,30 @@ def test_no_hardware_backend():
     assert "subprocess" not in source
     assert "os.system" not in source
     assert "open(" not in source
+
+
+def test_ipv4_mapped_address_is_rejected():
+    intent = _intent()
+    intent["packet"]["src"] = "::ffff:192.0.2.1"
+    result = ipv6_intent.evaluate_intent(intent)
+    assert result["status"] == "invalid"
+
+
+def test_boolean_integer_fields_are_rejected():
+    intent = _intent()
+    intent["packet"]["next_header"] = True
+    assert ipv6_intent.evaluate_intent(intent)["status"] == "invalid"
+    intent = _intent()
+    intent["packet"]["src_port"] = True
+    assert ipv6_intent.evaluate_intent(intent)["status"] == "invalid"
+
+
+def test_claim_scope_is_echoed():
+    result = ipv6_intent.evaluate_intent(_intent())
+    assert result["evidence_scope"]["claim_scope"] == "upstream-mt7621"
+    assert result["evidence_scope"]["mt7621_selection"] == "upstream-mt7621"
+
+
+def test_timestamp_requires_refresh():
+    result = ipv6_intent.evaluate_intent(_intent())
+    assert result["timestamp_refresh_required"] is True

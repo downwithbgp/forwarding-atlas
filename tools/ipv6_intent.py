@@ -102,9 +102,12 @@ def _ipv6(value: Any, field: str) -> ipaddress.IPv6Address:
     if not isinstance(value, str):
         raise ValueError(f"{field}: expected an IPv6 address string")
     try:
-        return ipaddress.IPv6Address(value)
+        address = ipaddress.IPv6Address(value)
     except ValueError as exc:
         raise ValueError(f"{field}: not an IPv6 address: {value!r}") from exc
+    if address.ipv4_mapped is not None or "." in value:
+        raise ValueError(f"{field}: IPv4-mapped/compatible IPv6 addresses are out of scope")
+    return address
 
 
 def _words(address: ipaddress.IPv6Address) -> list[int]:
@@ -146,7 +149,7 @@ def _validate(intent: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None
     src = _ipv6(packet.get("src"), "packet.src")
     dst = _ipv6(packet.get("dst"), "packet.dst")
     next_header = packet.get("next_header")
-    if not isinstance(next_header, int) or not 0 <= next_header <= 255:
+    if type(next_header) is not int or not 0 <= next_header <= 255:
         return None, "invalid", "packet.next_header must be an integer 0..255"
     for name, default, maximum in (
         ("flow_label", 0, 0xFFFFF),
@@ -154,7 +157,7 @@ def _validate(intent: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None
         ("hop_limit", 64, 0xFF),
     ):
         value = packet.get(name, default)
-        if not isinstance(value, int) or not 0 <= value <= maximum:
+        if type(value) is not int or not 0 <= value <= maximum:
             return None, "invalid", f"packet.{name} must be an integer 0..{maximum}"
 
     if match == "3tuple":
@@ -166,9 +169,9 @@ def _validate(intent: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None
             return None, "unsupported", "5tuple offload requires TCP or UDP"
         src_port = packet.get("src_port")
         dst_port = packet.get("dst_port")
-        if not isinstance(src_port, int) or not 0 <= src_port <= 65535:
+        if type(src_port) is not int or not 0 <= src_port <= 65535:
             return None, "invalid", "5tuple intent requires src_port 0..65535"
-        if not isinstance(dst_port, int) or not 0 <= dst_port <= 65535:
+        if type(dst_port) is not int or not 0 <= dst_port <= 65535:
             return None, "invalid", "5tuple intent requires dst_port 0..65535"
 
     state = intent["state"]
@@ -191,9 +194,10 @@ def _validate(intent: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None
         return None, "unsupported", f"egress kind is not representable: {egress_kind!r}"
     if set(egress) - {"kind", "index", "index_provenance"}:
         return None, "invalid", "unknown egress key(s)"
-    if egress_kind == "gmac" and egress.get("index") not in (0, 1, 2):
+    index = egress.get("index")
+    if egress_kind == "gmac" and (type(index) is not int or index not in (0, 1, 2)):
         return None, "invalid", "gmac egress requires index 0..2"
-    if egress_kind == "dsa" and egress.get("index") not in range(7):
+    if egress_kind == "dsa" and (type(index) is not int or index not in range(7)):
         return None, "invalid", "dsa egress requires index 0..6"
     if egress_kind == "cpu" and "index" in egress:
         return None, "invalid", "cpu egress must not carry an index"
@@ -311,6 +315,7 @@ def evaluate_intent(intent: dict[str, Any]) -> dict[str, Any]:
         "entry_type": ENTRY_TYPE_FOR_MATCH[match],
         "entry_size": len(raw),
         "entry_bytes_hex": raw.hex(),
+        "timestamp_refresh_required": True,
         "match": match,
         "match_fields": match_fields,
         "ignored_fields": [
@@ -337,7 +342,10 @@ def evaluate_intent(intent: dict[str, Any]) -> dict[str, Any]:
         "state": normalized["state"],
         "evidence_scope": {
             "format": "upstream-generic",
-            "mt7621_selection": "upstream-mt7621",
+            "claim_scope": normalized["claim_scope"],
+            "mt7621_selection": (
+                "upstream-mt7621" if normalized["claim_scope"] == "upstream-mt7621" else "not_asserted"
+            ),
             "silicon": "UNKNOWN",
         },
         "resource_dependencies": [

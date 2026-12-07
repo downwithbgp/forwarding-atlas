@@ -162,9 +162,9 @@ def test_codec_has_no_hardware_backend():
 
 
 def test_v1_ipv6_ib2_fields_are_kept():
-    raw = foe_codec.encode("mtk-v1-80", {"state": 2, "packet_type": 4, "qid": 1, "dscp": 46})
-    decoded = foe_codec.decode("mtk-v1-80", raw)
-    assert decoded["body_supported"] is False
+    raw = foe_codec.encode("mtk-v1-80-ipv6-3t", {"state": 2, "packet_type": 4, "qid": 1, "dscp": 46})
+    decoded = foe_codec.decode("mtk-v1-80-ipv6-3t", raw)
+    assert decoded["body_supported"] is True
     assert decoded["fields"]["qid"] == 1
     assert decoded["fields"]["dscp"] == 46
     assert "orig_src_ip" not in decoded["fields"]
@@ -242,8 +242,23 @@ def test_v1_ipv6_6rd_fields_roundtrip():
 def test_v1_ipv6_5t_port_order_and_offsets():
     raw = foe_codec.encode(
         "mtk-v1-80-ipv6-5t",
-        {"state": 2, "packet_type": 5, "dest_port": 443, "src_port": 12345, "qid": 3, "etype": 0x86DD},
+        {
+            "state": 2,
+            "packet_type": 5,
+            "src_ip_0": 0x20010DB8,
+            "src_ip_3": 1,
+            "dest_ip_0": 0x20010DB8,
+            "dest_ip_3": 2,
+            "dest_port": 443,
+            "src_port": 12345,
+            "qid": 3,
+            "etype": 0x86DD,
+        },
     )
+    assert raw[4:8] == (0x20010DB8).to_bytes(4, "little")
+    assert raw[16:20] == (1).to_bytes(4, "little")
+    assert raw[20:24] == (0x20010DB8).to_bytes(4, "little")
+    assert raw[32:36] == (2).to_bytes(4, "little")
     assert raw[36:38] == (443).to_bytes(2, "little")
     assert raw[38:40] == (12345).to_bytes(2, "little")
     assert raw[56] & 0x0F == 3
@@ -274,3 +289,10 @@ def test_v1_ipv6_3t_rejects_ports():
             "mtk-v1-80-ipv6-3t",
             {"packet_type": 4, "dest_port": 443},
         )
+
+
+def test_reserved_field_cannot_be_changed():
+    with pytest.raises(foe_codec.CodecError):
+        foe_codec.encode("mtk-v1-80-ipv6-5t", {"packet_type": 5, "_rsv0": 1})
+    with pytest.raises(foe_codec.CodecError):
+        foe_codec.encode("mtk-v1-80", {"packet_type": 0, "reserved_0": 1})

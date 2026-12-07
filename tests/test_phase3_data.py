@@ -191,3 +191,5 @@ def test_ipv6_applicability_features_declare_claim_scope():
     }
     for feature in features:
         assert feature.get("claim_scope") in allowed, feature["id"]
+        if feature.get("claim_scope") == "silicon":
+            assert feature["evidence_label"] in {"EXPERIMENTALLY-VERIFIED", "LIVE-OBSERVED"}, feature["id"]

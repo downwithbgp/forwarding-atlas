@@ -50,7 +50,7 @@ measurement.
 | Charter | `research/ipv6-native/charter.md` | IPv6-native mission, scope, evidence rules, priorities |
 | Closure | `docs/phase4a/closure-and-dependencies.md` | Phase III corrections, PR graph, merge order |
 | Evidence | `research/ipv6-native/evidence.md` | Six-claim reconciliation of the cited sources |
-| Applicability | `research/ipv6-native/applicability.yaml` | IPv6-specific feature matrix with claim scope |
+| Applicability | `platforms/mediatek/mt7621/silicon-applicability.yaml` | IPv6 features with claim scope |
 | Implementation | `research/ipv6-native/implementation-map.md` | Source-pinned Linux path and architecture boundary |
 | FOE format | `platforms/mediatek/mt7621/ipv6-foe.md` | V1 3T/5T/6RD layout, lifecycle, hashing, layout conflict |
 | 3T/5T | `research/ipv6-native/three-tuple-vs-five-tuple.md` | Match semantics and eligible protocol classes |
@@ -108,7 +108,8 @@ The L2 tail is: `vlan1` 60–61, `etype` 62–63, `dest_mac_hi` 64–67, `vlan2`
 - Reserved words are preserved byte-for-byte; an encoder only changes named bits. A decoder for a
   non-matching packet type must not reinterpret the body.
 - Endianness: IPv6 addresses are stored as four host-order 32-bit words after per-word
-  `be32_to_cpu`; ports after `be16_to_cpu`; MAC halves as raw big-endian chunks. Tests pin the 5T
+  `be32_to_cpu`; ports after `be16_to_cpu`; MAC halves as the big-endian field value returned by
+  `get_unaligned_be32`/`be16`, inserted into the little-endian field. Tests pin the 5T
   `dest_port`/`src_port` positions at 36/38 and the IPv6 IB2/L2 positions at 56/60.
 - The IPv4 `mtk-v1-80` behavior (IB2 at 16, L2 at 44) stays unchanged; a regression test pins it.
 
@@ -148,7 +149,7 @@ The L2 tail is: `vlan1` 60–61, `etype` 62–63, `dest_mac_hi` 64–67, `vlan2`
 `entry_format` is unambiguous and selects the body table. `claim_scope` is one of
 `upstream-generic` or `upstream-mt7621`; it is never `silicon`. `lifecycle` is
 `reactive_first_packet` or `proactive_proposed`; `static: true` is rejected unless the lifecycle is
-`proactive_proposed` and the report lists an invalidation owner.
+`proactive_proposed` and the report lists mandatory invalidation events.
 
 The result is a report, never hardware bytes written:
 
@@ -192,8 +193,6 @@ analysis.
 The boundary between Linux flow-table architecture and silicon is explicit: conntrack/flowtable
 lifetime, neighbour resolution, firewall eligibility and rule direction are software; tuple match,
 L2 rewrite, TTL handling, egress selection and aging are hardware candidates.
-
-## 7. Experiment design
 
 ## 7. Experiment design
 

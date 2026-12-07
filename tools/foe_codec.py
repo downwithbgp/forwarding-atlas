@@ -39,6 +39,7 @@ class Field:
     width: int
     description: str = ""
     view: str | None = None
+    reserved: bool = False
 
     @property
     def byte_offset(self) -> int:
@@ -82,8 +83,22 @@ class FoeFormat:
         return [field for field in self.fields if field.view in (None, view)]
 
 
-def _f(name: str, bit_offset: int, width: int, description: str, view: str | None = None) -> Field:
-    return Field(name=name, bit_offset=bit_offset, width=width, description=description, view=view)
+def _f(
+    name: str,
+    bit_offset: int,
+    width: int,
+    description: str,
+    view: str | None = None,
+    reserved: bool = False,
+) -> Field:
+    return Field(
+        name=name,
+        bit_offset=bit_offset,
+        width=width,
+        description=description,
+        view=view,
+        reserved=reserved,
+    )
 
 
 _HNAT_FIELDS = (
@@ -120,9 +135,9 @@ _HNAT_FIELDS = (
     _f("new_dest_ip", 192, 32, "Translated destination IPv4"),
     _f("new_dest_port", 224, 16, "Translated destination port"),
     _f("new_src_port", 240, 16, "Translated source port"),
-    _f("reserved_1", 256, 32, "Reserved"),
-    _f("reserved_2", 288, 32, "Reserved"),
-    _f("reserved_3", 320, 26, "Reserved"),
+    _f("reserved_1", 256, 32, "Reserved", reserved=True),
+    _f("reserved_2", 288, 32, "Reserved", reserved=True),
+    _f("reserved_3", 320, 26, "Reserved", reserved=True),
     _f("action_destination", 346, 6, "Action destination"),
     _f("vlan1", 352, 16, "First VLAN"),
     _f("etype", 368, 16, "Ethertype"),
@@ -165,7 +180,7 @@ _MTK_V1_FIELDS = (
     _f("new_dest_port", 224, 16, "Translated destination port"),
     _f("new_src_port", 240, 16, "Translated source port"),
     _f("entry_timestamp", 256, 16, "Entry timestamp"),
-    _f("reserved_0", 272, 48, "Reserved"),
+    _f("reserved_0", 272, 48, "Reserved", reserved=True),
     _f("udf_tsid", 320, 32, "UDF/TSID"),
     _f("vlan1", 352, 16, "First VLAN"),
     _f("etype", 368, 16, "Ethertype"),
@@ -223,15 +238,15 @@ _IPV6_6RD_BODY_FIELDS = (
     _f("tunnel_dscp", 400, 8, "Tunnel DSCP"),
     _f("tunnel_ttl", 408, 8, "Tunnel TTL"),
     _f("flag", 416, 8, "6RD flags"),
-    _f("pad", 424, 8, "Padding"),
+    _f("pad", 424, 8, "Padding", reserved=True),
     _f("per_flow_6rd_id", 432, 8, "Per-flow 6RD ID"),
-    _f("pad2", 440, 8, "Padding"),
+    _f("pad2", 440, 8, "Padding", reserved=True),
 )
 
 _IPV6_RSV_UDF_FIELDS = (
-    _f("_rsv0", 320, 32, "Reserved"),
-    _f("_rsv1", 352, 32, "Reserved"),
-    _f("_rsv2", 384, 32, "Reserved"),
+    _f("_rsv0", 320, 32, "Reserved", reserved=True),
+    _f("_rsv1", 352, 32, "Reserved", reserved=True),
+    _f("_rsv2", 384, 32, "Reserved", reserved=True),
     _f("udf", 416, 32, "UDF"),
 )
 
@@ -466,6 +481,8 @@ def encode(format_name: str, fields: dict[str, int], base: bytes | None = None, 
         field = fmt.field(name)
         if field.view is not None and field.view != selected:
             raise CodecError(f"{name}: not valid for view {selected}")
+        if field.reserved and int(value) != _extract(raw, field):
+            raise CodecError(f"{name}: reserved field cannot be changed")
         raw = _insert(raw, field, int(value))
     return raw
 
@@ -482,7 +499,13 @@ def format_metadata() -> list[dict]:
             "size": fmt.size,
             "packet_types": fmt.packet_types,
             "fields": [
-                {"name": field.name, "byte_offset": field.byte_offset, "width": field.width, "view": field.view}
+                {
+                    "name": field.name,
+                    "byte_offset": field.byte_offset,
+                    "width": field.width,
+                    "view": field.view,
+                    "reserved": field.reserved,
+                }
                 for field in fmt.fields
             ],
         }
