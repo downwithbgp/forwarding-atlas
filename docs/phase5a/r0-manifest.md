@@ -2,10 +2,10 @@
 
 ## Execution status
 
-**Not executed.** The manifest is admitted in principle, but no observation window has been
-granted. No router contact occurs in this phase. R0 does not require a dedicated specimen,
-a second measurement host or a physical recovery console; it is a short read-only login.
-The admission gate is in `docs/phase5b/observation-window.md`.
+**Executed once — 2026-12-07T21:56:58Z to 21:57:06Z**, inside the owner-granted interval
+`2026-12-07T21:55:00Z–22:25:00Z`. The H7-P admission probe returned `free`; the union lock
+was acquired and released normally; all four commands returned 0. Results and limitations
+are in `docs/phase5b/r0-record.md`.
 
 ## Admitted R0 commands
 
@@ -72,7 +72,8 @@ VTCR user.
 
 ## Safety statement
 
-No command in this manifest was executed on a router. The R0 read is a proposal for a
-future authorized observation; it is not a claim that the production ER-X is currently
-clear for contact. The hook-status read reports only whether the HNAT hooks are installed;
-it does not establish IPv6 offload, entry creation, binding or forwarding.
+The four commands in this manifest were executed once, on 2026-12-07 between 21:56:58Z and
+21:57:06Z, inside the owner-granted interval and under the H7-P union lock. No other
+router-side command was run. The hook-status read reports only whether the HNAT hooks are
+installed; it does not establish IPv6 offload, entry creation, binding or forwarding.
+Results are in `docs/phase5b/r0-record.md`.

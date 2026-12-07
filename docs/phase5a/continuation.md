@@ -7,10 +7,10 @@
 | Branch | `phase5a/shipping-firmware-analysis` |
 | Base | `2fafd232e15361fd07271046337c6f131da76e60` (`main`) |
 | Firmware | EdgeOS 3.0.1 `v3.0.1.5862409.250924.1407`, kernel `4.14.54-UBNT` |
-| Analysis mode | offline only; no vendor binary executed, no module loaded, no hardware write |
+| Analysis mode | offline analysis; one authorized read-only R0 execution (`2026-12-07T21:56:58Z–21:57:06Z`); no vendor binary executed, no module loaded, no hardware write |
 | V-A commit | `5beef4e` (signed) |
 | V-A.1 commit | `7487cb0` (signed) |
-| PR | #6, open and unmerged |
+| PR | #6, merged as `3fbd416` |
 
 ## Phase V-A.1 corrections
 
@@ -53,19 +53,22 @@
 1. Independent review of V-A.1: complete; disposition in `review-v51.md`; all blocking
    findings fixed.
 2. Full pytest/ruff/validate-data: **ALL_OK**; V-A.1 commit `7487cb0` signed and pushed.
-3. PR #6 closure review is complete; the corrected field-ownership record, exact physical
-   protocol and campaign designs are in `docs/phase5b/`. Merge is authorized after CI,
-   signature verification and full qualification; merge commit only.
-4. Future lab experiment: one pre/post-bind snapshot of a hardware-created UNBIND entry
+3. PR #6 closure review is complete; merged as merge commit `3fbd416`. The corrected
+   field-ownership record, exact physical protocol and campaign designs are in
+   `docs/phase5b/`.
+4. R0 executed once on 2026-12-07 (21:56:58Z–21:57:06Z) inside the owner-granted window;
+   results are in `docs/phase5b/r0-record.md`. Do not rerun R0 without a fresh grant.
+5. Future lab experiment: one pre/post-bind snapshot of a hardware-created UNBIND entry
    on a recoverable ER-X; no production instrumentation.
-5. Flow-label lab experiment only after source applicability is accepted.
+6. Flow-label lab experiment only after source applicability is accepted.
 
 ## Next-session starting point
 
-Read `docs/phase5b/README.md`, `docs/phase5a/lifecycle.md`,
-`docs/phase5a/flow-label.md` and `docs/phase5a/physical-verification.md`. Do **not**
-implement the withdrawn CPU port/protocol patch. The first task is B2 verification: observe
-whether the hardware-created UNBIND entry's lookup fields exactly equal the controlled
-ingress tuple and whether the CPU bind preserves them. A nonzero value is not sufficient.
-No production-router mutation is authorized; R0 is blocked until the owner grants an
-observation window.
+Read `docs/phase5b/README.md`, `docs/phase5b/r0-record.md`,
+`docs/phase5a/lifecycle.md`, `docs/phase5a/flow-label.md` and
+`docs/phase5a/physical-verification.md`. Do **not** implement the withdrawn CPU
+port/protocol patch. R0 is complete; the next physical task is P1 admission, not another R0.
+The first scientific observation is still B2: whether the hardware-created UNBIND entry's
+lookup fields exactly equal the controlled ingress tuple and whether the CPU bind preserves
+them. A nonzero value is not sufficient. No production-router mutation beyond the completed
+R0 is authorized.

@@ -25,8 +25,8 @@ write backend.
 - No absolute host paths, credentials, private keys, device-specific identifiers or
   production configuration are included.
 - The firmware is stored privately outside the repository.
-- No vendor binary was executed, no module was loaded, no register/FOE/ACL write was
-  performed and no live router was contacted.
+- During Phase V-A, no vendor binary was executed, no module was loaded, no register/FOE/ACL
+  write was performed and no live router was contacted.
 
 ## Residual risk
 

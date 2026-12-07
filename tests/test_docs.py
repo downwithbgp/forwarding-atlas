@@ -76,5 +76,5 @@ def test_no_sensitive_tokens_in_tracked_text(repo_root: Path):
 
 def test_readme_safety_statement(repo_root: Path):
     readme = (repo_root / "README.md").read_text(encoding="utf-8")
-    assert "No physical experiments have been executed" in readme
+    assert "One authorized read-only R0 inspection has been executed" in readme
     assert "production er-x" in readme.lower()

@@ -27,27 +27,28 @@ window is explicitly granted. No new physical authorization is created here.
 
 ## Acceptance criteria
 
-- [ ] A focused closure review records the corrected claims, the preserved withdrawal and
+- [x] A focused closure review records the corrected claims, the preserved withdrawal and
   the merge gate.
-- [ ] The PR description, executive report, capability ledgers and README carry the
+- [x] The PR description, executive report, capability ledgers and README carry the
   corrected ownership interpretation.
-- [ ] `docs/phase5a/physical-verification.md` is a corrected exact protocol and includes
+- [x] `docs/phase5a/physical-verification.md` is a corrected exact protocol and includes
   the minimum lab instrumentation needed if shipping diagnostics are insufficient.
-- [ ] The coordination record names the H7-P shared-lock mechanism, the owner action and
-  the exact confirmation required; it does not claim clearance.
-- [ ] The R0 record states either actual results or the precise blocker, with limitations.
-- [ ] P1 is an execution package; P2 and P3 are experiment specifications; none claims
+- [x] The coordination record names the H7-P shared-lock mechanism, the owner action and
+  the exact confirmation required; it does not claim clearance before the grant.
+- [x] The R0 record states the actual results and limitations.
+- [x] P1 is an execution package; P2 and P3 are experiment specifications; none claims
   authorization.
-- [ ] The readiness record names confirmed equipment, candidate endpoints, recovery
+- [x] The readiness record names confirmed equipment, candidate endpoints, recovery
   prerequisites and unresolved items.
-- [ ] Full repository qualification passes; branch commits are signed; PR #6 is merged
+- [x] Full repository qualification passes; branch commits are signed; PR #6 is merged
   with a merge commit only.
-- [ ] No live router contact, traffic, register/FOE/ACL write, parser-mode change, kernel
-  replacement or module load occurred in this phase.
+- [x] No live router contact beyond the single authorized R0, no experimental traffic,
+  register/FOE/ACL write, parser-mode change, kernel replacement or module load occurred.
 
 ## Constraints
 
-- Documentation and offline analysis only until the observation window is granted.
+- Documentation and offline analysis, except for the single owner-authorized R0 execution
+  recorded in `docs/phase5b/r0-record.md`.
 - Do not modify, clear or bypass another project's coordination state.
 - Do not add production-kernel instrumentation.
 - Do not commit private firmware, captures, production addressing or host paths.

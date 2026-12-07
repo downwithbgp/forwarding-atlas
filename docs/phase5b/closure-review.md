@@ -78,5 +78,6 @@ to state the corrected interpretation and the physical-campaign boundary.
 
 The exact IPv6 lookup-field values on MT7621 hardware are **unobserved**. The
 hardware-owned-key model is inferred from source, binary and architecture, not from a raw
-DMA snapshot. R0 is blocked on an observation window. P1–P3 are designs, not authorizations.
-No physical claim is made by this closure.
+DMA snapshot. R0 executed once inside the owner-granted window and established kernel,
+firmware and HNAT hook-status correspondence only. P1–P3 are designs, not authorizations.
+No physical path claim is made by this closure.

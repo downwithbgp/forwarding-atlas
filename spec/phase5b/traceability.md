@@ -15,6 +15,5 @@
 
 ## Status
 
-All requirements are addressed by documentation and offline qualification in this phase.
-R0 execution remains conditional on the owner-granted observation window; P1–P3 remain
-design-only and unauthorized.
+All requirements are addressed. R0 executed once on 2026-12-07 inside the owner-granted
+window; P1–P3 remain design-only and unauthorized.

@@ -148,6 +148,8 @@ The instruction analysis uses Capstone with `CS_MODE_MIPS32 + CS_MODE_LITTLE_END
 - `INFERRED`: a consistent interpretation that was not executed or physically verified.
 - `UNRESOLVED`: competing explanations remain.
 
-Code presence is not hardware proof. No vendor binary was executed, no module was
-loaded, no register/FOE/ACL write was performed and no live router was contacted.
+Code presence is not hardware proof. During Phase V-A, no vendor binary was executed, no
+module was loaded, no register/FOE/ACL write was performed and no live router was contacted.
+The later owner-authorized read-only R0 inspection is recorded in
+`docs/phase5b/r0-record.md`; it does not change these Phase V-A evidence limits.
 Hardware acceptance and physical semantics remain unverified.

@@ -74,7 +74,10 @@ what makes those citations checkable by a reader.
 ## Notes
 
 - No formal software release or version tag was created.
-- The production EdgeRouter X has not been contacted. Physical experimentation remains unauthorized.
+- At publication time, the production EdgeRouter X had not been contacted. The later
+  owner-authorized read-only R0 inspection is recorded in
+  [`phase5b/r0-record.md`](phase5b/r0-record.md); no further physical experimentation is
+  authorized by the publication record.
 - The publication record update commit is the final remote HEAD after it is pushed. The final answer
   records that value from `git ls-remote`.
 - The recovery bundle contains the original sensitive history by design and remains private, outside

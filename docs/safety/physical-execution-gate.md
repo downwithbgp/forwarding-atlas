@@ -1,10 +1,13 @@
 # Physical execution gate
 
-**Status:** Defined. **Not passed. No physical execution is authorized.**
+**Status:** Defined. A single owner-authorized, read-only R0 inspection was executed on
+2026-12-07 (`docs/phase5b/r0-record.md`); it recorded kernel, firmware and HNAT hook status
+only. No R1 or higher-risk physical execution is authorized.
 **Applies to:** any future experiment that sends traffic to, configures, observes or otherwise
 touches a physical router or switch.
-**Phase I:** the production EdgeRouter X has not been contacted, logged into, reconfigured or used
-to generate traffic. Phase I executes only synthetic and isolated Linux-namespace experiments.
+**Phase I:** historically, the production EdgeRouter X had not been contacted, logged into,
+reconfigured or used to generate traffic; Phase I executed only synthetic and isolated
+Linux-namespace experiments.
 
 ---
 

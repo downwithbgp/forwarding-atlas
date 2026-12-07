@@ -16,11 +16,15 @@ MT7621 silicon-discovery programme** and the **Phase IV-A native IPv6 silicon ex
 Forwarding Atlas. It is a scientific investigation, not a router optimisation project and not a
 product.
 
-- **No physical experiments have been executed.** The production Ubiquiti EdgeRouter X has not
-  been contacted, logged into, interrogated, reconfigured or used to generate traffic.
-- **No results from the production device are reported.** All executable results in this
-  repository are from a synthetic device under test (DUT) and from isolated Linux network
-  namespaces.
+- **One authorized read-only R0 inspection has been executed.** On 2026-12-07, inside an
+  owner-granted window, the production Ubiquiti EdgeRouter X was contacted once read-only to
+  record kernel identity, firmware identity and HNAT hook status. No configuration change,
+  experimental traffic, table/register/FOE/ACL access, module load, kernel change or service
+  restart was performed. See [`docs/phase5b/r0-record.md`](docs/phase5b/r0-record.md).
+- **No physical experimental traffic or hardware-path results are reported.** Apart from the
+  R0 identity/hook-status read, all executable results in this repository are from a synthetic
+  device under test (DUT) and from isolated Linux network namespaces. R0 does not establish
+  IPv6 offload, FOE entry creation, binding or forwarding.
 - **Phase II-B real-data inference qualification failed.** The oracle-free latent-regime learner
   detected neither clear positive scenario (0/3 on the 6 ms step and 0/3 on the stateful token
   bucket) and produced one false positive in three unchanged negative controls, although the
@@ -72,11 +76,11 @@ product.
   physical experiment was performed. See
   [`docs/phase5a/executive-report.md`](docs/phase5a/executive-report.md) and the
   [exact physical verification protocol](docs/phase5a/physical-verification.md).
-- **Phase V-B closure and physical-campaign admission is offline.** The corrected protocol,
-  observation-window blocker, R0 record and P1/P2/P3 designs are in
-  [`docs/phase5b/`](docs/phase5b/README.md). No new R1–R5 authorization is granted. The
-  owner's current instruction keeps the existing conditional R0 authorization in force;
-  R0 runs only after the owner records the bounded interval and the four admitted commands.
+- **Phase V-B closure and R0 reconnaissance are complete.** The corrected protocol,
+  observation-window record, R0 result and P1/P2/P3 designs are in
+  [`docs/phase5b/`](docs/phase5b/README.md). R0 executed once on 2026-12-07 within the
+  owner-granted window; kernel/firmware correspondence and HNAT hook status are recorded.
+  P1–P3 remain design-only, and no new R1–R5 authorization is granted.
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

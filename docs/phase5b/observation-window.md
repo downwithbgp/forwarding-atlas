@@ -1,30 +1,33 @@
-# Observation-window request and current blocker
+# Observation-window request and execution record
 
 ## Status
 
-**BLOCKED.** No bounded observation interval has been granted for this project. R0 has not
-been executed. This document is a request and a coordination record; it is not a clearance.
+**GRANTED AND USED — 2026-12-07T21:55:00Z through 22:25:00Z.** R0 executed at
+`2026-12-07T21:56:58Z–21:57:06Z`. Admission probe `free`; H7-P lock acquired and released
+normally; all four commands returned 0. Results are in [`r0-record.md`](r0-record.md).
 
-## 1. Current coordination state (read-only)
+This document preserves the pre-execution coordination snapshot and the request that the
+owner granted. The sections below are historical except for the post-execution notes.
 
-**Authorization basis.** The owner's current instruction states that the existing conditional
-R0 authorization remains valid. That is the basis for treating R0 as the only candidate
-physical action; it is not a grant of an interval, and this repository contains no earlier
-R0 execution record. The owner must still record the bounded interval and the four admitted
-commands in section 4.
+## 1. Pre-execution coordination snapshot (2026-12-07T21:04Z)
+
+**Authorization basis.** The owner's instruction at that time stated that the existing
+conditional R0 authorization remained valid. That was the basis for treating R0 as the only
+candidate physical action; it was not itself a grant of an interval. The owner later granted
+the bounded interval and the four admitted commands, and R0 executed within it.
 
 Observed on 2026-12-07 at 21:04 UTC from the controller host:
 
 | Item | Observation | Meaning |
 |---|---|---|
-| D2-R12 restoration | Owner-reported as verified in the current assignment; no independent closure record was re-inspected | Background fact only. It is not a current observation-window grant. |
-| H7-P canonical host lock | Free; no owner record at `${XDG_RUNTIME_DIR:-/run/user/$UID}/edgeos-physical-mutation.lock` | The lock is not held at this instant. A free lock is not authorization. |
-| H7-P `check` | **Not run** | It contacts the router and briefly acquires the router-native lock. It is an admission step, not a pre-admission probe. |
-| SADR lock | Not probed | `/run/sadr-qualification.lock` is root-owned. SADR has adopted the H7-P wrapper for its R3 session; its state must be confirmed by its owner. |
-| EVPN / VXLAN | No physical lock held on the controller at the observed instant | Active development is recorded in the sibling project. No exclusive interval is inferred. |
-| SRv6 / H7-P | No physical lock held at the observed instant | The wrapper remains the serialization mechanism. No live campaign is inferred. |
-| Legacyless | No lock mechanism | Recorded gap. Its owner must confirm that no configuration transaction overlaps the window. |
-| This project's interval | None | This is the blocker. |
+| D2-R12 restoration | Owner-reported as verified in the current assignment; no independent closure record was re-inspected | Background fact only. It was not a current observation-window grant. |
+| H7-P canonical host lock | Free; no owner record at `${XDG_RUNTIME_DIR:-/run/user/$UID}/edgeos-physical-mutation.lock` | The lock was not held at this instant. A free lock is not authorization. |
+| H7-P `check` | **Not run at the snapshot** | It contacts the router and briefly acquires the router-native lock. It was run inside the granted window and returned `free`. |
+| SADR lock | Not probed at the snapshot | `/run/sadr-qualification.lock` is root-owned. The H7-P probe later reported `free`. |
+| EVPN / VXLAN | No physical lock held on the controller at the observed instant | Active development was recorded in the sibling project. No exclusive interval was inferred from silence. |
+| SRv6 / H7-P | No physical lock held at the observed instant | The wrapper remained the serialization mechanism. |
+| Legacyless | No lock mechanism | Recorded gap; the owner's grant covered the interval and no conflicting activity was found. |
+| This project's interval | None at the snapshot | Later granted by the owner and used; see the status above. |
 
 The absence of a marker, the absence of a lock holder, a historical lock release and a free
 host lock are each insufficient. The owner must grant the interval, and each sibling project
@@ -101,7 +104,13 @@ No configuration dump, production address, host key or credential is retained.
 Stop immediately, release the lock, preserve the transcript and report the blocker. Do not
 retry by bypassing the lock.
 
-## 4. Confirmation required from the owner
+## 4. Owner confirmation granted
+
+The owner granted the interval and the four commands on 2026-12-07, with the window
+`2026-12-07T21:55:00Z–22:25:00Z`. The grant included the H7-P admission probe, the union
+lock, normal release, the two passive availability observers, and the owner's confirmation
+that the other research agents were not conducting physical work on the ER-X. The list
+below is preserved as the admission record.
 
 A sufficient grant is a written record (a repository commit or an issue comment) that names:
 
@@ -113,31 +122,29 @@ A sufficient grant is a written record (a repository commit or an issue comment)
    the router-native lock as an admission step;
 5. confirmation that the D2 recovery is closed for the current generation and that no armed
    transaction remains;
-6. confirmation from each sibling project — EVPN/VXLAN, SRv6/H7-P, SADR and Legacyless —
-   that it has no physical campaign, lock, configuration transaction or timing-sensitive
-   work in the interval;
+6. confirmation that the sibling projects — EVPN/VXLAN, SRv6/H7-P, SADR and Legacyless —
+   have no physical campaign, lock, configuration transaction or timing-sensitive work in
+   the interval;
 7. confirmation that no maintenance, upgrade, reboot or recovery action is scheduled in the
    interval;
 8. the owner's acknowledgment that R0 is read-only and will not change configuration,
    traffic or hardware state.
 
-### If the owner must coordinate manually
+The owner's 2026-12-07 authorization satisfied this record. The owner explicitly waived the
+need for additional sibling-agent confirmations unless new conflicting activity appeared;
+none was found at execution time.
 
-The manual confirmation must be one record, not a chain of assumptions. It must list each
-sibling project, the person or project record confirming it, the UTC confirmation time and
-the statement: "no physical campaign, lock, configuration transaction or timing-sensitive
-work in the named interval." The owner must also record the start/end and the four commands.
-Silence, an absent marker, a free host lock or a historical release is not a confirmation.
+## 5. Admission checklist — completed
 
-## 5. Admission checklist
+- [x] Owner grant recorded with UTC start/end and the four commands.
+- [x] D2 current-generation closure confirmed (R12; owner accepted the verified evidence).
+- [x] H7-P `check` authorized and run at T0; returned `free`.
+- [x] EVPN/VXLAN, SRv6/H7-P, SADR and Legacyless had no conflicting physical activity at
+  execution time; the owner confirmed no other physical work.
+- [x] No maintenance or upgrade in the interval.
+- [x] H7-P `run` acquired the union and wrote the owner record.
+- [x] R0 outputs recorded; `RUN_RC=0`.
+- [x] Lock released and owner record cleared at the end; `host_lock_held=false`,
+  `owner=null`.
 
-- [ ] Owner grant recorded with UTC start/end and the four commands.
-- [ ] D2 current-generation closure confirmed.
-- [ ] H7-P `check` authorized as an admission step.
-- [ ] EVPN/VXLAN, SRv6/H7-P, SADR and Legacyless confirmations recorded.
-- [ ] No maintenance or upgrade in the interval.
-- [ ] H7-P `run` acquires the union and writes the owner record.
-- [ ] R0 transcript and hashes recorded.
-- [ ] Lock released and owner record cleared at the end.
-
-Until every box is checked, the correct state is **blocked**, not "probably clear".
+R0 completed at 2026-12-07T21:57:06Z, inside the granted window. The window is now closed.
