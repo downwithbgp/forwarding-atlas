@@ -43,9 +43,10 @@ The list is unchanged in the inspected current tree.
 ## 2. Geometry
 
 The MT7621 SoC data uses `.foe_entry_size = MTK_FOE_ENTRY_V1_SIZE`; the V1 entry is 80 bytes. The
-driver allocates `MTK_PPE_ENTRIES * foe_entry_size` with `dmam_alloc_coherent()`, i.e. a page-aligned
-DMA buffer, and `MTK_PPE_ENTRIES` is 16,384. The first block is therefore 128 entries × 80 bytes =
-10,240 bytes, starting at a 1,024-byte-aligned base.
+driver allocates `MTK_PPE_ENTRIES * foe_entry_size` with `dmam_alloc_coherent()`; the API does not
+document a page-alignment guarantee, so the arithmetic is checked for every base offset rather than
+assuming one. `MTK_PPE_ENTRIES` is 16,384. The first block is 128 entries × 80 bytes = 10,240 bytes;
+at a 1,024-byte-aligned base:
 
 An entry crosses a 1,024-byte boundary when its inclusive byte range spans two boundary intervals.
 For a 1,024-byte-aligned base:
@@ -66,19 +67,26 @@ therefore `(12, 25, 38, 51, 76, 89, 102, 115)`, but the source list contains onl
 Across 16,384 entries the source reserves 7 × 128 = **896** slots; the computed set reserves
 8 × 128 = **1,024**. The corresponding usable counts are **15,488** vs **15,360**.
 
+With the vendor 4K-entry/64-byte configuration the same tool returns **no crossings**:
+`per_block_crossings(128, stride=64) == ()`, and entry 115 spans bytes 7,360–7,423, inside one
+1 KiB block. The skip list is a geometric no-op under that layout. Parity also does not explain the
+omission: 25, 51 and 89 are odd and present.
+
 ## 3. Is entry 115 reachable?
 
-Yes under the inspected hash/commit path:
+It is reachable in the vendor lineage, but not through the current upstream commit path:
 
-- `mtk_ppe_hash_entry()` computes `hash <<= 1; hash &= MTK_PPE_ENTRIES - 1`, so the bucket start is
-  even.
-- `mtk_foe_entry_commit()` tries `&ppe->foe_table[hash]`; if that entry is not usable, it increments
-  the pointer and `hash++` and tries the next entry.
-- Entry 115 is odd, so it is reachable as the second entry of bucket 114. It is not inherently
-  unused or reserved by the hash.
+- Current upstream `mtk_ppe_hash_entry()` derives an even index and `mtk_foe_entry_commit()` writes
+  exactly that entry. The inspected upstream code has no `hash+1` fallback.
+- The vendor 4.14.54 `mtk_offload.c` uses a two-way hash (`hash &= 0x7ff; hash *= 2`), checks the
+  first slot with `mtk_check_entry_available()`, and increments to the next slot (`ohash += 1`) when
+  the first is occupied. Odd entries are reachable there.
+- Entry 115 is odd, so it is reachable as the second slot of the vendor two-way hash. In current
+  upstream it is a legal table index but not a hash target. In neither case is it inherently reserved
+  by the list.
 
-Even entries are reachable as bucket starts; odd entries are reachable through the fallback. The
-arithmetic does not show a reachability reason to omit 115.
+The arithmetic does not show a reachability reason to omit 115; parity is not the explanation because
+25, 51 and 89 are odd and present.
 
 ## 4. Does any fixed base offset reproduce the source list?
 
@@ -99,7 +107,7 @@ choice.
 | Simple omission/off-by-one in the original list | A later fix adds 115, or the author confirms | No later change found; unresolved |
 | The comment is not the real mechanism | A different hardware fetch granularity or bucket rule | No public evidence found; unresolved |
 | A hardware/ownership reason excludes 115 | A datasheet/erratum or maintainer explanation | No public evidence found; unresolved |
-| The original environment used a different stride/base | A different `foe_entry_size` or allocation alignment | The inspected MT7621 path uses V1 80-byte entries and page-aligned DMA; unresolved for the original author's setup |
+| The original environment used a different stride/base | A different `foe_entry_size` or allocation alignment | The inspected MT7621 path uses V1 80-byte entries; the vendor 64-byte layout has no crossings; allocation alignment is not documented and is covered by the brute-force check. Unresolved for the original author's setup |
 | The list is deliberately partial (a workaround, not an exhaustive set) | A commit message or discussion saying so | Commit message is silent; unresolved |
 
 The 1,024-byte boundary could be a proxy for a DMA fetch or cache-line constraint rather than the
@@ -117,15 +125,16 @@ silicon erratum. Do not assert a bug.
 A concise maintainer question:
 
 > The MT7621 FOE init code marks entries 12, 25, 38, 51, 76, 89 and 102 per 128 static as crossing a
-> 1024-byte boundary. With 80-byte entries and a page-aligned table, entry 115 (bytes 9200-9279) also
-> crosses 9216, and the driver's even-bucket plus hash+1 fallback can use it. Is 115 intentionally
-> excluded, or should it be reserved too? I am not asserting a bug; I am trying to establish the
-> original hardware constraint before proposing a change.
+> 1024-byte boundary. With 80-byte entries and a 1 KiB-aligned base, entry 115 (bytes 9200-9279) also
+> crosses 9216. No fixed base offset reproduces the source list; the vendor two-way hash path can use
+> odd second slots, while current upstream writes the exact hash entry. Is 115 intentionally
+> excluded, or should it be reserved too? I have not run a hardware experiment and I am not asserting
+> a bug; I am trying to establish the original hardware constraint before proposing a change.
 
 ## 7. Verdict
 
-Under contiguous 80-byte V1 entries and a 1 KiB-aligned table, entry 115 crosses a boundary, is
-reachable through the hash fallback, and is absent from the source list. No fixed base offset
-reproduces the list. Whether the omission is intentional is **unresolved**. The effective
+Under contiguous 80-byte V1 entries and a 1 KiB-aligned base, entry 115 crosses a boundary, is
+reachable through the vendor two-way hash path, and is absent from the source list. No fixed base
+offset reproduces the list. Whether the omission is intentional is **unresolved**. The effective
 reservation remains **896–1,024** entries, and the usable range remains **15,360–15,488**. This is a
 maintainer question, not a bug report.

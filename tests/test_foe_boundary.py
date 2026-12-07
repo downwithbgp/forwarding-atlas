@@ -52,3 +52,8 @@ def test_report_is_serialisable():
     assert report["entry_115_range"] == (9200, 9279)
     assert report["entry_115_crosses"] is True
     assert report["offsets_reproducing_source"] == ()
+
+
+def test_vendor_64_byte_layout_has_no_crossings():
+    assert foe_boundary.per_block_crossings(128, stride=64) == ()
+    assert foe_boundary.entry_byte_range(115, stride=64) == (7360, 7423)

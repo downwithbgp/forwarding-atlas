@@ -21,8 +21,9 @@ switch ingress port
 - The MT7621 integrated switch can forward L2 frames among its ports without the PPE.
 - The CPU/conduit port feeds `gmac0` and the Frame Engine; the PPE consumes frames that reach the
   SoC and uses its own FOE table.
-- The switch ACL is per-port-enabled and, per the RFC author, its action happens **before the FDB
-  lookup**. That is a source claim, not a hardware measurement.
+- The switch ACL is per-port-enabled and its action happens **before the FDB lookup**. The RFC text
+  states: “the ACL action happens before the FDB lookup.” That is a source claim, not a hardware
+  measurement.
 - ACL and PPE are separate blocks with separate tables. ACL does not program the FOE table, and the
   PPE does not read the ACL table.
 

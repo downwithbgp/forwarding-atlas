@@ -22,7 +22,7 @@ resources:
       - "RFC 2021-07-28 defines VTCR functions 4/5 pattern, 8/9 mask, 10/11 action; 16-bit BIT_CMP/CMP_PAT; offset types 0-6 including IPV6_HEADER; PORT_ACL_EN bit 10."
       - "Ralink switch_gsw.c is compiled for CONFIG_RALINK_MT7620 or CONFIG_RALINK_MT7621 and implements pattern/mask/action table writes."
       - "MediaTek switch_fun.c exposes direct table-add commands with 64/32/32 (MT7530-class) and 256/128/128 (MT7531-class) index limits."
-      - "The RFC's only demonstrated rule is an unconditional CPU trap (mask 0), not arbitrary IPv6 classification."
+      - "The RFC's only demonstrated rule is an unconditional CPU trap (zero mask/selection entry), not arbitrary IPv6 classification."
       - "The RFC was superseded by a port-matrix/FID fix; no merged ACL engine exists in the inspected current mt7530 driver."
       - "Related Phase III record: switch-qos-acl-mirror (silicon-applicability) and P-11 (open-questions)."
     verification_requirements:
@@ -191,7 +191,7 @@ resources:
     original_function: "Masked 16-bit packet-word comparisons at a selected offset"
     physical_implementation: "UNKNOWN; 64-bit pattern entry (compare mask/pattern + control word); not assumed TCAM"
     current_allocation: "64 entries (MT7530-class) / 256 (MT7531-class) per utility; MT7621 capacity UNKNOWN"
-    configurability: "Offset type 0-6, 7-bit word offset (2-byte units), 8-bit ingress-port bitmap, table-enable, CMP_SEL; mask polarity 1=compare"
+    configurability: "Offset type 0-6, 7-bit word offset (2-byte units), 8-bit ingress-port bitmap, table-enable, CMP_SEL; compare-mask polarity inferred 1=compare from utilities, not established by the RFC's selection-entry write"
     potential_ipv6_reuse: "IPv6 source/destination words, next header, traffic class, flow label, service/tenant words, SID function"
     evidence_label: SOURCE-DERIVED
     confidence: medium-low
@@ -201,7 +201,7 @@ resources:
       - "RFC defines BIT_CMP/CMP_PAT as 16-bit halves of VAWD1; utilities write 0xffff<<16 | value."
       - "Utilities select IPv4 words at offset type 2, word offsets 8/9; EtherType at type 0, word 6."
       - "ACL_SP is the utility port map; WORD_OFST is in 2-byte units; CMP_SEL is unused/unknown."
-      - "A pattern's mask 0 matches unconditionally; the RFC uses this for its CPU-trap rule."
+      - "A zero compare mask is modelled as match-all; the RFC zeroes the mask/selection entry, not a compare mask."
     verification_requirements:
       - "Confirm whether one pattern entry compares 16 or 32 bits and what CMP_SEL selects."
       - "Confirm offset bases and VLAN/extension-header normalization."

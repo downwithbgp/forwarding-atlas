@@ -39,7 +39,8 @@ table size and entry size remain UNKNOWN.
   896–1,024 entries; usable is 15,360–15,488. Actual hardware is UNKNOWN. Phase IV-B.1 pins the
   introducing commit `ba37b7caf1ed`, enumerates the computed crossing set
   `(12, 25, 38, 51, 76, 89, 102, 115)`, shows that no fixed table-base offset reproduces the source
-  list, and shows that entry 115 is reachable through the hash+1 fallback. Whether 115 is
+  list, and shows that entry 115 is reachable through the vendor two-way hash path (current upstream
+  writes the exact hash entry). Whether 115 is
   intentionally excluded remains unresolved; see [`foe-boundary.md`](foe-boundary.md).
 - No inspected driver exposes an "IPv6-only" mode. The flow-config bits can be enabled/disabled, but
   the table/hash/cache remain shared.

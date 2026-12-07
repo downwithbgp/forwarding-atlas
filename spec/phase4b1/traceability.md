@@ -2,7 +2,7 @@
 
 | Requirement | Task | Artifact |
 |---|---|---|
-| R-01 RFC/discussion/supersession pinning | T01 | `research/hardware-reclamation/acl-rfc-recovery.md`, `acl-sources.yaml` |
+| R-01 RFC/discussion/supersession pinning | T01 | `research/hardware-reclamation/acl-rfc-recovery.md`, `source-corpus.yaml` |
 | R-02 Utility lineage/licence/capabilities | T02 | `research/hardware-reclamation/acl-utility-lineage.md` |
 | R-03 Architecture/atlas/MT7621 applicability | T03 | `research/hardware-reclamation/acl-architecture.md` |
 | R-04 IPv6 grammar/capability matrix | T04 | `research/hardware-reclamation/acl-ipv6-grammar.md` |
@@ -14,6 +14,7 @@
 | R-10 Ledger/source reconciliation | T10 | `research/hardware-reclamation/ledger.yaml`, `research/silicon-discovery/source-corpus.yaml` |
 | R-11 Offline-only safety | T01–T09 | charter, experiment package, audit |
 | R-12 Signed commits/PR #5 | T11 | `docs/phase4b1/review.md`, `audit.md`, `continuation.md` |
+| R-13 PSE SRAM disposition | T10 | ledger HR-005/HR-006; charter; no new applicable source evidence in Phase IV-B.1 |
 
 Deliverable: a source-scoped ACL architecture, IPv6 grammar, offline entry model, resource-expression
 analysis, boundary investigation and experiment package, with the Phase IV-B ledger reconciled and

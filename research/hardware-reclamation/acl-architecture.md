@@ -40,11 +40,20 @@ MT7621, and do not assume the MT7530 64/32/32 figures are verified either.
 | `MT7530_VAWD1` | `0x94` | 32-bit table payload word 1 | source-defined; utilities write it |
 | `MT7530_VAWD2` | `0x98` | 32-bit table payload word 2 | source-defined; utilities write it |
 | `MT7530_PCR_P(port)` | `0x2004 + port*0x100` | bit 10 `PORT_ACL_EN` | RFC; per-port enable |
-| ACL IRQ line | register 31, bit 32 in the IRQ map | ACL interrupt | current upstream `mt7530.c` |
+| ACL IRQ / status | `MT7530_SYS_INT_STS` (`0x700c`) bit 31; upstream IRQ map line 31 | ACL interrupt; vendor `gsw_interrupt_mt7621()` reads/acks bits 0-4 and 17 but not bit 31 | current upstream + vendor lineage; hazard |
 
 The VTCR is shared with VLAN table operations. A read of an ACL table entry is therefore not a
 passive operation: it writes the command/index and polls the busy bit. The experiment package treats
 any table read as write-risk.
+
+Source-level MT7621 evidence: the vendor 4.14.54 `mt7530.c` uses the same `0x90/0x94/0x98` block for
+VLAN functions 0/1 through MDIO-indirect access. It does not implement ACL, rate or trTCM
+programming. This proves the table-access block exists on the generation; it does not prove ACL
+ownership or usability.
+
+The ACL status is `SYS_INT_STS` (`0x700c`) bit 31. The vendor handler reads/acks bits 0-4 and 17 but
+not bit 31; a latched ACL status may be unacknowledged. Record STS/IMR and treat a new ACL status bit
+or spurious IRQ as a stop condition.
 
 ### 2.2 Tables
 
@@ -58,8 +67,9 @@ any table read as write-risk.
 | Counter | action index 0-7 | 8 indices | 8 indices | RFC `ACL_CNT_IDX` |
 
 The 64/32/32 and 256/128/128 figures are utility index limits, not measured MT7621 capacities. The
-64-bit mask-entry width is source-confirmed by the utilities; a 256-pattern table cannot be selected
-by one 64-bit mask entry if the mask-entry width is fixed.
+recovered utility payload is 64 bits; a 256-pattern table cannot be selected by one such entry.
+Whether MT7531 uses bank/group selection, multiple mask entries per rule, or a utility limitation is
+unresolved. Do not generalise the 64-bit payload to a silicon limit.
 
 ### 2.3 Command map
 

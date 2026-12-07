@@ -49,8 +49,9 @@ VAWD2 = reserved<<20 | table_enable<<19 | offset_type<<16
         | ingress_portmap<<8 | word_offset<<1 | cmp_sel
 ```
 
-The comparison is modelled as `(packet_word & mask) == (pattern & mask)`. A zero mask matches every
-word; the RFC uses that for its unconditional CPU-trap rule.
+The comparison is modelled as `(packet_word & mask) == (pattern & mask)`. A zero compare mask is
+modelled as match-all; the RFC's zero-mask step writes the mask/selection entry, not a compare mask.
+Compare-mask polarity is inferred from the utilities.
 
 ### 3.3 Mask/selection entry
 

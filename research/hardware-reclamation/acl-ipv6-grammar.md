@@ -78,8 +78,9 @@ combination. The matrix keeps those cases unresolved rather than assuming a recu
 ## 5. Mask, byte order and boundary conditions
 
 - **Mask polarity.** The utilities write `0xffff` in the upper half of `VAWD1` and the compare value
-  in the lower half. The RFC writes mask `0` to match unconditionally. The model uses 1=compare.
-  The inverse polarity is not supported by the inspected examples.
+  in the lower half. The RFC writes the mask/selection entry to zero and presents that as an
+  unconditional match; it does not write a compare mask. The model uses 1=compare, inferred from the
+  utilities. The inverse polarity is not supported by the inspected examples.
 - **Byte order.** The Ralink utility parses an IPv4 address into a host-order 32-bit value, then
   writes the high and low 16-bit halves at IP-header word offsets 8 and 9. That is consistent with
   network-order 16-bit words, but the IPv6 path is untested. Do not assume the same byte order for

@@ -158,10 +158,12 @@ def maintainer_question() -> str:
 
     return (
         "The MT7621 FOE init code marks entries 12, 25, 38, 51, 76, 89 and 102 per 128 static as "
-        "crossing a 1024-byte boundary. With 80-byte entries and a page-aligned table, entry 115 "
-        "(bytes 9200-9279) also crosses 9216, and the driver's even-bucket plus hash+1 fallback can "
-        "use it. Is 115 intentionally excluded, or should it be reserved too? I am not asserting a "
-        "bug; I am trying to establish the original hardware constraint before proposing a change."
+        "crossing a 1024-byte boundary. With 80-byte entries and a 1 KiB-aligned base, entry 115 "
+        "(bytes 9200-9279) also crosses 9216. No fixed base offset reproduces the source list; the "
+        "vendor two-way hash path can use odd second slots, while current upstream writes the exact "
+        "hash entry. Is 115 intentionally excluded, or should it be reserved too? I have not run a "
+        "hardware experiment and I am not asserting a bug; I am trying to establish the original "
+        "hardware constraint before proposing a change."
     )
 
 

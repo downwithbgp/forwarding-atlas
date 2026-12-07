@@ -8,9 +8,10 @@ not claim that the hardware implements the working model.
 
 The capacity values are provisional. The 64/32/32 configuration is the MT7530-class utility figure;
 MT7621's actual table sizes remain unverified. The 256/128/128 configuration is the MT7531 utility
-figure. The 64-bit pattern-selection bitmap is the source-confirmed table-entry width, so a policy
-using pattern index 64 or above is reported as not encodable even when the nominal pattern count
-fits a larger MT7531 table.
+figure. The recovered utility encodes a 64-bit pattern-selection entry, so a policy using pattern
+index 64 or above is reported as not encodable under that entry even when the nominal pattern count
+fits a larger MT7531 table. This is not a silicon limit: MT7531's 256-pattern selection mechanism
+(bank/group select, multiple mask entries) is unresolved.
 """
 
 from __future__ import annotations

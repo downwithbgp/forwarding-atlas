@@ -220,3 +220,10 @@ def test_format_metadata():
     metadata = acl_codec.format_metadata()
     assert {item["name"] for item in metadata} == {"pattern-entry", "mask-entry", "action-entry"}
     assert acl_codec.HARDWARE_ACCESS_NOTE.startswith("offline only")
+
+
+def test_byte_derived_word_vectors():
+    ethertype = int.from_bytes(b"\x86\xdd", "big")
+    assert acl_codec.ethernet_ethertype_pattern(ethertype).matches(ethertype)
+    next_header_word = int.from_bytes(b"\x11\x00", "big")
+    assert acl_codec.ipv6_next_header_pattern(0x11).matches(next_header_word)

@@ -15,7 +15,7 @@ increment.
 
 | Workstream | Artifact |
 |---|---|
-| RFC/discussion/supersession pins | `research/hardware-reclamation/acl-rfc-recovery.md`, `acl-sources.yaml` in the source corpus |
+| RFC/discussion/supersession pins | `research/hardware-reclamation/acl-rfc-recovery.md`, `source-corpus.yaml` |
 | Utility lineage/capabilities | `research/hardware-reclamation/acl-utility-lineage.md` |
 | Architecture/atlas/MT7621 applicability | `research/hardware-reclamation/acl-architecture.md` |
 | IPv6 grammar/matrix | `research/hardware-reclamation/acl-ipv6-grammar.md` |
@@ -47,15 +47,15 @@ increment.
    hypothetical; VLAN/double-tag/extension-header/fragment/encapsulation cases are unresolved or
    unsupported. SRv6 SID-function classification is distinct from endpoint execution.
 5. **Offline model.** `tools/acl_codec.py` encodes/decodes the source-confirmed fields and preserves
-   reserved bits. The 64-bit selection bitmap is a real limit: a 256-pattern table cannot be fully
-   referenced by one recovered mask entry.
+   reserved bits. Under the recovered 64-bit entry, a 256-pattern table cannot be fully referenced;
+   whether MT7531 uses bank/group selection or multiple mask entries is unresolved.
 6. **Policy cost.** Eight /64 tenants cost 40 independent patterns vs 12 shared (70% savings);
    sixteen tenants cost 80 vs 20 (75% savings). MT7531's nominal 256 patterns do not help a naive
    16-tenant independent policy because rule 13 reaches pattern index 64.
 7. **FOE boundary.** The source skip list is 7/128 = 896; contiguous 80-byte entries compute 8/128 =
    1,024 because entry 115 (9,200–9,279) crosses 9,216. No fixed base offset reproduces the source
-   list; 115 is reachable through the hash+1 fallback. The maintainer question is prepared; no bug
-   assertion and no upstream patch.
+   list; 115 is reachable through the vendor two-way hash path (current upstream writes the exact
+   hash entry). The maintainer question is prepared; no bug assertion and no upstream patch.
 8. **No live action.** No register, table, SRAM, classifier, module or router access. The experiment
    is a proposal only.
 

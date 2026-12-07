@@ -97,7 +97,7 @@ The file also contains the same high-level `acl dip`, `acl mac`, `acl ethertype`
 |---|---|---|---|
 | Multiple pattern comparisons per rule | Ralink `acl dip add` writes patterns 0/1 and mask `0x3`; action 0 applies | source-implemented | Demonstrates AND of two 16-bit words for an IPv4 address; not arbitrary rule composition |
 | Shared comparison patterns between rules | Mask-table bitmap selects pattern indices; the structure permits reuse | source-defined / structurally supported | The utilities install one rule at a time; cross-rule sharing is not demonstrated |
-| Packet-field masking | `VAWD1` upper 16 bits are the compare mask; utilities use `0xffff`; RFC uses `0` for match-all | source-implemented | Mask polarity is inferred as 1=compare; a zero mask is match-all |
+| Packet-field masking | `VAWD1` upper 16 bits are the compare mask; utilities use `0xffff`; the RFC zeroes the mask/selection entry, not a compare mask | source-implemented | Compare-mask polarity inferred as 1=compare from the utilities; a zero compare mask is modelled as match-all |
 | IPv6-relative offsets | RFC enum value 6 `MT7530_ACL_IPV6_HEADER` | source-defined | No utility command exercises it; offset base and extension-header handling are unverified |
 | Range comparisons | No range field or command in either utility | unsupported by a single pattern | Ranges would need multiple masked patterns/rules; precedence is unknown |
 | Ingress-port constraints | `ACL_SP` bits 15:8 in `VAWD2`; utilities write the port map | source-implemented | Port-map width/normalization on the integrated switch is unverified |

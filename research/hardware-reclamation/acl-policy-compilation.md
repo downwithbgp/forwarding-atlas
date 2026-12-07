@@ -11,12 +11,13 @@
 | MT7621 candidate | 64 | 32 | 32 | provisional MT7530-class utility figure; **unverified for MT7621** |
 | MT7530 | 64 | 32 | 32 | utility help/index checks |
 | MT7531 | 256 | 128 | 128 | utility help/index checks |
-| Pattern-selection bitmap | 64 | - | - | source-confirmed 64-bit mask entry |
+| Pattern-selection bitmap | 64 | - | - | recovered 64-bit utility entry; MT7531 selection unresolved |
 
 The capacities are configuration inputs, not claims. The model reports a policy that exceeds them
-as `fits=False` rather than hiding the overflow. The 64-bit selection bitmap is a separate limit: a
-rule that needs pattern index 64 or above is `encodable=False` even if the nominal pattern table is
-larger.
+as `fits=False` rather than hiding the overflow. The recovered utility encodes a 64-bit selection
+entry; a rule that needs pattern index 64 or above is `encodable=False` under that entry even if the
+nominal pattern table is larger. This is not a silicon limit: MT7531's bank/group selection or
+multiple-mask mechanism is unresolved.
 
 ## 2. Cost model
 
@@ -24,7 +25,7 @@ A compiled policy counts:
 
 - **patterns**: one 16-bit compare word per pattern entry (the working model);
 - **rules**: one mask entry and one action entry per rule;
-- **actions**: deduplicated action entries;
+- **actions**: model-deduplicated action entries; hardware rule/action indices may be 1:1 (unresolved);
 - **mask bits**: total pattern references across rule masks;
 - **unique patterns referenced**: the shared working set.
 
@@ -84,11 +85,12 @@ eight tenant words.
 
 | Strategy | Patterns | Rules | Actions | Fits 64/32/32 |
 |---|---:|---:|---:|---|
-| Independent | 80 | 16 | 16 | no (pattern overflow) |
-| Shared | 20 | 16 | 16 | yes |
+| Independent | 80 | 16 | 8 (model-deduplicated) | no (pattern overflow) |
+| Shared | 20 | 16 | 8 (model-deduplicated) | yes |
 
 Savings: **60 patterns (75%)**. The independent policy exceeds the provisional 64-pattern budget;
-the shared policy fits. This is the concrete argument for common-prefix sharing.
+the shared policy fits. This is the concrete argument for common-prefix sharing. The action column is
+optimistic: hardware may require one action entry per rule, in which case it is 16 for both rows.
 
 ### 4.3 Eight word-aligned services
 
@@ -126,13 +128,13 @@ With 16 independent tenants and a 256/128/128 configuration:
 
 - pattern count: 80 (fits 256);
 - rules: 16 (fits 128);
-- but the 13th rule references pattern index 64, and the source-confirmed mask entry is 64 bits;
+- but the 13th rule references pattern index 64, and the recovered utility mask entry is 64 bits;
 - the model reports `encodable=False` and `fits=False`.
 
 The shared policy uses 20 patterns and every rule stays below index 64, so it fits. The lesson is
-not "MT7531 has 256 usable patterns"; it is "a 64-bit selection bitmap constrains how a large
-pattern table can be referenced." The actual MT7531 mask-entry semantics for indices 64+ are
-unresolved.
+not "MT7531 has 256 usable patterns"; it is "the recovered 64-bit selection entry constrains how a
+large pattern table can be referenced." The actual MT7531 mask-entry semantics for indices 64+ are
+unresolved; bank/group selection must not be ruled out.
 
 ## 5. Labels
 

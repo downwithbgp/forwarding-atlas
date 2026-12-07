@@ -78,10 +78,11 @@ parser -> 16-bit masked pattern comparisons -> per-pattern hits
 
 Rule precedence, simultaneous-rule combination and default behaviour remain unknown.
 
-The RFC demonstrates a proposed **unconditional CPU-redirection** rule: mask zero makes the
-comparison match all packets, and the action forwards them to the CPU port. It does **not**
-demonstrate arbitrary IPv6 classification, a merged upstream implementation, a physical TCAM or a
-verified comparator width. Those distinctions are preserved in every claim.
+The RFC demonstrates a proposed **unconditional CPU-redirection** rule: the zero mask/selection
+entry is presented as matching all packets, and the action forwards them to the CPU port. It does
+**not** demonstrate a zero compare mask or arbitrary IPv6 classification, a merged upstream
+implementation, a physical TCAM or a verified comparator width. Those distinctions are preserved in
+every claim.
 
 ## 4. MT7621 applicability
 

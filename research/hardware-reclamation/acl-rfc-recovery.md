@@ -106,7 +106,9 @@ Offset types:
 
 The RFC does not define a byte-order rule, a wider comparator or the meaning of `CMP_SEL`. The
 comparison is modelled as a 16-bit masked equality because the utilities write
-`0xffff << 16 | value`; a zero mask matches unconditionally, which the RFC uses.
+`0xffff << 16 | value`, which supports a 1=compare compare-mask reading. The RFC's zero step writes
+the **mask/selection entry** (function 9), not a zero compare mask; compare-mask polarity is inferred
+from the utilities, not from the RFC.
 
 ### 3.3 Action entry
 
@@ -146,8 +148,9 @@ The setup sequence is:
    `WR_ACL_ACTION` index 0.
 3. Enable `PORT_ACL_EN` on the standalone ports.
 
-This is an **unconditional CPU-redirection rule**: the zero mask makes the comparison match every
-frame, and the action sends it to the CPU. It does not demonstrate a source/destination IPv6 match,
+This is an **unconditional CPU-redirection rule**: the RFC writes a zero mask/selection entry (no
+pattern selected) and presents it as matching every frame. It does not write a zero compare mask; the
+compare-mask polarity is inferred from the utilities. The action sends the frame to the CPU. It does not demonstrate a source/destination IPv6 match,
 an IPv6 prefix, a rule precedence, a mask width beyond 16 bits or a physical table capacity.
 
 ## 4. Reconciliation with the Phase IV-B ledger
