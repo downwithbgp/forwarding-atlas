@@ -49,7 +49,10 @@ both the entry key and cross-matching.
 - The shipping parser/flow configuration is the baseline; only the flow-label bit is
   varied.
 - The H7-P shared lock and an owner-granted interval.
-- Raw table observation under R3; the lab mode change under a separate R4 authorization.
+- Raw-entry observation under R3; the shipping get-all diagnostic returns raw `sport`/
+  `dport` words plus the boolean `ipv6_flowlabel`, so a label is reconstructible only when
+  the flag is 1. The decoded label/match semantics remain unresolved; a dedicated raw-entry
+  observation may be required. The lab mode change is under a separate R4 authorization.
 
 ### Traffic matrix
 

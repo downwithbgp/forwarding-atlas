@@ -96,6 +96,12 @@ bind and are recorded separately.
 O2 and O3 must use the same entry generation. If the entry is evicted, reused or replaced
 between them, the comparison is invalid, even if the index is the same.
 
+> The P1 execution package uses the owner-defined O0–O5 evidence labels. See
+> [`docs/phase5b/p1-native-ipv6-lifecycle.md`](../phase5b/p1-native-ipv6-lifecycle.md) §5 for
+> the mapping to these observation points. Where only the shipping get-all diagnostic is
+> used, the canonical raw-entry points above are unavailable and the observation is
+> reconstructed-field evidence.
+
 ## 4. Diagnostic qualification
 
 ### 4.1 `/proc/mt7621/hw_nat`
@@ -128,7 +134,8 @@ a lab build:
 `PpeFoeBase[hash_index]`. A table walk is not atomic. It may miss a transient state, may
 copy a torn entry, and may decode fields. Until the ABI and consistency are proven, it is
 a candidate diagnostic, not evidence. It is a table operation and requires R3
-authorization.
+authorization. The shipping path is reconstructed, not raw; its specific limitations are
+recorded in [`docs/phase5b/foe-diagnostic.md`](../phase5b/foe-diagnostic.md).
 
 ## 5. Snapshot consistency
 

@@ -80,7 +80,9 @@ product.
   observation-window record, R0 result and P1/P2/P3 designs are in
   [`docs/phase5b/`](docs/phase5b/README.md). R0 executed once on 2026-12-07 within the
   owner-granted window; kernel/firmware correspondence and HNAT hook status are recorded.
-  P1–P3 remain design-only, and no new R1–R5 authorization is granted.
+  FOE diagnostic qualification is complete: the shipping get-all path has no device node or
+  userspace caller, so P1 remains design-only pending an R3 aggregate helper/node and an
+  isolated topology. P1–P3 remain design-only, and no new R1–R5 authorization is granted.
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

@@ -4,9 +4,12 @@
 
 **Design only. Not authorized.** P2 is the first proposed unconventional acceleration
 campaign. It executes only after P1 establishes the native IPv6 5-tuple lifecycle baseline.
-It requires a separate 3-tuple authorization, R3 raw table observation, an isolated
-topology and the H7-P shared lock. No P2 traffic has been sent and no eligibility check has
-been modified.
+It requires a separate 3-tuple authorization, R3 table observation (reconstructed get-all
+and/or separate raw instrumentation), an isolated topology and the H7-P shared lock. No P2
+traffic has been sent and no eligibility check has been modified.
+
+**Current actual findings:** P1 has not executed; no `IPV6_3T_ROUTE` observation exists.
+This specification is unchanged and is not admitted.
 
 ## 1. Question
 
@@ -86,10 +89,11 @@ path.
 
 Use the exact protocol in `docs/phase5a/physical-verification.md`. For each flow record:
 
-- pre-flow entry state and table generation;
-- CPU reason (`HIT_UNBIND`, `HIT_UNBIND_RATE_REACH`, `HAS_OPTION_HEADER`,
-  `IPV6_5T_6RD_WITHOUT_TCP_UDP` or another observed reason);
-- raw 80-byte entry, entry index and generation;
+- pre-flow entry state and generation (P1 definition: boot ID + observation time; get-all
+  has no generation counter);
+- CPU reason where available; get-all does not expose it, so record it as unavailable;
+- reconstructed get-all tuple and/or raw 80-byte entry if separately authorized; entry
+  index from the tuple's `hash_index`; generation where available;
 - packet type (`IPV6_3T_ROUTE` or `IPV6_5T_ROUTE`), state (`UNBIND`/`BIND`);
 - exact source address, destination address and `prot`;
 - independent egress packet semantics;

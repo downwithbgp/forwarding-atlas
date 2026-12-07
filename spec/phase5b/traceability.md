@@ -17,3 +17,12 @@
 
 All requirements are addressed. R0 executed once on 2026-12-07 inside the owner-granted
 window; P1–P3 remain design-only and unauthorized.
+
+## Post-R0 extension (2026-12-07)
+
+| Item | Evidence | Status |
+|---|---|---|
+| FOE get-all diagnostic qualification | `docs/phase5b/foe-diagnostic.md` | complete offline; no shipped device node or userspace caller |
+| First hardware-state observation | `docs/phase5b/foe-diagnostic.md` | design only; requires R3 aggregate helper/node |
+| P1 first execution (two flows) | `docs/phase5b/p1-native-ipv6-lifecycle.md` | design only; blocked on R3 helper/node and isolated topology |
+| P2 preparation | `docs/phase5b/p2-ipv6-three-tuple.md` | no P1 findings; not admitted |
