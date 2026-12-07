@@ -1,0 +1,188 @@
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+scope: >
+  Supplementary Hardware Resource Reclamation campaign. Each resource records its original function,
+  physical implementation, current allocation, configurability, potential IPv6-native reuse,
+  evidence, experiment risk and verification requirements. No live register/SRAM access or table
+  reallocation.
+resources:
+  - id: HR-001
+    name: MT7530 ACL classifier
+    original_function: "Switch ACL classification / trapping packets from standalone ports to the CPU (RFC lead)"
+    physical_implementation: "UNKNOWN; packet classifier; not assumed TCAM"
+    current_allocation: "MT7530 ACL/VAWD1 register block; no mainline ACL rule engine"
+    configurability: "UNKNOWN; comparator/offset/combination/action model not retrieved"
+    potential_ipv6_reuse: "SID function, service/tenant classification and hardware steering"
+    evidence_label: UNKNOWN
+    confidence: low
+    experiment_risk: R3
+    sources: [linux-v6.12, linux-local-net-next-7.4-rc5]
+    evidence:
+      - "Mainline v6.12/current mt7530.h documents MT7530_VAWD1 as 'vlan and acl write data'."
+      - "Mainline mt7530.c exposes an ACL IRQ line but no ACL rule/action implementation."
+      - "The July 2021 RFC patch text was not retrieved from the inspected public archives."
+      - "Related Phase III record: switch-qos-acl-mirror (silicon-applicability) and P-11 (open-questions)."
+    verification_requirements:
+      - "Retrieve the exact RFC patch and any vendor datasheet/register description."
+      - "Confirm comparator width, offsets, rule combination, precedence and actions."
+      - "A separately authorized read-only inventory gate (not R0; R1 is traffic-only); rule installation is R3/R4."
+    risk: "Unknown precedence/actions could misclassify or missteer production traffic."
+    status: unknown
+
+  - id: HR-002
+    name: MT7530 ACL action table
+    original_function: "Action selection for ACL classification (trap/redirect/drop/priority)"
+    physical_implementation: "UNKNOWN"
+    current_allocation: "UNKNOWN; no mainline action-table implementation"
+    configurability: "UNKNOWN"
+    potential_ipv6_reuse: "Send selected IPv6 service/SID classes to CPU, PPE or a queue"
+    evidence_label: UNKNOWN
+    confidence: low
+    experiment_risk: R3
+    sources: [linux-v6.12]
+    evidence:
+      - "No ACL action-table implementation in the inspected mainline driver."
+      - "The RFC was not retrieved; action semantics remain unknown."
+      - "Related Phase III record: switch-qos-acl-mirror and P-11."
+    verification_requirements:
+      - "Pin the action-table registers/fields and their side effects."
+      - "Prove fail-closed behavior and no bypass of firewall/forwarding policy."
+      - "Any classifier/action installation is R3/R4, not R1."
+    risk: "A wrong action could drop or redirect production traffic."
+    status: unknown
+
+  - id: HR-003
+    name: FOE table capacity
+    original_function: "Shared IPv4/IPv6 flow table"
+    physical_implementation: "DMA-coherent external DRAM; V1 80 B; vendor IPv4 body 64 B"
+    current_allocation: "Source-derived upstream 16,384 V1 slots; vendor 4K config; source list 7/128 static (896), 80-byte arithmetic suggests 8/128 (1,024); actual EdgeOS config UNKNOWN"
+    configurability: "MTK_PPE_TB_CFG.ENTRY_NUM/ENTRY_80B (V1); no per-family quota or IPv6-only table"
+    potential_ipv6_reuse: "IPv6-only software budget/slot allocation; hardware table remains shared"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    experiment_risk: R3
+    sources: [linux-v5.19, linux-v6.12, kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5]
+    evidence:
+      - "One ppe->foe_table, one hash and one software hlist cover IPv4 and IPv6."
+      - "16,384 x 80 B = 1,310,720 B; 4,096 x 64 B = 262,144 B (driver arithmetic)."
+      - "Source list marks 7 entries per 128 static (896 of 16,384); 80-byte arithmetic suggests entry 115 also crosses 9,216, giving 8/128 (1,024)."
+      - "No per-family quota or IPv6-only mode in the inspected driver."
+    verification_requirements:
+      - "Establish the actual EdgeOS 3.0.1 table/entry configuration."
+      - "Measure occupancy/collision behavior on a recoverable platform."
+      - "Prove a software budget does not starve production flows."
+    risk: "Shared capacity/cache; a global flush or quota error can disrupt forwarding."
+    status: source_derived
+
+  - id: HR-004
+    name: PPE flow cache
+    original_function: "Shared flow cache for PPE lookups"
+    physical_implementation: "UNKNOWN; MTK_PPE_CACHE_CTL enable/clear"
+    current_allocation: "Shared by IPv4/IPv6; no per-family partition"
+    configurability: "Enable/clear in inspected source; size/associativity unknown"
+    potential_ipv6_reuse: "IPv6 flow locality; possible cache-aware allocation if hardware permits"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
+    experiment_risk: R3
+    sources: [linux-v5.19, linux-v6.12, kernel-e50-vendor-4.14.54]
+    evidence:
+      - "One cache control path; no per-family cache in the inspected driver."
+      - "Cache size, replacement and invalidation semantics are not established."
+    verification_requirements:
+      - "Establish cache organization and invalidation semantics."
+      - "Measure collision/eviction effects with controlled IPv6 flows."
+    risk: "Cache-aware allocation may evict production flows."
+    status: source_derived
+
+  - id: HR-005
+    name: PSE SRAM
+    original_function: "Packet Switch Engine memory (packet/queue/descriptor role unknown)"
+    physical_implementation: "UNKNOWN; U-Boot resets/enables a PSE RAM block; on-chip SRAM is an inference"
+    current_allocation: "U-Boot resets PSE RAM and enables PSE memory; BootROM/SPL uses a boot SRAM base"
+    configurability: "FE_RST_GLO_REG PSE reset/RAM/memory-enable bits; no allocation API"
+    potential_ipv6_reuse: "Classifier/state memory only if a region is proven unused"
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    experiment_risk: R4
+    sources: [u-boot-mt7621-v2024.01]
+    evidence:
+      - "U-Boot v2024.01 mips_sram_init() writes FE_PSE_RESET then FE_PSE_RAM|FE_PSE_MEM_EN."
+      - "mt7621.h defines FE_RST_GLO_REG and FE_SRAM_BASE1/2 (0x8000/0xa000)."
+      - "spl/launch.c writes _start to BOOT_SRAM_BASE_REG."
+    verification_requirements:
+      - "Obtain a lawful datasheet/vendor OpenOCD memory map."
+      - "Prove size, ownership and that a region is unused by forwarding/BootROM."
+      - "A separately authorized read-only mapping gate (not R0; R0 forbids register/FOE reads); no write/remap in Phase IV-B."
+    risk: "Reclaiming active SRAM could break forwarding, BootROM or recovery."
+    status: unknown
+
+  - id: HR-006
+    name: FE SRAM windows
+    original_function: "FE SRAM base windows at offsets 0x8000/0xa000"
+    physical_implementation: "UNKNOWN"
+    current_allocation: "UNKNOWN"
+    configurability: "UNKNOWN"
+    potential_ipv6_reuse: "Classifier/state memory candidate if ownership is established"
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    experiment_risk: R4
+    sources: [u-boot-mt7621-v2024.01]
+    evidence:
+      - "mt7621.h defines FE_SRAM_BASE1 0x8000 and FE_SRAM_BASE2 0xa000."
+      - "The macros do not state whether these are windows, sizes or other FE regions."
+    verification_requirements:
+      - "Establish the FE SRAM map and whether these bases are addressable/free."
+      - "Prove no forwarding/BootROM dependency before any allocation."
+    risk: "Address collision or hidden forwarding use."
+    status: unknown
+
+  - id: HR-007
+    name: Hardware-aware IPv6 semantic fields
+    original_function: "Not a hardware resource; a structured IPv6 addressing method"
+    physical_implementation: "IPv6 address bits plus a fixed-width comparator hypothesis"
+    current_allocation: "Administratively controlled local prefix"
+    configurability: "Address plan and classifier rules"
+    potential_ipv6_reuse: "Service/tenant/SID function classification without full address lookup"
+    evidence_label: HYPOTHESIZED
+    confidence: low
+    experiment_risk: R3
+    sources: [linux-v6.12]
+    evidence:
+      - "The address grammar is a design hypothesis; no inspected source establishes classifier support."
+      - "MT7530 comparator/rule semantics are unverified (HR-001/HR-002)."
+    verification_requirements:
+      - "Confirm comparator width, offsets, masks, rule combination and actions."
+      - "Build an offline rule/precedence model and packet fixtures."
+      - "Bounded R3/R4 classifier test on a recoverable platform only; not R1."
+    risk: "Address semantics may conflict with routing/ND/provider prefixes; classifier may not exist."
+    status: hypothesis
+
+  - id: HR-008
+    name: Boundary-reserved FOE slots
+    original_function: "Upstream MT7621 static entries to avoid a 1024-byte boundary"
+    physical_implementation: "FOE static bit"
+    current_allocation: "Source list 7/128 = 896 of 16,384; 80-byte arithmetic suggests 8/128 = 1,024; effective count unresolved"
+    configurability: "Driver workaround; whether silicon requires it is unknown"
+    potential_ipv6_reuse: "Not reclaimable; allocator must exclude them"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    experiment_risk: R0
+    sources: [linux-v5.19, linux-v6.12]
+    evidence:
+      - "mtk_ppe_init_foe_table() marks 12/25/38/51/76/89/102 per 128 static under CONFIG_SOC_MT7621."
+      - "80-byte arithmetic suggests entry 115 also crosses 9,216; the source list may be incomplete or the comment may not be the mechanism."
+      - "The vendor source does not show the same skip list."
+    verification_requirements:
+      - "Establish whether the reservation is silicon-required or a driver workaround."
+      - "Model reserved slots in any allocator; never treat them as free."
+    risk: "Allocating a reserved slot can corrupt adjacent entries."
+    status: source_derived
+
+gaps:
+  - "The MT7530 ACL RFC patch text and exact comparator/action model were not retrieved."
+  - "MT7530 physical implementation (TCAM vs SRAM/masked match) is unknown."
+  - "PSE SRAM size, ownership, addressability and forwarding use are unknown."
+  - "No MT7621 OpenOCD target/config was found in the inspected mainline tree."
+  - "Actual EdgeOS 3.0.1 FOE table/entry configuration and cache behavior are unknown."
+  - "No live register, SRAM, classifier or table experiment was performed."

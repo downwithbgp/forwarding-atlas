@@ -41,6 +41,13 @@ product.
   unknown; no live contact, register/FOE write or physical experiment was performed. See
   [`research/ipv6-native/charter.md`](research/ipv6-native/charter.md) and
   [`docs/phase4a/continuation.md`](docs/phase4a/continuation.md).
+- **Phase IV-B hardware resource reclamation is in progress (offline).** The Phase IV-B branch
+  investigates the MT7530 ACL engine as a possible IPv6 classifier, shared FOE capacity and
+  entry/table-size reclamation, MT7621 PSE SRAM/BootROM evidence, and hardware-aware IPv6
+  addressing. The unretrieved ACL RFC details, PSE SRAM size/ownership and actual EdgeOS
+  configuration remain unknown; no live register/SRAM access or table reallocation was performed.
+  See [`research/hardware-reclamation/charter.md`](research/hardware-reclamation/charter.md) and
+  [`docs/phase4b/continuation.md`](docs/phase4b/continuation.md).
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

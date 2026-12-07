@@ -467,6 +467,27 @@ sources:
     does_not_establish: >
       EdgeOS version identity, firmware hash, kernel/driver content, or runtime behaviour.
 
+  - id: u-boot-mt7621-v2024.01
+    kind: bootloader
+    repository: u-boot/u-boot
+    tag: v2024.01
+    tag_object: aa6d5f7192d5860458b5ef0163aad1d94e9bde70
+    commit: 866ca972d6c3cabeaf6dbac431e8e08bb30b3c8e
+    license: GPL-2.0-or-later
+    access: remote
+    access_date: "2026-12-07"
+    role: >
+      Pins the MT7621 PSE SRAM reset/enable sequence, FE SRAM base macros and SPL boot-SRAM
+      launch path used by the Hardware Resource Reclamation campaign.
+    files:
+      - {path: arch/mips/mach-mtmips/mt7621/sram_init.S, sha256: bd10fe2b6b6cb5837d5cc9cdca4227c65582cfb46d29c415b92af0013b9ea147}
+      - {path: arch/mips/mach-mtmips/mt7621/mt7621.h, sha256: 8e34e67b2c3d328b9ffec5e43c1959d83fc54dfbd5f802882cd2eb2c31aecea4}
+      - {path: arch/mips/mach-mtmips/mt7621/spl/launch.c, sha256: 5269a555309278cd1c1c844c9a80629ae1331023fd57a9ae7bdb0ebe7007b83c}
+    establishes: >
+      The PSE RAM reset/enable bits, FE SRAM base offsets and the BootROM/SPL boot-SRAM base write.
+    does_not_establish: >
+      PSE SRAM size, ownership, addressability, forwarding use or reclaimability.
+
 gaps:
   - id: mediatek-sdk-hnat
     description: >
