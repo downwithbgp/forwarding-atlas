@@ -1,0 +1,38 @@
+{
+  "code": {
+    "commit": "2c101750746dddb44280967b04ab26bb8de56bde",
+    "dirty": false,
+    "package_version": "0.1.0",
+    "short_commit": "2c101750746d",
+    "status_hash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+  },
+  "created_at": "2026-12-07T00:38:50Z",
+  "environment": {
+    "cpu_count": 20,
+    "host_label": "redacted",
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "packages": {
+      "forwarding-atlas": "0.1.0",
+      "jsonschema": "4.26.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3"
+  },
+  "experiment": {
+    "candidate_pool_id": "not-applicable: withheld synthetic specification",
+    "hash": "4dd21569989c84fb7af79b90835b8ed89d8c298dbc918f0e0753975334ca9464",
+    "id": "phase2c-confirmatory",
+    "learner": "phase2c-v1"
+  },
+  "result": {
+    "observation_count": 0,
+    "result_hash": "7d83e44610c6440179b4a15cd1e1c4f5f09965c29bd9d02012ad97a247a94f69",
+    "status": "completed",
+    "unknown_count": 0
+  },
+  "run_id": "phase2c-confirmatory-0",
+  "schema_version": "0.1.0",
+  "seed": 0
+}
