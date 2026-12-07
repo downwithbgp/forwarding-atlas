@@ -1,0 +1,178 @@
+# Shipping EdgeOS 3.0.1 ER-e50 HNAT/PPE register supplement.
+# This file supplements platforms/mediatek/mt7621/registers.yaml without rewriting the
+# historical entries. Addresses are physical; the shipping binary uses the KSEG1 alias
+# 0xbe100000 + the same offset.
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+scope: >
+  Shipping-only register observations from the EdgeOS 3.0.1 vmlinux and the matching
+  v3.0.0-rc9 GPL net/nat/hw_nat source. Offline analysis only; no register was read or
+  written on hardware.
+format: phase5a-shipping-supplement
+schema_note: "supplement; not validated by schemas/register-atlas.schema.json"
+conflicts:
+  - "Bit 18 is BIT_IPV6_HASH_FLAB in the vendor HNAT header; the committed atlas names bit 18 IP4_HASH_FLOW_LABEL for a different view."
+addressing:
+  fe_base: "0x1e100000"
+  vendor_ppe_base: "0x1e100c00"
+  shipping_ppe_block: "0x1e100e00"
+  kseg1_alias: "0xbe100000"
+registers:
+  - id: shipping-ppe-global-config
+    block: PPE
+    identifier: PPE_GLO_CFG
+    offset: 0x1e100e00
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    fields:
+      - {name: EN, bits: [0, 0], description: "PPE enable"}
+      - {name: BUSY, bits: [31, 31], description: "table busy"}
+    side_effects: "Polled by mtk_ppe_busy_wait before table changes"
+
+  - id: shipping-ppe-flow-set
+    block: PPE
+    identifier: PPE_FLOW_SET
+    offset: 0x1e100e04
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    fields:
+      - {name: BIT_IPV6_3T_ROUTE_EN, bits: [8, 8], description: "IPv6 3-tuple route", shipping: enabled}
+      - {name: BIT_IPV6_5T_ROUTE_EN, bits: [9, 9], description: "IPv6 5-tuple route", shipping: enabled}
+      - {name: BIT_IPV6_6RD_EN, bits: [10, 10], description: "IPv6 6RD", shipping: enabled}
+      - {name: BIT_IPV4_NAT_EN, bits: [12, 12], description: "IPv4 NAT", shipping: enabled}
+      - {name: BIT_IPV4_NAPT_EN, bits: [13, 13], description: "IPv4 NAPT", shipping: enabled}
+      - {name: BIT_IPV4_DSL_EN, bits: [14, 14], description: "IPv4 DS-Lite", shipping: enabled}
+      - {name: BIT_IPV4_NAT_FRAG_EN, bits: [17, 17], description: "IPv4 NAT fragment", shipping: "source-defined; not set in observed 0x1a007700"}
+      - {name: BIT_IPV6_HASH_FLAB, bits: [18, 18], description: "IPv6 flow-label hash; committed atlas names bit 18 IP4_HASH_FLOW_LABEL for a different view", shipping: disabled}
+      - {name: BIT_IPV4_HASH_GREK, bits: [19, 19], description: "IPv4 GRE-key hash", shipping: "source-defined; not set in observed 0x1a007700"}
+      - {name: BIT_IPV6_HASH_GREK, bits: [20, 20], description: "IPv6 GRE-key hash", shipping: "source-defined; not set in observed 0x1a007700"}
+    observed_enable_value: "0x1a007700"
+    note: >
+      The low 16 bits 0x7700 match bits 8, 9, 10, 12, 13 and 14. The high 0x1a000000
+      bits are set by the shipping build but the vendor header also contains alternate
+      bit definitions for a different register view; those high-bit names remain
+      unresolved.
+
+  - id: shipping-ppe-foe-cfg
+    block: PPE
+    identifier: PPE_FOE_CFG
+    offset: 0x1e100e1c
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    fields:
+      - {name: TBL_SIZE, bits: [2, 0], description: "0=1K, 1=2K, 2=4K, 3=8K, 4=16K", shipping: "4 (16K)"}
+      - {name: ENTRY_SIZE, bits: [3, 3], description: "0=64 bytes, 1=80 bytes", shipping: "1 (80 bytes)"}
+      - {name: FWD_CPU_BUILD_ENTRY, bits: [5, 4], description: "FOE search-miss action", shipping: "3"}
+      - {name: PREBIND_AGE_EN, bits: [6, 6], description: "pre-bind age enable"}
+      - {name: NTU_AGE_EN, bits: [7, 7], description: "non-TCP/UDP bind age"}
+      - {name: UNB_AGE_EN, bits: [8, 8], description: "unbind age"}
+      - {name: TCP_AGE_EN, bits: [9, 9], description: "TCP bind age"}
+      - {name: UDP_AGE_EN, bits: [10, 10], description: "UDP bind age"}
+      - {name: FIN_AGE_EN, bits: [11, 11], description: "TCP FIN age"}
+      - {name: HASH_MODE, bits: [15, 14], description: "FOE hash mode"}
+      - {name: HASH_DBG, bits: [19, 18], description: "hash debug source"}
+    side_effects: "Selects table geometry and aging; must be set before entries are used"
+
+  - id: shipping-ppe-foe-base
+    block: PPE
+    identifier: PPE_FOE_BASE
+    offset: 0x1e100e20
+    width: 32
+    access: read-write
+    evidence_label: BINARY-OBSERVED
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    description: "DMA base of the 16K x 80-byte FOE table (0x140000 bytes)"
+    side_effects: "Writing a new base changes the table the PPE reads"
+
+  - id: shipping-ppe-bind-lmt-0
+    block: PPE
+    identifier: PPE_BIND_LMT_0
+    offset: 0x1e100e2c
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+
+  - id: shipping-ppe-bind-lmt-1
+    block: PPE
+    identifier: PPE_BIND_LMT_1
+    offset: 0x1e100e30
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+
+  - id: shipping-ppe-ka
+    block: PPE
+    identifier: PPE_KA
+    offset: 0x1e100e34
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+
+  - id: shipping-ppe-unb-age
+    block: PPE
+    identifier: PPE_UNB_AGE
+    offset: 0x1e100e38
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+
+  - id: shipping-ppe-bnd-age-0
+    block: PPE
+    identifier: PPE_BND_AGE_0
+    offset: 0x1e100e3c
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+
+  - id: shipping-ppe-bnd-age-1
+    block: PPE
+    identifier: PPE_BND_AGE_1
+    offset: 0x1e100e40
+    width: 32
+    access: read-write
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+
+  - id: shipping-ppe-hash-seed
+    block: PPE
+    identifier: PPE_HASH_SEED
+    offset: 0x1e100e44
+    width: 32
+    access: read-write
+    evidence_label: BINARY-OBSERVED
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    description: "Fixed hash seed written by PpeSetFoeHashMode"
+    value: "0x12345678"
+
+  - id: shipping-fe-gdma1-fwd-cfg
+    block: FE
+    identifier: FE_GDMA1_FWD_CFG
+    offset: 0x1e100500
+    width: 32
+    access: read-write
+    evidence_label: BINARY-OBSERVED
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    description: "GMAC forwarding selector; enable sets 0x4444, disable clears under 0xffff8888"
+    side_effects: "Selects GMAC -> PPE versus GMAC -> CPU forwarding"
+
+  - id: shipping-foe-timestamp
+    block: FE
+    identifier: FOE_TS
+    offset: "0x1e10001c (FE_GLO_BASE+0x1c)"
+    width: 32
+    access: read-only
+    evidence_label: SOURCE-CORRESPONDED
+    sources: [kernel-e50-v3rc9-hw-nat]
+    description: "FOE timestamp source used by bind/unbind"

@@ -59,7 +59,7 @@ resources:
     name: FOE table capacity
     original_function: "Shared IPv4/IPv6 flow table"
     physical_implementation: "DMA-coherent external DRAM; V1 80 B; vendor IPv4 body 64 B"
-    current_allocation: "Source-derived upstream 16,384 V1 slots; vendor 4K config; source list 7/128 static (896), computed 8/128 (1,024) because entry 115 also crosses 9,216; actual EdgeOS config UNKNOWN"
+    current_allocation: "Shipping EdgeOS 3.0.1 selects 16,384 x 80 B (0x140000); PPE_FOE_CFG bits 0-2=4 and bit 3=1; PPE_FOE_BASE 0x1e100e20. Source-derived upstream 16,384 V1 slots; vendor 4K config; source list 7/128 static (896), computed 8/128 (1,024) because entry 115 also crosses 9,216; hardware occupancy/cache behavior unknown"
     configurability: "MTK_PPE_TB_CFG.ENTRY_NUM/ENTRY_80B (V1); no per-family quota or IPv6-only table"
     potential_ipv6_reuse: "IPv6-only software budget/slot allocation; hardware table remains shared"
     evidence_label: SOURCE-DERIVED
@@ -72,8 +72,9 @@ resources:
       - "The skip list was introduced in ba37b7caf1ed (2021-03-24) and marks 7 entries per 128 static (896 of 16,384)."
       - "Offline arithmetic: entry 115 (9,200-9,279) also crosses 9,216, giving 8/128 (1,024); no fixed base offset reproduces the source list."
       - "No per-family quota or IPv6-only mode in the inspected driver."
+      - "Shipping 3.0.1 vmlinux/source: 16,384 x 80 B, 0x140000; PPE_FOE_CFG bits 0-2=4, bit 3=1; PPE_FOE_BASE 0x1e100e20."
     verification_requirements:
-      - "Establish the actual EdgeOS 3.0.1 table/entry configuration."
+      - "Verify the shipping 16,384 x 80 B configuration on hardware and establish occupancy/cache behavior."
       - "Resolve whether entry 115 is intentionally excluded or the list is incomplete."
       - "Measure occupancy/collision behavior on a recoverable platform."
       - "Prove a software budget does not starve production flows."
@@ -273,11 +274,33 @@ resources:
     risk: "Counter aliasing or overflow could mislead the experiment."
     status: source_derived
 
+  - id: HR-013
+    name: Shipping IPv6 HNAT L4 population
+    original_function: "Native IPv6 3-tuple/5-tuple flow entry construction"
+    physical_implementation: "80-byte FOE entry; IPv6 SIP/DIP at 0x04/0x14; ports/protocol at 0x24"
+    current_allocation: "Parser fills IPv6 addresses; net/nat/hw_nat never writes ipv6_5t_route.sport/dport or ipv6_3t_route.prot"
+    configurability: "Source-level: add IPv6 L4 writes; hardware match semantics unverified"
+    potential_ipv6_reuse: "Functional native IPv6 5-tuple hardware forwarding"
+    evidence_label: BINARY-DERIVED
+    confidence: medium
+    experiment_risk: R3
+    sources: [kernel-e50-v3rc9-hw-nat, shipping-vmlinux-3.0.1]
+    evidence:
+      - "PpeParseLayerInfo copies IPv6 TCP/UDP ports into PpeParseResult (source lines 1315-1323/1347-1355)."
+      - "PpeFillInL4Info has explicit 'do nothing' branches for IPV6_1T_ROUTE/IPV6_3T_ROUTE/IPV6_5T_ROUTE (source lines 1775-1784)."
+      - 'rg -n "ipv6_(5t|3t)_route\.[A-Za-z0-9_]+[[:space:]]*=" net/nat/hw_nat returns only L2/L3 writes; no sport/dport/prot writer.'
+      - "Shipping binary PpeFillInL4Info 0x8149b010 matches the source; the entry format has the fields."
+    verification_requirements:
+      - "Build the IPv6 L4 fill in an experimental driver and test on a recoverable lab ER-X."
+      - "Verify entry readback and PPE hit/bind behavior; no production-router mutation."
+    risk: "A completed entry may be rejected or mismatched if the hardware ignores the L4 fields."
+    status: applicability_assessed
+
 gaps:
   - "The recovered ACL model is source-derived; MT7621 physical table capacities, comparator width/CMP_SEL, rule precedence and action combination remain unverified."
   - "MT7530/MT7531 physical implementation (TCAM vs SRAM/masked match) is unknown."
   - "The FOE skip list omits entry 115 under contiguous 80-byte entries; whether intentional or silicon-constrained is unresolved."
   - "PSE SRAM size, ownership, addressability and forwarding use are unknown."
   - "No MT7621 OpenOCD target/config was found in the inspected mainline tree."
-  - "Actual EdgeOS 3.0.1 FOE table/entry configuration and cache behavior are unknown."
+  - "EdgeOS 3.0.1 selects 16,384 x 80 B; MT7621 cache/occupancy behavior remains unknown."
   - "No live register, SRAM, classifier or table experiment was performed; the ACL experiment is a proposal only."
