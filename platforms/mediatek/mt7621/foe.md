@@ -182,6 +182,10 @@ network order.
 
 ## 6. IPv6 and DS-Lite/6RD (upstream V1)
 
+Phase IV-A expands this section in [`ipv6-foe.md`](ipv6-foe.md): exact byte maps, 3T/5T/6RD
+semantics, parser bits, hash participation and the software-shadow versus hardware-write distinction.
+The summary below remains the Phase III record.
+
 Upstream V1 defines:
 
 - `struct mtk_foe_ipv6`: 16-byte source and destination addresses, a 4-byte ports/protocol union,

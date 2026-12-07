@@ -9,6 +9,7 @@ Phase III extends this index with the following offline artifacts:
 - [`silicon-applicability.yaml`](silicon-applicability.yaml) — schema-validated generation matrix.
 - [`registers.yaml`](registers.yaml) — register atlas with explicit base contexts and aliases.
 - [`foe.md`](foe.md) — FOE entry, lifecycle and lookup atlas.
+- [`ipv6-foe.md`](ipv6-foe.md) — Phase IV-A IPv6 3T/5T/6RD layout, parser, hash and lifecycle atlas.
 - [`primitives.yaml`](primitives.yaml) — hardware primitive catalog.
 - [`discrepancies.md`](discrepancies.md) — source/driver/documentation discrepancy analysis.
 - [`../../../research/silicon-discovery/capability-ledger.yaml`](../../../research/silicon-discovery/capability-ledger.yaml)
