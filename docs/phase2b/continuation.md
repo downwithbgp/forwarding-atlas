@@ -3,16 +3,17 @@
 **Purpose.** Durable handoff for this phase: current task, exact commits, decisions, known failures,
 artifacts, verification commands and the next executable action. Update after every verified milestone.
 
-**Updated:** after p2b_12 (full qualification and public PR).
+**Updated:** after Phase II-B closure and merge.
 
 ## 1. Position
 
 - Repository: `forwarding-atlas`
-- Branch: `phase2b/oracle-free-inference`
-- Published baseline on `main`: `629e6933192ae6cc3a5cfab45d51d382a0590631`
-- HEAD at this checkpoint: `b9a48db` (PR head before this record); previous commits are listed below.
+- Accepted `main` after merge: `c703d2ce5f757a021d49e444d241066111ef48d5`
+- Accepted tree: `b1bcac63994e07f6afc3dfea7d594ba6a63eb7c5`
+- Phase II-B branch head: `63ecf265634544c798fb47b1c101f1cb044778fa`
 - Working tree: clean.
-- All Phase II-B commits are SSH-signed (`git log --format='%G?'`).
+- 33 Phase II-B commits are SSH-signed (`G`); the GitHub merge commit is unsigned (`E`).
+- Closure record: [`closure-record.md`](closure-record.md).
 
 ## 2. Completed work
 
@@ -33,8 +34,8 @@ artifacts, verification commands and the next executable action. Update after ev
 
 | p2b_12 | `b9a48db` | Full qualification and public PR. Full regression suite green; privileged isolated tests green (`FORWARDING_ATLAS_NETNS=1`, `FORWARDING_ATLAS_REQUIRE_NETNS=1`); ruff, format, schema validation and the 29-page manuscript build green; all branch commits signed; no secrets, private IPv4 or host paths; zero `fa-` namespaces. Three independent review passes; blocking provenance and scientific-consistency findings fixed. PR: https://github.com/downwithbgp/forwarding-atlas/pull/1. No merge, tag or release; stops at the owner review gate. |
 ## 3. Outstanding work
-- **Owner review gate** — the public PR is open; no merge, tag or release until the owner reviews
-  the Phase II-B evidence and decides. There is no automatic next code action.
+- **Phase II-B is accepted and merged.** The merge commit is `c703d2c`; no tag or release exists.
+  The next phase is Phase II-C on a new branch. There is no remaining Phase II-B code action.
 
 ## 4. Scientific decisions and rationale
 
