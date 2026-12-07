@@ -45,8 +45,10 @@ product.
 - **Phase IV-A native IPv6 silicon exploration is complete (offline).** The Phase IV-A branch
   reconciles the OpenWrt/Linux IPv6 evidence, adds the V1 3T/5T/6RD FOE atlas and claim-scoped
   applicability, campaign analyses, a ranked IPv6 ledger, an offline IPv6 codec/intent prototype,
-  and IPv6-native R1/R3 proposals. MT7621 silicon, EdgeOS 3.0.1 and owner-device behavior remain
-  unknown; no live contact, register/FOE write or physical experiment was performed. See
+  and IPv6-native R1/R3 proposals. MT7621 silicon behavior and owner-device behavior remain
+  unknown at the physical level; the shipping EdgeOS 3.0.1 firmware is analyzed offline in
+  Phase V-A. No live contact, register/FOE write or physical experiment was performed in
+  Phase IV-A. See
   [`research/ipv6-native/charter.md`](research/ipv6-native/charter.md) and
   [`docs/phase4a/continuation.md`](docs/phase4a/continuation.md).
 - **Phase IV-B / IV-B.1 hardware resource reclamation is complete (offline).** The branch
@@ -60,6 +62,21 @@ product.
   FOE boundary arithmetic. No live register/SRAM/classifier/table access or physical experiment was
   performed. See [`research/hardware-reclamation/charter.md`](research/hardware-reclamation/charter.md)
   and [`docs/phase4b1/continuation.md`](docs/phase4b1/continuation.md).
+- **Phase V-A / V-A.1 shipping-firmware analysis is complete (offline).** The branch
+  reconstructs the shipping EdgeOS 3.0.1 HNAT v2.50 driver from the GPL source and vmlinux:
+  a 16,384 x 80-byte FOE table, native IPv6 3T/5T/6RD packet types, a hardware-created
+  UNBIND entry and a CPU bind path that preserves the lookup keys. The earlier inference
+  that IPv6 ports/protocol are zero because the CPU does not write them is **withdrawn**:
+  the CPU's silence is not evidence of zero values. Hardware is the presumed key owner and
+  the exact pre-bind values remain unobserved. No live contact, register/FOE/ACL write or
+  physical experiment was performed. See
+  [`docs/phase5a/executive-report.md`](docs/phase5a/executive-report.md) and the
+  [exact physical verification protocol](docs/phase5a/physical-verification.md).
+- **Phase V-B closure and physical-campaign admission is offline.** The corrected protocol,
+  observation-window blocker, R0 record and P1/P2/P3 designs are in
+  [`docs/phase5b/`](docs/phase5b/README.md). No new R1–R5 authorization is granted. The
+  owner's current instruction keeps the existing conditional R0 authorization in force;
+  R0 runs only after the owner records the bounded interval and the four admitted commands.
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

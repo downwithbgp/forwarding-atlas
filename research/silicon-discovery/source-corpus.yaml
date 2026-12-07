@@ -467,6 +467,77 @@ sources:
     does_not_establish: >
       EdgeOS version identity, firmware hash, kernel/driver content, or runtime behaviour.
 
+  - id: kernel-e50-v3rc9-hw-nat
+    kind: vendor-linux-tree
+    repository: local-vendor-gpl-bundle
+    artifact: GPL.mtk.v3.0.0-rc.9.5753457.tar.bz2
+    access: local
+    access_date: "2026-12-07"
+    role: >
+      Shipping EdgeOS HNAT v2.50 source lineage used for source-to-binary correspondence.
+    files:
+      - {path: net/nat/hw_nat/ra_nat.c, sha256: 1ff559cc5988cc3cb5dcbe9b0ca91410660d5fd9122f6e8f00ab0fc654a8d04c}
+      - {path: net/nat/hw_nat/foe_fdb.c, sha256: 035a1f051cd0f7720ad855b4ebd6bc0b5e20700ddb59567defc6caaed3d18f11}
+      - {path: net/nat/hw_nat/foe_fdb.h, sha256: bcaca86080cd1038949999d0c71087a3dfd27f8ff17d556a921c909f51e84b2a}
+      - {path: net/nat/hw_nat/frame_engine.h, sha256: b2523b25c539ac67f072f126e0a0d459eb2cf3f660af4879a09581bf83bde0fc}
+      - {path: net/nat/hw_nat/hwnat_ioctl.c, sha256: d3f30c427dba952e5de5b651d253b156b7626fab97b67d0f3a35fc7b08cad2d6}
+      - {path: .config, sha256: c2008b1d06692eae2d1fff8ff6df07188bf47a5339ea509786113fb5566b1a52}
+    establishes: >
+      The shipping HNAT v2.50 source text and build gates used for the correspondence.
+    does_not_establish: >
+      That the v3.0.1 binary is line-for-line identical to v3.0.0-rc9, or hardware semantics.
+
+  - id: shipping-vmlinux-3.0.1
+    kind: vendor-firmware
+    repository: ubiquiti-official
+    url: https://dl.ui.com/firmwares/edgemax/3.0.1/ER-e50.v3.0.1.5862409.tar
+    access: local
+    access_date: "2026-12-07"
+    artifacts:
+      - {name: ER-e50.v3.0.1.5862409.tar, size: 73891840, sha256: e3d3fe0697bc01d8d9347f3df2b38ce093c2db69f6fa8ea65170270d59a8fb3d}
+      - {name: vmlinux.tmp, size: 2139459, sha256: 9de4a286cd4f1480252ccb5707d38e200ca05fb1b41ca2a3aa6053ddc3621975}
+      - {name: squashfs.tmp, size: 71745536, sha256: fcf78aa2340c292e14c9416fe6b4e0429c9cad9b1693f42e35a3e09b6c709944}
+    establishes: >
+      The exact shipping vmlinux/rootfs identities used for binary analysis.
+    does_not_establish: >
+      Manufacturer authenticity or hardware behaviour.
+
+  - id: linux-c4f033d9-ppe-rework
+    kind: upstream-linux
+    repository: torvalds/linux
+    commit: c4f033d9e03e99fb024b2300d61e099aa7646bb7
+    access: remote
+    access_date: "2026-12-07"
+    role: >
+      Upstream rework proving the PPE performs flow detection and entry creation;
+      software supplies egress routing and binds on HIT_UNBIND_RATE_REACHED.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 6077594e602cf2e18e810d2000ccd9b7ae75aaf1912bd597a59fb09452b10cdd}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: 6fd7a5aec618f5c891f2c369369eca5e2f61355b1ee07e53238c26de55fbd276}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 1296682dc3e9a2994fb2e788fed6df22096d33b4483b06c4739cb287c989edf0}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 5477a1094e27b4745893611eaac79c721a96f3e3525b608310d4bf7a1ba30cb9}
+    establishes: >
+      The architectural hardware-learning model: hardware-created UNBIND entries,
+      hash/collision ownership, minimum rate, and software action binding.
+    does_not_establish: >
+      That the shipping 4.14.54 vendor driver or the MT7621 silicon behaves identically.
+
+  - id: rt-n56u-hnat-v2
+    kind: vendor-linux-tree
+    repository: andy-padavan/rt-n56u
+    ref: 32a93db4026cc2cff585d7008373432d888fc1aa
+    access: remote
+    access_date: "2026-12-07"
+    role: >
+      Historical HNAT v2 comparison implementation; its FoeBindToPpe shows the same
+      absence of CPU IPv6 port/protocol writes.
+    files:
+      - {path: trunk/proprietary/rt_ppe/hw_nat/ra_nat.c, sha256: b19959f079797e0a6b14ecd00b25526430bad1f63ddf7ec983974735adccbe6c}
+    establishes: >
+      A historical CPU-binding implementation that preserves IPv6 hardware keys.
+    does_not_establish: >
+      That the shipping binary is identical or that the silicon behavior is verified.
+
   - id: u-boot-mt7621-v2024.01
     kind: bootloader
     repository: u-boot/u-boot
@@ -632,10 +703,13 @@ gaps:
       The exact MediaTek SDK HNAT release and licence are not yet pinned. The 2018 OpenWrt code is
       SDK-derived; a lawful public copy must be identified before use.
   - id: padavan
-    description: Padavan/Ralink community implementations are not yet inspected.
+    description: >
+      The rt-n56u HNAT v2 implementation is pinned and inspected (32a93db4); other
+      Padavan/Ralink variants remain uninspected.
   - id: edgeos-binaries
     description: >
-      No EdgeOS 3.0.1 firmware image or vmlinux was located locally; no binary-derived claim is made.
+      The shipping vmlinux/rootfs identities are pinned in shipping-vmlinux-3.0.1;
+      no firmware binary is redistributed.
   - id: live-device
     description: Deferred under the coexistence assessment; no live evidence is included.
 
