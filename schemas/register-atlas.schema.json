@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/downwithbgp/forwarding-atlas/schemas/register-atlas.schema.json",
+  "title": "Register atlas",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "generated", "addressing", "registers"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "platform": { "type": "string", "minLength": 1 },
+    "generated": { "type": "string", "minLength": 1 },
+    "addressing": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "registers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/register" }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "bits", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "bits": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "access": {
+          "type": "string",
+          "enum": ["read-only", "read-write", "write-only", "indirect", "mixed"]
+        },
+        "reset": { "type": "string" },
+        "known_values": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "block",
+        "identifier",
+        "address_context",
+        "offset",
+        "width",
+        "access",
+        "generations",
+        "fields",
+        "evidence_label",
+        "sources",
+        "conflicts",
+        "side_effects",
+        "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "block": { "type": "string", "minLength": 1 },
+        "identifier": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "address_context": { "type": "string", "minLength": 1 },
+        "offset": { "type": "integer", "minimum": 0 },
+        "vendor_offset": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "enum": [8, 16, 32, 64] },
+        "access": {
+          "type": "string",
+          "enum": ["read-only", "read-write", "write-only", "indirect", "mixed"]
+        },
+        "generations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "fields": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "evidence_label": {
+          "type": "string",
+          "enum": [
+            "DOCUMENTED",
+            "SOURCE-DERIVED",
+            "BINARY-DERIVED",
+            "LIVE-OBSERVED",
+            "EXPERIMENTALLY-VERIFIED",
+            "INFERRED",
+            "HYPOTHESIZED",
+            "CONTRADICTED",
+            "UNKNOWN"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "conflicts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "side_effects": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium-low", "medium", "medium-high", "high"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

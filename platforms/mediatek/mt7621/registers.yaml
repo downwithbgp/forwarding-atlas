@@ -1,0 +1,731 @@
+# MT7621 acceleration register atlas (initial).
+# Every offset has an explicit addressing context. Vendor and upstream PPE offsets are aliases:
+# upstream ppe_base = fe_base + 0xc00; vendor ppe_base = fe_base + 0xe00.
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+addressing:
+  fe_base: "0x1e100000 (source-derived; OpenWrt mt7621.dtsi / vendor driver)"
+  ppe_base_upstream: "fe_base + 0xc00"
+  ppe_base_vendor: "fe_base + 0xe00"
+  ac_base_ubnt: "0x1e100000 + 0x2000 (UBNT comment; explicitly not the MTK SDK value)"
+  qdma_qtx: "fe_base + 0x1800/0x1804; QDMA_TX_SCH_TX at fe_base + 0x1a14"
+registers:
+  - id: ppe-global-config
+    block: PPE
+    identifier: MTK_PPE_GLO_CFG
+    aliases: [MTK_REG_PPE_GLO_CFG]
+    address_context: "ppe_base; upstream 0xc00 + 0x200, vendor 0xe00"
+    offset: 0x200
+    vendor_offset: 0xe00
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: EN, bits: [0, 0], description: "Enable PPE flow processing", access: read-write}
+      - {name: TSID_EN, bits: [1, 1], description: "Upstream only: TSID enable", access: read-write}
+      - {name: IP4_L4_CS_DROP, bits: [2, 2], description: "Upstream only: drop IPv4 L4 checksum errors", access: read-write}
+      - {name: IP4_CS_DROP, bits: [3, 3], description: "Upstream only: drop IPv4 checksum errors", access: read-write}
+      - {name: TTL0_DROP, bits: [4, 4], description: "Drop TTL=0 packets", access: read-write}
+      - {name: PPE_BSWAP, bits: [5, 5], description: "Upstream only: byte swap", access: read-write}
+      - {name: PSE_HASH_OFS, bits: [6, 6], description: "Upstream only: PSE hash offset", access: read-write}
+      - {name: MCAST_TB_EN, bits: [7, 7], description: "Upstream only: multicast table enable", access: read-write}
+      - {name: FLOW_DROP_KA, bits: [8, 8], description: "Upstream only: drop keepalive", access: read-write}
+      - {name: FLOW_DROP_UPDATE, bits: [9, 9], description: "Upstream only: drop flow update", access: read-write}
+      - {name: UDP_LITE_EN, bits: [10, 10], description: "Upstream only: UDP-Lite enable", access: read-write}
+      - {name: UDP_LEN_DROP, bits: [11, 11], description: "Upstream only: drop UDP length errors", access: read-write}
+      - {name: MCAST_ENTRIES, bits: [13, 12], description: "Upstream only: multicast entry count", access: read-write}
+      - {name: BUSY, bits: [31, 31], description: "Table busy; poll before changes", access: read-only}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor header defines only EN, TTL0_DROP and BUSY; upstream defines additional fields."
+    side_effects:
+      - "Disabling stops PPE flow processing; BUSY must clear before table changes."
+    confidence: high
+
+  - id: ppe-flow-config
+    block: PPE
+    identifier: MTK_PPE_FLOW_CFG
+    aliases: [MTK_REG_PPE_FLOW_CFG]
+    address_context: "ppe_base; upstream 0xc00 + 0x204, vendor 0xe04"
+    offset: 0x204
+    vendor_offset: 0xe04
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: MD_TOAP_BYP_CRSN0, bits: [1, 1], description: "Upstream: bypass reason 0"}
+      - {name: MD_TOAP_BYP_CRSN1, bits: [2, 2], description: "Upstream: bypass reason 1; vendor calls bit 2 FUC_FOE"}
+      - {name: MD_TOAP_BYP_CRSN2, bits: [3, 3], description: "Upstream: bypass reason 2"}
+      - {name: IP4_TCP_FRAG, bits: [6, 6], description: "Upstream: IPv4 TCP fragments"}
+      - {name: IP4_UDP_FRAG, bits: [7, 7], description: "Upstream: IPv4 UDP fragments"}
+      - {name: IP6_3T_ROUTE, bits: [8, 8], description: "IPv6 3-tuple route offload"}
+      - {name: IP6_5T_ROUTE, bits: [9, 9], description: "IPv6 5-tuple route offload"}
+      - {name: IP6_6RD, bits: [10, 10], description: "IPv6 6RD offload"}
+      - {name: IP4_NAT, bits: [12, 12], description: "IPv4 NAT offload"}
+      - {name: IP4_NAPT, bits: [13, 13], description: "IPv4 NAPT offload"}
+      - {name: IP4_DSLITE, bits: [14, 14], description: "IPv4 DS-Lite offload"}
+      - {name: L2_BRIDGE, bits: [15, 15], description: "Upstream: L2 bridge offload"}
+      - {name: IP_PROTO_BLACKLIST, bits: [16, 16], description: "Upstream: protocol blacklist"}
+      - {name: IP4_NAT_FRAG, bits: [17, 17], description: "IPv4 NAT fragments"}
+      - {name: IP4_HASH_FLOW_LABEL, bits: [18, 18], description: "Upstream: hash IPv4 flow label"}
+      - {name: IP4_HASH_GRE_KEY, bits: [19, 19], description: "Vendor: IPv4 GRE key hash; upstream: same bit"}
+      - {name: IP6_HASH_GRE_KEY, bits: [20, 20], description: "Upstream: IPv6 GRE key hash"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor bit 1/2 names (FMC_FOE/FUC_FOE) conflict with upstream MD_TOAP_BYP_CRSN0/1 names at bits 1/2."
+    side_effects:
+      - "Enabling flow types changes PPE attempt/exception behavior."
+    confidence: high
+
+  - id: ppe-ip-proto-check
+    block: PPE
+    identifier: MTK_PPE_IP_PROTO_CHK
+    aliases: [MTK_REG_PPE_IP_PROT_CHK]
+    address_context: "ppe_base; upstream 0xc00 + 0x208, vendor 0xe08"
+    offset: 0x208
+    vendor_offset: 0xe08
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: IPV4_PROTO, bits: [15, 0], description: "IPv4 protocol check mask"}
+      - {name: IPV6_PROTO, bits: [31, 16], description: "IPv6 next-header check mask"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects:
+      - "Vendor writes 0xffffffff; field-level semantics are not established."
+    confidence: medium
+
+  - id: ppe-table-config
+    block: PPE
+    identifier: MTK_PPE_TB_CFG
+    aliases: [MTK_REG_PPE_TB_CFG]
+    address_context: "ppe_base; upstream 0xc00 + 0x21c, vendor 0xe1c"
+    offset: 0x21c
+    vendor_offset: 0xe1c
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: ENTRY_NUM, bits: [2, 0], description: "Table size selector"}
+      - {name: ENTRY_80B, bits: [3, 3], description: "1 = 80-byte entry; 0 = 64-byte entry"}
+      - {name: SEARCH_MISS, bits: [5, 4], description: "Search-miss action"}
+      - {name: AGE_PREBIND, bits: [6, 6], description: "Age prebind entries"}
+      - {name: AGE_NON_L4, bits: [7, 7], description: "Age non-L4 entries"}
+      - {name: AGE_UNBIND, bits: [8, 8], description: "Age unbound entries"}
+      - {name: AGE_TCP, bits: [9, 9], description: "Age TCP entries"}
+      - {name: AGE_UDP, bits: [10, 10], description: "Age UDP entries"}
+      - {name: AGE_TCP_FIN, bits: [11, 11], description: "Age TCP FIN entries"}
+      - {name: KEEPALIVE, bits: [13, 12], description: "Keepalive mode"}
+      - {name: HASH_MODE, bits: [15, 14], description: "Hash mode"}
+      - {name: SCAN_MODE, bits: [17, 16], description: "Table scan mode"}
+      - {name: HASH_DEBUG, bits: [19, 18], description: "Upstream hash debug; vendor calls this X_MODE"}
+      - {name: INFO_SEL, bits: [20, 20], description: "Upstream: information-block select"}
+      - {name: TICK_SEL, bits: [24, 24], description: "Upstream: tick select"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor names bits 19:18 X_MODE and bits 13:12 KA; upstream names them HASH_DEBUG and KEEPALIVE."
+      - "Vendor uses NTU_AGE at bit 7; upstream calls bit 7 AGE_NON_L4."
+      - "The table-size selector values are not established as MT7621 hardware capacity."
+    side_effects:
+      - "Changing table size or entry size while enabled can corrupt table interpretation."
+    confidence: high
+
+  - id: ppe-table-base
+    block: PPE
+    identifier: MTK_PPE_TB_BASE
+    aliases: [MTK_REG_PPE_TB_BASE]
+    address_context: "ppe_base; upstream 0xc00 + 0x220, vendor 0xe20"
+    offset: 0x220
+    vendor_offset: 0xe20
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: BASE, bits: [31, 0], description: "DMA base address of the FOE table"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects:
+      - "Table must be allocated and initialized before programming; set to 0 on stop."
+    confidence: high
+
+  - id: ppe-table-used
+    block: PPE
+    identifier: MTK_PPE_TB_USED
+    address_context: "ppe_base; upstream 0xc00 + 0x224"
+    offset: 0x224
+    width: 32
+    access: read-only
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: USED_NUM, bits: [13, 0], description: "Number of used table entries"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Not defined in the vendor 4.14.54 header; vendor debugfs counts entries in software."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-bind-rate
+    block: PPE
+    identifier: MTK_PPE_BIND_RATE
+    aliases: [MTK_REG_PPE_BNDR]
+    address_context: "ppe_base; upstream 0xc00 + 0x228, vendor 0xe28"
+    offset: 0x228
+    vendor_offset: 0xe28
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: BIND, bits: [15, 0], description: "Upstream: bind rate"}
+      - {name: PREBIND, bits: [31, 16], description: "Upstream: prebind rate"}
+      - {name: VENDOR_RATE, bits: [15, 0], description: "Vendor: 16-bit rate mask"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor defines a single 16-bit rate; upstream splits bind/prebind across 32 bits."
+    side_effects:
+      - "Rate changes affect how quickly flows bind and can change exception volume."
+    confidence: medium
+
+  - id: ppe-bind-limit0
+    block: PPE
+    identifier: MTK_PPE_BIND_LIMIT0
+    aliases: [MTK_REG_PPE_BIND_LMT_0]
+    address_context: "ppe_base; upstream 0xc00 + 0x22c, vendor 0xe2c"
+    offset: 0x22c
+    vendor_offset: 0xe2c
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: QUARTER, bits: [13, 0], description: "Upstream: quarter limit"}
+      - {name: HALF, bits: [29, 16], description: "Upstream: half limit"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor header defines the register but no fields."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-bind-limit1
+    block: PPE
+    identifier: MTK_PPE_BIND_LIMIT1
+    aliases: [MTK_REG_PPE_BIND_LMT_1]
+    address_context: "ppe_base; upstream 0xc00 + 0x230, vendor 0xe30"
+    offset: 0x230
+    vendor_offset: 0xe30
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: FULL, bits: [13, 0], description: "Upstream: full limit"}
+      - {name: NON_L4, bits: [23, 16], description: "Upstream: non-L4 limit; vendor calls bit 16 NTU_KA"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor NTU_KA at bit 16 conflicts with upstream NON_L4 bits 23:16."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-keepalive
+    block: PPE
+    identifier: MTK_PPE_KEEPALIVE
+    aliases: [MTK_REG_PPE_KA]
+    address_context: "ppe_base; upstream 0xc00 + 0x234, vendor 0xe34"
+    offset: 0x234
+    vendor_offset: 0xe34
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: TIME, bits: [15, 0], description: "Upstream: keepalive time"}
+      - {name: TIME_TCP, bits: [23, 16], description: "Upstream: TCP keepalive time"}
+      - {name: TIME_UDP, bits: [31, 24], description: "Upstream: UDP keepalive time"}
+      - {name: VENDOR_T, bits: [0, 0], description: "Vendor: T bit"}
+      - {name: VENDOR_TCP, bits: [16, 16], description: "Vendor: TCP bit"}
+      - {name: VENDOR_UDP, bits: [24, 24], description: "Vendor: UDP bit"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor uses single bits (0/16/24); upstream uses 8-bit time fields at 15:0/23:16/31:24."
+    side_effects:
+      - "Keepalive policy affects hardware-generated exception traffic."
+    confidence: medium
+
+  - id: ppe-unbind-age
+    block: PPE
+    identifier: MTK_PPE_UNBIND_AGE
+    aliases: [MTK_REG_PPE_UNB_AGE]
+    address_context: "ppe_base; upstream 0xc00 + 0x238, vendor 0xe38"
+    offset: 0x238
+    vendor_offset: 0xe38
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: MIN_PACKETS, bits: [31, 16], description: "Minimum packets before aging"}
+      - {name: DELTA, bits: [7, 0], description: "Aging delta"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects: []
+    confidence: high
+
+  - id: ppe-bind-age0
+    block: PPE
+    identifier: MTK_PPE_BIND_AGE0
+    aliases: [MTK_REG_PPE_BND_AGE0]
+    address_context: "ppe_base; upstream 0xc00 + 0x23c, vendor 0xe3c"
+    offset: 0x23c
+    vendor_offset: 0xe3c
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: DELTA_NON_L4, bits: [30, 16], description: "Upstream: non-L4 delta"}
+      - {name: DELTA_UDP, bits: [14, 0], description: "Upstream: UDP delta"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor names/ranges: NTU_DLTA 31:16, UDP_DLTA 15:0; upstream uses 30:16 and 14:0."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-bind-age1
+    block: PPE
+    identifier: MTK_PPE_BIND_AGE1
+    aliases: [MTK_REG_PPE_BND_AGE1]
+    address_context: "ppe_base; upstream 0xc00 + 0x240, vendor 0xe40"
+    offset: 0x240
+    vendor_offset: 0xe40
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: DELTA_TCP_FIN, bits: [30, 16], description: "Upstream: TCP FIN delta"}
+      - {name: DELTA_TCP, bits: [14, 0], description: "Upstream: TCP delta"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor names/ranges: FIN_DLTA 31:16, TCP_DLTA 15:0; upstream uses 30:16 and 14:0."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-hash-seed
+    block: PPE
+    identifier: MTK_PPE_HASH_SEED
+    aliases: [MTK_REG_PPE_HASH_SEED]
+    address_context: "ppe_base; upstream 0xc00 + 0x244, vendor 0xe44"
+    offset: 0x244
+    vendor_offset: 0xe44
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: SEED, bits: [31, 0], description: "Hash seed; vendor writes 0x12345678"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects:
+      - "Changing the seed changes bucket placement; may invalidate established locality."
+    confidence: high
+
+  - id: ppe-default-cpu-port
+    block: PPE
+    identifier: MTK_PPE_DEFAULT_CPU_PORT
+    aliases: [MTK_REG_PPE_DFT_CPORT]
+    address_context: "ppe_base; upstream 0xc00 + 0x248, vendor 0xe48"
+    offset: 0x248
+    vendor_offset: 0xe48
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: PORTS, bits: [31, 0], description: "3 bits per port; vendor writes 0x00000000 or 0x55555555"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor writes 0x0 under CONFIG_RALINK and 0x55555555 otherwise; the per-port encoding is not fully established."
+    side_effects:
+      - "Controls the default CPU destination for flows; incorrect values can misdirect traffic."
+    confidence: medium
+
+  - id: ppe-mtu-drop
+    block: PPE
+    identifier: MTK_PPE_MTU_DROP
+    address_context: "ppe_base; upstream 0xc00 + 0x308"
+    offset: 0x308
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields: []
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Field layout is not defined in the inspected header; not present in the vendor 4.14.54 header."
+    side_effects:
+      - "MTU-drop behavior; exact semantics unknown."
+    confidence: low
+
+  - id: ppe-vlan-mtu0
+    block: PPE
+    identifier: MTK_PPE_VLAN_MTU0
+    address_context: "ppe_base; upstream 0xc00 + 0x30c"
+    offset: 0x30c
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: NONE, bits: [13, 0], description: "MTU with no tag"}
+      - {name: ONE_TAG, bits: [29, 16], description: "MTU with one tag"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Not present in the vendor 4.14.54 header."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-vlan-mtu1
+    block: PPE
+    identifier: MTK_PPE_VLAN_MTU1
+    address_context: "ppe_base; upstream 0xc00 + 0x310"
+    offset: 0x310
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: TWO_TAG, bits: [13, 0], description: "MTU with two tags"}
+      - {name: THREE_TAG, bits: [29, 16], description: "MTU with three tags"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Not present in the vendor 4.14.54 header."
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-cache-control
+    block: PPE
+    identifier: MTK_PPE_CACHE_CTL
+    aliases: [MTK_REG_PPE_CAH_CTRL]
+    address_context: "ppe_base; upstream 0xc00 + 0x320, vendor 0xf20"
+    offset: 0x320
+    vendor_offset: 0xf20
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: EN, bits: [0, 0], description: "Cache enable"}
+      - {name: LOCK_CLR, bits: [4, 4], description: "Upstream: lock clear"}
+      - {name: REQ, bits: [8, 8], description: "Upstream: request"}
+      - {name: CLEAR, bits: [9, 9], description: "Upstream: clear; vendor calls this X_MODE"}
+      - {name: CMD, bits: [13, 12], description: "Upstream: command"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Vendor CAH_CTRL defines X_MODE at bit 9 and EN at bit 0; upstream defines CLEAR at bit 9."
+    side_effects:
+      - "Flush/clear behavior and cache size are unknown."
+    confidence: medium
+
+  - id: ppe-mib-config
+    block: PPE
+    identifier: MTK_PPE_MIB_CFG
+    address_context: "ppe_base; upstream 0xc00 + 0x334"
+    offset: 0x334
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: EN, bits: [0, 0], description: "MIB enable"}
+      - {name: RD_CLR, bits: [1, 1], description: "Read-clear"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts:
+      - "Upstream enables MIB only for SoCs with .has_accounting; MT7621 does not set it."
+    side_effects:
+      - "Read-clear semantics can lose counts if read incorrectly."
+    confidence: medium
+
+  - id: ppe-mib-table-base
+    block: PPE
+    identifier: MTK_PPE_MIB_TB_BASE
+    address_context: "ppe_base; upstream 0xc00 + 0x338"
+    offset: 0x338
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: BASE, bits: [31, 0], description: "MIB table DMA base"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-mib-serial-control
+    block: PPE
+    identifier: MTK_PPE_MIB_SER_CR
+    address_context: "ppe_base; upstream 0xc00 + 0x33c"
+    offset: 0x33c
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: ST, bits: [16, 16], description: "Serial transaction start/busy"}
+      - {name: ADDR, bits: [13, 0], description: "MIB entry address"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects:
+      - "Poll busy; a serial read may have side effects on the counter cache."
+    confidence: medium
+
+  - id: ppe-mib-serial-r0
+    block: PPE
+    identifier: MTK_PPE_MIB_SER_R0
+    address_context: "ppe_base; upstream 0xc00 + 0x340"
+    offset: 0x340
+    width: 32
+    access: read-only
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: BYTE_CNT_LOW, bits: [31, 0], description: "Low 32 bits of byte count"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-mib-serial-r1
+    block: PPE
+    identifier: MTK_PPE_MIB_SER_R1
+    address_context: "ppe_base; upstream 0xc00 + 0x344"
+    offset: 0x344
+    width: 32
+    access: read-only
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: PKT_CNT_LOW, bits: [31, 16], description: "Low packet count"}
+      - {name: BYTE_CNT_HIGH, bits: [15, 0], description: "High byte count"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-mib-serial-r2
+    block: PPE
+    identifier: MTK_PPE_MIB_SER_R2
+    address_context: "ppe_base; upstream 0xc00 + 0x348"
+    offset: 0x348
+    width: 32
+    access: read-only
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: PKT_CNT_HIGH, bits: [23, 0], description: "High packet count"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects: []
+    confidence: medium
+
+  - id: ppe-mib-cache-control
+    block: PPE
+    identifier: MTK_PPE_MIB_CACHE_CTL
+    address_context: "ppe_base; upstream 0xc00 + 0x350"
+    offset: 0x350
+    width: 32
+    access: read-write
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    fields:
+      - {name: EN, bits: [0, 0], description: "MIB cache enable"}
+      - {name: FLUSH, bits: [2, 2], description: "Flush MIB cache"}
+    evidence_label: SOURCE-DERIVED
+    sources: [linux-local-net-next-7.4-rc5, linux-v6.12]
+    conflicts: []
+    side_effects:
+      - "Flush may discard cached counts."
+    confidence: medium
+
+  - id: qdma-tx-scheduler
+    block: QDMA
+    identifier: QDMA_TX_SCH_TX
+    address_context: "fe_base + 0x1a14 (vendor QTX code)"
+    offset: 0x1a14
+    width: 32
+    access: read-write
+    generations: [MT7623]
+    fields:
+      - {name: SCHED0_EN, bits: [11, 11], description: "Scheduler 0 enable"}
+      - {name: SCHED0_RATE, bits: [10, 4], description: "Scheduler 0 rate mantissa"}
+      - {name: SCHED0_EXP, bits: [3, 0], description: "Scheduler 0 rate exponent"}
+      - {name: SCHED1_EN, bits: [27, 27], description: "Scheduler 1 enable"}
+      - {name: SCHED1_RATE, bits: [26, 20], description: "Scheduler 1 rate mantissa"}
+      - {name: SCHED1_EXP, bits: [19, 16], description: "Scheduler 1 rate exponent"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "The vendor helper computes a masked `reg` value but writes `val`, so the second scheduler half may be clobbered. This is an implementation observation, not a silicon fact."
+    side_effects:
+      - "Queue/scheduler configuration; not established on MT7621."
+    confidence: low
+
+  - id: qtx-config
+    block: QDMA
+    identifier: QTX_CFG
+    address_context: "fe_base + 0x1800 + x*0x10 (vendor QTX code)"
+    offset: 0x1800
+    width: 32
+    access: read-write
+    generations: [MT7623]
+    fields:
+      - {name: RESV_A, bits: [7, 0], description: "Reserved/queue value A"}
+      - {name: RESV_B, bits: [15, 8], description: "Reserved/queue value B"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "The helper writes the same reservation value to bytes 0 and 1; semantics are not established."
+    side_effects:
+      - "Queue configuration; not established on MT7621."
+    confidence: low
+
+  - id: qtx-scheduler
+    block: QDMA
+    identifier: QTX_SCH
+    address_context: "fe_base + 0x1804 + x*0x10 (vendor QTX code)"
+    offset: 0x1804
+    width: 32
+    access: read-write
+    generations: [MT7623]
+    fields:
+      - {name: SCHED, bits: [31, 31], description: "Scheduler enable"}
+      - {name: MIN_EN, bits: [27, 27], description: "Minimum-rate enable"}
+      - {name: MIN_RATE, bits: [26, 20], description: "Minimum-rate mantissa"}
+      - {name: MIN_EXP, bits: [19, 16], description: "Minimum-rate exponent"}
+      - {name: WEIGHT, bits: [15, 12], description: "Queue weight"}
+      - {name: MAX_EN, bits: [11, 11], description: "Maximum-rate enable"}
+      - {name: MAX_RATE, bits: [10, 4], description: "Maximum-rate mantissa"}
+      - {name: MAX_EXP, bits: [3, 0], description: "Maximum-rate exponent"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "Generation evidence is MT7623-gated vendor code; MT7621 applicability is unknown."
+    side_effects:
+      - "Queue shaping/scheduling; not established on MT7621."
+    confidence: low
+
+  - id: ac-accounting-byte-low
+    block: accounting
+    identifier: AC_BASE + ag_idx*0x10 + 0x0
+    address_context: "ac_base_ubnt + ag_idx*0x10 (UBNT-specific)"
+    offset: 0x0
+    width: 32
+    access: read-only
+    generations: [MT7621]
+    fields:
+      - {name: BYTE_CNT_LOW, bits: [31, 0], description: "Low 32 bits of accounting-group byte count"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "UBNT comment says this base is not the MTK SDK value."
+    side_effects:
+      - "Read-only inference; the register block may be a board/CPLD agent."
+    confidence: low
+
+  - id: ac-accounting-byte-high
+    block: accounting
+    identifier: AC_BASE + ag_idx*0x10 + 0x4
+    address_context: "ac_base_ubnt + ag_idx*0x10 + 0x4 (UBNT-specific)"
+    offset: 0x4
+    width: 32
+    access: read-only
+    generations: [MT7621]
+    fields:
+      - {name: BYTE_CNT_HIGH, bits: [31, 0], description: "High 32 bits of accounting-group byte count"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "UBNT comment says this base is not the MTK SDK value."
+    side_effects:
+      - "Read-only inference; the register block may be a board/CPLD agent."
+    confidence: low
+
+  - id: ac-accounting-packet-count
+    block: accounting
+    identifier: AC_BASE + ag_idx*0x10 + 0x8
+    address_context: "ac_base_ubnt + ag_idx*0x10 + 0x8 (UBNT-specific)"
+    offset: 0x8
+    width: 32
+    access: read-only
+    generations: [MT7621]
+    fields:
+      - {name: PKT_CNT, bits: [31, 0], description: "Accounting-group packet count"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "UBNT comment says this base is not the MTK SDK value."
+    side_effects:
+      - "Read-only inference; the register block may be a board/CPLD agent."
+    confidence: low
+
+  - id: fe-gdma1-forward-config
+    block: FE
+    identifier: MTK_GDMA_FWD_CFG(0)
+    aliases: [MT7620A_GDMA1_FWD_CFG]
+    address_context: "fe_base + 0x500 (vendor CONFIG_RALINK path); MT7620A_GDMA_OFFSET = 0x500 for MT7621"
+    offset: 0x500
+    width: 32
+    access: read-write
+    generations: [MT7621]
+    fields:
+      - {name: FWD, bits: [15, 0], description: "Forwarding selector; vendor writes 0x4444 (PPE), 0x7777 (discard), 0x5555 (DMA) or 0x0000 (RALINK path)"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1]
+    conflicts:
+      - "Field semantics are not fully documented; values are observed from vendor code."
+    side_effects:
+      - "Steers all GMAC traffic; a wrong value can bypass or misdirect the PPE."
+    confidence: medium
+
+  - id: fe-gdma2-forward-config
+    block: FE
+    identifier: MTK_GDMA_FWD_CFG(1)
+    address_context: "fe_base + 0x1500 (vendor CONFIG_RALINK path)"
+    offset: 0x1500
+    width: 32
+    access: read-write
+    generations: [MT7621]
+    fields:
+      - {name: FWD, bits: [15, 0], description: "Forwarding selector; same observed values as GDMA1"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54]
+    conflicts:
+      - "Field semantics are not fully documented."
+    side_effects:
+      - "Steers GMAC1 traffic; a wrong value can bypass or misdirect the PPE."
+    confidence: medium
+
+  - id: fe-cdma-egress-control
+    block: FE
+    identifier: MT7621_CDMP_EG_CTRL
+    address_context: "fe_base + 0x404 (MT7620A_CDMA_CSG_CFG 0x400 + 0x04)"
+    offset: 0x404
+    width: 32
+    access: read-write
+    generations: [MT7621]
+    fields:
+      - {name: RX_VLAN_EN, bits: [0, 0], description: "Enable RX VLAN handling in the vendor driver"}
+    evidence_label: SOURCE-DERIVED
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1]
+    conflicts:
+      - "Vendor code writes 1/0 to this register; the full field layout is not defined."
+    side_effects:
+      - "Changes RX VLAN handling; can affect frame parsing and offload eligibility."
+    confidence: medium

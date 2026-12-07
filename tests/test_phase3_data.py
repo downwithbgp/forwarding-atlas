@@ -36,3 +36,39 @@ def test_silicon_applicability_feature_ids_are_unique():
     matrix = _load_yaml("platforms/mediatek/mt7621/silicon-applicability.yaml")
     ids = [feature["id"] for feature in matrix["features"]]
     assert len(ids) == len(set(ids)), "duplicate feature ids"
+
+
+def test_register_atlas_schema():
+    schema = json.loads((ROOT / "schemas/register-atlas.schema.json").read_text(encoding="utf-8"))
+    data = _load_yaml("platforms/mediatek/mt7621/registers.yaml")
+    Draft202012Validator(schema).validate(data)
+
+
+def test_register_atlas_bit_ranges_and_ppe_alias_offsets():
+    data = _load_yaml("platforms/mediatek/mt7621/registers.yaml")
+    for register in data["registers"]:
+        width = register["width"]
+        for field in register["fields"]:
+            msb, lsb = field["bits"]
+            assert 0 <= lsb <= msb < width, (register["id"], field["name"], field["bits"])
+        if "vendor_offset" in register:
+            assert register["vendor_offset"] - register["offset"] == 0xC00, register["id"]
+
+
+def test_register_atlas_source_references_exist():
+    corpus = _load_yaml("research/silicon-discovery/source-corpus.yaml")
+    known = {source["id"] for source in corpus["sources"]}
+    atlas = _load_yaml("platforms/mediatek/mt7621/registers.yaml")
+    missing = [
+        (register["id"], source)
+        for register in atlas["registers"]
+        for source in register["sources"]
+        if source not in known
+    ]
+    assert not missing, f"unknown source references: {missing}"
+
+
+def test_register_atlas_ids_are_unique():
+    atlas = _load_yaml("platforms/mediatek/mt7621/registers.yaml")
+    ids = [register["id"] for register in atlas["registers"]]
+    assert len(ids) == len(set(ids)), "duplicate register ids"
