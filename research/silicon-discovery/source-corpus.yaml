@@ -326,6 +326,147 @@ sources:
     establishes: The commit hash and deletion diffstat for the 2020 removal.
     does_not_establish: Any silicon applicability.
 
+  - id: linux-v5.19
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v5.19
+    tag_object: 2c1ad8d25ec27ecee5910b62b26b93074091a3e4
+    commit: 3d7cb6b04c3f3115719235cc6866b10326de34cd
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    role: >
+      First upstream release containing commit 817b2fdf (IPv6 flow offload). Used for the V1 IPv6
+      struct/offset, hash, flow-config and commit-path pins.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 49fd950990538e5fd4e911da89b8a0b80692a90ceb9bc6087e9e54bf279e207f}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: 1e97af8daf1d92d49f7866237d329f22a6ace890df3ec58511e089c5309c2d22}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 45cb7cc4e0a3b22fa1735a961cf1eb7b2da7af3264f02e975a5e9927af20bd0b}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 8e4b47ab02e14e1cd579da8d44f4945472fb49c41846aea19d9cc3904115e0f2}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_regs.h, sha256: 16f01a7b91fe2a0e5aa135655effa005849c71e8ba7959f4cc423aa0e80e6ee6}
+    establishes: >
+      The v5.19 text of the V1 IPv6 entry layout, IPv6 tuple encoder, IPv6 hash, flow-offload
+      selection, MT7621 SoC data and the two-stage commit path.
+    does_not_establish: >
+      MT7621 silicon capability, EdgeOS behaviour, or that any IPv6 entry is usable on the specimen.
+
+  - id: linux-mtk-ppe-ipv6-commit
+    kind: upstream-linux-commit
+    repository: torvalds/linux
+    commit: 817b2fdf166766b462a034a8cc87d0b53c0054ec
+    date: "2022-04-05"
+    subject: "net: ethernet: mtk_eth_soc: add ipv6 flow offload support"
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      The merged 28-line upstream change that selects MTK_PPE_PKT_TYPE_IPV6_ROUTE_5T for
+      FLOW_DISSECTOR_KEY_IPV6_ADDRS, adds the IPv6 address copy and calls
+      mtk_foe_entry_set_ipv6_tuple. First release: v5.19.
+    does_not_establish: >
+      An MT7621 measurement, a 3T caller, or IPv6 NAT/mangling support.
+
+  - id: openwrt-e3166643
+    kind: openwrt-commit
+    repository: openwrt/openwrt
+    commit: e3166643fbc9f3cf67948c660a76b5cc60bf0ef8
+    date: "2022-02-19"
+    author_date: "2021-12-30"
+    subject: "net: ethernet: mtk_eth_soc: add ipv6 flow offload support"
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      The OpenWrt master commit adding the 5.10 pending patch for IPv6 routing-only offload. The
+      commit message states that the PPE cannot mangle IPv6, so IPv6 NAT is unsupported.
+    does_not_establish: >
+      MT7621 silicon execution, EdgeOS behaviour, or that IPv6 offload is enabled by default.
+
+  - id: openwrt-22.03-ipv6-offload-patch
+    kind: openwrt-patch
+    repository: openwrt/openwrt
+    ref: openwrt-22.03
+    path: target/linux/generic/pending-5.10/701-05-net-ethernet-mtk_eth_soc-add-ipv6-flow-offload-suppo.patch
+    sha256: 1df88ae78ace444256629981aec543a9665abeee57e4964b45337b0d5c735304
+    lines: 79
+    access: remote
+    access_date: "2026-12-07"
+    establishes: The IPv6 offload patch is present in the OpenWrt 22.03 generic 5.10 tree.
+    does_not_establish: Any hardware measurement or default enablement.
+
+  - id: openwrt-23.05-ipv6-offload-patch
+    kind: openwrt-patch
+    repository: openwrt/openwrt
+    ref: openwrt-23.05
+    path: target/linux/generic/backport-5.15/702-v5.19-05-net-ethernet-mtk_eth_soc-add-ipv6-flow-offload-suppo.patch
+    sha256: 7f6732e7ce6ca3ece7ac86d98342a7ae2e377c803ce83ac95c01e1fa49686546
+    lines: 79
+    access: remote
+    access_date: "2026-12-07"
+    establishes: The IPv6 offload backport is present in the OpenWrt 23.05 generic 5.15 tree.
+    does_not_establish: Any hardware measurement or default enablement.
+
+  - id: openwrt-issue-6999
+    kind: issue
+    repository: openwrt/openwrt
+    number: 6999
+    url: https://github.com/openwrt/openwrt/issues/6999
+    title: "FS#1916 - Routing/NAT Offloading not working with IPv6"
+    created: "2018-10-29"
+    closed: "2019-03-01"
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      An unverified reporter claim that an ER-X with vendor firmware forwards IPv6 with hardware
+      offload, plus a second MT7621 failure report. The issue was closed as a duplicate of FS#1763
+      (18.06 IPv6 address assignment on mt76), not as a confirmation of IPv6 offload.
+    does_not_establish: >
+      EdgeOS version/config, IPv6 hardware forwarding, or any silicon capability.
+
+  - id: openwrt-issue-10572
+    kind: issue
+    repository: openwrt/openwrt
+    number: 10572
+    url: https://github.com/openwrt/openwrt/issues/10572
+    title: "MT7621 kernel panic with IPv6 hardware offload"
+    created: "2022-09-01"
+    closed: "2022-11-16"
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      A software crash in nf_flow_offload_ipv6_hook (nf_flow_table) on an MT7621 running kernel
+      5.15.60; comments attribute resolution to unrelated November 2022 updates. The trace does not
+      name mtk_ppe.
+    does_not_establish: >
+      A hardware erratum, a successful IPv6 offload path, or an exact causative fix.
+
+  - id: linux-mediatek-038380
+    kind: mailing-list-message
+    url: https://lists.infradead.org/pipermail/linux-mediatek/2022-April/038380.html
+    subject: "[PATCH v2 09/14] net: ethernet: mtk_eth_soc: add ipv6 flow offload support"
+    author: "David Bentham"
+    signed_off_by: "Felix Fietkau"
+    date: "2022-04-05"
+    sha256: d2bc41d21846df3de524b0d37de1c66986b76b24a6e23aae3e7a6cc3bb7f9885
+    access: remote
+    access_date: "2026-12-07"
+    establishes: The upstream review form of the OpenWrt IPv6 routing-only 5T patch.
+    does_not_establish: MT7621 execution or IPv6 NAT support.
+
+  - id: edgeos-firmware-3.0.1
+    kind: vendor-firmware
+    repository: ubiquiti-official
+    url: https://dl.ubnt.com/firmwares/edgemax/v3.0.1/ER-e50.v3.0.1.tar
+    access: remote
+    access_date: "2026-12-07"
+    acquisition_outcome: >
+      HTTP 200 HEAD/GET, but the retrieved 609,861-byte body was an HTML document (SHA-256
+      7ad86817dcf6b7a142307e31b03d23f69b352b831c2ce415a849afc44d92d713), not a firmware archive.
+      The dl.ui.com host reset the connection. No firmware artifact was obtained.
+    establishes: An official-source availability attempt only.
+    does_not_establish: >
+      EdgeOS version identity, firmware hash, kernel/driver content, or runtime behaviour.
+
 gaps:
   - id: mediatek-sdk-hnat
     description: >

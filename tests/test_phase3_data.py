@@ -175,3 +175,21 @@ def test_primitive_foe_fields_exist_in_codec():
         if field not in known
     ]
     assert not missing, f"unknown FOE fields: {missing}"
+
+
+def test_ipv6_applicability_features_declare_claim_scope():
+    matrix = _load_yaml("platforms/mediatek/mt7621/silicon-applicability.yaml")
+    features = [feature for feature in matrix["features"] if feature["id"].startswith("ppe-ipv6")]
+    assert features
+    allowed = {
+        "silicon",
+        "upstream-generic",
+        "upstream-mt7621",
+        "edgeos-historical",
+        "edgeos-3.0.1",
+        "owner-device",
+    }
+    for feature in features:
+        assert feature.get("claim_scope") in allowed, feature["id"]
+        if feature.get("claim_scope") == "silicon":
+            assert feature["evidence_label"] in {"EXPERIMENTALLY-VERIFIED", "LIVE-OBSERVED"}, feature["id"]

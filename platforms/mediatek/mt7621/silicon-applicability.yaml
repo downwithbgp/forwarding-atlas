@@ -56,11 +56,11 @@ features:
     conditions:
       - 2018 OpenWrt NET_MEDIATEK_OFFLOAD depends on NET_MEDIATEK_MT7621.
       - Vendor NET_MEDIATEK_OFFLOAD depends on !RA_NAT_HW && NET_MEDIATEK_MT7621.
-      - Upstream mt7621_data uses offload_version 1 and the V1 entry format.
+      - Upstream mt7621_data uses the V1 entry format; offload_version varies by release and is not the entry size.
     evidence_for_mt7621:
       - The 2018 commit is explicitly "hardware NAT offload for MT7621".
       - The 2018 and vendor code implement IPv4 HNAPT/HNAT and the 64-byte entry.
-      - Upstream declares MT7621/MT7623 offload_version 1.
+      - Upstream declares MT7621/MT7623 V1/PPE support; offload_version varies by release.
     evidence_against_mt7621:
       - No live confirmation on the specimen.
       - EdgeOS enablement and exact configuration are unknown.
@@ -75,6 +75,7 @@ features:
   - id: ppe-ipv6-3t-5t
     name: PPE IPv6 3-tuple/5-tuple route offload
     block: PPE/FOE
+    claim_scope: upstream-generic
     sources: [linux-v5.15, linux-local-net-next-7.4-rc5, openwrt-424a9ae1, kernel-e50-vendor-4.14.54]
     generations: [MT7621, MT7623, MT7622, MT798x]
     conditions:
@@ -91,10 +92,126 @@ features:
     unresolved:
       - Does MT7621 hardware parse IPv6 flows and write 3T/5T entries?
       - Does EdgeOS enable any IPv6 offload path?
-    evidence_label: INFERRED
+      - S1 silicon remains UNKNOWN; this umbrella records driver-level definitions.
+    evidence_label: SOURCE-DERIVED
     capability_status: applicability_uncertain
     confidence: low
     next_action: Compare upstream V1 IPv6 layout with vendor and MT7623 source; design a falsifiable experiment for a future campaign.
+
+  - id: ppe-ipv6-route-5t-upstream
+    name: Upstream V1 IPv6 5-tuple route offload
+    block: PPE/FOE
+    claim_scope: upstream-generic
+    sources: [linux-v5.19, linux-mtk-ppe-ipv6-commit, openwrt-e3166643, openwrt-22.03-ipv6-offload-patch, openwrt-23.05-ipv6-offload-patch]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - Linux 5.19+ defines struct mtk_foe_ipv6 and MTK_PPE_PKT_TYPE_IPV6_ROUTE_5T.
+      - mtk_flow_offload_replace selects 5T for FLOW_DISSECTOR_KEY_IPV6_ADDRS.
+      - The non-bridge path requires FLOW_DISSECTOR_KEY_PORTS.
+    evidence_for_mt7621:
+      - The upstream driver and the OpenWrt 22.03/23.05 patches implement the 5T routing path.
+      - The 5T body carries both 128-bit addresses and both transport ports.
+    evidence_against_mt7621:
+      - This is driver-level implementation evidence, not an MT7621 silicon measurement.
+      - No IPv6 NAT/mangling; the commit is routing-only.
+      - 3T is not selected by this path.
+    unresolved:
+      - Whether the MT7621 parser/hardware executes 5T.
+      - Which protocol classes without ports can be represented.
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    confidence: high
+    next_action: Use as the S2 baseline; R1 must measure S1 separately.
+
+  - id: ppe-ipv6-route-5t-mt7621
+    name: MT7621-selected upstream IPv6 5-tuple path
+    block: PPE/FOE
+    claim_scope: upstream-mt7621
+    sources: [linux-v5.19, linux-mtk-ppe-ipv6-commit, openwrt-22.03-ipv6-offload-patch, openwrt-23.05-ipv6-offload-patch, openwrt-issue-6999, openwrt-issue-10572]
+    generations: [MT7621]
+    conditions:
+      - mt7621_data selects the V1/PPE path; offload_version is 2 in v5.19/v6.1 and 1 in v6.12+, while the V1 entry is 80 B in all three.
+      - mtk_ppe_start enables IP6_3T_ROUTE, IP6_5T_ROUTE and IP6_6RD for V1.
+      - OpenWrt 22.03/23.05 carry the IPv6 patch; 21.02 does not.
+    evidence_for_mt7621:
+      - The MT7621 SoC data selects the same V1/PPE path and the driver writes the IPv6 flow-config bits.
+      - OpenWrt ships the patch for the 22.03/23.05 MT7621 target generation.
+    evidence_against_mt7621:
+      - No MT7621-specific test, quirk gate, counter or packet observation.
+      - The same driver bits are written for all V1 SoCs.
+      - OpenWrt #6999 is an unverified reporter claim; #10572 is a netfilter software crash.
+    unresolved:
+      - Silicon execution; actual entry/table size; extension-header handling; parser acceptance.
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    confidence: medium
+    next_action: R1 IPv6 path discrimination with matched controls; do not claim S1 before that.
+
+  - id: ppe-ipv6-route-3t-defined
+    name: Defined but unwired IPv6 3-tuple route entry
+    block: PPE/FOE
+    claim_scope: upstream-generic
+    sources: [linux-v5.19, linux-mtk-ppe-ipv6-commit]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - V1 defines MTK_PPE_PKT_TYPE_IPV6_ROUTE_3T and the 0xa5a5a500|protocol union.
+      - No caller in the inspected flow-offload path selects 3T.
+    evidence_for_mt7621:
+      - The format and encoder exist; the protocol byte participates in the hash.
+    evidence_against_mt7621:
+      - The current Linux path selects 5T only.
+      - No test shows 3T lookup or protocol-only traffic acceptance.
+    unresolved:
+      - Whether an out-of-tree/patched path or a future driver uses 3T.
+      - Whether the parser can match protocol-only entries for non-TCP/UDP classes.
+    evidence_label: SOURCE-DERIVED
+    capability_status: present_but_unused
+    confidence: medium
+    next_action: Offline representation only; no 3T acceleration claim.
+
+  - id: ppe-ipv6-parser-config
+    name: IPv6 parser flow-configuration bits
+    block: PPE/parser
+    claim_scope: upstream-mt7621
+    sources: [linux-v5.19, kernel-e50-vendor-4.14.54, openwrt-22.03-ipv6-offload-patch]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - MTK_PPE_FLOW_CFG bits 8/9/10 are IP6_3T_ROUTE/IP6_5T_ROUTE/IP6_6RD.
+      - Vendor 4.14.54 writes only the IPv4 flow bits; upstream v5.19 writes the IPv6 bits too.
+    evidence_for_mt7621:
+      - The register fields are in the shared header and upstream programs them.
+    evidence_against_mt7621:
+      - The vendor implementation does not enable them; no readback or parser test exists.
+    unresolved:
+      - Whether the MT7621 parser honors the bits, and whether they are writable/readable.
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    confidence: medium-low
+    next_action: Offline register model; future read-only/R1 validation only.
+
+  - id: ppe-ipv6-proactive-write
+    name: Proactive IPv6 hardware-table write path
+    block: PPE/FOE
+    claim_scope: upstream-generic
+    sources: [linux-v5.19, linux-mtk-ppe-ipv6-commit]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    conditions:
+      - mtk_foe_entry_commit hashes/links a software shadow entry only.
+      - __mtk_foe_entry_commit writes ppe->foe_table and is called on first-packet exception.
+      - No public API writes a BIND IPv6 entry before a packet.
+    evidence_for_mt7621:
+      - The V1 entry can represent a BIND state and the hardware writer exists.
+    evidence_against_mt7621:
+      - The current architecture defers the write until a packet exception.
+      - No route/neighbour invalidation or ownership model exists.
+    unresolved:
+      - Whether a proactive write is coherent and safe.
+      - Which table slot/ownership rules apply.
+      - How stale entries are invalidated.
+    evidence_label: HYPOTHESIZED
+    capability_status: potentially_composable
+    confidence: low
+    next_action: Offline lifecycle model; R3 proposal only, never executed in Phase IV-A.
 
   - id: ppe-dslite-6rd
     name: PPE IPv4 DS-Lite and IPv6 6RD transformations
