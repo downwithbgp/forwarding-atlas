@@ -28,9 +28,11 @@ It is a scientific investigation, not a router optimisation project and not a pr
 - **Phase II-C confirmatory qualification failed.** The frozen layered learner achieved sensitivity
   0.85 (17/20) and a false-positive rate 0.15 (9/60) on a withheld 90-scenario synthetic set, missing
   both prospective targets (0.90 sensitivity, 0.05 FPR). No confirmed improvement over simpler
-  baselines was demonstrated. The negative result is preserved; see
-  [`analysis/phase2c-confirmatory.md`](analysis/phase2c-confirmatory.md). No real-data or physical
-  qualification is claimed.
+  baselines was demonstrated. No independent confirmatory real-packet qualification was completed,
+  and the confirmatory baseline learners were not run. The reported aggregate abstention rate is
+  structurally limited because it excludes the designated ambiguous cases. The negative result is
+  preserved; see [`analysis/phase2c-confirmatory.md`](analysis/phase2c-confirmatory.md) and the
+  [closure review](docs/phase2c/closure-review.md). No real-data or physical qualification is claimed.
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.

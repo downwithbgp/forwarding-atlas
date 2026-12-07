@@ -40,6 +40,22 @@ false-positive interval excludes 0.05 at its lower bound. This is not a marginal
 the observed false-positive rate is three times the target and the sensitivity point estimate is
 below the target.
 
+### 2.1 The aggregate abstention figure is not an abstention qualification
+
+The reported `abstention_rate` of 0.000 is computed only over scenarios whose expected status is
+`change_detected` or `no_change_detected`; scenarios expected to be `insufficient_evidence` or
+`invalid_observation_conditions` are excluded from both denominators (see
+`src/forwarding_atlas/phase2c/evaluation.py`). Because the frozen learner abstains only on those
+designated cases, the aggregate is 0.000 by construction and does not measure appropriate
+abstention.
+
+The frozen outcomes, read by subset, are: 20 predefined positives — 17 detected, 3 missed, 0
+abstentions; 60 predefined negatives — 51 correct, 9 false positives, 0 abstentions; 7 designated
+ambiguous/insufficient cases — 5 correct `insufficient_evidence`, 2 answered `no_change_detected`
+(`conf-089`, `conf-090`); 3 invalid cases — 3 correct `invalid_observation_conditions`. The aggregate
+0.000 therefore coexists with five correct abstentions and two failures to abstain. This is a
+post-hoc descriptive breakdown of the frozen outcomes, not a re-score of the confirmatory decision.
+
 ## 3. Interpretation
 
 The layered contract and the dependence-aware detector improved on the frozen Phase II-B learner in
@@ -60,8 +76,10 @@ corrected learner would require a new version and a new confirmatory dataset.
 the prospective acceptance criteria. The failure is recorded with clean provenance and no tuning.
 
 **Does not establish:** a real-data qualification, a physical or architectural finding, or a
-detection-limit curve. The dataset is synthetic; the result is not evidence about the ER-X, MT7621,
-physical Ethernet or any hardware. The independent context is not adversarial isolation.
+detection-limit curve. No independent confirmatory real-packet qualification was completed; the
+confirmatory set is synthetic and no baseline learner was run on it. The result is not evidence about
+the ER-X, MT7621, physical Ethernet or any hardware. The independent context is not adversarial
+isolation.
 
 ## 5. Consequence
 

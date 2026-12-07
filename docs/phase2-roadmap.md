@@ -16,8 +16,10 @@ document remain in force and are not relaxed.
 
 Phase II-C is an off-device qualification attempt, not a physical experiment. Its frozen layered
 learner failed the withheld confirmatory evaluation (sensitivity 0.85, false-positive rate 0.15), so
-the methodology does not qualify and no physical programme is authorized by it. See
-[`phase2c/continuation.md`](phase2c/continuation.md) and
+the methodology does not qualify and no physical programme is authorized by it. The confirmatory set
+is synthetic: no independent confirmatory real-packet qualification was completed and no baseline
+learner was run on the withheld set. See [`phase2c/continuation.md`](phase2c/continuation.md),
+[`phase2c/closure-review.md`](phase2c/closure-review.md) and
 [`../analysis/phase2c-confirmatory.md`](../analysis/phase2c-confirmatory.md).
 
 ## 1. Objective

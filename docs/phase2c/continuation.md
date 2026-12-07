@@ -53,7 +53,12 @@ corrected learner.
   sensitivity 0.85 [0.64, 0.95], false-positive rate 0.15 [0.08, 0.26]; both targets missed.
 - T11 benchmarks/detection limits: complete — [`../../analysis/phase2c-benchmarks.md`](../../analysis/phase2c-benchmarks.md), commit `a65c601`;
   no power curve established.
-- T12 manuscript, audit and PR: in progress; the PR is the remaining action.
+- T12 manuscript, audit and PR: complete — PR #2 is open at
+  https://github.com/downwithbgp/forwarding-atlas/pull/2 and is not merged.
+- Closure review: complete — [`closure-review.md`](closure-review.md). It preserves the frozen result,
+  records that no independent confirmatory real-packet qualification was completed, records that the
+  confirmatory baseline learners were not run, and explains that the aggregate abstention rate is
+  structurally limited. The result artifact and learner are unchanged.
 
 ## 5. Standing constraints
 
