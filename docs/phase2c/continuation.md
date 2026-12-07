@@ -1,0 +1,49 @@
+# Phase II-C continuation record
+
+**Purpose:** durable handoff for the real-data inference qualification. Update after every verified
+milestone.
+
+## 1. Position
+
+- Repository: `forwarding-atlas`
+- Branch: `phase2c/real-data-inference`
+- Base: accepted Phase II-B `main` `e137f25e14f0a322b32652960ba72b89420f58e9`
+- Accepted Phase II-B merge: `c703d2ce5f757a021d49e444d241066111ef48d5`
+- Phase II-B closure record: [`../phase2b/closure-record.md`](../phase2b/closure-record.md)
+- Working tree: clean at branch creation.
+- No production ER-X contact, physical experiment, purchase, tag or release is authorized.
+
+## 2. Mission
+
+Determine whether observable changes and behavioural patterns in real packet-forwarding systems can
+be inferred reliably without oracle labels. Prioritise diagnosis, statistical validity,
+interpretability and independent evaluation. A rigorous negative result is acceptable.
+
+## 3. Dataset classes
+
+| Class | Identity | Use |
+|---|---|---|
+| A — historical regression | Immutable Phase II-B artifacts | Diagnosis and regression only; not independent validation |
+| B — development | New synthetic + new isolated namespace/veth runs | Development and calibration; document tuning |
+| C — confirmatory | Independently specified scenarios, frozen before access | One-shot evaluation; no tuning |
+
+The Phase II-B Linux surrogate is **Class A**. Its outcomes are known; it cannot confirm the
+corrected learner.
+
+## 4. Current state
+
+- Requirements: [`../../spec/phase2c/requirements.md`](../../spec/phase2c/requirements.md)
+- Design: [`../../spec/phase2c/design.md`](../../spec/phase2c/design.md)
+- Tasks: [`../../spec/phase2c/tasks.md`](../../spec/phase2c/tasks.md)
+- Next executable action: T1 root-cause replay.
+
+## 5. Standing constraints
+
+- Layer 5 architecture attribution is always refused in `phase2c-v1`.
+- Level 4 must not attribute a change to the DUT without apparatus control.
+- The replication unit is the trial or contiguous block, not the packet.
+- Do not modify historical observations, predictions, criteria or outcomes.
+- Freeze before confirmatory access; a failed confirmatory result is preserved.
+- Keep synthetic, software-surrogate and physical claims separate.
+- No physical component, hardware acceleration or forwarding implementation may be inferred from
+  statistical segmentation.
