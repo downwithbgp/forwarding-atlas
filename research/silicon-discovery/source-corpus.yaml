@@ -1,0 +1,329 @@
+# Phase III source corpus index.
+# Machine-readable companion to source-corpus.md.
+# No absolute host paths, credentials or production identifiers are stored here.
+schema_version: 1
+generated: "2026-12-07"
+repository:
+  name: forwarding-atlas
+  accepted_base: e137f25e14f0a322b32652960ba72b89420f58e9
+  phase3_branch: phase3/mt7621-silicon-discovery
+  phase2c_head: 69386b431fe444bc7bb065b722eda7869962bb55
+
+sources:
+  - id: linux-local-net-next-7.4-rc5
+    kind: upstream-linux
+    repository: torvalds/linux
+    local_label: linux-net-next
+    ref: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+    version: 7.4.0-rc5
+    license: GPL-2.0-only
+    access: local
+    role: >
+      Modern MediaTek Ethernet/PPE implementation used for the Phase III comparison.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: a27577083cb7804090b2f7445a7465d673ec3c1b28fc1d311f62f6be769e0a2f}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 0383f85acb12df3dbdcd13c6e1c41095b7d9e318c4a9cb038d57bdff9f01f93c}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 4a5c197a42ee111b68e49b3ade8df7f9d66f3c6d09bcda31ed2ba5010fc1112b}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: d1b115d6c9d9db672450889b7384df2028b430a29ccf2073bd4bed270d4430f9}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_regs.h, sha256: 26d8e6abee2b08af5c197ea83c3921e07101dcc6a3e06bb61ad95f8e3b3b109b}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 7e09e8621bff5d156e8e3fe6d4ccaada4d6326c23e4650fd2ef09f3d1ac965fe}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 93a8f5bd1630e4abb4eacbe977790c7eb8144c2638a68c31d05235c769edbb9f}
+      - {path: drivers/net/dsa/mt7530.h, sha256: 7798c340b65b72a060e24c4c7c663226c0cbd93c5fcfcb3705662cc783d83504}
+    establishes: >
+      The current upstream source text for the MediaTek Ethernet/PPE driver at the local tree's
+      commit.
+    does_not_establish: >
+      MT7621 hardware capability, EdgeOS behaviour, or that any register or field is usable on the
+      specimen.
+
+  - id: linux-v4.14.54
+    kind: upstream-linux
+    repository: gregkh/linux
+    tag: v4.14.54
+    tag_object: 7c0df4bf469a295372466409ac1aaf95f2ba8bfa
+    commit: 5893f4c3fb784f48c020d2637c129a45da7be39e
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    role: >
+      Stable Linux at the vendor-reported kernel generation. Establishes the absence of the modern
+      PPE driver at that generation.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 2db6bc04eb885a22a61fdc07e7004d646e207961882305b2f91d0840e4dd88ac}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: e77c902caa4fce923d459ed0b5dac53fb561740be41c16c19989ced14daed8f0}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 26bffbc4e7f606637c6a1437961a9e5db00e7c28a5eb1894a50f118930935a77}
+      - {path: drivers/net/dsa/mt7530.h, sha256: 10b69feacde705c6757346c7403a40f601ff611980aa1bcf798ec011bd1f245e}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, present: false}
+    establishes: >
+      The mainline v4.14.54 tree does not contain mtk_ppe.c; the vendor offload code is out of tree.
+    does_not_establish: >
+      That EdgeOS 3.0.1 lacks a vendor PPE/HNAT implementation, or that the MT7621 lacks the
+      capability.
+
+  - id: linux-v5.4
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v5.4
+    tag_object: 6e815efe19a99a33b16cc720c3d3a727565a4fa1
+    commit: 219d54332a09e8d8741c1e1982f5eae56099de85
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 90a9e9393e00bdcab80878726e0c92d6b8f84fc16d823d5bbe844f0e507ca673}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 87acf10d66e136595267793634800e925a2b0bc2d69d1b479b3a5a4bd70c9405}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 1e90599bf548783cdc1f39dd54556cb007c5f97ad0fcfad8d3f34ecde5dadca4}
+      - {path: drivers/net/dsa/mt7530.h, sha256: e9d8d2560afcca9f7b58c6f61f82ad44773d2eecac469736900e3551d11ad040}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, present: false}
+
+  - id: linux-v5.10
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v5.10
+    tag_object: 3f995f8e0b540342612d3f6b1fc299f5bf486987
+    commit: 2c85ebc57b3e1817b6ce1a6b703928e113a90442
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 2bf534bd21547eedefa1ee73e04cfad14b3bee47dbddedb89240221119a3b91d}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: fe97fe109dab7a18b7cc0cce7319d6d1b8e36fcc0d14ed9f3bf5079e005073ea}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 0158daaeb26097d1b6804a9db54ad9e380f0a29ec78a155d94ed3374a8a53e83}
+      - {path: drivers/net/dsa/mt7530.h, sha256: 9a0c13f132daf2da8b3cdae4c3488d0213006553815188f5021e9e64fc22ab10}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, present: false}
+
+  - id: linux-v5.15
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v5.15
+    tag_object: dc7089468610f429e9264420c43d5a3625fd5d8b
+    commit: 8bb7eca972ad531c9b149c0a51ab43a417385813
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 61742b872580da4d1348c823ea697d1c2a85e2b37787ac0e0423f4e2a637c919}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 07fcb87184b43acb2bd4b68c8c59342841fb80e12763cfb25a8b98b14aee1c8d}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 87bc31ce9001d7471e42fa4c0977e5d352fbe0fbb015fb9d38172e097025b12d}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: 0acaf13e38b29b00286ce66dbebab8a405d2ac55cbf4dd7ecb9b21a70e107e8d}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_regs.h, sha256: 16f01a7b91fe2a0e5aa135655effa005849c71e8ba7959f4cc423aa0e80e6ee6}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 9088aedea2399f86e7a4c4279c058ae0926af0c87795ebc8d0347f315cc6f723}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 3c186cd3078677c6dbcb37c4f6904fdaad96ec9b6d4e74c67bd9f05c2570effc}
+      - {path: drivers/net/dsa/mt7530.h, sha256: a5018f3c86d36e9c1a6c3608c2c02b2e74205abb5ef35fc73e2997206ed61ca7}
+
+  - id: linux-v6.1
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v6.1
+    tag_object: 7614896350aa20764c5eca527262d9eb0a57da63
+    commit: 830b3c68c1fb1e9176028d02ef86f3cf76aa2476
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 3d9050530ddbb4f2d4da57ed78b091977984de96a2a56775e96008bab380ed66}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 0d5f30e583baeb93610a28bac1efc056ebe5b4bf8d0bc3a8ea7f258541351060}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 3c3859858c059f8af4544a80869c427ca770aee40f7e110e223c5680b043ffe0}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: 6dc1a053545bc63cd0185b3f0de49556a921f22ed74dd9abc6f760d58d8cd23d}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_regs.h, sha256: c427642537f58ec4b04e44076630cb6130530f42b9169db69dcc5da91692058e}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 783a579893869489d1881f502cc4f07ea2e85d795fd0c4ef23116f236460a619}
+      - {path: drivers/net/dsa/mt7530.c, sha256: f3dcb097320f1670ab005a73a211c33a0169dfaabe575d43da13b7c9e9080404}
+      - {path: drivers/net/dsa/mt7530.h, sha256: 56bf8bf88a13a79671215debed72efd87b2c699487e080ab5258a5d213bfe175}
+
+  - id: linux-v6.6
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v6.6
+    tag_object: 5260836abb7056beed3f3f0d0e4262c11f36f0d0
+    commit: ffc253263a1375a65fa6c9f62a893e9767fbebfa
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: fb16b8d7d329cd73f1a4e9e231c809f0bfe611994d6d9e4338d6ac3a754dd5e9}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 2df2fd40cc8ab907bf2f7bb1c9e5265e0fbd09d4efef1064c40a98c923b0d751}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: ab83179bf19ef7e5c52dd05282cc1c26aef7eeb30e43a568693a4c7e6ab296c8}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: dce9fe63a16b0f33e2224d0a8d94217104e2c2fad14c8a8891424bb50984ae5c}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_regs.h, sha256: 26d8e6abee2b08af5c197ea83c3921e07101dcc6a3e06bb61ad95f8e3b3b109b}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: b0c9b89a72ce5f45e74a98c611793808ec8753ef3169504c6f6331c525e37d2a}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 17b2b6eddaa0813186fc0463b9420419c279ab7c34c4d43081afd956cef1ef56}
+      - {path: drivers/net/dsa/mt7530.h, sha256: 24cd98c90e0763a4b610695d5565ad4be1abed7eb2619a7288f26b6a834c58d7}
+
+  - id: linux-v6.12
+    kind: upstream-linux
+    repository: torvalds/linux
+    tag: v6.12
+    tag_object: 06090c9b622a7e1f797e775db4c035e0d779b76e
+    commit: adc218676eef25575469234709c2d87185ca223a
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    role: Phase I inventory pin; modern PPE text.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 6ee420147474d29c548ca0dd2ae9cfc93030fc04f406af267d1e294b06c7e93a}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: c6908f93fe20c574018ef75891ad662b45ec9d37246d8bfd71387014c00b23f8}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: 5209843f44e03b8b3b8e7bd507e24236ca225988774789049588521ae628b144}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.h, sha256: fe3a75c65c223666f8271a61fc0d434ebfd118d87c3a2a6afc5aca11744c7b47}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_regs.h, sha256: 26d8e6abee2b08af5c197ea83c3921e07101dcc6a3e06bb61ad95f8e3b3b109b}
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe_offload.c, sha256: 85e372661b93ebaf5bf4b3726fa5a1e97a411013ef2121053988433ccd9ab391}
+      - {path: drivers/net/dsa/mt7530.c, sha256: 475a3e6d17a5fa615c90336918936b119c879e29d0a0c18a0646085bf1c6fb6a}
+      - {path: drivers/net/dsa/mt7530.h, sha256: cc13f11608902b3b268c0f47981e041369b33722361be5b445e037a937ba5172}
+
+  - id: linux-mtk-ppe-introduction
+    kind: upstream-linux-commit
+    repository: torvalds/linux
+    commit: ba37b7caf1ed2395cc84d8f823ff933975f1f789
+    date: "2021-03-24"
+    subject: "net: ethernet: mtk_eth_soc: add support for initializing the PPE"
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    establishes: >
+      The mainline PPE driver is a 2021 addition and is not the 4.14.54 vendor code.
+    does_not_establish: >
+      MT7621 applicability or any register/field semantics.
+
+  - id: kernel-e50-vendor-4.14.54
+    kind: vendor-linux-tree
+    repository: https://github.com/Lochnair/kernel_e50.git
+    ref: 3df72f1526676aa5d9b4013048ed06a7dac2accb
+    version: 4.14.54
+    license: GPL-2.0-only (vendor-derived)
+    access: local
+    role: >
+      Vendor-compatible source lineage with HNAT/PPE code absent from upstream 4.14.54.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_offload.c, sha256: 028af51b041c861e465cceb47f6bea66beedc81d1e52637b6dfc25bab5d0c244}
+      - {path: drivers/net/ethernet/mediatek/mtk_offload.h, sha256: f27858c3425d40375fc2fa789e1f14f977214a116ee8fb303de41d2a59a92f54}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: c79942908c3d7bf5ac199037a89a7c0e32d5fbabecdda43e8235e5fd2374d778}
+      - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 56ccea0e32f4463bd1ae0bb4908fb31044bb8e6834e9366e19c3c66a3924735f}
+      - {path: drivers/net/ethernet/mediatek/soc_mt7621.c, sha256: 844c46cbe6f1f261fd086ce97cb0e9faa92334e3bacf9594bedf63a56c53b476}
+      - {path: drivers/net/ethernet/mediatek/gsw_mt7621.c, sha256: 33f3aeae52e6762857b1174d1c5652c97afb6adebe3e21fab5026c152ac531e0}
+      - {path: drivers/net/ethernet/mediatek/mtk_debugfs.c, sha256: cfc29c4e3ada0258e4eb1cbf5d726c36fc2fb7ccc97981bcaf9a4ee8d756e786}
+      - {path: drivers/net/ethernet/mediatek/mt7530.c, sha256: 0e6a33af20dfc8a64af75e822b2e04bf88698f78815853d0983c780816eba4b3}
+      - {path: drivers/net/ethernet/mediatek/mt7530.h, sha256: bb95bba54d2f6333cd6465d533de21e1fdbc0f46f8f5de0dce73cbb6fa8eb62c}
+    establishes: >
+      The vendor source text, local 4K/64-byte configuration, CONFIG_NET_MEDIATEK_HW_QOS gates,
+      IPv4 HNAPT/HNAT implementation and UBNT accounting timer.
+    does_not_establish: >
+      Runtime EdgeOS 3.0.1 configuration, actual MT7621 table/entry sizes, or silicon capability.
+
+  - id: vendor-gpl-bundles
+    kind: vendor-gpl-bundle
+    repository: local-vendor-bundle
+    license: vendor GPL (not redistributed)
+    access: local
+    artifacts:
+      - {name: GPL.mtk.v3.0.0-rc.9.5753457.tar.bz2, sha256: 4f2ba6fd6b8655582e9090bbc1da96c656cd46841992376811a014970b149fb9}
+      - {name: source/kernel_5753457-g001c7c22e530.tgz, sha256: 5c190663fadd93b54fa3322f64d2cc5f1b83f3282f162474ace5c7c11e8b80a7}
+    establishes: Artifact identity only.
+    does_not_establish: >
+      That EdgeOS 3.0.1 runs this exact source or configuration.
+
+  - id: openwrt-v23.05.5
+    kind: openwrt
+    repository: openwrt/openwrt
+    tag: v23.05.5
+    tag_object: 6ed7fa1939443542f729f531bd6b7729e12bcc10
+    commit: 28cf53e6bd9bb68958aae7958e7950d967f02b46
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: target/linux/ramips/dts/mt7621.dtsi, sha256: 796a770dfcb0b161a9768b74a19ab3c86fbd1a6dc97b43629e5d98521af6e8b0}
+      - {path: target/linux/ramips/dts/mt7621_ubnt_edgerouter-x.dts, sha256: e49028e5c627d656e6aad0979ced2ab4db52c4a9d80fa641e86655c071c0bed1}
+      - {path: target/linux/ramips/dts/mt7621_ubnt_edgerouter-x.dtsi, sha256: a5f08e5923acc3cb5177a2f10f8a4a1ae55c0f9f4b91d6d77b7523ca6cbfed1b}
+    establishes: OpenWrt ER-X/MT7621 board model and DSA topology.
+    does_not_establish: EdgeOS device tree, configuration or offload behaviour.
+
+  - id: openwrt-424a9ae1
+    kind: openwrt-commit
+    repository: openwrt/openwrt
+    commit: 424a9ae128bd2045cd4bfd6e3229f2529d150a25
+    date: "2018-03-23"
+    subject: "ramips: implement hardware NAT offload for MT7621"
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/Kconfig, sha256: a04d6579d740ef69175698f30d3b811ed73a633c461405c143432f135bd33cf0}
+      - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/Makefile, sha256: 7b23be411e4f0a83b36b114a7d5c4219dd3be31e16cf52b7edf0818fcf185cd2}
+      - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/mtk_offload.c, sha256: d2880dcd9a9532fbffdbd6fd1861a41a4aac55958b48380a2c091522463fa8e4, lines: 526}
+      - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/mtk_offload.h, sha256: 29315bc1b03ff0bbb712573f120697c983a7d9971cb3dbb883139ec17f062c78, lines: 260}
+      - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/mtk_debugfs.c, sha256: cfc29c4e3ada0258e4eb1cbf5d726c36fc2fb7ccc97981bcaf9a4ee8d756e786, lines: 115}
+      - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/mtk_eth_soc.h, sha256: b75983292c197098b5a0ab67cefca0eb6b73b67e368b9ab0b11828ee9c2a5560, lines: 539}
+    key_facts:
+      - The MT7621 DT node uses compatible "mediatek,mt7623-hnat".
+      - NET_MEDIATEK_OFFLOAD depends on NET_MEDIATEK_MT7621.
+      - NET_MEDIATEK_HW_QOS depends on NET_MEDIATEK_MT7623.
+      - The FOE entry is 64-byte IPv4 HNAPT/HNAT with a 4K table configuration.
+      - The code sets iblk2.qid/fqos only under CONFIG_NET_MEDIATEK_HW_QOS.
+    establishes: >
+      A 2018 MT7621-targeted IPv4 hardware-NAT implementation, its exact QoS build gate, and its
+      cross-generation DT compatible string.
+    does_not_establish: >
+      Whether the MT7623 gate reflects silicon, a missing port, a different queueing architecture,
+      or another cause; whether EdgeOS enabled the code; actual MT7621 table/entry size.
+
+  - id: openwrt-734a8c46
+    kind: openwrt-commit
+    repository: openwrt/openwrt
+    commit: 734a8c46e7037075d712e3d3844467672d0f91c9
+    parent: 373d4cc3605196c93cee18cfcfbd70f80c87cf8c
+    date: "2020-08-14"
+    subject: "ramips: remove legacy ethernet driver components for mt7621"
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    key_facts:
+      - Deletes mtk_offload.c (540 lines), mtk_offload.h (260 lines), mtk_debugfs.c (115 lines),
+        soc_mt7621.c (187 lines) and gsw_mt7621.c (275 lines).
+      - States the MT7621 subtarget had switched to DSA and the legacy driver was unused.
+    establishes: >
+      The legacy offload code was removed from OpenWrt, and the stated reason was DSA migration.
+    does_not_establish: >
+      That the silicon capability is absent, or that EdgeOS removed or retained any equivalent.
+
+  - id: openwrt-2020-parent
+    kind: openwrt-commit
+    repository: openwrt/openwrt
+    commit: 373d4cc3605196c93cee18cfcfbd70f80c87cf8c
+    license: GPL-2.0-only
+    access: "2026-12-07"
+    files:
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/Kconfig, sha256: 98a6d5e77aaf86e302866fcca7f7663fc10944144e39d24e75a75253cae6027a}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/Makefile, sha256: 80da0ebe4c47065ee95e7876d2ec52341c8f6d9404d9090ebf628310afbe3e34}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_offload.c, sha256: a6524c618b4f201506966df300ece58552502657dee93347ef23bef827dc1ada, lines: 540}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_offload.h, sha256: 29315bc1b03ff0bbb712573f120697c983a7d9971cb3dbb883139ec17f062c78, lines: 260}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_debugfs.c, sha256: cfc29c4e3ada0258e4eb1cbf5d726c36fc2fb7ccc97981bcaf9a4ee8d756e786, lines: 115}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_eth_soc.c, sha256: 0cc55c27c4d7ce8ec53885d5dc255409e9da002c837ec09d0cc19a33e656b7b5, lines: 1746}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/mtk_eth_soc.h, sha256: 142f03cfe56d5152b3d8ad57546878675f369a5b3983f1c9f506a948a4e415ff, lines: 532}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/soc_mt7621.c, sha256: fab658acc999c8e9377945ad0fc78d1487a7d2ccfb11893b1c6969d2dc321f72, lines: 187}
+      - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/gsw_mt7621.c, sha256: f474ecb9ad86405bda6ddc9ef0b1e60496f0e2b8cebe8c5510485c4d92b29a70, lines: 275}
+    key_facts:
+      - The parent Kconfig gates NET_RALINK_HW_QOS on NET_RALINK_MT7623.
+      - The parent mtk_offload.h is byte-identical to the 2018 header.
+
+  - id: lede-message-006569
+    kind: mailing-list-message
+    url: https://lists.infradead.org/pipermail/lede-commits/2018-April/006569.html
+    sha256: f359437625de514f3444cac5489dc236d80d9a1b82663c0043036a9d6fedfaa6
+    access: "2026-12-07"
+    establishes: The commit hash and diffstat for the 2018 hardware-NAT patch.
+    does_not_establish: Any silicon applicability.
+
+  - id: lede-message-007612
+    kind: mailing-list-message
+    url: https://lists.infradead.org/pipermail/lede-commits/2020-August/007612.html
+    sha256: ce2c0625cfaf6ce706411e2b3e1b0d14791326506c1208d7d425554dbae835f6
+    access: "2026-12-07"
+    establishes: The commit hash and deletion diffstat for the 2020 removal.
+    does_not_establish: Any silicon applicability.
+
+gaps:
+  - id: mediatek-sdk-hnat
+    description: >
+      The exact MediaTek SDK HNAT release and licence are not yet pinned. The 2018 OpenWrt code is
+      SDK-derived; a lawful public copy must be identified before use.
+  - id: padavan
+    description: Padavan/Ralink community implementations are not yet inspected.
+  - id: edgeos-binaries
+    description: >
+      No EdgeOS 3.0.1 firmware image or vmlinux was located locally; no binary-derived claim is made.
+  - id: live-device
+    description: Deferred under the coexistence assessment; no live evidence is included.
+
+licensing:
+  policy: >
+    Linux and OpenWrt source is GPL-2.0-only and is cited/compared, not copied into the Apache-2.0
+    software tree. Vendor bundles are hashed, not redistributed. Documentation is CC BY 4.0. Any
+    future GPL-derived code must live in a separately identified GPL-2.0-only component.
