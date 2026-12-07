@@ -1,0 +1,478 @@
+# Ranked IPv6-specific capability discovery ledger.
+# Uses the Phase III capability-ledger schema. IDs C-101.. and F-101.. are Phase IV-A.
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+ranking_method: >
+  Ranked by strength of source evidence for native IPv6 functionality, direct relevance to
+  hardware-executed IPv6 networking, practical value, novelty, and the size of the remaining
+  silicon/ownership gap. Source definitions are not promoted to MT7621 silicon facts.
+
+candidates:
+  - id: C-101
+    rank: 1
+    short_name: IPv6 5-tuple routing offload
+    hardware_block: PPE/FOE
+    research_category: native_ipv6_forwarding
+    proposed_capability: >
+      Exact-match IPv6 5-tuple routing offload with full 128-bit addresses, transport ports,
+      L2 rewrite and egress selection.
+    existing_limitation: >
+      The vendor 4.14.54 path rejects AF_INET6; EdgeOS 3.0.1 exposure is unknown; MT7621 execution
+      is unproven.
+    primary_evidence: >
+      Linux 5.19 V1 IPv6 5T struct, tuple encoder, hash and flow-offload selection (817b2fdf);
+      OpenWrt 22.03/23.05 carry the routing-only patch.
+    competing_explanations:
+      - The MT7621 parser may not implement IPv6.
+      - Upstream V1 IPv6 may target MT7623/MT7622 despite the shared declaration.
+      - EdgeOS 3.0.1 may use a different, IPv4-only vendor path.
+      - The 5T path requires ports and may exclude the target protocol classes.
+    applicable_silicon: "MT7621 (S1 UNKNOWN); V1 SoCs"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: high
+    novelty: known_not_exposed
+    required_verification: >
+      R1 IPv6 path discrimination with matched TCP/UDP flows and controls; parser/register evidence;
+      independent hardware-execution evidence.
+    experiment_risk: R1
+    required_equipment: "ER-X or recoverable MT7621; isolated IPv6 topology; independent capture"
+    status: applicability_assessed
+    next_action: "Design R1; do not claim S1 before measurement."
+    sources:
+      - linux-v5.19
+      - linux-mtk-ppe-ipv6-commit
+      - openwrt-e3166643
+      - openwrt-22.03-ipv6-offload-patch
+      - openwrt-23.05-ipv6-offload-patch
+      - kernel-e50-vendor-4.14.54
+    related_primitives:
+      - match-ipv6-5tuple
+      - rewrite-mac
+      - dispatch-port
+      - foe-entry-create
+    rank_reason: "Strongest source evidence and the most direct native IPv6 routing capability."
+
+  - id: C-102
+    rank: 2
+    short_name: IPv6 3-tuple protocol-only offload
+    hardware_block: PPE/FOE
+    research_category: native_ipv6_forwarding
+    proposed_capability: >
+      Protocol-only IPv6 3-tuple entries for non-TCP/UDP classes or selected encapsulation traffic.
+    existing_limitation: >
+      3T is defined and encodable, but no inspected upstream caller selects it; the parser behavior
+      is unknown.
+    primary_evidence: >
+      V1 packet type 4, 0xa5a5a500|protocol union, and hash participation in Linux 5.19.
+    competing_explanations:
+      - The format may be dead/legacy code.
+      - The parser may require transport ports even for 3T.
+      - The hardware may not match protocol-only entries.
+    applicable_silicon: "V1 SoCs; MT7621 applicability UNKNOWN"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium
+    practical_value: medium
+    novelty: new_application
+    required_verification: >
+      Driver-side 3T selection experiment and parser test with controlled non-TCP/UDP flows.
+    experiment_risk: R1
+    required_equipment: "Recoverable MT7621; isolated IPv6 topology; capture"
+    status: applicability_assessed
+    next_action: "Offline representation and parser-hypothesis design; no acceleration claim."
+    sources:
+      - linux-v5.19
+      - linux-mtk-ppe-ipv6-commit
+    related_primitives:
+      - match-ipv6-3tuple
+      - foe-entry-create
+    rank_reason: "Defined but unwired; potential acceleration for classes excluded by 5T."
+
+  - id: C-103
+    rank: 3
+    short_name: Proactive IPv6 exact-match state
+    hardware_block: PPE/FOE
+    research_category: proactive_state
+    proposed_capability: >
+      Install a valid IPv6 BIND entry before the first packet, outside conntrack/flowtable, with
+      explicit ownership and invalidation.
+    existing_limitation: >
+      The current driver creates a software shadow entry and defers the hardware write to a
+      first-packet exception; no proactive API exists.
+    primary_evidence: >
+      mtk_foe_entry_commit() hashes/links only; __mtk_foe_entry_commit() writes the table from the
+      exception/L2-subflow paths (Linux 5.19).
+    competing_explanations:
+      - Hardware may require a packet-generated entry.
+      - Cache/coherence may make a proactive write unsafe.
+      - Route/neighbour invalidation may be impossible without hardware notification.
+    applicable_silicon: "V1 SoCs; MT7621 UNKNOWN"
+    evidence_label: HYPOTHESIZED
+    confidence: low
+    practical_value: high
+    novelty: novel_abstraction
+    required_verification: >
+      Offline lifecycle model and R3 on a recoverable platform; route/neighbour/firewall
+      invalidation; independent execution evidence.
+    experiment_risk: R3
+    required_equipment: "Recoverable/dedicated MT7621; isolated topology; console recovery"
+    status: mechanism_hypothesized
+    next_action: "Develop the R3 proposal; do not execute on the production ER-X."
+    sources:
+      - linux-v5.19
+      - linux-mtk-ppe-ipv6-commit
+    related_primitives:
+      - foe-entry-create
+      - foe-aging
+      - foe-cache
+    rank_reason: "High value but requires a new write path and a correct invalidation model."
+
+  - id: C-104
+    rank: 4
+    short_name: Post-decapsulation IPv6 forwarding
+    hardware_block: PPE/FOE
+    research_category: protocol_composition
+    proposed_capability: >
+      Forward the inner IPv6 packet after CPU SRv6/VXLAN decapsulation through an exact-match FOE
+      entry.
+    existing_limitation: >
+      No evidence that the inner packet is handed to the PPE without another CPU pass; SRH/VXLAN
+      parsing is software.
+    primary_evidence: >
+      FOE can forward IPv6 5T and rewrite L2; SRv6/VXLAN projects implement decapsulation in
+      software.
+    competing_explanations:
+      - The kernel may re-inject the inner packet only through the CPU.
+      - The PPE may see only the outer flow.
+      - The inner flow may not be offered to the flowtable.
+    applicable_silicon: "V1 SoCs; MT7621 UNKNOWN"
+    evidence_label: HYPOTHESIZED
+    confidence: low
+    practical_value: medium
+    novelty: novel_composition
+    required_verification: >
+      Demonstrate inner-packet PPE handoff and execution evidence after CPU decapsulation.
+    experiment_risk: R3
+    required_equipment: "Recoverable MT7621; isolated SRv6/VXLAN topology; capture"
+    status: mechanism_hypothesized
+    next_action: "Keep as a composition lead; do not claim SRv6/VXLAN offload."
+    sources:
+      - linux-v5.19
+      - openwrt-424a9ae1
+      - kernel-e50-vendor-4.14.54
+    related_primitives:
+      - tunnel-decap
+      - match-ipv6-5tuple
+      - dispatch-port
+    rank_reason: "Could reduce a software forwarding stage, but the handoff is unproven."
+
+  - id: C-105
+    rank: 5
+    short_name: SADR exact-match policy cache
+    hardware_block: PPE/FOE
+    research_category: policy_steering
+    proposed_capability: >
+      Cache a per-flow SADR/provider decision in an exact-match IPv6 FOE entry with generation-based
+      invalidation.
+    existing_limitation: >
+      FOE has no policy/table identity; HNAT has no policy stage and an ageout hole; prefix lookup
+      is impossible.
+    primary_evidence: >
+      V1 5T exact match; SADR Phase VI-C reports no FOE interface and a policy-change ageout hole.
+    competing_explanations:
+      - A stale entry may bypass a policy change.
+      - The controller may not be able to invalidate exactly.
+      - Disabling offload for guarded prefixes may be the only safe option.
+    applicable_silicon: "V1 SoCs; MT7621 UNKNOWN"
+    evidence_label: HYPOTHESIZED
+    confidence: low
+    practical_value: medium
+    novelty: new_application
+    required_verification: >
+      Policy-generation invalidation model and fail-closed tests on a recoverable platform.
+    experiment_risk: R3
+    required_equipment: "Recoverable MT7621; isolated SADR/provider topology; capture"
+    status: mechanism_hypothesized
+    next_action: "Offline correctness model; no hardware claim."
+    sources:
+      - linux-v5.19
+      - kernel-e50-vendor-4.14.54
+      - openwrt-424a9ae1
+    related_primitives:
+      - match-ipv6-5tuple
+      - dispatch-port
+      - foe-aging
+    rank_reason: "Useful only if exact invalidation is solved; no policy awareness in hardware."
+
+  - id: C-106
+    rank: 6
+    short_name: IPv6 queue selection and QoS
+    hardware_block: PPE/QDMA
+    research_category: service_differentiation
+    proposed_capability: >
+      Select a hardware queue/priority for an IPv6 flow using IB2 qid/pse_qos/DSCP fields.
+    existing_limitation: >
+      The only inspected Kconfig gates QoS on MT7623; no IPv6 DSCP-to-queue mapping is established
+      on MT7621.
+    primary_evidence: >
+      IB2 qid/pse_qos/dscp fields; vendor QTX/QDMA helper under the MT7623 gate.
+    competing_explanations:
+      - MT7621 may lack the queue block.
+      - MT7621 may use a different queueing architecture.
+      - The field may be ignored on MT7621.
+    applicable_silicon: "MT7621 UNKNOWN; MT7623 implementation"
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: medium
+    novelty: potentially_undocumented
+    required_verification: >
+      Single-variable queue-ID test on a recoverable device with a pinned MT7621 QoS source.
+    experiment_risk: R3
+    required_equipment: "Recoverable MT7621; isolated topology; queue counters"
+    status: applicability_assessed
+    next_action: "Pin MT7623 QoS source; do not use it as MT7621 proof."
+    sources:
+      - kernel-e50-vendor-4.14.54
+      - openwrt-424a9ae1
+      - linux-v5.19
+    related_primitives:
+      - select-queue
+      - dscp-remark
+      - dispatch-port
+    rank_reason: "Fields exist, but the MT7623 gate and missing IPv6 mapping dominate."
+
+  - id: C-107
+    rank: 7
+    short_name: IPv6 accounting and observability
+    hardware_block: PPE/accounting
+    research_category: observability
+    proposed_capability: >
+      Observe IPv6 PPE-forwarded traffic without forcing every packet to the CPU.
+    existing_limitation: >
+      Upstream MT7621 does not enable .has_accounting; the vendor AC_BASE path is UBNT-specific and
+      unresolved.
+    primary_evidence: >
+      RXD4 CPU reason/FOE index; sampling bit; MIB/AC_BASE fields; debugfs.
+    competing_explanations:
+      - AC_BASE may be a board agent, not PPE MIB.
+      - A counter read may be mutating.
+      - An installed entry may never be used.
+    applicable_silicon: "MT7621 UNKNOWN"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
+    practical_value: high
+    novelty: known_not_exposed
+    required_verification: >
+      Supported-interface inventory; counter-read safety; installed-versus-used evidence.
+    experiment_risk: R0
+    required_equipment: "ER-X or recoverable MT7621; supported interfaces only"
+    status: evidence_collected
+    next_action: "Inventory supported interfaces; no unsupported register read or NetFlow."
+    sources:
+      - kernel-e50-vendor-4.14.54
+      - linux-v5.19
+      - linux-local-net-next-7.4-rc5
+    related_primitives:
+      - foe-accounting
+      - dispatch-cpu
+      - foe-cache
+    rank_reason: "High practical value, but MT7621 accounting is not enabled."
+
+  - id: C-108
+    rank: 8
+    short_name: IPv6 multicast L2 replication
+    hardware_block: switch
+    research_category: multicast
+    proposed_capability: >
+      Use embedded-switch L2 multicast replication for IPv6 groups, separately from multicast
+      routing.
+    existing_limitation: >
+      No IPv6 multicast-routing offload; PPE multicast bit/reasons are exception paths.
+    primary_evidence: >
+      IB2 multicast bit; MCAST_TB_EN; switch MDB/VLAN model.
+    competing_explanations:
+      - The switch may replicate only L2 groups, not routed multicast.
+      - VLAN isolation may prevent useful replication.
+    applicable_silicon: "MT7621 embedded switch (UNKNOWN for IPv6 routing)"
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: low
+    novelty: new_application
+    required_verification: >
+      Switch MDB/VLAN replication test, separate from IPv6 multicast routing.
+    experiment_risk: R1
+    required_equipment: "ER-X or recoverable MT7621; isolated L2 topology"
+    status: lead_discovered
+    next_action: "Keep bounded; do not implement multicast protocol infrastructure."
+    sources:
+      - kernel-e50-vendor-4.14.54
+      - openwrt-424a9ae1
+    related_primitives:
+      - parse-vlan
+      - dispatch-port
+      - dispatch-cpu
+    rank_reason: "Switch L2 replication is possible; IPv6 multicast routing is not established."
+
+  - id: C-109
+    rank: 9
+    short_name: Extension-header parser exploitation
+    hardware_block: PPE/parser
+    research_category: parser_limits
+    proposed_capability: >
+      Characterise which IPv6 extension headers the parser traverses, exceptions or rejects, and
+      whether any useful class becomes eligible.
+    existing_limitation: >
+      No extension-header traversal code or per-header reason; parser behavior UNKNOWN.
+    primary_evidence: >
+      OPTION_HEADER/TUNNEL_OPTION_HEADER reasons; fixed 40-byte IPv6 header model; flow-offload
+      ports requirement.
+    competing_explanations:
+      - The parser may exception every option header.
+      - The flow dissector may exclude the class before the PPE.
+      - The reason names may not map to specific headers.
+    applicable_silicon: "MT7621 UNKNOWN"
+    evidence_label: UNKNOWN
+    confidence: low
+    practical_value: medium
+    novelty: potentially_undocumented
+    required_verification: >
+      Bounded packet-class matrix and parser exception reasons under an authorized R1.
+    experiment_risk: R1
+    required_equipment: "Recoverable MT7621; isolated IPv6 topology; capture"
+    status: lead_discovered
+    next_action: "Use the extension-header matrix; no malformed packets without a separate envelope."
+    sources:
+      - linux-v5.19
+      - kernel-e50-vendor-4.14.54
+    related_primitives:
+      - parse-ipv6-extension
+      - match-ipv6-3tuple
+      - dispatch-cpu
+    rank_reason: "High uncertainty; may define the limits of all IPv6 acceleration."
+
+  - id: C-110
+    rank: 10
+    short_name: EVPN/VXLAN outer underlay acceleration
+    hardware_block: PPE/FOE
+    research_category: overlay_underlay
+    proposed_capability: >
+      Accelerate the outer IPv6/UDP VXLAN underlay flow as an ordinary 5T flow.
+    existing_limitation: >
+      VNI/inner-frame processing remains software; no hardware VXLAN encap/decap or EVPN state.
+    primary_evidence: >
+      VXLAN outer IPv6/UDP 4789 flow; V1 5T exact match; software vxlan.ko/FRR.
+    competing_explanations:
+      - The outer flow may be eligible but the benefit is narrow.
+      - The inner frame may still require a CPU pass.
+      - EVPN state changes cannot invalidate outer entries.
+    applicable_silicon: "V1 SoCs; MT7621 UNKNOWN"
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    practical_value: low
+    novelty: known_not_exposed
+    required_verification: >
+      Outer 5T hit evidence; explicitly no VNI/inner-frame claim.
+    experiment_risk: R1
+    required_equipment: "Recoverable MT7621; isolated VXLAN topology; capture"
+    status: applicability_assessed
+    next_action: "Keep as a narrow transit lead; do not claim VXLAN offload."
+    sources:
+      - linux-v5.19
+      - kernel-e50-vendor-4.14.54
+    related_primitives:
+      - match-ipv6-5tuple
+      - tunnel-decap
+      - dispatch-port
+    rank_reason: "Outer transit only; not VXLAN or EVPN offload."
+
+false_leads:
+  - id: F-101
+    short_name: IPv6 NAT/mangling offload
+    claim: "The PPE can perform IPv6 NAT/mangling."
+    why_rejected: >
+      The upstream commit explicitly says the PPE cannot mangle IPv6; the V1 IPv6 route body has no
+      translated address tuple.
+    evidence: "Linux 817b2fdf commit message; struct mtk_foe_ipv6"
+    residual_uncertainty: "A future SoC/driver may add IPv6 NAT; not this V1 path."
+    sources:
+      - linux-mtk-ppe-ipv6-commit
+      - linux-v5.19
+
+  - id: F-102
+    short_name: 3T as prefix/wildcard matching
+    claim: "The 3-tuple mode enables prefix, wildcard or longest-prefix matching."
+    why_rejected: >
+      The entry stores full 128-bit source and destination addresses; the only difference from 5T
+      is the protocol byte versus transport ports.
+    evidence: "struct mtk_foe_ipv6; mtk_foe_entry_set_ipv6_tuple; hash"
+    residual_uncertainty: "A hidden mask mode is not established."
+    sources:
+      - linux-v5.19
+
+  - id: F-103
+    short_name: Full SRv6 endpoint offload
+    claim: "The PPE executes SRv6 End/End.X/End.DT6 processing."
+    why_rejected: >
+      No SRH-aware parser or action is present; SRv6 endpoint processing in the inspected project is
+      software seg6local.
+    evidence: "edgeos-srv6 H3/H6-P software forwarding; V1 IPv6 route body has no SRH fields"
+    residual_uncertainty: "Outer IPv6 transit of an SRH packet may be eligible; unproven."
+    sources:
+      - linux-v5.19
+
+  - id: F-104
+    short_name: VXLAN VNI/inner-frame hardware offload
+    claim: "The PPE or switch interprets the VXLAN VNI or inner frame."
+    why_rejected: >
+      No VNI field or VXLAN parser is present; only the outer IPv6/UDP flow can be a 5T candidate.
+    evidence: "edgeos-vxlan software vxlan.ko; V1 IPv6 body has no VNI/inner Ethernet fields"
+    residual_uncertainty: "Outer underlay 5T transit is possible; inner L2 forwarding is separate."
+    sources:
+      - linux-v5.19
+
+  - id: F-105
+    short_name: MT7623 QoS proves MT7621
+    claim: "MT7621 QoS is proven by the MT7623-gated implementation."
+    why_rejected: >
+      The inspected Kconfig gates NET_MEDIATEK_HW_QOS on MT7623; shared code is not shared silicon.
+    evidence: "vendor kernel_e50 Kconfig; 2018 OpenWrt Kconfig"
+    residual_uncertainty: "MT7621 may have a different queue block; untested."
+    sources:
+      - kernel-e50-vendor-4.14.54
+      - openwrt-424a9ae1
+
+  - id: F-106
+    short_name: Flow-label/traffic-class match
+    claim: "The V1 IPv6 route entry matches the flow label or traffic class."
+    why_rejected: >
+      The route body has no flow-label or traffic-class field, and the hash does not include them.
+    evidence: "struct mtk_foe_ipv6; mtk_ppe_hash_entry"
+    residual_uncertainty: "6RD has a per-flow ID, not a general flow-label match."
+    sources:
+      - linux-v5.19
+
+  - id: F-107
+    short_name: Hardware IPv6 multicast routing
+    claim: "The PPE performs IPv6 multicast routing."
+    why_rejected: >
+      Only the IB2 multicast bit and multicast CPU reasons exist; no IPv6 multicast-routing offload
+      is present.
+    evidence: "IB2 multicast bit; CPU reasons 0x18/0x19; no PIM/MLD offload"
+    residual_uncertainty: "Embedded-switch L2 replication may be useful; not routing."
+    sources:
+      - kernel-e50-vendor-4.14.54
+      - linux-v5.19
+
+  - id: F-108
+    short_name: Vendor IPv4-only proves silicon lacks IPv6
+    claim: "Because the vendor 4.14.54 path rejects AF_INET6, the MT7621 silicon lacks IPv6."
+    why_rejected: >
+      The rejection is an implementation limitation, not a silicon measurement; upstream defines
+      V1 IPv6 entries and OpenWrt ships the routing patch.
+    evidence: "vendor mtk_offload.c:232; Linux 5.19 V1 IPv6; OpenWrt 22.03/23.05"
+    residual_uncertainty: "MT7621 silicon execution remains UNKNOWN."
+    sources:
+      - kernel-e50-vendor-4.14.54
+      - linux-v5.19
+      - openwrt-22.03-ipv6-offload-patch
