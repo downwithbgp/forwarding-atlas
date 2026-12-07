@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/downwithbgp/forwarding-atlas/schemas/hardware-primitive.schema.json",
+  "title": "Hardware primitive catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "generated", "primitives"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "platform": { "type": "string", "minLength": 1 },
+    "generated": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string" },
+    "primitives": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/primitive" }
+    }
+  },
+  "$defs": {
+    "string_array": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "primitive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "block",
+        "semantics",
+        "preconditions",
+        "inputs",
+        "outputs",
+        "resources",
+        "generations",
+        "register_fields",
+        "foe_fields",
+        "incompatibilities",
+        "evidence_label",
+        "capability_status",
+        "driver_support",
+        "verification_experiment",
+        "unconventional_uses",
+        "sources",
+        "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": ["parsing", "matching", "transformation", "dispatch", "state"]
+        },
+        "block": { "type": "string", "minLength": 1 },
+        "semantics": { "type": "string", "minLength": 1 },
+        "preconditions": { "$ref": "#/$defs/string_array" },
+        "inputs": { "$ref": "#/$defs/string_array" },
+        "outputs": { "$ref": "#/$defs/string_array" },
+        "resources": { "$ref": "#/$defs/string_array" },
+        "generations": { "$ref": "#/$defs/string_array" },
+        "register_fields": { "$ref": "#/$defs/string_array" },
+        "foe_fields": { "$ref": "#/$defs/string_array" },
+        "incompatibilities": { "$ref": "#/$defs/string_array" },
+        "evidence_label": {
+          "type": "string",
+          "enum": [
+            "DOCUMENTED",
+            "SOURCE-DERIVED",
+            "BINARY-DERIVED",
+            "LIVE-OBSERVED",
+            "EXPERIMENTALLY-VERIFIED",
+            "INFERRED",
+            "HYPOTHESIZED",
+            "CONTRADICTED",
+            "UNKNOWN"
+          ]
+        },
+        "capability_status": {
+          "type": "string",
+          "enum": [
+            "exposed_by_stock_edgeos",
+            "implemented_elsewhere",
+            "present_but_unused",
+            "potentially_dormant",
+            "potentially_undocumented",
+            "potentially_composable",
+            "unsupported_by_current_driver",
+            "demonstrably_unsupported",
+            "applicability_uncertain"
+          ]
+        },
+        "driver_support": { "type": "string", "minLength": 1 },
+        "verification_experiment": { "type": "string", "minLength": 1 },
+        "unconventional_uses": { "$ref": "#/$defs/string_array" },
+        "sources": { "$ref": "#/$defs/string_array", "minItems": 1 },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium-low", "medium", "medium-high", "high"]
+        }
+      }
+    }
+  }
+}

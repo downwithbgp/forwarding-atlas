@@ -1,0 +1,521 @@
+# MT7621 hardware primitive catalog.
+# Each primitive is a candidate operation, not a claim that the silicon supports it.
+# Source IDs refer to research/silicon-discovery/source-corpus.yaml.
+schema_version: 1
+platform: MT7621
+generated: "2026-12-07"
+scope: >
+  Potential network-processing primitives derived from the pinned source corpus. Presence in a
+  source is not proof of MT7621 applicability. Confirmed, candidate, unsupported and unknown
+  primitives are distinguished by evidence_label and capability_status.
+
+primitives:
+  - id: parse-ipv4-l4
+    name: Parse IPv4 and L4 ports
+    category: parsing
+    block: PPE/parser
+    semantics: Recognize an IPv4 header, addresses and TCP/UDP ports; produce an exact-match tuple.
+    preconditions:
+      - IPv4 packet with a supported L4 protocol.
+      - IPv4 offload flow type enabled.
+    inputs: [Ethernet frame, IPv4 header, TCP/UDP header]
+    outputs: [FOE tuple fields, exception reason on unsupported input]
+    resources: [PPE parser, FOE entry]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP4_NAT, PPE_FLOW_CFG.IP4_NAPT, PPE_FLOW_CFG.IP4_NAT_FRAG, PPE_IP_PROTO_CHK.IPV4_PROTO]
+    foe_fields: [orig_src_ip, orig_dest_ip, orig_src_port, orig_dest_port, udp]
+    incompatibilities: [IPv6, unsupported L4 protocol, fragments unless configured]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: The vendor 4.14.54 path implements IPv4 HNAPT/HNAT; upstream implements IPv4.
+    verification_experiment: Future controlled IPv4 TCP/UDP flow with offload enabled/disabled; observe first-packet and steady-state behavior.
+    unconventional_uses: [Exact-match policy steering by 5-tuple]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: high
+
+  - id: parse-ipv6-3t
+    name: Parse IPv6 3-tuple
+    category: parsing
+    block: PPE/parser
+    semantics: Recognize IPv6 source/destination addresses and the next-header/protocol; no L4 ports.
+    preconditions:
+      - IPv6 packet.
+      - IPv6 3-tuple route flow type enabled.
+    inputs: [IPv6 header]
+    outputs: [FOE IPv6 3-tuple fields, packet type 4]
+    resources: [PPE parser, FOE entry]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP6_3T_ROUTE, PPE_IP_PROTO_CHK.IPV6_PROTO]
+    foe_fields: [orig_src_ip, orig_dest_ip, udp (protocol padding), packet_type]
+    incompatibilities: [Vendor 4.14.54 rejects AF_INET6, IPv6 extension headers, fragments]
+    evidence_label: INFERRED
+    capability_status: applicability_uncertain
+    driver_support: Upstream V1 implements the type; the local vendor path does not.
+    verification_experiment: Future IPv6 3-tuple flow; observe FOE type, CPU reason and hardware counters.
+    unconventional_uses: [Proactive IPv6 route state before traffic arrives]
+    sources: [linux-v5.15, linux-v6.12, linux-local-net-next-7.4-rc5, openwrt-424a9ae1]
+    confidence: low
+
+  - id: parse-ipv6-5t
+    name: Parse IPv6 5-tuple
+    category: parsing
+    block: PPE/parser
+    semantics: Recognize IPv6 addresses and L4 ports; produce an exact-match 5-tuple.
+    preconditions:
+      - IPv6 packet with a supported L4 protocol.
+      - IPv6 5-tuple route flow type enabled.
+    inputs: [IPv6 header, TCP/UDP header]
+    outputs: [FOE IPv6 5-tuple fields, packet type 5]
+    resources: [PPE parser, FOE entry]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP6_5T_ROUTE, PPE_IP_PROTO_CHK.IPV6_PROTO]
+    foe_fields: [orig_src_ip, orig_dest_ip, orig_src_port, orig_dest_port, packet_type]
+    incompatibilities: [Vendor 4.14.54 rejects AF_INET6, extension headers, fragments]
+    evidence_label: INFERRED
+    capability_status: applicability_uncertain
+    driver_support: Upstream V1 implements the type; the local vendor path does not.
+    verification_experiment: Future IPv6 5-tuple flow; observe FOE type, exception rate and counters.
+    unconventional_uses: [Per-flow IPv6 policy and accounting]
+    sources: [linux-v5.15, linux-v6.12, linux-local-net-next-7.4-rc5, openwrt-424a9ae1]
+    confidence: low
+
+  - id: parse-vlan
+    name: Parse VLAN layers
+    category: parsing
+    block: PPE/parser
+    semantics: Recognize 802.1Q/802.1ad tags; record VLAN layer count and up to two VLAN IDs for rewrite.
+    preconditions: [VLAN-tagged frame, VLAN handling enabled]
+    inputs: [Ethernet frame with VLAN tag(s)]
+    outputs: [vlan_layer, vlan1, vlan2, VLAN mode]
+    resources: [PPE parser, L2 rewrite fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_VLAN_MTU0, PPE_VLAN_MTU1, MT7621_CDMP_EG_CTRL.RX_VLAN_EN]
+    foe_fields: [vlan_layer_bind, vpm_bind, vlan1, vlan2, etype]
+    incompatibilities: [More than two VLANs is not established, Q-in-Q semantics are not fully established]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: The vendor path handles one/two VLAN tags; upstream exposes per-tag MTU.
+    verification_experiment: Future tagged-flow experiment; compare tagged/untagged FOE entries and exception reasons.
+    unconventional_uses: [VLAN-aware policy steering]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: medium
+
+  - id: parse-pppoe
+    name: Parse/encapsulate PPPoE
+    category: parsing
+    block: PPE/parser
+    semantics: Recognize the PPPoE session and store the session ID/etype for the egress rewrite.
+    preconditions: [PPPoE-encapsulated flow, egress PPPoE path]
+    inputs: [PPPoE frame]
+    outputs: [pppoe_id, etype, pppoe flag]
+    resources: [PPE parser, L2 rewrite fields, FE TX PPPoE insertion]
+    generations: [MT7621, MT7623]
+    register_fields: [TX_DMA_INS_PPPOE]
+    foe_fields: [pppoe_bind, pppoe_id, etype]
+    incompatibilities: [IPv6 PPPoE is not established in the vendor path]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: The vendor 4.14.54 path sets pppoe_id/etype; upstream V1 has a PPPoE bit.
+    verification_experiment: Future PPPoE flow; observe egress encapsulation and FOE entry.
+    unconventional_uses: [Tunnel/encapsulation composition]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15]
+    confidence: medium
+
+  - id: parse-ipv4-fragments
+    name: Handle IPv4 fragments
+    category: parsing
+    block: PPE/parser
+    semantics: Decide whether fragments are offloaded, exceptioned or dropped under the flow configuration.
+    preconditions: [IPv4 fragment, fragment flow bits configured]
+    inputs: [IPv4 fragment]
+    outputs: [FOE entry or CPU exception]
+    resources: [PPE parser, FOE entry]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP4_TCP_FRAG, PPE_FLOW_CFG.IP4_UDP_FRAG, PPE_FLOW_CFG.IP4_NAT_FRAG]
+    foe_fields: [packet_type, state]
+    incompatibilities: [Exact fragment semantics are not established; first-fragment/non-first differences are unknown]
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    driver_support: The vendor path enables NAT-fragment handling; upstream exposes TCP/UDP fragment bits.
+    verification_experiment: Future fragment matrix with positive/negative controls; observe FOE entries and CPU reasons.
+    unconventional_uses: []
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: low
+
+  - id: parse-ipv6-extension
+    name: Handle IPv6 extension headers
+    category: parsing
+    block: PPE/parser
+    semantics: Determine whether extension headers are parsed, skipped or forced to the CPU exception path.
+    preconditions: [IPv6 packet with an extension header]
+    inputs: [IPv6 packet]
+    outputs: [FOE entry or CPU exception]
+    resources: [PPE parser, CPU exception path]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP6_3T_ROUTE, PPE_FLOW_CFG.IP6_5T_ROUTE]
+    foe_fields: [packet_type, state]
+    incompatibilities: [The inspected sources only provide CPU-reason labels; no parser capability is established]
+    evidence_label: UNKNOWN
+    capability_status: applicability_uncertain
+    driver_support: CPU reasons OPTION_HEADER and TUNNEL_OPTION_HEADER exist; hardware parsing is not established.
+    verification_experiment: Future extension-header matrix; observe whether an FOE entry is created or the packet is exceptioned.
+    unconventional_uses: []
+    sources: [linux-v5.15, kernel-e50-vendor-4.14.54, openwrt-424a9ae1]
+    confidence: low
+
+  - id: match-ipv4-5tuple
+    name: Exact-match IPv4 5-tuple
+    category: matching
+    block: PPE/FOE
+    semantics: Hash and exact-match the IPv4 5-tuple against a BIND FOE entry; select the entry action.
+    preconditions: [Valid FOE table base, entry in BIND state, flow type enabled]
+    inputs: [Parsed IPv4 tuple]
+    outputs: [Hit/miss, FOE index, action]
+    resources: [FOE table, hash, cache]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_TB_CFG, PPE_TB_BASE, PPE_HASH_SEED, PPE_CACHE_CTL]
+    foe_fields: [orig_src_ip, orig_dest_ip, orig_src_port, orig_dest_port, packet_type, state]
+    incompatibilities: [No wildcard/prefix/ternary matching is established, fragments/options may exception]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: The vendor and upstream paths implement IPv4 exact-match offload.
+    verification_experiment: Future flow-table occupancy/hit experiment with offload on/off and independent egress observation.
+    unconventional_uses: [Exact-match policy steering, per-flow accounting]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: medium
+
+  - id: match-ipv6-3tuple
+    name: Exact-match IPv6 3-tuple
+    category: matching
+    block: PPE/FOE
+    semantics: Hash and exact-match IPv6 addresses plus protocol against a V1 type-4 entry.
+    preconditions: [Valid FOE table, IPv6 3-tuple type, entry in BIND state]
+    inputs: [Parsed IPv6 3-tuple]
+    outputs: [Hit/miss, FOE index, action]
+    resources: [FOE table, hash, cache]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_TB_CFG, PPE_TB_BASE, PPE_HASH_SEED, PPE_FLOW_CFG.IP6_3T_ROUTE]
+    foe_fields: [orig_src_ip, orig_dest_ip, udp (protocol padding), packet_type, state]
+    incompatibilities: [No MT7621 IPv6 implementation in the vendor path, extension headers/fragments]
+    evidence_label: INFERRED
+    capability_status: applicability_uncertain
+    driver_support: Upstream V1 hash covers IPv6; the local vendor path rejects AF_INET6.
+    verification_experiment: Future IPv6 3-tuple flow; observe FOE type and hardware counters.
+    unconventional_uses: [Proactive IPv6 route state]
+    sources: [linux-v5.15, linux-v6.12, linux-local-net-next-7.4-rc5]
+    confidence: low
+
+  - id: match-ipv6-5tuple
+    name: Exact-match IPv6 5-tuple
+    category: matching
+    block: PPE/FOE
+    semantics: Hash and exact-match IPv6 addresses and L4 ports against a V1 type-5 entry.
+    preconditions: [Valid FOE table, IPv6 5-tuple type, entry in BIND state]
+    inputs: [Parsed IPv6 5-tuple]
+    outputs: [Hit/miss, FOE index, action]
+    resources: [FOE table, hash, cache]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_TB_CFG, PPE_TB_BASE, PPE_HASH_SEED, PPE_FLOW_CFG.IP6_5T_ROUTE]
+    foe_fields: [orig_src_ip, orig_dest_ip, orig_src_port, orig_dest_port, packet_type, state]
+    incompatibilities: [No MT7621 IPv6 implementation in the vendor path, extension headers/fragments]
+    evidence_label: INFERRED
+    capability_status: applicability_uncertain
+    driver_support: Upstream V1 hash covers IPv6; the local vendor path rejects AF_INET6.
+    verification_experiment: Future IPv6 5-tuple flow; observe FOE type and hardware counters.
+    unconventional_uses: [Per-flow IPv6 policy]
+    sources: [linux-v5.15, linux-v6.12, linux-local-net-next-7.4-rc5]
+    confidence: low
+
+  - id: match-static-entry
+    name: Static-entry matching
+    category: matching
+    block: PPE/FOE
+    semantics: Mark an entry static so it is treated differently by aging or boundary reservation.
+    preconditions: [Entry in a valid state, static bit writable]
+    inputs: [FOE entry with static bit]
+    outputs: [Static table slot]
+    resources: [FOE table]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_TB_CFG]
+    foe_fields: [static, state]
+    incompatibilities: [The expiry behavior of static entries is not established; upstream uses static for MT7621 boundary slots]
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    driver_support: Upstream sets static on boundary entries; the vendor path exposes the field but no complete policy.
+    verification_experiment: Future static-entry lifecycle experiment; observe whether the entry ages.
+    unconventional_uses: [Persistent forwarding state]
+    sources: [linux-v5.15, linux-v6.12, kernel-e50-vendor-4.14.54]
+    confidence: medium
+
+  - id: rewrite-mac
+    name: Rewrite L2 MAC addresses
+    category: transformation
+    block: PPE/FOE
+    semantics: Replace destination/source MAC addresses from the FOE L2 rewrite fields.
+    preconditions: [FOE hit, valid MAC fields]
+    inputs: [Original frame, FOE entry]
+    outputs: [Frame with rewritten MACs]
+    resources: [FOE L2 fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: []
+    foe_fields: [dest_mac_hi, dest_mac_lo, src_mac_hi, src_mac_lo]
+    incompatibilities: [Routed vs bridged destination semantics must match the entry type]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: Vendor and upstream set the L2 rewrite fields.
+    verification_experiment: Future exact packet-semantic check on egress MACs with offload on/off.
+    unconventional_uses: [L2 service chaining]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: high
+
+  - id: translate-ipv4-nat
+    name: Translate IPv4 addresses
+    category: transformation
+    block: PPE/FOE
+    semantics: Replace original source/destination IPv4 addresses with new_sip/new_dip.
+    preconditions: [IPv4 NAT/NAPT flow type, BIND entry]
+    inputs: [IPv4 packet, FOE entry]
+    outputs: [Translated IPv4 packet]
+    resources: [FOE tuple fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP4_NAT, PPE_FLOW_CFG.IP4_NAPT]
+    foe_fields: [orig_src_ip, orig_dest_ip, new_sip, new_dip]
+    incompatibilities: [Checksum handling must be verified, fragments/options may exception]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: Vendor and upstream implement IPv4 NAT/NAPT fields.
+    verification_experiment: Future NAT/NAPT packet-semantic check at ingress and egress.
+    unconventional_uses: [Service-path translation]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15]
+    confidence: high
+
+  - id: translate-l4-port
+    name: Translate L4 ports
+    category: transformation
+    block: PPE/FOE
+    semantics: Replace TCP/UDP source/destination ports for NAPT.
+    preconditions: [NAPT flow type, BIND entry]
+    inputs: [TCP/UDP packet, FOE entry]
+    outputs: [Translated L4 packet]
+    resources: [FOE tuple fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP4_NAPT]
+    foe_fields: [orig_src_port, orig_dest_port, new_sport, new_dport]
+    incompatibilities: [Checksum handling must be verified]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: Vendor and upstream implement NAPT port fields.
+    verification_experiment: Future NAPT packet-semantic check, including checksum validation.
+    unconventional_uses: [Port-based service steering]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15]
+    confidence: high
+
+  - id: vlan-insert-remove
+    name: Insert/remove VLAN tags
+    category: transformation
+    block: PPE/FOE
+    semantics: Add or remove one/two VLAN tags and set the VLAN mode/layer.
+    preconditions: [VLAN-aware flow, valid vlan1/vlan2/layer]
+    inputs: [Frame, FOE entry]
+    outputs: [Tagged/untagged frame]
+    resources: [FOE L2 fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_VLAN_MTU0, PPE_VLAN_MTU1]
+    foe_fields: [vlan_layer_bind, vpm_bind, vlan1, vlan2]
+    incompatibilities: [More than two tags, Q-in-Q semantics not fully established]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: Vendor sets vlan1/vlan2/layer; upstream exposes per-tag MTU.
+    verification_experiment: Future tagged/untagged packet-semantic check.
+    unconventional_uses: [VLAN-based service chaining]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15]
+    confidence: medium
+
+  - id: tunnel-decap
+    name: Remove tunnel IP header
+    category: transformation
+    block: PPE/FOE
+    semantics: Remove an outer tunnel IP header for 6RD/DS-Lite using the tunnel-decap/rmt bit.
+    preconditions: [Type 3/7 entry, tunnel-decap bit set, supported encapsulation]
+    inputs: [Encapsulated packet, FOE entry]
+    outputs: [Decapsulated packet]
+    resources: [FOE L1/L2 fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_FLOW_CFG.IP6_6RD, PPE_FLOW_CFG.IP4_DSLITE]
+    foe_fields: [remove_tunnel_bind, packet_type]
+    incompatibilities: [Only 6RD/DS-Lite are named; no general GRE/VXLAN/SRv6 decap is established]
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    driver_support: Upstream V1 defines the types; the local vendor path has names only.
+    verification_experiment: Future tunnel-specific packet-semantic experiment; separate transit forwarding from endpoint behavior.
+    unconventional_uses: [Partial tunnel offload]
+    sources: [linux-v5.15, kernel-e50-vendor-4.14.54, openwrt-424a9ae1]
+    confidence: low
+
+  - id: dscp-remark
+    name: Remark DSCP
+    category: transformation
+    block: PPE/FOE
+    semantics: Set the DSCP value in the FOE IB2 field.
+    preconditions: [FOE hit, DSCP field writable]
+    inputs: [Packet, FOE entry]
+    outputs: [Packet with remarked DSCP]
+    resources: [FOE IB2 field]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: []
+    foe_fields: [dscp]
+    incompatibilities: [The vendor path sets dscp=0; no policy mapping is implemented]
+    evidence_label: SOURCE-DERIVED
+    capability_status: present_but_unused
+    driver_support: The field exists in both lineages; only a fixed zero is observed in the vendor path.
+    verification_experiment: Future DSCP remarking experiment with packet-semantic check.
+    unconventional_uses: [Per-flow QoS marking without CPU involvement]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15]
+    confidence: medium
+
+  - id: dispatch-port
+    name: Select an internal destination
+    category: dispatch
+    block: PPE/switch
+    semantics: Use dp/destination_port to select PSE, GSW, GMAC, PPE, QDMA or DROP.
+    preconditions: [FOE hit, valid destination value]
+    inputs: [FOE entry]
+    outputs: [Internal dispatch decision]
+    resources: [FOE IB2 fields]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_DEFAULT_CPU_PORT]
+    foe_fields: [destination_port, action_destination]
+    incompatibilities: [Exact switch/PPE port semantics are not established; wrong values can misdirect traffic]
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_composable
+    driver_support: The vendor path sets dp/destination; upstream exposes a destination-port field.
+    verification_experiment: Future port-matrix experiment with independent egress observation and loop prevention.
+    unconventional_uses: [Policy steering, selective CPU inspection]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: low
+
+  - id: dispatch-cpu
+    name: Deliver an exception to the CPU
+    category: dispatch
+    block: FE/PPE exception path
+    semantics: Send a packet to the CPU with a reason code and optional FOE index in RXD4.
+    preconditions: [Exception condition or configured CPU destination]
+    inputs: [Packet, exception reason]
+    outputs: [CPU-bound packet with reason/index]
+    resources: [FE RX ring, CPU]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_DEFAULT_CPU_PORT]
+    foe_fields: [state, packet_type]
+    incompatibilities: [Reason-code mapping is source-derived; no external labels exist]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: Vendor and upstream consume RXD4 reason/index fields.
+    verification_experiment: Future exception matrix with controlled TTL/fragment/option/no-flow cases.
+    unconventional_uses: [Selective observability without forcing every packet to the CPU]
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: medium
+
+  - id: select-queue
+    name: Select a hardware queue
+    category: dispatch
+    block: PPE/QDMA
+    semantics: Use qid/fqos and the QTX scheduler/queue configuration to select or shape a queue.
+    preconditions: [QoS build gate enabled, valid queue configuration]
+    inputs: [FOE entry, queue configuration]
+    outputs: [Queue selection / scheduling decision]
+    resources: [QDMA/QTX registers, queue state]
+    generations: [MT7623, MT7622, MT798x]
+    register_fields: [QDMA_TX_SCH_TX, QTX_CFG, QTX_SCH]
+    foe_fields: [qid, fqos, dscp]
+    incompatibilities: [The inspected Kconfigs gate NET_MEDIATEK_HW_QOS on MT7623; MT7621 applicability is unknown]
+    evidence_label: SOURCE-DERIVED
+    capability_status: potentially_dormant
+    driver_support: Vendor code exists behind the MT7623-gated symbol; no MT7621 implementation was found.
+    verification_experiment: Future minimal queue-selection experiment only after a dedicated-device authorization.
+    unconventional_uses: [Per-flow service differentiation]
+    sources: [kernel-e50-vendor-4.14.54, openwrt-424a9ae1, openwrt-2020-parent]
+    confidence: low
+
+  - id: foe-entry-create
+    name: Create a FOE entry from software
+    category: state
+    block: PPE/FOE
+    semantics: Build a BIND entry, choose a hash slot, and write it into the DMA table.
+    preconditions: [Allocated/initialized table, valid tuple, free slot]
+    inputs: [Flow tuple, L2 rewrite, action fields]
+    outputs: [FOE entry in memory, hardware-visible state]
+    resources: [FOE table, hash, cache invalidation]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_TB_BASE, PPE_TB_CFG, PPE_HASH_SEED]
+    foe_fields: [state, packet_type, tuple, action]
+    incompatibilities: [Collision behavior and cache ordering are not fully established]
+    evidence_label: SOURCE-DERIVED
+    capability_status: implemented_elsewhere
+    driver_support: Vendor and upstream implement entry preparation/commit.
+    verification_experiment: Future offline codec + controlled hardware insertion only in an authorized campaign.
+    unconventional_uses: [Proactive or unidirectional forwarding state]
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: medium
+
+  - id: foe-aging
+    name: Age or keepalive a FOE entry
+    category: state
+    block: PPE/FOE
+    semantics: Hardware-driven state aging and keepalive exceptions; software configures rates/timers.
+    preconditions: [FOE enabled, aging/keepalive configured]
+    inputs: [Entry state, timers]
+    outputs: [State transition or keepalive exception]
+    resources: [FOE table, timers, CPU exception path]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_UNBIND_AGE, PPE_BIND_AGE0, PPE_BIND_AGE1, PPE_KEEPALIVE, PPE_TB_CFG]
+    foe_fields: [timestamp_bind, timestamp_unbind, keepalive_bind, state]
+    incompatibilities: [Timer units and autonomous transitions are not established]
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    driver_support: Vendor/upstream program aging/keepalive; exact MT7621 behavior is unmeasured.
+    verification_experiment: Future idle-expiry/keepalive experiment with precise timing and controls.
+    unconventional_uses: [Persistent state with controlled refresh]
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: medium
+
+  - id: foe-accounting
+    name: Account per flow/group
+    category: state
+    block: PPE/accounting
+    semantics: Associate a flow with port accounting/metering groups and read byte/packet counters.
+    preconditions: [Accounting block available, group assigned, counter readable]
+    inputs: [FOE entry, accounting group]
+    outputs: [Byte/packet counters]
+    resources: [AC_BASE or MIB block]
+    generations: [MT7621, MT7622, MT7629, MT798x]
+    register_fields: [AC_BASE, PPE_MIB_CFG, PPE_MIB_SER_CR, PPE_MIB_SER_R0, PPE_MIB_SER_R1, PPE_MIB_SER_R2]
+    foe_fields: [port_account_group, port_meter_group, account_length]
+    incompatibilities: [Upstream does not enable accounting on MT7621; the vendor AC_BASE path is UBNT-specific]
+    evidence_label: SOURCE-DERIVED
+    capability_status: present_but_unused
+    driver_support: Vendor UBNT timer reads AC_BASE; upstream MIB is gated off for MT7621.
+    verification_experiment: Future read-only counter experiment only if a supported interface exists; no unsupported register reads.
+    unconventional_uses: [Hardware observability without CPU forwarding]
+    sources: [kernel-e50-vendor-4.14.54, linux-v6.12, linux-local-net-next-7.4-rc5]
+    confidence: low
+
+  - id: foe-cache
+    name: Cache FOE entries
+    category: state
+    block: PPE/cache
+    semantics: Mark an entry cacheable and enable/flush the PPE cache.
+    preconditions: [FOE enabled, cache control available]
+    inputs: [Entry cache bit, cache commands]
+    outputs: [Cached lookup state]
+    resources: [PPE cache]
+    generations: [MT7621, MT7623, MT7622, MT798x]
+    register_fields: [PPE_CACHE_CTL]
+    foe_fields: [cache_bind]
+    incompatibilities: [Cache size, associativity and invalidation semantics are unknown]
+    evidence_label: SOURCE-DERIVED
+    capability_status: applicability_uncertain
+    driver_support: Vendor/upstream enable and clear the cache; no MT7621 measurement.
+    verification_experiment: Future cache-sensitive workload only after offline modeling and a safe campaign design.
+    unconventional_uses: [Flow-cache-aware allocator]
+    sources: [kernel-e50-vendor-4.14.54, linux-v5.15, linux-local-net-next-7.4-rc5]
+    confidence: low
