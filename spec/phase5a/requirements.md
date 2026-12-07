@@ -46,7 +46,7 @@ highest-priority question. No live router mutation is authorized.
 - [x] Binary-derived R0 command manifest.
 - [x] Offline IPv6 FOE codec or concrete experiment proposal.
 - [x] Independent review disposition and publication/licensing audit.
-- [ ] Signed checkpoint commits; public PR opened but not merged.
+- [x] Signed checkpoint commits; public PR opened but not merged.
 
 ## Constraints
 

@@ -42,4 +42,4 @@
 - [x] Implement the distinct shipping 80-byte codec and tests.
 - [x] Run the project test/lint gates.
 - [x] Run independent review and disposition blocking findings.
-- [ ] Commit signed, push the branch and open an unmerged public PR.
+- [x] Commit signed, push the branch and open an unmerged public PR.

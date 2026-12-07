@@ -8,7 +8,8 @@
 | Base | `2fafd232e15361fd07271046337c6f131da76e60` (`main`) |
 | Firmware | EdgeOS 3.0.1 `v3.0.1.5862409.250924.1407`, kernel `4.14.54-UBNT` |
 | Analysis mode | offline only; no vendor binary executed, no module loaded, no hardware write |
-| PR | pending; do not merge |
+| Commit | `5beef4ec804542ca1c2cf0f32ac159a5fa3fc3bf` (signed) |
+| PR | #6, open and unmerged |
 
 ## What was established
 

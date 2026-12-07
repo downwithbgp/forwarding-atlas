@@ -17,4 +17,4 @@
 | Prototype | 80-byte IPv6 codec + tests | `tools/shipping_foe.py`, `tests/test_shipping_foe.py`, `docs/phase5a/prototype.md` | complete |
 | Independent review | review disposition | `docs/phase5a/review.md` | complete |
 | Publication/licensing audit | data and license boundaries | `docs/phase5a/publication-audit.md` | complete |
-| Public PR, unmerged | branch/PR | repository PR | pending |
+| Public PR, unmerged | branch/PR | https://github.com/downwithbgp/forwarding-atlas/pull/6 | opened |
