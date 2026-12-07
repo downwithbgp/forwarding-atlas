@@ -3,6 +3,10 @@
 **Status:** Proposal only. No experiment is authorized or executed. The external D2 recovery gate and
 the coexistence assessment currently block live work.
 
+> **Phase IV-A supersedes this IPv4/IPv6 comparison** with the IPv6-native design in
+> [`ipv6-r1.md`](ipv6-r1.md). This Phase III record is preserved as history; the IPv4 control is no
+> longer the recommended experiment.
+
 ## 1. Recommendation
 
 The first campaign should be a **bounded R1 path-discrimination experiment**: compare an IPv4 flow and
