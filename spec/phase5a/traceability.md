@@ -6,7 +6,7 @@
 | Inventory shipping components | kernel symbols, rootfs, modules, userspace | `docs/phase5a/component-inventory.md` | complete |
 | Recover kernel target | LZMA decompression, raw MIPS, kallsyms, address mapping | `docs/phase5a/evidence-index.md` | complete |
 | Map offload control path | config node, `/proc/mt7621/hw_nat`, hook registration, `PpeSetFoeEbl` | `docs/phase5a/control-path.md` | complete |
-| Native IPv6 analysis | parser, packet types, L3 fill, L4 gap, eligibility matrix | `docs/phase5a/ipv6-analysis.md` | complete |
+| Native IPv6 analysis | parser, packet types, L3 fill, absent CPU L4 writes, corrected hardware-owned-key interpretation, eligibility matrix | `docs/phase5a/ipv6-analysis.md` | complete |
 | Actual FOE layout | 16K x 80B, `PPE_FOE_CFG`, reservation list, missing 115 | `docs/phase5a/foe-layout.md` | complete |
 | Switch/ACL reconstruction | `mt7530_vtcr`, MII/ioctl path, `/sbin/switch`, locking | `docs/phase5a/switch-acl.md` | complete |
 | Differential analysis | shipping `ra_nat`, older `mtk_offload`, upstream | `docs/phase5a/differential.md` | complete |

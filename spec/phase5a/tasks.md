@@ -22,8 +22,9 @@
 - [x] Confirm native IPv6 parsing and 5T/3T/DSLite packet-type assignment.
 - [x] Record the eligibility boundary (TCP/UDP, extension headers, fragments, multicast,
   VLAN/PPPoE).
-- [x] Identify the shipping L4 gap: IPv6 ports and `prot` are parsed but never written
-  into the FOE entry.
+- [x] Identify the absence of CPU IPv6 port/protocol writes and record the original
+  zero-value hypothesis; V-A.1 withdraws it and replaces it with hardware-owned-key
+  verification. The exact values are unobserved.
 - [x] Recover 16,384 x 80-byte geometry, 0x140000 bytes and the 80-byte mode bit.
 - [x] Recover the exact reservation list `{12,25,38,51,76,89,102}` and the missing-115
   disposition.

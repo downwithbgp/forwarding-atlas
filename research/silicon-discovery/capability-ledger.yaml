@@ -19,9 +19,9 @@ candidates:
       Install V1 IPv6 3-tuple/5-tuple entries proactively, potentially before ordinary flow
       establishment and potentially unidirectionally, from route/neighbour-derived state.
     existing_limitation: >
-      The local vendor 4.14.54 path rejects AF_INET6 and has no IPv6 entry layout. Upstream V1
-      supports IPv6 through flow offload, but no proactive interface is inspected. EdgeOS exposure
-      is unknown.
+      The shipping EdgeOS 3.0.1 HNAT v2.50 path parses IPv6 and defines 5T/3T/6RD entries;
+      the earlier mtk_offload.c AF_INET6 rejection is a different lineage. Functional IPv6
+      hardware execution and exact lookup-key ownership are unobserved.
     primary_evidence: >
       Upstream V1 defines IPv6 3-tuple and 5-tuple packet types and an IPv6 hash; mt7621_data
       declares offload_version 1; vendor debugfs names IPv6 3T/5T/6RD types.

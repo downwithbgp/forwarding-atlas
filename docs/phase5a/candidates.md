@@ -11,7 +11,7 @@ separates the prerequisite verification from the capability opportunities.
 | — | B | Complete IPv6 L4 population (withdrawn) | B — software restriction | contradicted by hardware-owned keys | — |
 | 0 | B2 | Verify hardware-owned IPv6 keys | A — ownership verification | high architecture, medium exact | R3 lab |
 | 1 | A | MT7530 ACL reclamation for IPv6 service classification | A — dormant capability | medium (access path), low (IPv6 grammar) | R3 |
-| 2 | FL | IPv6 flow-label hash mode (`BIT_IPV6_HASH_FLAB`) | E — undocumented mode | medium | R2 lab |
+| 2 | FL | IPv6 flow-label hash mode (`BIT_IPV6_HASH_FLAB`) | E — undocumented mode | medium | R3/R4 lab |
 | 3 | 3T | IPv6 three-tuple route | B/A — conditional capability | low-medium | R3 lab |
 | 4 | P | Precomputed intent + hardware-triggered binding | C — alternative model | medium (architecture), low (write path) | R3/R4 |
 | 5 | C | Direct proactive FOE programming | C — alternative model | low | R4 |
@@ -44,9 +44,11 @@ flow-label mode and state.
 **Evidence.** `lifecycle.md` and its field-ownership matrix; upstream commit
 `c4f033d9`; historical and shipping bind paths.
 
-**Disposition.** This is a verification task, not a hardware capability. If keys are
-nonzero and unchanged, B2 is supported and B is closed. If keys are zero, revisit B1
-with a lab patch. No production instrumentation.
+**Disposition.** This is a verification task, not a hardware capability. If the raw entry
+shows exact equality between the controlled ingress keys and the observed fields, and the
+bind preserves them, B2 is supported and B is closed. If the hardware-created entry's raw
+key fields are exactly zero, revisit B1; the absence of CPU writes alone is not that
+observation. No production instrumentation.
 
 ## A — MT7530 ACL reclamation
 

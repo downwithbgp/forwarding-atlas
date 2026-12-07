@@ -37,7 +37,9 @@ highest-priority question. No live router mutation is authorized.
 - [x] Shipping component inventory with architecture, ABI and responsibility.
 - [x] Kernel image format, address mapping and symbol recovery documented.
 - [x] Offload control path mapped from configuration template to driver state.
-- [x] Native IPv6 implementation analysis with reachability and the L4 gap recorded.
+- [x] Native IPv6 implementation analysis with reachability and the CPU L4 write absence
+  recorded; the earlier zero-value inference is withdrawn and the exact hardware values
+  remain unobserved.
 - [x] FOE geometry, reservation list and missing-115 disposition recorded.
 - [x] Shipping-versus-source discrepancy report with evidence labels.
 - [x] Switch/ACL interface and locking behavior reconstructed.

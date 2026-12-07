@@ -53,15 +53,19 @@
 1. Independent review of V-A.1: complete; disposition in `review-v51.md`; all blocking
    findings fixed.
 2. Full pytest/ruff/validate-data: **ALL_OK**; V-A.1 commit `7487cb0` signed and pushed.
-3. PR #6 remains open and unmerged; do not merge.
+3. PR #6 closure review is complete; the corrected field-ownership record, exact physical
+   protocol and campaign designs are in `docs/phase5b/`. Merge is authorized after CI,
+   signature verification and full qualification; merge commit only.
 4. Future lab experiment: one pre/post-bind snapshot of a hardware-created UNBIND entry
    on a recoverable ER-X; no production instrumentation.
 5. Flow-label lab experiment only after source applicability is accepted.
 
 ## Next-session starting point
 
-Read `docs/phase5a/lifecycle.md`, `docs/phase5a/flow-label.md` and
-`docs/phase5a/physical-verification.md`. Do **not** implement the withdrawn CPU
-port/protocol patch. The first task is B2 verification: observe whether the hardware
-UNBIND entry already has nonzero IPv6 ports/protocol and whether the CPU bind preserves
-them. No production-router mutation is authorized.
+Read `docs/phase5b/README.md`, `docs/phase5a/lifecycle.md`,
+`docs/phase5a/flow-label.md` and `docs/phase5a/physical-verification.md`. Do **not**
+implement the withdrawn CPU port/protocol patch. The first task is B2 verification: observe
+whether the hardware-created UNBIND entry's lookup fields exactly equal the controlled
+ingress tuple and whether the CPU bind preserves them. A nonzero value is not sufficient.
+No production-router mutation is authorized; R0 is blocked until the owner grants an
+observation window.

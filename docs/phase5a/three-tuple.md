@@ -61,8 +61,10 @@ ICMPv6 and selected protocol traffic, but it is not a substitute for 5T and does
 provide transport-independent forwarding for arbitrary encrypted traffic.
 
 The software parser's `IPV6_3T_ROUTE` assignment is a necessary but not sufficient
-condition. The decisive evidence is a hardware-created 3T entry with `state=UNBIND`
-and a nonzero `prot`, observed before CPU binding.
+condition. The decisive evidence is a hardware-created 3T entry whose raw source address,
+destination address and `prot` exactly equal the controlled ingress tuple, observed at the
+same entry generation before and after CPU binding, with independent hit evidence. A nonzero
+`prot` alone is not enough.
 
 ## Smallest observation
 
@@ -71,9 +73,14 @@ and an ESP packet; capture the CPU reason and the FOE entry at `HIT_UNBIND` befo
 binding:
 
 - if the reason is `HAS_OPTION_HEADER`, the hardware did not create a usable 3T entry;
-- if the reason is `HIT_UNBIND_RATE_REACH` and the entry has `pkt_type=IPV6_3T_ROUTE`
-  with a nonzero `prot`, the 3T path is real;
+- if the reason is `HIT_UNBIND_RATE_REACH` and the raw entry has
+  `pkt_type=IPV6_3T_ROUTE` with source address, destination address and `prot` exactly equal
+  to the controlled ingress tuple, and the same generation survives the CPU bind, the 3T
+  entry exists; hit evidence is still required before claiming forwarding;
 - if the reason is `IPV6_5T_6RD_WITHOUT_TCP_UDP` and no entry is created, the 3T
   fallback is absent.
+
+A nonzero `prot` alone is not sufficient. The full acceptance and inconclusive rules are in
+`physical-verification.md`.
 
 No production-router test is authorized.

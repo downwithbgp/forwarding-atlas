@@ -18,11 +18,13 @@ candidates:
       Exact-match IPv6 5-tuple routing offload with full 128-bit addresses, transport ports,
       L2 rewrite and egress selection.
     existing_limitation: >
-      The vendor 4.14.54 path rejects AF_INET6; EdgeOS 3.0.1 exposure is unknown; MT7621 execution
-      is unproven.
+      The shipping EdgeOS 3.0.1 HNAT v2.50 path parses IPv6 and defines 5T/3T/6RD entries;
+      the earlier mtk_offload.c AF_INET6 rejection is a different lineage. Functional 5T
+      hardware execution and the exact hardware-owned lookup keys remain unobserved.
     primary_evidence: >
       Linux 5.19 V1 IPv6 5T struct, tuple encoder, hash and flow-offload selection (817b2fdf);
-      OpenWrt 22.03/23.05 carry the routing-only patch.
+      OpenWrt 22.03/23.05 carry the routing-only patch; shipping HNAT v2.50 parser, 3T/5T/6RD
+      packet types and CPU bind path.
     competing_explanations:
       - The MT7621 parser may not implement IPv6.
       - Upstream V1 IPv6 may target MT7623/MT7622 despite the shared declaration.
@@ -34,12 +36,12 @@ candidates:
     practical_value: high
     novelty: known_not_exposed
     required_verification: >
-      R1 IPv6 path discrimination with matched TCP/UDP flows and controls; parser/register evidence;
-      independent hardware-execution evidence.
-    experiment_risk: R1
+      R3 raw-entry observation with exact key equality, generation tracking and independent hit
+      evidence; parser/register evidence; independent hardware-execution evidence.
+    experiment_risk: R3
     required_equipment: "ER-X or recoverable MT7621; isolated IPv6 topology; independent capture"
     status: applicability_assessed
-    next_action: "Design R1; do not claim S1 before measurement."
+    next_action: "Design the R3 raw-entry observation; do not claim S1 before measurement."
     sources:
       - linux-v5.19
       - linux-mtk-ppe-ipv6-commit

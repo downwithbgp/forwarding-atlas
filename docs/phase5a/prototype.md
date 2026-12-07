@@ -54,33 +54,38 @@ python tools/shipping_foe.py decode <160-hex-digit-entry>
 
 ## Experiment proposal (not executed)
 
-**Objective.** Determine whether the PPE accepts and matches a completed IPv6 5T entry,
-and whether the missing L4 writes are the only barrier to native IPv6 5-tuple
-hardware forwarding.
+**Objective.** Determine whether the PPE creates an IPv6 UNBIND entry with hardware-owned
+lookup keys, whether those keys equal the controlled ingress tuple exactly, and whether the
+CPU bind preserves them. The withdrawn CPU field-write patch is not part of this proposal.
 
 **Platform.** A recoverable lab ER-X, not the production router. No production
 configuration change.
 
 **Steps (future, authorized lab only).**
 
-1. Confirm the lab unit is recoverable and isolated.
-2. Enable HNAT with the normal `system offload hwnat enable` path or the proc write.
-3. Generate controlled IPv6 TCP and UDP flows between two lab hosts.
+1. Confirm the lab unit is recoverable and isolated, and record the kernel, firmware and
+   table generation.
+2. Enable HNAT with the normal `system offload hwnat enable` path.
+3. Generate controlled IPv6 TCP and UDP flows between two lab hosts with known, distinct
+   addresses and ports.
 4. Read `/proc/mt7621/hw_nat` to confirm hooks are installed (R0).
-5. Use a lab-only, read-only FOE dump (not present in shipping; would require an
-   instrumented build) to observe whether the 5T entry has zero ports.
-6. Build an experimental driver with the IPv6 L4 fill and repeat.
-7. Compare entry readback, hit/bind behavior, CPU utilization and forwarding path.
+5. Qualify the table diagnostic: establish whether it returns raw or decoded entries, its
+   ioctl ABI and bounds, its state filter, and its consistency under concurrent PPE writes.
+6. Capture the raw 80-byte UNBIND entry at `HIT_UNBIND_RATE_REACH` before the CPU bind and
+   the BIND entry after `PpeSetEntryBind`, using the same entry index and generation.
+7. Compare the observed key fields with the controlled ingress tuple for exact equality, not
+   merely nonzero values.
+8. Record independent hit evidence and the aging/invalidation disposition. If no hit
+   evidence exists, report delivery only, not a hardware-path claim.
 
-**Success criteria.** The completed 5T entry contains the expected ports, the PPE
-reports a hit/bind for the flow, and traffic is forwarded without per-packet CPU
-processing.
+**Success criteria.** A hardware-created UNBIND entry exists; its key fields equal the
+controlled ingress tuple exactly; the BIND entry preserves the same keys; the BIND entry is
+used for forwarding with independent hit evidence.
 
-**Falsification.** The entry still has zero ports after the patch; the PPE does not
-hit/bind; traffic falls back to CPU; or the hardware drops/misroutes the flow. Any of
-these rejects the "incomplete software" explanation and points to a hardware or
-firmware restriction.
+**Falsification.** No hardware-created entry; a key mismatch; a key change at bind; a torn or
+generation-mismatched snapshot; or no hit evidence. These are inconclusive or negative for the
+specific model, not a justification for a CPU fill patch.
 
-**Safety.** No live driver installation, no module load, no register/FOE/ACL write and
-no production-router change is authorized in this phase. The codec is the only
-implemented prototype.
+**Safety.** No live driver installation, no module load, no register/FOE/ACL write and no
+production-router change is authorized in this phase. The codec is the only implemented
+prototype.

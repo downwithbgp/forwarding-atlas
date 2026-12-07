@@ -1,5 +1,12 @@
 # Binary-derived R0 command manifest
 
+## Execution status
+
+**Not executed.** The manifest is admitted in principle, but no observation window has been
+granted. No router contact occurs in this phase. R0 does not require a dedicated specimen,
+a second measurement host or a physical recovery console; it is a short read-only login.
+The admission gate is in `docs/phase5b/observation-window.md`.
+
 ## Admitted R0 commands
 
 ### `cat /proc/mt7621/hw_nat`
@@ -67,4 +74,5 @@ VTCR user.
 
 No command in this manifest was executed on a router. The R0 read is a proposal for a
 future authorized observation; it is not a claim that the production ER-X is currently
-clear for contact.
+clear for contact. The hook-status read reports only whether the HNAT hooks are installed;
+it does not establish IPv6 offload, entry creation, binding or forwarding.

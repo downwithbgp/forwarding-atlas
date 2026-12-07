@@ -3,12 +3,19 @@
 ## Phase V-A.1 correction
 
 The earlier inference that `ipv6_5t_route.sport/dport` and `ipv6_3t_route.prot` are
-zero because the CPU never writes them is **withdrawn**. Hardware creates the UNBIND
-entry and its lookup keys; the CPU binds the same entry and preserves them. The
-shipping and historical HNAT bind paths both omit IPv6 port/protocol writes, and
-upstream `c4f033d9` documents hardware flow detection/entry creation with software
-supplying egress routing. The field-write patch is withdrawn; the next observation is
-a lab snapshot before and after binding.
+zero because the CPU never writes them is **withdrawn**. The CPU's silence is not
+evidence of a zero value. Hardware creates the UNBIND entry and its lookup keys; the CPU
+binds the same entry and preserves them. The shipping and historical HNAT bind paths both
+omit IPv6 port/protocol writes, and upstream `c4f033d9` documents hardware flow
+detection/entry creation with software supplying egress routing. The field-write patch is
+withdrawn. The next observation is a raw, generation-checked lab snapshot before and
+after binding; it must show exact equality with the controlled ingress keys, not merely
+nonzero values.
+
+**Scientific history preserved.** The original hypothesis — that the missing CPU writes
+left the IPv6 lookup fields zero and that a CPU fill patch was therefore required — is
+recorded as the original claim in `review.md`; the withdrawal and corrected interpretation
+are in `candidates.md` and `lifecycle.md`. Those records are history, not current claims.
 
 ## What actually implements Ubiquiti hardware offload?
 
@@ -82,10 +89,13 @@ the evidence.
 
 ## What evidence or intervention is still required?
 
-The smallest next step is a lab-only snapshot of one 80-byte UNBIND entry at
+The smallest next step is a lab-only raw snapshot of one 80-byte UNBIND entry at
 `HIT_UNBIND_RATE_REACH`, before and after `PpeSetEntryBind`, on a recoverable ER-X. It
-must show whether ports/protocol are nonzero before binding and unchanged after. No
-production instrumentation, module load or router mutation is authorized.
+must show exact equality between the controlled ingress lookup fields and the observed
+hardware fields, preserve the same entry generation across the bind, and provide
+independent hit evidence. A nonzero value, packet delivery or a BIND state alone is not
+sufficient. No production instrumentation, module load or router mutation is authorized.
+The exact protocol is in `physical-verification.md`.
 
 ## What should we stop investigating?
 
@@ -125,5 +135,7 @@ offline codec/tests. No router was mutated and no vendor binary was executed.
 - **Which programming model is strongest?** Hardware-managed lookup keys with
   software-supplied actions (model 3), with precomputed intent (model 2) as the
   proactive extension.
-- **Smallest physical observation?** One lab pre/post-bind 80-byte UNBIND entry
-  snapshot at `HIT_UNBIND_RATE_REACH`.
+- **Smallest physical observation?** One lab pre/post-bind raw 80-byte UNBIND entry
+  snapshot at `HIT_UNBIND_RATE_REACH`, with exact ingress-key equality, entry generation
+  tracking and independent hit evidence; the full acceptance and inconclusive rules are in
+  `physical-verification.md`.

@@ -97,9 +97,11 @@ of the same implementation.
 4. **HNAT ACL policy is not built.** `CONFIG_HNAT_V2=y` excludes `acl_policy.c` and
    `acl_ioctl.c`; the ACL surface is the MT7530 userspace utility, not the HNAT policy
    engine.
-5. **IPv6 L4 population is incomplete.** The shipping parser extracts IPv6 TCP/UDP
-   ports and the next header, but the fill functions never write
-   `ipv6_5t_route.sport/dport` or `ipv6_3t_route.prot`.
+5. **The CPU IPv6 L4 write path is absent; zero values are not established.** The
+   shipping parser extracts IPv6 TCP/UDP ports and the next header, but the fill functions
+   never write `ipv6_5t_route.sport/dport` or `ipv6_3t_route.prot`. Under the corrected
+   field-ownership interpretation this is consistent with hardware-owned keys; the exact
+   values are unobserved, and the absence of a CPU write is not evidence of zero.
 
 ## Unresolved alternatives
 
