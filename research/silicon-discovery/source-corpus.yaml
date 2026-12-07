@@ -488,7 +488,145 @@ sources:
     does_not_establish: >
       PSE SRAM size, ownership, addressability, forwarding use or reclaimability.
 
+  - id: rfc-mt7530-acl-2021-07-28
+    kind: mailing-list-message
+    repository: linux-kernel-archive
+    url: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2107.3/04948.html
+    alternate_url: https://lists.openwall.net/linux-kernel/2021/07/28/1013
+    subject: "[RFC net-next 2/2] net: dsa: mt7530: trap packets from standalone ports to the CPU"
+    author: "DENG Qingfang"
+    date: "2021-07-28"
+    message_id: "not exposed by the inspected archives"
+    archive_date_line: "Wed Jul 28 2021 - 13:53:57 EST (LKML); Thu 29 Jul 2021 01:53:26 +0800 (Openwall)"
+    patch_blob_indexes:
+      - "drivers/net/dsa/mt7530.c: 69f21b71614c..6b5c85446e6f"
+      - "drivers/net/dsa/mt7530.h: b19b389ff10a..10cb278d7c36"
+    sha256: e1e8d81be19b29e7a67f9c3a5d62bb340ef037325c198cd59cf7d2793597dccb
+    alternate_sha256: b6e1a1c8fac087bc49acdc2cb5f6f618d983ad7f2f0b4241ff762b6c090aa814
+    extracted_text_sha256: c2cc5799278838c835dd686179184e92cb04a93f47ce1cd429ee8f38f1729a60
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      The complete 84-line RFC patch: VTCR ACL pattern/mask/action read-write commands, 16-bit
+      compare mask/pattern packing, seven offset types including an IPv6 header, per-port ACL
+      enable, and an action word with CPU/port forward, drop, priority, mirror, counter and
+      VLAN/mangle fields.
+    does_not_establish: >
+      Merged upstream functionality, physical TCAM, arbitrary IPv6 classification, a comparator
+      wider than the encoded 16-bit words, table capacities, rule precedence or MT7621 silicon
+      behaviour.
+
+  - id: rfc-mt7530-acl-followup-2021-07-30
+    kind: mailing-list-message
+    url: https://lists.openwall.net/netdev/2021/07/30/145
+    subject: "Re: [RFC net-next 2/2] net: dsa: mt7530: trap packets from standalone ports to the CPU"
+    author: "Vladimir Oltean"
+    date: "2021-07-30"
+    message_id: "20210730173511.ulsv7wfogk5cpx5j@skbuf"
+    sha256: f909018d4009592d208fee49c853ed37625868fcc10a077e909f875ad6c11073
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      The follow-up thread in which DENG Qingfang reports a cleaner port-matrix/FID solution,
+      explaining why the ACL trap approach was dropped.
+    does_not_establish: >
+      A hardware verdict on the ACL block; the block may still exist even though this application
+      was superseded.
+
+  - id: rfc-mt7530-acl-v2-2021-08-01
+    kind: mailing-list-message
+    url: https://lists.openwall.net/netdev/2021/07/31/72
+    subject: "[RFC net-next v2 0/4] mt7530 software fallback bridging fix"
+    author: "DENG Qingfang"
+    date: "2021-08-01"
+    message_id: "20210731191023.1329446-1-dqfext@gmail.com"
+    sha256: c8fbbc5e7112c0b8be4fdbb92f2cdab1da4227fce3d7a73fe8a783651b5e99cc
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      The v2 series that replaced the ACL approach with assisted learning, independent VLAN
+      learning and STP/FID changes; no ACL patch remains.
+    does_not_establish: >
+      That the ACL block is absent or unusable.
+
+  - id: ralink-switch-gsw-mt7620
+    kind: vendor-utility
+    repository: hynnet/openwrt-mt7620
+    path: package/ralink-utils/src/switch_gsw.c
+    url: https://github.com/hynnet/openwrt-mt7620/blob/master/package/ralink-utils/src/switch_gsw.c
+    license: GPL-2.0 (repository; file has no SPDX header)
+    commit: 10753fb52891
+    commit_date: "2014-09-12"
+    sha256: 42d6fea2c91438765f35f46b0819f706d7241b0b013150713992bbcf0c997012
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      A GPL-2.0 Ralink/OpenWrt switch utility compiled for CONFIG_RALINK_MT7620 or
+      CONFIG_RALINK_MT7621 that implements ACL pattern, mask and action table writes through
+      VTCR/VAWD, including 16-bit masked compares, two-pattern IPv4 address matches, port maps,
+      drop actions, rate control and trTCM.
+    does_not_establish: >
+      MT7621 table capacities, silicon behaviour on the owner's device, IPv6 classification,
+      rule precedence or TCAM structure.
+
+  - id: mtk-switch-753x-utility
+    kind: vendor-utility
+    repository: mediatek/mtk-openwrt-feeds
+    path: feed/app/switch/src/switch_fun.c
+    url: https://github.com/mediatek/mtk-openwrt-feeds/blob/master/feed/app/switch/src/switch_fun.c
+    license: GPL-2.0-only
+    sha256: a0fed60802e501a328fe09eb575650da68eb748717a45fdaf839748f46b7e31f
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      A public MediaTek GPL switch utility that implements direct ACL pattern, mask/rule and
+      action table writes (VTCR functions 0x05/0x09/0x0B, plus 0x0D/0x07) and enforces the
+      MT7530-class 64/32/32 and MT7531-class 256/128/128 index limits.
+    does_not_establish: >
+      MT7621 capacity, silicon behaviour, IPv6 support, rule precedence or a TCAM implementation.
+
+  - id: bananapi-mt7531-switch-thread
+    kind: forum-thread
+    url: https://forum.banana-pi.org/t/bpi-r64-openwrt-and-mt7531be-switch/10074
+    sha256: bcc09f3981369e20c6ea0c7f22d7ed906562f4543e53dd457fb6c930cad56be4
+    access: remote
+    access_date: "2026-12-07"
+    establishes: >
+      A community-posted MT753x switch utility help text that names 64/32/32 pattern/mask/rule
+      limits for the 7530 class and 256/128/128 for the 7531 class, plus direct table-add commands.
+    does_not_establish: >
+      MT7621 capacity, silicon behaviour, or that the utility's commands were executed successfully
+      on the posted device.
+
+  - id: linux-ba37b7caf1ed-ppe
+    kind: upstream-linux
+    repository: torvalds/linux
+    commit: ba37b7caf1ed2395cc84d8f823ff933975f1f789
+    url: https://github.com/torvalds/linux/commit/ba37b7caf1ed2395cc84d8f823ff933975f1f789
+    license: GPL-2.0-only
+    access: remote
+    access_date: "2026-12-07"
+    sha256: f74b61fbca420e64f595cd9a82d4530d888a92bc8547f0bb45db1edd85f48f1b
+    role: >
+      Initial upstream PPE commit; introduces mtk_ppe.c and the MT7621 1,024-byte boundary
+      reservation list used by the Phase IV-B.1 FOE investigation.
+    files:
+      - {path: drivers/net/ethernet/mediatek/mtk_ppe.c, sha256: f74b61fbca420e64f595cd9a82d4530d888a92bc8547f0bb45db1edd85f48f1b}
+    establishes: >
+      The skip list 12, 25, 38, 51, 76, 89, 102 and the comment "skip all entries that cross the
+      1024 byte boundary" were introduced in this commit.
+    does_not_establish: >
+      Why entry 115 is absent, the exact hardware constraint, or that the list is complete.
+
 gaps:
+  - id: mt7621-acl-silicon
+    description: >
+      No public MT7621 datasheet, GPL register description or owner-device experiment establishes
+      the ACL table capacities, comparator width, rule precedence, action combination or physical
+      implementation.
   - id: mediatek-sdk-hnat
     description: >
       The exact MediaTek SDK HNAT release and licence are not yet pinned. The 2018 OpenWrt code is

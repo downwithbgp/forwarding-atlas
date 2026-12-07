@@ -49,6 +49,10 @@ reassigned without breaking forwarding, and if the change can be verified on a r
 
 ## 4. MT7530 ACL model
 
+**Phase IV-B.1 update:** the RFC and the utility lineage were recovered; see `spec/phase4b1/` and
+`research/hardware-reclamation/acl-architecture.md`. The pre-recovery summary below is retained as
+history; it is no longer the current evidence position.
+
 The inspected mainline/downstream sources expose only `MT7530_VAWD1` ("vlan and acl write data") and
 an ACL IRQ line. The unmerged RFC's 16-bit pattern/mask comparators, word offsets, IPv6-relative
 offsets, rule combination and action tables are **not established** here. The design treats them as a

@@ -9,67 +9,72 @@ scope: >
 resources:
   - id: HR-001
     name: MT7530 ACL classifier
-    original_function: "Switch ACL classification / trapping packets from standalone ports to the CPU (RFC lead)"
-    physical_implementation: "UNKNOWN; packet classifier; not assumed TCAM"
-    current_allocation: "MT7530 ACL/VAWD1 register block; no mainline ACL rule engine"
-    configurability: "UNKNOWN; comparator/offset/combination/action model not retrieved"
+    original_function: "Switch ACL classification; the RFC's demonstrated use was trapping standalone-port frames to the CPU"
+    physical_implementation: "UNKNOWN physical implementation; 16-bit masked comparator model source-defined; not assumed TCAM"
+    current_allocation: "ACL pattern/mask/action table block at VTCR 0x90, VAWD1 0x94, VAWD2 0x98; no mainline ACL rule engine"
+    configurability: "Pattern 64/32/32 (MT7530-class) or 256/128/128 (MT7531-class) per utility; MT7621 capacity UNKNOWN; pattern/mask/action/rate/trTCM tables; per-port ACL enable"
     potential_ipv6_reuse: "SID function, service/tenant classification and hardware steering"
-    evidence_label: UNKNOWN
-    confidence: low
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
     experiment_risk: R3
-    sources: [linux-v6.12, linux-local-net-next-7.4-rc5]
+    sources: [rfc-mt7530-acl-2021-07-28, ralink-switch-gsw-mt7620, mtk-switch-753x-utility, linux-local-net-next-7.4-rc5]
     evidence:
-      - "Mainline v6.12/current mt7530.h documents MT7530_VAWD1 as 'vlan and acl write data'."
-      - "Mainline mt7530.c exposes an ACL IRQ line but no ACL rule/action implementation."
-      - "The July 2021 RFC patch text was not retrieved from the inspected public archives."
+      - "RFC 2021-07-28 defines VTCR functions 4/5 pattern, 8/9 mask, 10/11 action; 16-bit BIT_CMP/CMP_PAT; offset types 0-6 including IPV6_HEADER; PORT_ACL_EN bit 10."
+      - "Ralink switch_gsw.c is compiled for CONFIG_RALINK_MT7620 or CONFIG_RALINK_MT7621 and implements pattern/mask/action table writes."
+      - "MediaTek switch_fun.c exposes direct table-add commands with 64/32/32 (MT7530-class) and 256/128/128 (MT7531-class) index limits."
+      - "The RFC's only demonstrated rule is an unconditional CPU trap (mask 0), not arbitrary IPv6 classification."
+      - "The RFC was superseded by a port-matrix/FID fix; no merged ACL engine exists in the inspected current mt7530 driver."
       - "Related Phase III record: switch-qos-acl-mirror (silicon-applicability) and P-11 (open-questions)."
     verification_requirements:
-      - "Retrieve the exact RFC patch and any vendor datasheet/register description."
-      - "Confirm comparator width, offsets, rule combination, precedence and actions."
-      - "A separately authorized read-only inventory gate (not R0; R1 is traffic-only); rule installation is R3/R4."
+      - "Establish MT7621 ACL table capacities and physical implementation on a recoverable platform."
+      - "Confirm comparator width/CMP_SEL, offset semantics, rule precedence/combination and default behavior."
+      - "Any ACL table read is write-risk (shared VTCR); rule installation is R3/R4, not R1."
     risk: "Unknown precedence/actions could misclassify or missteer production traffic."
-    status: unknown
+    status: source_derived
 
   - id: HR-002
     name: MT7530 ACL action table
-    original_function: "Action selection for ACL classification (trap/redirect/drop/priority)"
-    physical_implementation: "UNKNOWN"
-    current_allocation: "UNKNOWN; no mainline action-table implementation"
-    configurability: "UNKNOWN"
+    original_function: "Action selection for ACL classification (forward/CPU/drop/priority/mirror/counter/VLAN)"
+    physical_implementation: "UNKNOWN; 64-bit action/rule entry; action bits source-defined; trTCM fields utility-observed"
+    current_allocation: "ACL action/rule table; 32 entries (MT7530-class) / 128 (MT7531-class) per utility; MT7621 capacity UNKNOWN"
+    configurability: "Drop, CPU/port forward, priority, mirror, counter index, VLAN/mangle, rate/trTCM; precedence/default UNKNOWN"
     potential_ipv6_reuse: "Send selected IPv6 service/SID classes to CPU, PPE or a queue"
-    evidence_label: UNKNOWN
-    confidence: low
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
     experiment_risk: R3
-    sources: [linux-v6.12]
+    sources: [rfc-mt7530-acl-2021-07-28, ralink-switch-gsw-mt7620, mtk-switch-753x-utility, linux-local-net-next-7.4-rc5]
     evidence:
-      - "No ACL action-table implementation in the inspected mainline driver."
-      - "The RFC was not retrieved; action semantics remain unknown."
-      - "Related Phase III record: switch-qos-acl-mirror and P-11."
+      - "RFC action VAWD1 defines ACL_MANG, INT_EN, CNT_EN/IDX, VLAN_PORT_EN, DA/SA swap, PPP_RM, LKY_VLAN, EG_TAG, PORT/PORT_EN, PRI_USER, MIR_EN and PORT_FW."
+      - "Ralink utility writes ACL_PORT_FW=7 drop, counter group 2 and interrupt enable; MediaTek utility writes the action table via VTCR 0x0B and rate/trTCM via 0x0D/0x07."
+      - "No mainline action-table implementation; hardware action precedence and combination are unknown."
+      - "PORT_FW values 4-7 are CPU/port special modes; 1-3 are unassigned in the recovered source."
     verification_requirements:
-      - "Pin the action-table registers/fields and their side effects."
-      - "Prove fail-closed behavior and no bypass of firewall/forwarding policy."
-      - "Any classifier/action installation is R3/R4, not R1."
+      - "Pin action-table side effects, precedence and fail-closed behavior."
+      - "Prove no bypass of firewall/forwarding policy before any installation."
+      - "Any action installation is R3/R4, not R1."
     risk: "A wrong action could drop or redirect production traffic."
-    status: unknown
+    status: source_derived
 
   - id: HR-003
     name: FOE table capacity
     original_function: "Shared IPv4/IPv6 flow table"
     physical_implementation: "DMA-coherent external DRAM; V1 80 B; vendor IPv4 body 64 B"
-    current_allocation: "Source-derived upstream 16,384 V1 slots; vendor 4K config; source list 7/128 static (896), 80-byte arithmetic suggests 8/128 (1,024); actual EdgeOS config UNKNOWN"
+    current_allocation: "Source-derived upstream 16,384 V1 slots; vendor 4K config; source list 7/128 static (896), computed 8/128 (1,024) because entry 115 also crosses 9,216; actual EdgeOS config UNKNOWN"
     configurability: "MTK_PPE_TB_CFG.ENTRY_NUM/ENTRY_80B (V1); no per-family quota or IPv6-only table"
     potential_ipv6_reuse: "IPv6-only software budget/slot allocation; hardware table remains shared"
     evidence_label: SOURCE-DERIVED
     confidence: medium
     experiment_risk: R3
-    sources: [linux-v5.19, linux-v6.12, kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5]
+    sources: [linux-v5.19, linux-v6.12, kernel-e50-vendor-4.14.54, linux-local-net-next-7.4-rc5, linux-ba37b7caf1ed-ppe]
     evidence:
       - "One ppe->foe_table, one hash and one software hlist cover IPv4 and IPv6."
       - "16,384 x 80 B = 1,310,720 B; 4,096 x 64 B = 262,144 B (driver arithmetic)."
-      - "Source list marks 7 entries per 128 static (896 of 16,384); 80-byte arithmetic suggests entry 115 also crosses 9,216, giving 8/128 (1,024)."
+      - "The skip list was introduced in ba37b7caf1ed (2021-03-24) and marks 7 entries per 128 static (896 of 16,384)."
+      - "Offline arithmetic: entry 115 (9,200-9,279) also crosses 9,216, giving 8/128 (1,024); no fixed base offset reproduces the source list."
       - "No per-family quota or IPv6-only mode in the inspected driver."
     verification_requirements:
       - "Establish the actual EdgeOS 3.0.1 table/entry configuration."
+      - "Resolve whether entry 115 is intentionally excluded or the list is incomplete."
       - "Measure occupancy/collision behavior on a recoverable platform."
       - "Prove a software budget does not starve production flows."
     risk: "Shared capacity/cache; a global flush or quota error can disrupt forwarding."
@@ -162,27 +167,117 @@ resources:
     name: Boundary-reserved FOE slots
     original_function: "Upstream MT7621 static entries to avoid a 1024-byte boundary"
     physical_implementation: "FOE static bit"
-    current_allocation: "Source list 7/128 = 896 of 16,384; 80-byte arithmetic suggests 8/128 = 1,024; effective count unresolved"
+    current_allocation: "Source list 7/128 = 896 of 16,384; computed 8/128 = 1,024; effective count unresolved"
     configurability: "Driver workaround; whether silicon requires it is unknown"
     potential_ipv6_reuse: "Not reclaimable; allocator must exclude them"
     evidence_label: SOURCE-DERIVED
     confidence: medium
     experiment_risk: R0
-    sources: [linux-v5.19, linux-v6.12]
+    sources: [linux-v5.19, linux-v6.12, linux-ba37b7caf1ed-ppe]
     evidence:
-      - "mtk_ppe_init_foe_table() marks 12/25/38/51/76/89/102 per 128 static under CONFIG_SOC_MT7621."
-      - "80-byte arithmetic suggests entry 115 also crosses 9,216; the source list may be incomplete or the comment may not be the mechanism."
+      - "mtk_ppe_init_foe_table() marks 12/25/38/51/76/89/102 per 128 static under CONFIG_SOC_MT7621; introduced in ba37b7caf1ed."
+      - "Entry 115 (9,200-9,279) crosses 9,216 under 80-byte entries and a 1 KiB-aligned table; it is absent from the source list."
+      - "No fixed base offset reproduces the source list; entry 115 is odd and reachable as the second entry of bucket 114."
       - "The vendor source does not show the same skip list."
     verification_requirements:
+      - "Ask the driver maintainer whether 115 is intentionally excluded; do not assert a bug or submit a patch."
       - "Establish whether the reservation is silicon-required or a driver workaround."
       - "Model reserved slots in any allocator; never treat them as free."
     risk: "Allocating a reserved slot can corrupt adjacent entries."
     status: source_derived
 
+  - id: HR-009
+    name: ACL pattern table
+    original_function: "Masked 16-bit packet-word comparisons at a selected offset"
+    physical_implementation: "UNKNOWN; 64-bit pattern entry (compare mask/pattern + control word); not assumed TCAM"
+    current_allocation: "64 entries (MT7530-class) / 256 (MT7531-class) per utility; MT7621 capacity UNKNOWN"
+    configurability: "Offset type 0-6, 7-bit word offset (2-byte units), 8-bit ingress-port bitmap, table-enable, CMP_SEL; mask polarity 1=compare"
+    potential_ipv6_reuse: "IPv6 source/destination words, next header, traffic class, flow label, service/tenant words, SID function"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
+    experiment_risk: R3
+    sources: [rfc-mt7530-acl-2021-07-28, ralink-switch-gsw-mt7620, mtk-switch-753x-utility, linux-local-net-next-7.4-rc5]
+    evidence:
+      - "RFC defines BIT_CMP/CMP_PAT as 16-bit halves of VAWD1; utilities write 0xffff<<16 | value."
+      - "Utilities select IPv4 words at offset type 2, word offsets 8/9; EtherType at type 0, word 6."
+      - "ACL_SP is the utility port map; WORD_OFST is in 2-byte units; CMP_SEL is unused/unknown."
+      - "A pattern's mask 0 matches unconditionally; the RFC uses this for its CPU-trap rule."
+    verification_requirements:
+      - "Confirm whether one pattern entry compares 16 or 32 bits and what CMP_SEL selects."
+      - "Confirm offset bases and VLAN/extension-header normalization."
+      - "Confirm the actual MT7621 pattern capacity."
+    risk: "Wrong offset/mask semantics misclassify traffic."
+    status: source_derived
+
+  - id: HR-010
+    name: ACL mask/rule-selection table
+    original_function: "Selects the pattern entries ANDed for one rule"
+    physical_implementation: "UNKNOWN; 64-bit pattern bitmap (VAWD1+VAWD2)"
+    current_allocation: "32 entries (MT7530-class) / 128 (MT7531-class) per utility; MT7621 capacity UNKNOWN"
+    configurability: "64 pattern indices per mask entry; one mask entry per rule presumed; pattern sharing across rules"
+    potential_ipv6_reuse: "Share common IPv6 prefix/guard patterns across many rules"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
+    experiment_risk: R3
+    sources: [rfc-mt7530-acl-2021-07-28, ralink-switch-gsw-mt7620, mtk-switch-753x-utility]
+    evidence:
+      - "Ralink utility writes 0x1/0x3 to select one/two patterns for a rule."
+      - "MediaTek utility writes the mask table with VTCR 0x09 and names it Rule_mask_tbl."
+      - "A 64-bit mask cannot select pattern indices 64+; MT7531's 256-pattern selection semantics are unresolved."
+      - "Rule precedence and simultaneous-rule combination are unknown."
+    verification_requirements:
+      - "Confirm mask-entry width/index mapping and rule precedence."
+      - "Confirm whether MT7531's 256 patterns use multiple mask entries per rule."
+    risk: "Wrong selection bitmap changes rule semantics."
+    status: source_derived
+
+  - id: HR-011
+    name: ACL rate and trTCM tables
+    original_function: "Per-rule rate limiting and two-rate three-color marking"
+    physical_implementation: "UNKNOWN; 32-entry rate table and 32-entry trTCM table"
+    current_allocation: "Utility-implemented for MT7530/MT7531 classes; MT7621 applicability source-derived"
+    configurability: "Rate table via VTCR 0x0D; trTCM via 0x07; action VAWD2 color/drop precedence"
+    potential_ipv6_reuse: "Per-tenant/service IPv6 metering"
+    evidence_label: SOURCE-DERIVED
+    confidence: medium-low
+    experiment_risk: R3
+    sources: [rfc-mt7530-acl-2021-07-28, ralink-switch-gsw-mt7620, mtk-switch-753x-utility]
+    evidence:
+      - "Ralink utility implements acl dip meter and trTCM with rate/trTCM table writes."
+      - "MediaTek utility exposes ratetbl-add (VTCR 0x0D) and trTCM table writes (VTCR 0x07)."
+      - "Meter ownership, accuracy and interaction with PPE are unknown."
+    verification_requirements:
+      - "Confirm meter/table ownership and accuracy on a recoverable platform."
+      - "Prove no conflict with PPE/QoS metering."
+    risk: "Meter misconfiguration can rate-limit production traffic."
+    status: source_derived
+
+  - id: HR-012
+    name: ACL counter groups
+    original_function: "Per-rule hit counting"
+    physical_implementation: "UNKNOWN; ACL_CNT_EN + 3-bit ACL_CNT_IDX in action VAWD1"
+    current_allocation: "8 counter indices source-defined; utilities use group 2; MT7621 ownership/readout UNKNOWN"
+    configurability: "Counter enable/index in action; readout path UNKNOWN"
+    potential_ipv6_reuse: "Observe IPv6 classification hits without per-packet CPU execution"
+    evidence_label: SOURCE-DERIVED
+    confidence: low
+    experiment_risk: R3
+    sources: [rfc-mt7530-acl-2021-07-28, ralink-switch-gsw-mt7620]
+    evidence:
+      - "RFC defines ACL_CNT_EN bit 27 and ACL_CNT_IDX bits 26:24."
+      - "Ralink utility sets counter group 2 and comments 0~3; the full 0~7 range is not exercised."
+      - "Counter readout, ownership and saturation behavior are not established."
+    verification_requirements:
+      - "Establish the counter readout path and ownership before using it as an experiment observable."
+      - "No indirect table read without authorization."
+    risk: "Counter aliasing or overflow could mislead the experiment."
+    status: source_derived
+
 gaps:
-  - "The MT7530 ACL RFC patch text and exact comparator/action model were not retrieved."
-  - "MT7530 physical implementation (TCAM vs SRAM/masked match) is unknown."
+  - "The recovered ACL model is source-derived; MT7621 physical table capacities, comparator width/CMP_SEL, rule precedence and action combination remain unverified."
+  - "MT7530/MT7531 physical implementation (TCAM vs SRAM/masked match) is unknown."
+  - "The FOE skip list omits entry 115 under contiguous 80-byte entries; whether intentional or silicon-constrained is unresolved."
   - "PSE SRAM size, ownership, addressability and forwarding use are unknown."
   - "No MT7621 OpenOCD target/config was found in the inspected mainline tree."
   - "Actual EdgeOS 3.0.1 FOE table/entry configuration and cache behavior are unknown."
-  - "No live register, SRAM, classifier or table experiment was performed."
+  - "No live register, SRAM, classifier or table experiment was performed; the ACL experiment is a proposal only."

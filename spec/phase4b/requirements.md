@@ -15,7 +15,7 @@ verified silicon capabilities.
 
 | ID | Requirement |
 |---|---|
-| R-01 | Investigate whether the MT7530 ACL block (lead: DENG Qingfang's July 2021 RFC on trapping standalone ports) has 16-bit pattern/mask comparators, configurable word offsets, IPv6-relative offsets, rule-combination semantics and action tables. The RFC text was not retrieved; these are unknowns, not asserted features. Do not assume a physical TCAM. |
+| R-01 | Investigate whether the MT7530 ACL block (lead: DENG Qingfang's July 2021 RFC on trapping standalone ports) has 16-bit pattern/mask comparators, configurable word offsets, IPv6-relative offsets, rule-combination semantics and action tables. The RFC was recovered in Phase IV-B.1 (`spec/phase4b1/`); the hardware-verification blocker remains. Do not assume a physical TCAM. |
 | R-02 | Determine whether IPv4 and IPv6 FOE entries share lookup, table and cache resources; distinguish external DMA-accessible memory from on-chip SRAM. |
 | R-03 | Investigate PSE SRAM: size, ownership, addressability, access mechanisms and allocation modes referenced by MT7621 U-Boot/OpenOCD/BootROM code. |
 | R-04 | Assess reclamation strategies (IPv6-only table/state budgets, entry-size/table-size configuration, boundary-aware allocation, proactive-state budgets) without compromising forwarding. |

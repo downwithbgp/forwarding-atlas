@@ -1,72 +1,49 @@
-# MT7530 ACL engine — source and hypothesis assessment
+# MT7530 ACL engine — Phase IV-B.1 update
 
-**Scope:** Phase IV-B. Offline only; no register write, classifier installation or live access.
-**Lead:** DENG Qingfang, July 2021 RFC, "net: dsa: mt7530: trap packets from standalone ports to
-the CPU".
+**Status:** Source recovery complete; physical verification still absent. This memo supersedes the
+Phase IV-B assessment, which was written before the RFC was retrieved. The detailed evidence is in
+the Phase IV-B.1 documents listed below.
 
-## 1. What was searched
+## 1. What changed
 
-- Mainline Linux v6.12 and current `drivers/net/dsa/mt7530.c/h`.
-- Patchwork `netdev`/`netdevbpf` queries for `mt7530`, `ACL`, `trap`, `standalone`.
-- `lore.kernel.org` queries for the RFC subject.
-- GitHub code search for `MT7530_ACL`, `mt7530_acl` and the RFC subject.
-- A downstream Android MT7530 header surfaced by code search.
+The 2021-07-28 RFC, its follow-up and the superseding v2 series are now pinned, as are the Ralink
+and MediaTek switch-utility lineages. The ACL block is no longer an unretrieved lead:
 
-The unmerged RFC's full patch text was **not retrieved** from the inspected public archives in this
-session. No claim about its exact comparator/offset/action model is made.
+| Topic | Document |
+|---|---|
+| RFC identity, patch fields, supersession | [`acl-rfc-recovery.md`](acl-rfc-recovery.md) |
+| Utility lineage and capability matrix | [`acl-utility-lineage.md`](acl-utility-lineage.md) |
+| Register/table atlas and MT7621 applicability | [`acl-architecture.md`](acl-architecture.md) |
+| IPv6 grammar and frame-form matrix | [`acl-ipv6-grammar.md`](acl-ipv6-grammar.md) |
+| Offline entry model/codec | [`acl-offline-model.md`](acl-offline-model.md) |
+| Resource-constrained policy analysis | [`acl-policy-compilation.md`](acl-policy-compilation.md) |
+| ACL/PPE composition | [`acl-ppe-composition.md`](acl-ppe-composition.md) |
 
-## 2. What the inspected sources establish
+## 2. What the recovered sources establish
 
-| Evidence | What it establishes | What it does not establish |
-|---|---|---|
-| `MT7530_VAWD1` (0x94) is documented as "Register for setup vlan and acl write data" | The switch has an ACL write-data register in the same table-access block as VLAN writes | Does not establish a rule format, comparator width, offsets or actions |
-| `REGMAP_IRQ_REG_LINE(31, 32), /* ACL */` | The switch exposes an ACL interrupt line | Does not establish classifier behavior |
-| Mainline `mt7530.c/h` has no ACL rule/action implementation | Mainline does not expose the RFC's classifier | Does not prove the hardware lacks it |
-| Downstream Android header has the same `VAWD1` comment and no ACL rule model | The downstream lineage does not add a public ACL rule model | Not a hardware proof |
-| ESP MT7530 README lists "QoS and ACL" as future work | ACL is an acknowledged gap in that project | Not a capability statement |
+- The RFC defines VTCR functions 4/5 pattern, 8/9 mask and 10/11 action; 16-bit `BIT_CMP`/`CMP_PAT`
+  halves; offset types including `MT7530_ACL_IPV6_HEADER`; per-port `PORT_ACL_EN`; and an action
+  word with CPU/port forward, drop, priority, mirror, counter and VLAN/mangle fields.
+- The Ralink `switch_gsw.c` is compiled for the MT7620/MT7621 path and implements pattern/mask/action
+  writes, 16-bit masked compares, two-pattern IPv4 matches, port maps, drop, rate and trTCM.
+- The MediaTek `switch_fun.c` exposes direct table writes with 64/32/32 (MT7530-class) and
+  256/128/128 (MT7531-class) index limits.
+- The RFC's demonstrated rule is an **unconditional CPU trap** (mask zero), not arbitrary IPv6
+  classification. The RFC was superseded by a port-matrix/FID fix and is not merged upstream.
 
-## 3. Architectural hypothesis (not a fact)
+## 3. What remains unknown
 
-If the RFC's classifier exists, a plausible model is:
+- MT7621 pattern/mask/action capacities, comparator width, `CMP_SEL`, offset base and byte order.
+- Rule precedence, simultaneous-rule combination, default behaviour and counter/meter ownership.
+- Physical implementation (TCAM vs SRAM/masked match); no TCAM assumption is made.
+- Whether the IPv6 offset type behaves as the working model assumes across VLAN tags, extension
+  headers, fragments and encapsulation.
+- Any physical execution on the owner's device.
 
-- a table of rules, each with a 16-bit pattern and 16-bit mask;
-- a configurable word offset selecting a 16-bit slice of the frame;
-- several rules combined (precedence/AND/OR unknown);
-- an action table selecting trap/redirect/drop/priority (unknown).
+## 4. Verdict
 
-This is a **hypothesis**. The inspected sources do not establish:
-
-- whether the comparators are 16-bit, 32-bit or wider;
-- whether offsets are byte/word/frame-relative or IPv6-relative;
-- whether IPv6 address words can be selected directly;
-- how multiple rules combine or which rule wins;
-- whether actions can redirect to a port/CPU/queue;
-- whether the implementation is TCAM, SRAM-based exact/masked matching, or another structure.
-
-## 4. IPv6 use hypotheses
-
-| Use | Why it might fit | Required unknown |
-|---|---|---|
-| SID function / service classification | Match fixed address/function bits | Address-bit offset selection, mask semantics |
-| Tenant/segment steering | Match a structured 16-bit field | Rule combination/action table |
-| Policy pre-classification | Match source/destination words before PPE | Interaction with DSA/PPE path |
-| IPv6 prefix classification | Multiple masked rules could approximate a prefix | Rule count, mask width, precedence |
-
-A fixed-width comparator is not a longest-prefix-match engine. Prefix classification would need
-multiple rules and a defined precedence, not an assumed TCAM.
-
-## 5. Verification requirements
-
-1. Retrieve the exact RFC patch and any vendor datasheet/register description.
-2. Confirm the ACL register block, comparator width, offsets, rule format, precedence and actions.
-3. Determine whether the block is reachable from the DSA/MT7530 driver on MT7621 without replacing
-   the switch driver.
-4. On a recoverable platform only, a separately authorized read-only inventory gate (R0 as defined
-   forbids register/FOE reads; R1 is traffic-only); classifier rule installation is R3/R4, not R1.
-5. Independent packet evidence that a classifier action executed in hardware, not software.
-
-## 6. Verdict
-
-**Unverified.** The ACL engine is a high-value reclamation lead because it could classify IPv6
-address fields without PPE state, but the RFC's comparator model is not established here and must not
-be promoted to a capability. No TCAM assumption is made.
+**SOURCE-DERIVED, not silicon-verified.** The ACL block is a credible IPv6 classification substrate
+and the best remaining switch-side lead, but the hardware-verification blocker remains. The first
+physical test is the counter-only proposal in
+[`experiments/hardware/proposed/acl-ipv6-classification.md`](../../experiments/hardware/proposed/acl-ipv6-classification.md);
+it is not authorised or executed.

@@ -1,5 +1,9 @@
 # Phase IV-B continuation record
 
+> **Phase IV-B.1 update:** the missing ACL RFC was recovered; see
+> [`../phase4b1/continuation.md`](../phase4b1/continuation.md). The next-action item to retrieve it
+> is resolved; the hardware-verification item remains.
+
 **Purpose:** Durable handoff for the Hardware Resource Reclamation campaign.
 
 ## 1. Position

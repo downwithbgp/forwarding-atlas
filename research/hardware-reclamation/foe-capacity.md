@@ -36,7 +36,11 @@ table size and entry size remain UNKNOWN.
 - Upstream MT7621 marks entries 12/25/38/51/76/89/102 per 128 static (896 of 16,384). 80-byte
   arithmetic shows entry 115 also crosses the 9,216-byte boundary, so the source list may be
   incomplete or the comment may not be the mechanism. The effective reservation is therefore
-  896–1,024 entries; usable is 15,360–15,488. Actual hardware is UNKNOWN.
+  896–1,024 entries; usable is 15,360–15,488. Actual hardware is UNKNOWN. Phase IV-B.1 pins the
+  introducing commit `ba37b7caf1ed`, enumerates the computed crossing set
+  `(12, 25, 38, 51, 76, 89, 102, 115)`, shows that no fixed table-base offset reproduces the source
+  list, and shows that entry 115 is reachable through the hash+1 fallback. Whether 115 is
+  intentionally excluded remains unresolved; see [`foe-boundary.md`](foe-boundary.md).
 - No inspected driver exposes an "IPv6-only" mode. The flow-config bits can be enabled/disabled, but
   the table/hash/cache remain shared.
 - Table memory is DMA-coherent external DRAM. PSE SRAM is a separate block and is not the FOE table.
@@ -48,7 +52,7 @@ table size and entry size remain UNKNOWN.
 | Do not install IPv4 entries | Slots and cache lines for IPv6 | Production forwarding; no per-family quota |
 | Reduce table size | DRAM footprint | Fewer slots; driver/hardware interpretation |
 | Choose 64-byte entries | DRAM footprint | IPv6 body/L2 may not fit; format mismatch |
-| Boundary-aware allocation | Avoids unusable/static slots | 7/128 permanent reservation |
+| Boundary-aware allocation | Avoids unusable/static slots | 7/128 source reservation; 8/128 computed |
 | Proactive IPv6 state budget | Bounded slot set | Invalidation/ownership and cache pressure |
 | Separate software pool per family | Policy only | Hardware still shared; no isolation |
 
