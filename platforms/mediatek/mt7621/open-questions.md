@@ -34,3 +34,40 @@ requires the gate in [`../../../docs/safety/physical-execution-gate.md`](../../.
 - Sources: [`sources.md`](sources.md)
 - Hypothesis registry: [`../../../research/hypotheses/registry.yaml`](../../../research/hypotheses/registry.yaml)
 - Physical gate: [`../../../docs/safety/physical-execution-gate.md`](../../../docs/safety/physical-execution-gate.md)
+
+## Phase III status (2026-12-07)
+
+Phase III is offline. Live R0 reconnaissance is deferred under the coexistence assessment; no router
+contact was made. The following table records what the Phase III source work did and did not resolve.
+See [`../../../research/silicon-discovery/continuation.md`](../../../research/silicon-discovery/continuation.md).
+
+| ID | Phase III status | Evidence / note |
+|---|---|---|
+| P-01 | Unknown; live deferred | No identity query; the D2 recovery gate blocks live work. |
+| P-02 | Owner-reported; source provenance only | `kernel_e50` and the vendor bundle are source-derived, not runtime evidence. |
+| P-03 | Unknown | Offline source inventory exists; no EdgeOS 3.0.1 firmware/binary was available. |
+| P-04 | Unknown | No EdgeOS CLI/config inspection. |
+| P-05 | Unknown; sources conflict | Vendor 4K config, upstream 16K driver constant, SDK 8K default; actual value unknown. |
+| P-06 | Partially addressed | Vendor 0x7ff/×2 linear-probe hypothesis and upstream `hash_offset` are recorded; actual hash unknown. |
+| P-07 | Source-derived fields; units unknown | Aging/keepalive registers and fields are in the atlas; timer units are not established. |
+| P-08 | Model only | The architecture model separates switch/FE/PPE paths; pipeline order is not measured. |
+| P-09 | Source-derived | Switch-only path is the working model; not measured in Phase III. |
+| P-10 | Source-derived | OpenWrt DTS model; EdgeOS DTS not verified. |
+| P-11 | Unknown | Switch MAC/VLAN/QoS/ACL tables are not established. |
+| P-12 | Unknown | No EdgeOS feature inspection. |
+| P-13 | Unknown | Candidate counters/exception reasons identified; EdgeOS exposure unknown. |
+| P-14 | Unknown | CPU-reason labels exist; IPv6 extension-header parsing is not established. |
+| P-15 | No full tunnel offload | Only DS-Lite/6RD names; ordinary IPv6 transit is not endpoint offload. |
+| P-16 | Unknown | No configuration-transition experiment. |
+| P-17 | Unknown | No PPE firmware evidence. |
+| P-18 | Unknown | Switch/PPE composition is a hypothesis. |
+
+### New Phase III questions
+
+- **Q-P3-01:** Why is hardware QoS gated on MT7623 in both the 2018 OpenWrt and vendor Kconfigs?
+- **Q-P3-02:** What is `AC_BASE` — PPE MIB, board/CPLD agent, or another counter source?
+- **Q-P3-03:** Which FOE entries are reserved on MT7621, and why?
+- **Q-P3-04:** Does MT7621 implement IPv6 3T/5T/6RD, or is upstream V1 IPv6 for another SoC?
+- **Q-P3-05:** What are the actual table size, entry size, hash and associativity?
+- **Q-P3-06:** Do static/prebind entries persist, age, or only reserve slots?
+- **Q-P3-07:** Which EdgeOS 3.0.1 offload path is enabled, and through which interface?

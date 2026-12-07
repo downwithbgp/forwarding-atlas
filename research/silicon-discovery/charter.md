@@ -92,7 +92,7 @@ record:
 - unresolved questions.
 
 The default for a feature shared with MT7623/MT7622/MT798x is **not applicable until shown**. The
-matrix is `platforms/mediatek/mt7621/silicon-applicability.yaml` (planned: P3-T6).
+matrix is `platforms/mediatek/mt7621/silicon-applicability.yaml`.
 
 ## 6. Safety and coexistence
 

@@ -16,9 +16,12 @@ The sources describe two related but different formats:
 | Format ID | Provenance | Size | Local table config | Status |
 |---|---|---:|---|---|
 | `hnat-sdk-v1-64` | Vendor/OpenWrt 4.14.54 IPv4 HNAPT/HNAT | 64 B | 4K entries | SOURCE-DERIVED; MT7621 applicability not measured |
-| `mtk-v1-80` | Upstream Linux V1 (MT7621/MT7623) | 80 B union (IPv4 variant 64 B) | 16,384 driver constant | SOURCE-DERIVED; MT7621 data declaration |
-| `mtk-v2-96` | Upstream V2 (MT7622/MT798x) | 96 B | generation-dependent | Not MT7621 evidence |
-| `mtk-v3-128` | Upstream V3 (MT7988-class) | 128 B | generation-dependent | Not MT7621 evidence |
+| `mtk-v1-80` | Upstream Linux V1 (MT7621/MT7623/MT7622) | 80 B union (IPv4 variant 64 B) | 16,384 driver constant | SOURCE-DERIVED; MT7621 data declaration |
+| `mtk-v2-96` | Upstream V2 (MT7981/MT7986) | 96 B | generation-dependent | Not MT7621 evidence |
+| `mtk-v3-128` | Upstream V3 (MT7988) | 128 B | generation-dependent | Not MT7621 evidence |
+
+MT7622 uses `offload_version 2` but the V1 80-byte entry; MT7629 has no PPE init in the inspected
+driver. Do not infer the entry size from the offload version.
 
 The actual MT7621/EdgeOS entry size and table size are **UNKNOWN**. The local vendor code selects
 64 B/4K; upstream declares V1 80 B/16K; the SDK lineage reports an 8K default. These are source

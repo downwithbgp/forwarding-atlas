@@ -50,6 +50,7 @@
         "identifier",
         "address_context",
         "offset",
+        "offset_base",
         "width",
         "access",
         "generations",
@@ -70,8 +71,30 @@
           "uniqueItems": true
         },
         "address_context": { "type": "string", "minLength": 1 },
-        "offset": { "type": "integer", "minimum": 0 },
-        "vendor_offset": { "type": "integer", "minimum": 0 },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Offset relative to offset_base; never compare across bases."
+        },
+        "offset_base": {
+          "type": "string",
+          "enum": ["ppe_base_upstream", "fe_base", "ac_base_ubnt"],
+          "description": "The base that offset is relative to."
+        },
+        "vendor_fe_offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Vendor FE-relative offset; the vendor PPE registers are FE-relative (vendor ppe_base = fe_base + 0xe00)."
+        },
+        "vendor_fe_offset_base": {
+          "type": "string",
+          "enum": ["fe_base"],
+          "description": "The base that vendor_fe_offset is relative to."
+        },
+        "reset": { "type": "string" },
+        "observed": { "type": "string" },
+        "reserved": { "type": "array", "items": { "type": "string" } },
+        "conditions": { "type": "array", "items": { "type": "string" } },
         "width": { "type": "integer", "enum": [8, 16, 32, 64] },
         "access": {
           "type": "string",

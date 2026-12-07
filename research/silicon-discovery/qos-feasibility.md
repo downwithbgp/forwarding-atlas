@@ -15,7 +15,7 @@ MT7623?
 |---|---|
 | 2018 OpenWrt `424a9ae1` | `NET_MEDIATEK_OFFLOAD` depends on `NET_MEDIATEK_MT7621`; `NET_MEDIATEK_HW_QOS` depends on `NET_MEDIATEK_MT7623`. The FOE IB2 defines `qid`, `fqos`, `dscp`, `port_mg`, `port_ag`. The code sets `qid=1`/`fqos=1` only under `CONFIG_NET_MEDIATEK_HW_QOS`. |
 | Vendor `kernel_e50` 4.14.54 | The same Kconfig gate (`NET_MEDIATEK_HW_QOS` depends on `NET_MEDIATEK_MT7623`). The vendor code adds a QTX/QDMA scheduler and queue helper under the same symbol. |
-| Upstream V1 | `mtk_foe_entry_set_queue` and IB2 QID/PSE_QOS exist; the PPE data is generation-dependent (V1 for MT7621/MT7623, V2 for MT7622, V3 for MT7629). |
+| Upstream V1 | `mtk_foe_entry_set_queue` and IB2 QID/PSE_QOS exist. The entry format is V1 80 B for MT7621/MT7623/MT7622; V2/V3 are MT7981/MT7986 and MT7988 (see `driver-lineages.md` §4.1); MT7629 has no PPE init observed. |
 | MediaTek MT7621 product page | Advertises "NAPT+HQoS" / a network accelerator. This is a marketing term, not a block diagram. |
 
 The vendor QTX helper configures:
@@ -29,10 +29,10 @@ a source-level defect or at least an unexplained write; it must not be used as a
 
 ## 3. Generation discrimination
 
-- **V1** is the inspected MT7621/MT7623 PPE data. The 2018 and vendor Kconfigs enable IPv4 offload for
+- **V1 80 B** covers MT7621/MT7623/MT7622. The 2018 and vendor Kconfigs enable IPv4 offload for
   MT7621 but gate QoS on MT7623.
-- **V2** covers MT7622 and later; **V3** covers MT7629/MT798x-class parts. Their QoS fields are not
-  MT7621 evidence.
+- **V2 96 B** covers MT7981/MT7986; **V3 128 B** covers MT7988. MT7629 has no PPE init in the
+  inspected driver. Their QoS fields are not MT7621 evidence.
 - The MT7621 and MT7623 share `offload_version 1` and the V1 80-byte format upstream. Sharing a
   format does not prove sharing a queue block.
 

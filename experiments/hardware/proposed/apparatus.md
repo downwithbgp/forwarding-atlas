@@ -14,9 +14,9 @@ no purchase is authorized.
 | Resource | Status | Role |
 |---|---|---|
 | Ubiquiti ER-X, EdgeOS 3.0.1 | Production specimen | Target; not expendable |
-| Jayne Linux host | Available | Controller, capture, offline analysis |
+| Controller Linux host | Available | Controller, capture, offline analysis |
 | Raspberry Pi systems | Subject to owner confirmation | Independent capture/console candidate |
-| Unraid server | Available | Offline storage/analysis |
+| Storage/analysis host | Available | Offline storage/analysis |
 | Existing Ethernet infrastructure | Available | Isolated links; no production probing |
 | USB/serial console | Not confirmed | Recovery path candidate |
 
@@ -57,7 +57,7 @@ falsify a claim if the expected control difference is absent.
 
 ### T2 — ER-X plus independent capture host
 
-- Add a Raspberry Pi or the Unraid host as an independent capture/control point.
+- Add a Raspberry Pi or the storage/analysis host as an independent capture/control point.
 - Hardware/software timestamping must be qualified before timing claims.
 - The capture host is not on the production LAN.
 

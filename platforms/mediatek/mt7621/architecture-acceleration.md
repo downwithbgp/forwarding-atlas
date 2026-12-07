@@ -84,7 +84,7 @@ The MT7621A embeds a 5-port GbE switch. OpenWrt models it as a DSA switch with:
 - port 6 as the CPU/conduit port to `gmac0`;
 - a separate MDIO address and interrupt controller.
 
-The switch can forward L2 frames among its ports without the PPE. A fast `eth1↔eth2` path is not
+The switch can forward L2 frames among its ports without the PPE. A fast `eth2↔eth3` path is not
 evidence of PPE execution. The switch's own QoS/ACL/mirroring capability is not established here.
 
 ### 2.5 GMACs
@@ -175,7 +175,7 @@ The PSE/QDMA boundary and the exact accelerated egress selection are **uncertain
 
 | ID | Path | Evidence | What distinguishes it |
 |---|---|---|---|
-| P1 | Switch-only L2 | SOURCE-DERIVED (DSA/switch) | `eth1↔eth2`, no SoC MAC counters, no PPE state |
+| P1 | Switch-only L2 | SOURCE-DERIVED (DSA/switch) | `eth2↔eth3`, no SoC MAC counters, no PPE state |
 | P2 | Switch CPU port → gmac0 → FE → CPU | SOURCE-DERIVED | `gmac0`/switch port 6 activity, CPU path |
 | P3 | Direct gmac1 → FE → CPU | SOURCE-DERIVED | `eth0` activity |
 | P4 | PPE hit → accelerated egress | SOURCE-DERIVED candidate | first-packet effect, FOE occupancy, CPU drop, exception rate |
@@ -185,7 +185,7 @@ The PSE/QDMA boundary and the exact accelerated egress selection are **uncertain
 | P8 | Accounting/observability | SOURCE-DERIVED candidate | AC_BASE/MIB counters, sampling |
 
 **Do not conflate P1 with P4.** The switch and the PPE are different mechanisms. A low-latency
-`eth1↔eth2` result is not evidence of PPE execution.
+`eth2↔eth3` result is not evidence of PPE execution.
 
 ## 4. Configuration paths
 

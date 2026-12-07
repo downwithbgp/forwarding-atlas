@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -46,13 +47,17 @@ def test_register_atlas_schema():
 
 def test_register_atlas_bit_ranges_and_ppe_alias_offsets():
     data = _load_yaml("platforms/mediatek/mt7621/registers.yaml")
+    assert "0xc00" in data["addressing"]["ppe_base_upstream"]
+    assert "0xe00" in data["addressing"]["ppe_base_vendor"]
     for register in data["registers"]:
         width = register["width"]
         for field in register["fields"]:
             msb, lsb = field["bits"]
             assert 0 <= lsb <= msb < width, (register["id"], field["name"], field["bits"])
-        if "vendor_offset" in register:
-            assert register["vendor_offset"] - register["offset"] == 0xC00, register["id"]
+        if "vendor_fe_offset" in register:
+            assert register["offset_base"] == "ppe_base_upstream", register["id"]
+            assert register["vendor_fe_offset_base"] == "fe_base", register["id"]
+            assert register["vendor_fe_offset"] - register["offset"] == 0xC00, register["id"]
 
 
 def test_register_atlas_source_references_exist():
@@ -138,3 +143,35 @@ def test_capability_ledger_references_exist():
     ]
     assert not bad_sources, f"unknown source references: {bad_sources}"
     assert not bad_primitives, f"unknown primitive references: {bad_primitives}"
+
+
+def test_source_corpus_structure():
+    data = _load_yaml("research/silicon-discovery/source-corpus.yaml")
+    ids = [source["id"] for source in data["sources"]]
+    assert len(ids) == len(set(ids)), "duplicate source ids"
+    for source in data["sources"]:
+        assert source.get("id") and source.get("kind")
+        assert source.get("access") in {"local", "remote"}, source["id"]
+        assert source.get("access_date") == "2026-12-07", source["id"]
+        for item in source.get("files", []):
+            digest = item.get("sha256")
+            if digest is not None:
+                assert re.fullmatch(r"[0-9a-f]{64}", digest), (source["id"], item.get("path"), digest)
+    assert data["gaps"], "source corpus must preserve its gaps"
+
+
+def test_primitive_foe_fields_exist_in_codec():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("foe_codec", ROOT / "tools/foe_codec.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    known = {field.name for fmt in module.FORMATS.values() for field in fmt.fields}
+    catalog = _load_yaml("platforms/mediatek/mt7621/primitives.yaml")
+    missing = [
+        (primitive["id"], field)
+        for primitive in catalog["primitives"]
+        for field in primitive["foe_fields"]
+        if field not in known
+    ]
+    assert not missing, f"unknown FOE fields: {missing}"

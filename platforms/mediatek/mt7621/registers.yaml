@@ -1,15 +1,20 @@
 # MT7621 acceleration register atlas (initial).
-# Every offset has an explicit addressing context. Vendor and upstream PPE offsets are aliases:
-# upstream ppe_base = fe_base + 0xc00; vendor ppe_base = fe_base + 0xe00.
+# Every offset has an explicit offset_base. Upstream PPE registers are ppe_base-relative with
+# ppe_base = fe_base + 0xc00. Vendor PPE registers are FE-relative; e.g. GLO_CFG is at fe_base + 0xe00,
+# which equals upstream ppe_base + 0x200.
 schema_version: 1
 platform: MT7621
 generated: "2026-12-07"
 addressing:
   fe_base: "0x1e100000 (source-derived; OpenWrt mt7621.dtsi / vendor driver)"
   ppe_base_upstream: "fe_base + 0xc00"
-  ppe_base_vendor: "fe_base + 0xe00"
+  ppe_base_vendor: "not a base; vendor PPE registers are FE-relative (GLO_CFG at fe_base + 0xe00)"
   ac_base_ubnt: "0x1e100000 + 0x2000 (UBNT comment; explicitly not the MTK SDK value)"
   qdma_qtx: "fe_base + 0x1800/0x1804; QDMA_TX_SCH_TX at fe_base + 0x1a14"
+  ppe_offset_base: "ppe_base_upstream"
+  vendor_fe_offset_base: "fe_base (vendor PPE registers are FE-relative; vendor ppe_base = fe_base + 0xe00)"
+  fe_offset_base: "fe_base"
+  ac_offset_base: "ac_base_ubnt"
 registers:
   - id: ppe-global-config
     block: PPE
@@ -17,7 +22,9 @@ registers:
     aliases: [MTK_REG_PPE_GLO_CFG]
     address_context: "ppe_base; upstream 0xc00 + 0x200, vendor 0xe00"
     offset: 0x200
-    vendor_offset: 0xe00
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe00
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -50,7 +57,9 @@ registers:
     aliases: [MTK_REG_PPE_FLOW_CFG]
     address_context: "ppe_base; upstream 0xc00 + 0x204, vendor 0xe04"
     offset: 0x204
-    vendor_offset: 0xe04
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe04
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -86,7 +95,9 @@ registers:
     aliases: [MTK_REG_PPE_IP_PROT_CHK]
     address_context: "ppe_base; upstream 0xc00 + 0x208, vendor 0xe08"
     offset: 0x208
-    vendor_offset: 0xe08
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe08
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -106,7 +117,9 @@ registers:
     aliases: [MTK_REG_PPE_TB_CFG]
     address_context: "ppe_base; upstream 0xc00 + 0x21c, vendor 0xe1c"
     offset: 0x21c
-    vendor_offset: 0xe1c
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe1c
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -142,7 +155,9 @@ registers:
     aliases: [MTK_REG_PPE_TB_BASE]
     address_context: "ppe_base; upstream 0xc00 + 0x220, vendor 0xe20"
     offset: 0x220
-    vendor_offset: 0xe20
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe20
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -160,6 +175,7 @@ registers:
     identifier: MTK_PPE_TB_USED
     address_context: "ppe_base; upstream 0xc00 + 0x224"
     offset: 0x224
+    offset_base: ppe_base_upstream
     width: 32
     access: read-only
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -178,7 +194,9 @@ registers:
     aliases: [MTK_REG_PPE_BNDR]
     address_context: "ppe_base; upstream 0xc00 + 0x228, vendor 0xe28"
     offset: 0x228
-    vendor_offset: 0xe28
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe28
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -200,7 +218,9 @@ registers:
     aliases: [MTK_REG_PPE_BIND_LMT_0]
     address_context: "ppe_base; upstream 0xc00 + 0x22c, vendor 0xe2c"
     offset: 0x22c
-    vendor_offset: 0xe2c
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe2c
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -220,7 +240,9 @@ registers:
     aliases: [MTK_REG_PPE_BIND_LMT_1]
     address_context: "ppe_base; upstream 0xc00 + 0x230, vendor 0xe30"
     offset: 0x230
-    vendor_offset: 0xe30
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe30
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -240,7 +262,9 @@ registers:
     aliases: [MTK_REG_PPE_KA]
     address_context: "ppe_base; upstream 0xc00 + 0x234, vendor 0xe34"
     offset: 0x234
-    vendor_offset: 0xe34
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe34
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -265,7 +289,9 @@ registers:
     aliases: [MTK_REG_PPE_UNB_AGE]
     address_context: "ppe_base; upstream 0xc00 + 0x238, vendor 0xe38"
     offset: 0x238
-    vendor_offset: 0xe38
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe38
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -284,7 +310,9 @@ registers:
     aliases: [MTK_REG_PPE_BND_AGE0]
     address_context: "ppe_base; upstream 0xc00 + 0x23c, vendor 0xe3c"
     offset: 0x23c
-    vendor_offset: 0xe3c
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe3c
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -304,7 +332,9 @@ registers:
     aliases: [MTK_REG_PPE_BND_AGE1]
     address_context: "ppe_base; upstream 0xc00 + 0x240, vendor 0xe40"
     offset: 0x240
-    vendor_offset: 0xe40
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe40
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -324,7 +354,9 @@ registers:
     aliases: [MTK_REG_PPE_HASH_SEED]
     address_context: "ppe_base; upstream 0xc00 + 0x244, vendor 0xe44"
     offset: 0x244
-    vendor_offset: 0xe44
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe44
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -343,7 +375,9 @@ registers:
     aliases: [MTK_REG_PPE_DFT_CPORT]
     address_context: "ppe_base; upstream 0xc00 + 0x248, vendor 0xe48"
     offset: 0x248
-    vendor_offset: 0xe48
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xe48
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -362,6 +396,7 @@ registers:
     identifier: MTK_PPE_MTU_DROP
     address_context: "ppe_base; upstream 0xc00 + 0x308"
     offset: 0x308
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -379,6 +414,7 @@ registers:
     identifier: MTK_PPE_VLAN_MTU0
     address_context: "ppe_base; upstream 0xc00 + 0x30c"
     offset: 0x30c
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -397,6 +433,7 @@ registers:
     identifier: MTK_PPE_VLAN_MTU1
     address_context: "ppe_base; upstream 0xc00 + 0x310"
     offset: 0x310
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -416,7 +453,9 @@ registers:
     aliases: [MTK_REG_PPE_CAH_CTRL]
     address_context: "ppe_base; upstream 0xc00 + 0x320, vendor 0xf20"
     offset: 0x320
-    vendor_offset: 0xf20
+    offset_base: ppe_base_upstream
+    vendor_fe_offset: 0xf20
+    vendor_fe_offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -439,6 +478,7 @@ registers:
     identifier: MTK_PPE_MIB_CFG
     address_context: "ppe_base; upstream 0xc00 + 0x334"
     offset: 0x334
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -458,6 +498,7 @@ registers:
     identifier: MTK_PPE_MIB_TB_BASE
     address_context: "ppe_base; upstream 0xc00 + 0x338"
     offset: 0x338
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -474,6 +515,7 @@ registers:
     identifier: MTK_PPE_MIB_SER_CR
     address_context: "ppe_base; upstream 0xc00 + 0x33c"
     offset: 0x33c
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -492,6 +534,7 @@ registers:
     identifier: MTK_PPE_MIB_SER_R0
     address_context: "ppe_base; upstream 0xc00 + 0x340"
     offset: 0x340
+    offset_base: ppe_base_upstream
     width: 32
     access: read-only
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -508,6 +551,7 @@ registers:
     identifier: MTK_PPE_MIB_SER_R1
     address_context: "ppe_base; upstream 0xc00 + 0x344"
     offset: 0x344
+    offset_base: ppe_base_upstream
     width: 32
     access: read-only
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -525,6 +569,7 @@ registers:
     identifier: MTK_PPE_MIB_SER_R2
     address_context: "ppe_base; upstream 0xc00 + 0x348"
     offset: 0x348
+    offset_base: ppe_base_upstream
     width: 32
     access: read-only
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -541,6 +586,7 @@ registers:
     identifier: MTK_PPE_MIB_CACHE_CTL
     address_context: "ppe_base; upstream 0xc00 + 0x350"
     offset: 0x350
+    offset_base: ppe_base_upstream
     width: 32
     access: read-write
     generations: [MT7621, MT7623, MT7622, MT798x]
@@ -559,6 +605,7 @@ registers:
     identifier: QDMA_TX_SCH_TX
     address_context: "fe_base + 0x1a14 (vendor QTX code)"
     offset: 0x1a14
+    offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7623]
@@ -582,6 +629,7 @@ registers:
     identifier: QTX_CFG
     address_context: "fe_base + 0x1800 + x*0x10 (vendor QTX code)"
     offset: 0x1800
+    offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7623]
@@ -601,6 +649,7 @@ registers:
     identifier: QTX_SCH
     address_context: "fe_base + 0x1804 + x*0x10 (vendor QTX code)"
     offset: 0x1804
+    offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7623]
@@ -626,6 +675,7 @@ registers:
     identifier: AC_BASE + ag_idx*0x10 + 0x0
     address_context: "ac_base_ubnt + ag_idx*0x10 (UBNT-specific)"
     offset: 0x0
+    offset_base: ac_base_ubnt
     width: 32
     access: read-only
     generations: [MT7621]
@@ -644,6 +694,7 @@ registers:
     identifier: AC_BASE + ag_idx*0x10 + 0x4
     address_context: "ac_base_ubnt + ag_idx*0x10 + 0x4 (UBNT-specific)"
     offset: 0x4
+    offset_base: ac_base_ubnt
     width: 32
     access: read-only
     generations: [MT7621]
@@ -662,6 +713,7 @@ registers:
     identifier: AC_BASE + ag_idx*0x10 + 0x8
     address_context: "ac_base_ubnt + ag_idx*0x10 + 0x8 (UBNT-specific)"
     offset: 0x8
+    offset_base: ac_base_ubnt
     width: 32
     access: read-only
     generations: [MT7621]
@@ -681,6 +733,7 @@ registers:
     aliases: [MT7620A_GDMA1_FWD_CFG]
     address_context: "fe_base + 0x500 (vendor CONFIG_RALINK path); MT7620A_GDMA_OFFSET = 0x500 for MT7621"
     offset: 0x500
+    offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621]
@@ -699,6 +752,7 @@ registers:
     identifier: MTK_GDMA_FWD_CFG(1)
     address_context: "fe_base + 0x1500 (vendor CONFIG_RALINK path)"
     offset: 0x1500
+    offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621]
@@ -717,6 +771,7 @@ registers:
     identifier: MT7621_CDMP_EG_CTRL
     address_context: "fe_base + 0x404 (MT7620A_CDMA_CSG_CFG 0x400 + 0x04)"
     offset: 0x404
+    offset_base: fe_base
     width: 32
     access: read-write
     generations: [MT7621]

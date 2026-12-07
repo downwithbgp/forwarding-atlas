@@ -46,7 +46,7 @@ primitives:
     resources: [PPE parser, FOE entry]
     generations: [MT7621, MT7623, MT7622, MT798x]
     register_fields: [PPE_FLOW_CFG.IP6_3T_ROUTE, PPE_IP_PROTO_CHK.IPV6_PROTO]
-    foe_fields: [orig_src_ip, orig_dest_ip, udp (protocol padding), packet_type]
+    foe_fields: [orig_src_ip, orig_dest_ip, udp, packet_type]
     incompatibilities: [Vendor 4.14.54 rejects AF_INET6, IPv6 extension headers, fragments]
     evidence_label: INFERRED
     capability_status: applicability_uncertain
@@ -195,7 +195,7 @@ primitives:
     resources: [FOE table, hash, cache]
     generations: [MT7621, MT7623, MT7622, MT798x]
     register_fields: [PPE_TB_CFG, PPE_TB_BASE, PPE_HASH_SEED, PPE_FLOW_CFG.IP6_3T_ROUTE]
-    foe_fields: [orig_src_ip, orig_dest_ip, udp (protocol padding), packet_type, state]
+    foe_fields: [orig_src_ip, orig_dest_ip, udp, packet_type, state]
     incompatibilities: [No MT7621 IPv6 implementation in the vendor path, extension headers/fragments]
     evidence_label: INFERRED
     capability_status: applicability_uncertain
@@ -279,7 +279,7 @@ primitives:
     resources: [FOE tuple fields]
     generations: [MT7621, MT7623, MT7622, MT798x]
     register_fields: [PPE_FLOW_CFG.IP4_NAT, PPE_FLOW_CFG.IP4_NAPT]
-    foe_fields: [orig_src_ip, orig_dest_ip, new_sip, new_dip]
+    foe_fields: [orig_src_ip, orig_dest_ip, new_src_ip, new_dest_ip]
     incompatibilities: [Checksum handling must be verified, fragments/options may exception]
     evidence_label: SOURCE-DERIVED
     capability_status: implemented_elsewhere
@@ -300,7 +300,7 @@ primitives:
     resources: [FOE tuple fields]
     generations: [MT7621, MT7623, MT7622, MT798x]
     register_fields: [PPE_FLOW_CFG.IP4_NAPT]
-    foe_fields: [orig_src_port, orig_dest_port, new_sport, new_dport]
+    foe_fields: [orig_src_port, orig_dest_port, new_src_port, new_dest_port]
     incompatibilities: [Checksum handling must be verified]
     evidence_label: SOURCE-DERIVED
     capability_status: implemented_elsewhere
@@ -447,7 +447,7 @@ primitives:
     resources: [FOE table, hash, cache invalidation]
     generations: [MT7621, MT7623, MT7622, MT798x]
     register_fields: [PPE_TB_BASE, PPE_TB_CFG, PPE_HASH_SEED]
-    foe_fields: [state, packet_type, tuple, action]
+    foe_fields: [state, packet_type, orig_src_ip, orig_dest_ip, orig_src_port, orig_dest_port, new_src_ip, new_dest_ip, destination_port]
     incompatibilities: [Collision behavior and cache ordering are not fully established]
     evidence_label: SOURCE-DERIVED
     capability_status: implemented_elsewhere
@@ -488,7 +488,7 @@ primitives:
     outputs: [Byte/packet counters]
     resources: [AC_BASE or MIB block]
     generations: [MT7621, MT7622, MT7629, MT798x]
-    register_fields: [AC_BASE, PPE_MIB_CFG, PPE_MIB_SER_CR, PPE_MIB_SER_R0, PPE_MIB_SER_R1, PPE_MIB_SER_R2]
+    register_fields: [ac-accounting-byte-low, ac-accounting-byte-high, ac-accounting-packet-count, PPE_MIB_CFG, PPE_MIB_SER_CR, PPE_MIB_SER_R0, PPE_MIB_SER_R1, PPE_MIB_SER_R2]
     foe_fields: [port_account_group, port_meter_group, account_length]
     incompatibilities: [Upstream does not enable accounting on MT7621; the vendor AC_BASE path is UBNT-specific]
     evidence_label: SOURCE-DERIVED

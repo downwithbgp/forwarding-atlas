@@ -34,8 +34,8 @@ Three lineages are tracked separately, with their shared ancestry traced:
    MediaTek-SDK-derived port; it is not independent confirmation of a field or mechanism.
 
 Additional community/vendor-derived implementations are recorded only after their lineage is traced.
-Upstream `mtk_ppe` and the vendor HNAT code share field definitions and authorship; independence is
-claimed only where the derivation path is actually broken.
+Upstream `mtk_ppe` and the vendor HNAT code share field definitions and naming; authorship is not
+evidence. Independence is claimed only where the derivation path is actually broken.
 
 Every source entry records: repository or bundle identity, pinned commit/tag or tarball SHA-256, file
 path, line range where stable, file SHA-256, licence, access date and what it does **not** establish.
@@ -166,9 +166,10 @@ The first candidate set is drawn from concrete source-level discrepancies, not b
 - local vendor configuration uses 4K entries and 64-byte entries; upstream MT7621 declares the V1
   80-byte format and a 16,384-entry driver constant; the SDK-derived HNAT lineage reports an 8K
   default and accepts 1K–16K. The actual MT7621/EdgeOS table and entry sizes are `UNKNOWN`;
-- hardware QoS is gated by `CONFIG_NET_MEDIATEK_HW_QOS` and by offload-version data (V1 covers
-  MT7621 and MT7623; V2 covers MT7622; V3 covers MT7629). The 2018 OpenWrt code's MT7623 condition
-  is a lead, not proof of an MT7621 silicon limit;
+- hardware QoS is gated by `CONFIG_NET_MEDIATEK_HW_QOS` and by offload-version data (the V1 entry
+  format covers MT7621/MT7623/MT7622; the V2 96B format covers MT7981/MT7986; the V3 128B format
+  covers MT7988; MT7629 has no PPE init in the inspected driver). The 2018 OpenWrt code's MT7623
+  condition is a lead, not proof of an MT7621 silicon limit;
 - FOE `qid`/`fqos`/`dscp`/`port_mg`/`port_ag`/`dp` fields and their actual use in the local vendor
   path, including the `CONFIG_NET_MEDIATEK_HW_QOS` block;
 - static/bind/unbind states, timestamp/keepalive semantics and the MT7621 boundary-entry

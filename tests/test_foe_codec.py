@@ -71,21 +71,35 @@ def test_vendor_unbind_view_roundtrip():
         assert decoded["fields"][name] == value
 
 
-def test_upstream_v1_fields_roundtrip():
+def test_upstream_v1_ipv4_fields_roundtrip():
     fields = {
         "state": 2,
-        "packet_type": 4,
+        "packet_type": 0,
         "timestamp": 0x1234,
-        "orig_src_ip": 0x20010DB8,
-        "orig_dest_ip": 0x20010DB9,
+        "orig_src_ip": 0x0A000001,
+        "orig_dest_ip": 0x0A000002,
         "qid": 3,
         "dscp": 46,
     }
     raw = foe_codec.encode("mtk-v1-80", fields)
     decoded = foe_codec.decode("mtk-v1-80", raw)
-    assert decoded["packet_type"] == "ipv6_3t"
+    assert decoded["packet_type"] == "ipv4_hnapt"
+    assert decoded["body_supported"] is True
     for name, value in fields.items():
         assert decoded["fields"][name] == value
+
+
+def test_v1_non_ipv4_body_is_not_reinterpreted_as_ipv4():
+    raw = foe_codec.encode("mtk-v1-80", {"state": 2, "packet_type": 4})
+    decoded = foe_codec.decode("mtk-v1-80", raw)
+    assert decoded["packet_type"] == "ipv6_3t"
+    assert decoded["body_supported"] is False
+    assert "orig_src_ip" not in decoded["fields"]
+
+
+def test_v1_non_ipv4_body_field_is_rejected():
+    with pytest.raises(foe_codec.CodecError):
+        foe_codec.encode("mtk-v1-80", {"packet_type": 4, "orig_src_ip": 0x20010DB8})
 
 
 def test_out_of_range_field_is_rejected():
@@ -130,3 +144,12 @@ def test_codec_has_no_hardware_backend():
     assert "/dev/kmem" not in source
     assert "mmap" not in source
     assert "open(" not in source
+
+
+def test_v1_ipv6_ib2_fields_are_kept():
+    raw = foe_codec.encode("mtk-v1-80", {"state": 2, "packet_type": 4, "qid": 1, "dscp": 46})
+    decoded = foe_codec.decode("mtk-v1-80", raw)
+    assert decoded["body_supported"] is False
+    assert decoded["fields"]["qid"] == 1
+    assert decoded["fields"]["dscp"] == 46
+    assert "orig_src_ip" not in decoded["fields"]

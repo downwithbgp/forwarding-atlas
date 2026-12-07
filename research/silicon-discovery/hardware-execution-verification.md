@@ -45,7 +45,7 @@ hardware-execution claim.
 - **Hardware on/off:** the same flow with the hardware feature enabled and disabled; the difference
   must be attributable to the feature, not to load or configuration drift.
 - **First packet vs steady state:** separates establishment from accelerated forwarding.
-- **Port-pair control:** switch-only (`eth1↔eth2`) vs SoC-traversing (`eth0↔eth1`) for path
+- **Port-pair control:** switch-only (`eth2↔eth3`) vs SoC-traversing (`eth0↔eth1`) for path
   discrimination.
 - **Flow-count/size sweep:** distinguishes table/cache/queue effects from per-packet CPU work.
 - **Repeated runs:** at least three independent repetitions; report variance.

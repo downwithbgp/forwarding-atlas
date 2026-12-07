@@ -59,6 +59,7 @@ throughput or document count.
 | A-24 | Independent technical review | `docs/phase3/review.md`; cross-generation, base/endianness, FOE layout, licensing, safety, disclosure. |
 | A-25 | Regression/provenance/publication audit | `docs/phase3/audit.md`; tests, links, schemas, signatures, sanitisation. |
 | A-26 | Proposed next physical campaign | Exact envelope, expected observation, falsification, recovery, owner authorization. |
+| A-27 | Platform index reconciliation | New Phase III artifacts indexed; resolved/deferred questions marked; Phase I record retained. |
 
 ## 4. Acceptance gates
 
@@ -86,7 +87,7 @@ throughput or document count.
 | A-01 | P3-T2 | `research/silicon-discovery/charter.md` |
 | A-02 | P3-T1 | `docs/phase2c/closure-review.md` on the Phase II-C branch, referenced by `docs/phase3/relationship.md` |
 | A-03 | P3-T3 | `research/silicon-discovery/coexistence-assessment.md` |
-| A-04 | P3-T4 | `research/silicon-discovery/source-corpus.md` |
+| A-04 | P3-T4, P3-T5 | `research/silicon-discovery/source-corpus.md`, `platforms/mediatek/mt7621/driver-lineages.md` |
 | A-05 | P3-T6 | `platforms/mediatek/mt7621/silicon-applicability.yaml` |
 | A-06 | P3-T7 | `platforms/mediatek/mt7621/architecture-acceleration.md` |
 | A-07 | P3-T8 | `platforms/mediatek/mt7621/edgeos-offload.md` |
@@ -109,6 +110,7 @@ throughput or document count.
 | A-24 | P3-T25 | `docs/phase3/review.md` |
 | A-25 | P3-T27 | `docs/phase3/audit.md` |
 | A-26 | P3-T26 | `experiments/hardware/proposed/next-campaign.md` |
+| A-27 | P3-T28 | `platforms/mediatek/mt7621/README.md`, `open-questions.md` |
 
 ## 7. Risk-tier mapping
 

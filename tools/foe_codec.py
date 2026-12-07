@@ -5,7 +5,8 @@ This is a research/representation tool. It performs no hardware access, has no M
 backend, and cannot write a FOE table. Formats are named by provenance, not by a silicon claim:
 
 - ``hnat-sdk-v1-64``: local vendor/OpenWrt 4.14.54 IPv4 HNAPT/HNAT layout.
-- ``mtk-v1-80``: upstream Linux V1 union; the IPv4 variant occupies the first 76 bytes.
+- ``mtk-v1-80``: upstream Linux V1 union; the IPv4 variant occupies the first 64 bytes of an
+  80-byte entry.
 
 The decoder preserves the original bytes, so unknown/reserved bits survive a decode/encode
 round trip. A field update only changes the bits named by that field.
@@ -51,6 +52,7 @@ class FoeFormat:
     size: int
     fields: tuple[Field, ...]
     packet_types: dict[int, str]
+    body_packet_types: frozenset[int] = frozenset({0, 1})
 
     def __post_init__(self) -> None:
         if self.size <= 0:
@@ -170,17 +172,22 @@ _MTK_V1_FIELDS = (
     _f("src_mac_hi", 448, 32, "Source MAC high 32 bits"),
     _f("pppoe_id", 480, 16, "PPPoE session ID"),
     _f("src_mac_lo", 496, 16, "Source MAC low 16 bits"),
-    _f("minfo", 512, 16, "V2/V3 MAC info"),
-    _f("winfo", 528, 16, "V2/V3 WINFO"),
-    _f("w3info", 544, 32, "V3 WINFO"),
-    _f("amsdu", 576, 32, "AMSDU info"),
 )
 
 HNAT_SDK_V1_64 = FoeFormat(
     name="hnat-sdk-v1-64",
     size=64,
     fields=_HNAT_FIELDS,
-    packet_types={0: "ipv4_hnapt", 1: "ipv4_hnat", 3: "ipv4_dslite", 4: "ipv6_3t", 5: "ipv6_5t", 7: "ipv6_6rd"},
+    packet_types={
+        0: "ipv4_hnapt",
+        1: "ipv4_hnat",
+        2: "ipv6_1t_name_only",
+        3: "ipv4_dslite",
+        4: "ipv6_3t",
+        5: "ipv6_5t",
+        7: "ipv6_6rd",
+    },
+    body_packet_types=frozenset({0, 1}),
 )
 
 MTK_V1_80 = FoeFormat(
@@ -196,9 +203,50 @@ MTK_V1_80 = FoeFormat(
         5: "ipv6_5t",
         7: "ipv6_6rd",
     },
+    body_packet_types=frozenset({0}),
 )
 
 FORMATS: dict[str, FoeFormat] = {fmt.name: fmt for fmt in (HNAT_SDK_V1_64, MTK_V1_80)}
+
+# IB1 and IB2 are common to every packet type. Everything else is format/type-specific body data.
+COMMON_FIELD_NAMES = {
+    "timestamp_unbind",
+    "packet_count_unbind",
+    "prebind_unbind",
+    "timestamp_bind",
+    "keepalive_bind",
+    "vlan_layer_bind",
+    "pppoe_bind",
+    "vpm_bind",
+    "cache_bind",
+    "remove_tunnel_bind",
+    "ttl_bind",
+    "packet_type",
+    "state",
+    "udp",
+    "static",
+    "qid",
+    "fqos",
+    "destination_port",
+    "multicast",
+    "pcpl",
+    "meter_length",
+    "account_length",
+    "port_meter_group",
+    "port_account_group",
+    "dscp",
+    "timestamp",
+    "keepalive",
+    "vlan_layer",
+    "pppoe",
+    "vlan_tag",
+    "packet_sample",
+    "cache",
+    "tunnel_decap",
+    "ttl",
+    "pse_qos",
+    "mib_count",
+}
 
 
 def get_format(name: str) -> FoeFormat:
@@ -238,19 +286,31 @@ def select_view(fmt: FoeFormat, raw: bytes, requested: str = "auto") -> str | No
 
 
 def decode(format_name: str, data: bytes, view: str = "auto") -> dict:
-    """Decode an entry into a field map while preserving the original bytes."""
+    """Decode an entry into a field map while preserving the original bytes.
+
+    Only the IPv4 HNAPT/HNAT body is modelled. For any other packet type, the decoder returns the
+    common IB1 and IB2 fields plus the raw bytes and sets ``body_supported`` to false; it does not
+    reinterpret an IPv6/DS-Lite/6RD body as IPv4 fields.
+    """
 
     fmt = get_format(format_name)
     raw = bytes(data)
     if len(raw) != fmt.size:
         raise CodecError(f"{fmt.name}: expected {fmt.size} bytes, got {len(raw)}")
     selected = select_view(fmt, raw, view)
-    fields = {field.name: _extract(raw, field) for field in fmt.fields_for_view(selected)}
+    packet_type = (int.from_bytes(raw, "little") >> 25) & 0b111
+    body_supported = packet_type in fmt.body_packet_types
+    fields = {}
+    for field in fmt.fields_for_view(selected):
+        if not body_supported and field.name not in COMMON_FIELD_NAMES:
+            continue
+        fields[field.name] = _extract(raw, field)
     return {
         "format": fmt.name,
         "size": fmt.size,
         "view": selected,
-        "packet_type": fmt.packet_types.get(fields.get("packet_type", -1), "unknown"),
+        "packet_type": fmt.packet_types.get(packet_type, "unknown"),
+        "body_supported": body_supported,
         "fields": fields,
         "raw": raw.hex(),
         "note": HARDWARE_ACCESS_NOTE,
@@ -267,6 +327,11 @@ def encode(format_name: str, fields: dict[str, int], base: bytes | None = None, 
     if view == "auto" and "state" in fields:
         view = "unbind" if int(fields["state"]) == 1 else "bind"
     selected = select_view(fmt, raw, view)
+    packet_type = int(fields.get("packet_type", (int.from_bytes(raw, "little") >> 25) & 0b111))
+    if packet_type not in fmt.body_packet_types:
+        body_fields = [name for name in fields if name not in COMMON_FIELD_NAMES]
+        if body_fields:
+            raise CodecError(f"{fmt.name}: IPv4 body fields are not modelled for packet type {packet_type}")
     for name, value in fields.items():
         field = fmt.field(name)
         if field.view is not None and field.view != selected:

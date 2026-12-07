@@ -18,6 +18,7 @@ sources:
     version: 7.4.0-rc5
     license: GPL-2.0-only
     access: local
+    access_date: "2026-12-07"
     role: >
       Modern MediaTek Ethernet/PPE implementation used for the Phase III comparison.
     files:
@@ -43,7 +44,8 @@ sources:
     tag_object: 7c0df4bf469a295372466409ac1aaf95f2ba8bfa
     commit: 5893f4c3fb784f48c020d2637c129a45da7be39e
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     role: >
       Stable Linux at the vendor-reported kernel generation. Establishes the absence of the modern
       PPE driver at that generation.
@@ -66,7 +68,8 @@ sources:
     tag_object: 6e815efe19a99a33b16cc720c3d3a727565a4fa1
     commit: 219d54332a09e8d8741c1e1982f5eae56099de85
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 90a9e9393e00bdcab80878726e0c92d6b8f84fc16d823d5bbe844f0e507ca673}
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 87acf10d66e136595267793634800e925a2b0bc2d69d1b479b3a5a4bd70c9405}
@@ -81,7 +84,8 @@ sources:
     tag_object: 3f995f8e0b540342612d3f6b1fc299f5bf486987
     commit: 2c85ebc57b3e1817b6ce1a6b703928e113a90442
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 2bf534bd21547eedefa1ee73e04cfad14b3bee47dbddedb89240221119a3b91d}
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: fe97fe109dab7a18b7cc0cce7319d6d1b8e36fcc0d14ed9f3bf5079e005073ea}
@@ -96,7 +100,8 @@ sources:
     tag_object: dc7089468610f429e9264420c43d5a3625fd5d8b
     commit: 8bb7eca972ad531c9b149c0a51ab43a417385813
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 61742b872580da4d1348c823ea697d1c2a85e2b37787ac0e0423f4e2a637c919}
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 07fcb87184b43acb2bd4b68c8c59342841fb80e12763cfb25a8b98b14aee1c8d}
@@ -114,7 +119,8 @@ sources:
     tag_object: 7614896350aa20764c5eca527262d9eb0a57da63
     commit: 830b3c68c1fb1e9176028d02ef86f3cf76aa2476
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 3d9050530ddbb4f2d4da57ed78b091977984de96a2a56775e96008bab380ed66}
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 0d5f30e583baeb93610a28bac1efc056ebe5b4bf8d0bc3a8ea7f258541351060}
@@ -132,7 +138,8 @@ sources:
     tag_object: 5260836abb7056beed3f3f0d0e4262c11f36f0d0
     commit: ffc253263a1375a65fa6c9f62a893e9767fbebfa
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: fb16b8d7d329cd73f1a4e9e231c809f0bfe611994d6d9e4338d6ac3a754dd5e9}
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.h, sha256: 2df2fd40cc8ab907bf2f7bb1c9e5265e0fbd09d4efef1064c40a98c923b0d751}
@@ -150,7 +157,8 @@ sources:
     tag_object: 06090c9b622a7e1f797e775db4c035e0d779b76e
     commit: adc218676eef25575469234709c2d87185ca223a
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     role: Phase I inventory pin; modern PPE text.
     files:
       - {path: drivers/net/ethernet/mediatek/mtk_eth_soc.c, sha256: 6ee420147474d29c548ca0dd2ae9cfc93030fc04f406af267d1e294b06c7e93a}
@@ -169,7 +177,8 @@ sources:
     date: "2021-03-24"
     subject: "net: ethernet: mtk_eth_soc: add support for initializing the PPE"
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     establishes: >
       The mainline PPE driver is a 2021 addition and is not the 4.14.54 vendor code.
     does_not_establish: >
@@ -182,6 +191,7 @@ sources:
     version: 4.14.54
     license: GPL-2.0-only (vendor-derived)
     access: local
+    access_date: "2026-12-07"
     role: >
       Vendor-compatible source lineage with HNAT/PPE code absent from upstream 4.14.54.
     files:
@@ -205,6 +215,7 @@ sources:
     repository: local-vendor-bundle
     license: vendor GPL (not redistributed)
     access: local
+    access_date: "2026-12-07"
     artifacts:
       - {name: GPL.mtk.v3.0.0-rc.9.5753457.tar.bz2, sha256: 4f2ba6fd6b8655582e9090bbc1da96c656cd46841992376811a014970b149fb9}
       - {name: source/kernel_5753457-g001c7c22e530.tgz, sha256: 5c190663fadd93b54fa3322f64d2cc5f1b83f3282f162474ace5c7c11e8b80a7}
@@ -219,7 +230,8 @@ sources:
     tag_object: 6ed7fa1939443542f729f531bd6b7729e12bcc10
     commit: 28cf53e6bd9bb68958aae7958e7950d967f02b46
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: target/linux/ramips/dts/mt7621.dtsi, sha256: 796a770dfcb0b161a9768b74a19ab3c86fbd1a6dc97b43629e5d98521af6e8b0}
       - {path: target/linux/ramips/dts/mt7621_ubnt_edgerouter-x.dts, sha256: e49028e5c627d656e6aad0979ced2ab4db52c4a9d80fa641e86655c071c0bed1}
@@ -234,7 +246,8 @@ sources:
     date: "2018-03-23"
     subject: "ramips: implement hardware NAT offload for MT7621"
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/Kconfig, sha256: a04d6579d740ef69175698f30d3b811ed73a633c461405c143432f135bd33cf0}
       - {path: target/linux/ramips/files-4.14/drivers/net/ethernet/mtk/Makefile, sha256: 7b23be411e4f0a83b36b114a7d5c4219dd3be31e16cf52b7edf0818fcf185cd2}
@@ -263,7 +276,8 @@ sources:
     date: "2020-08-14"
     subject: "ramips: remove legacy ethernet driver components for mt7621"
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     key_facts:
       - Deletes mtk_offload.c (540 lines), mtk_offload.h (260 lines), mtk_debugfs.c (115 lines),
         soc_mt7621.c (187 lines) and gsw_mt7621.c (275 lines).
@@ -278,7 +292,8 @@ sources:
     repository: openwrt/openwrt
     commit: 373d4cc3605196c93cee18cfcfbd70f80c87cf8c
     license: GPL-2.0-only
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     files:
       - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/Kconfig, sha256: 98a6d5e77aaf86e302866fcca7f7663fc10944144e39d24e75a75253cae6027a}
       - {path: target/linux/ramips/files/drivers/net/ethernet/ralink/Makefile, sha256: 80da0ebe4c47065ee95e7876d2ec52341c8f6d9404d9090ebf628310afbe3e34}
@@ -297,7 +312,8 @@ sources:
     kind: mailing-list-message
     url: https://lists.infradead.org/pipermail/lede-commits/2018-April/006569.html
     sha256: f359437625de514f3444cac5489dc236d80d9a1b82663c0043036a9d6fedfaa6
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     establishes: The commit hash and diffstat for the 2018 hardware-NAT patch.
     does_not_establish: Any silicon applicability.
 
@@ -305,7 +321,8 @@ sources:
     kind: mailing-list-message
     url: https://lists.infradead.org/pipermail/lede-commits/2020-August/007612.html
     sha256: ce2c0625cfaf6ce706411e2b3e1b0d14791326506c1208d7d425554dbae835f6
-    access: "2026-12-07"
+    access: remote
+    access_date: "2026-12-07"
     establishes: The commit hash and deletion diffstat for the 2020 removal.
     does_not_establish: Any silicon applicability.
 

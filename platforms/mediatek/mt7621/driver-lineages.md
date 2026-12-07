@@ -39,9 +39,9 @@ flowchart TD
     OW2020 --> REMOVED["OpenWrt 734a8c46<br/>legacy removal (DSA)"]
     SDK --> VENDOR["vendor kernel_e50 4.14.54<br/>2018 header + UBNT accounting/QoS<br/>64B/4K, QoS gate MT7623"]
     UPSTREAM414["Linux v4.14.54<br/>FE/DMA only"] --> UPSTREAMPPE["Linux 2021 ba37b7c<br/>mtk_ppe introduced"]
-    UPSTREAMPPE --> V1["V1 80B<br/>MT7621/MT7623 offload_version 1"]
-    UPSTREAMPPE --> V2["V2 96B<br/>MT7622/MT798x"]
-    UPSTREAMPPE --> V3["V3 128B<br/>MT7988-class"]
+    UPSTREAMPPE --> V1["V1 80B<br/>MT7621/MT7623; MT7622 offload_version 2, V1 size"]
+    UPSTREAMPPE --> V2["V2 96B<br/>MT7981/MT7986"]
+    UPSTREAMPPE --> V3["V3 128B<br/>MT7988"]
 ```
 
 The SDK-to-2018 arrow is **inferred** from the compatible string, register vocabulary and the
@@ -67,6 +67,23 @@ established.
 | Boundary-entry reservation | ? | ? | ? | N | Y (`CONFIG_SOC_MT7621` skip list) |
 | 4K table configuration | Y | Y | Y | N | 16,384 driver constant |
 | 64-byte entry configuration | Y | Y | Y | N | V1 80-byte format |
+
+### 4.1 Canonical generation map
+
+The following table is authoritative for this repository. It is sourced from the pinned upstream
+`mtk_eth_soc.c` and distinguishes `offload_version` from the entry format.
+
+| SoC | offload_version | entry format | ppe_num | has_accounting |
+|---|---:|---|---:|---|
+| MT7621 | 1 | V1 80 B | 1 | no |
+| MT7623 | 1 | V1 80 B | 1 | no |
+| MT7622 | 2 | V1 80 B | 1 | yes |
+| MT7629 | no PPE init observed | n/a | n/a | yes |
+| MT7981 | 2 | V2 96 B | 2 | yes |
+| MT7986 | 2 | V2 96 B | 2 | yes |
+| MT7988 | 2 (`version` 3) | V3 128 B | 3 | yes |
+
+`offload_version` is not the entry size: MT7622 has `offload_version 2` but a V1 80-byte entry.
 
 ## 5. The QoS gate
 

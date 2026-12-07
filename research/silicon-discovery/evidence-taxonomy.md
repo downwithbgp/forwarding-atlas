@@ -90,7 +90,7 @@ lead discovered
 ```
 
 No candidate may skip a transition. A candidate that fails at any stage is retained with the reason.
-The ledger is `capability-ledger.yaml` (planned: P3-T14).
+The ledger is `capability-ledger.yaml`.
 
 ## 5. Publication and licensing
 
