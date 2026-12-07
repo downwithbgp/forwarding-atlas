@@ -52,15 +52,20 @@ qualification:
 
 ## Verification
 
+Qualification was run on the closure content commit `534ffbf22965bb99f82d3df8ebe3eb1449c64176`:
+
 - Full `pytest` suite: passed (all collected tests).
 - `ruff check` and `ruff format --check`: passed (306 files formatted).
 - `forwarding_atlas.cli validate-data`: passed.
 - Isolated namespace probe (`FORWARDING_ATLAS_REQUIRE_NETNS=1`): 1 passed.
-- Branch commit signatures: all four prior commits report `G`; the closure commit is created
-  with the configured SSH signing key and is verified after commit.
-- CI on the closure head: pending push.
+- Branch commit signatures: all five commits in the PR range report `G` locally; GitHub
+  reports the closure commit as `verified: true` with the configured SSH signing key.
+- CI run 47922735375: `lint and unit tests` and `isolated Linux namespace probe` both
+  succeeded.
 - No vendor binary executed, no module loaded, no register/FOE/ACL write and no router
   mutation in the closure work.
+
+This record commit is itself signed and is covered by the same CI workflow.
 
 ## Merge decision
 
