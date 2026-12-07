@@ -49,6 +49,17 @@ product.
   unknown; no live contact, register/FOE write or physical experiment was performed. See
   [`research/ipv6-native/charter.md`](research/ipv6-native/charter.md) and
   [`docs/phase4a/continuation.md`](docs/phase4a/continuation.md).
+- **Phase IV-B / IV-B.1 hardware resource reclamation is complete (offline).** The branch
+  investigates the MT7530 ACL engine as a possible IPv6 classifier, shared FOE capacity,
+  MT7621 PSE SRAM and hardware-aware IPv6 addressing. Phase IV-B.1 recovered and pinned the
+  2021-07-28 ACL RFC, its follow-up and the superseding v2 series, plus the Ralink/MediaTek utility
+  lineage. The ACL block is source-scoped (16-bit masked comparisons, offset types including an
+  IPv6 header, pattern/mask/action tables, 64/32/32 or 256/128/128 utility capacities); MT7621
+  physical capacity, comparator width, rule precedence and actual EdgeOS configuration remain
+  unverified. Added an offline ACL codec/policy cost model, IPv6 grammar, ACL/PPE assessment and
+  FOE boundary arithmetic. No live register/SRAM/classifier/table access or physical experiment was
+  performed. See [`research/hardware-reclamation/charter.md`](research/hardware-reclamation/charter.md)
+  and [`docs/phase4b1/continuation.md`](docs/phase4b1/continuation.md).
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.
