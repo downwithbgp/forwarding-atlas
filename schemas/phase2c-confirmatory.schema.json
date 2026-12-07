@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forwarding-atlas.invalid/schemas/phase2c-confirmatory.schema.json",
+  "title": "Phase II-C confirmatory evaluation result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment",
+    "status",
+    "contract_version",
+    "spec_sha256",
+    "config",
+    "metrics",
+    "outcomes"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "experiment": {"const": "phase2c-confirmatory"},
+    "status": {"const": "completed"},
+    "contract_version": {"type": "string"},
+    "spec_path": {"type": "string"},
+    "spec_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "config": {"type": "object"},
+    "environment": {"type": "object"},
+    "metrics": {"type": "object"},
+    "outcomes": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

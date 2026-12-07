@@ -148,6 +148,10 @@ def validate_committed_data(root: str | Path | None = None) -> list[tuple[str, s
             validate_file(path, "detection-limits")
             validated.append((str(path), "detection-limits"))
             continue
+        if path.name == "phase2c-confirmatory.json":
+            validate_file(path, "phase2c-confirmatory")
+            validated.append((str(path), "phase2c-confirmatory"))
+            continue
         validate_file(path, "synthetic-result")
         validated.append((str(path), "synthetic-result"))
 

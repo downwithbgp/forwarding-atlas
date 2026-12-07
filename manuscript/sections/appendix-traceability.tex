@@ -68,6 +68,9 @@ E19 & \texttt{analysis/phase2b-detection-limits.md},
 \texttt{src/forwarding\_atlas/phase2b/detection\_limits.py} & \texttt{728d087} & \texttt{afd92132} &
 software surrogate \\
 E20 & \texttt{docs/phase2b/single-er-x-roadmap.md} & \texttt{405a86b} & --- & plan \\
+E21 & \texttt{analysis/phase2c-confirmatory.md},
+\texttt{analysis/results/phase2c-confirmatory.json},
+\texttt{src/forwarding\_atlas/phase2c/} & \texttt{3da2480} & \texttt{7d83e446} & synthetic \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -96,6 +99,9 @@ A tag supports only the kind of claim its artifact contains. The distinctions th
   algorithm. It is not a measurement.
   \item \textbf{Software surrogate (E18, E19)} supports statements about real packets on virtual
   Ethernet with software timestamps. It does not support physical Ethernet or hardware claims.
+  \item \textbf{Synthetic confirmatory (E21)} supports statements about the frozen learner on the
+  specified synthetic set. It does not support real-packet, physical or confirmatory
+  baseline-superiority claims.
   \item \textbf{Plan (E20)} supports statements about what one production unit could be used for under
   a future authorization. It is not evidence that anything was done.
 \end{itemize}

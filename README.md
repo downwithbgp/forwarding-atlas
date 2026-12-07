@@ -10,9 +10,9 @@
 
 ## Status
 
-This repository contains the **Phase I research foundation** and the **Phase II-B off-device
-investigation** of Forwarding Atlas. It is a scientific investigation, not a router optimisation
-project and not a product.
+This repository contains the **Phase I research foundation**, the **Phase II-B off-device
+investigation** and the **Phase II-C layered-inference qualification attempt** of Forwarding Atlas.
+It is a scientific investigation, not a router optimisation project and not a product.
 
 - **No physical experiments have been executed.** The production Ubiquiti EdgeRouter X has not
   been contacted, logged into, interrogated, reconfigured or used to generate traffic.
@@ -25,6 +25,14 @@ project and not a product.
   measurement apparatus detected every intended effect. The Phase II-B Linux surrogate is
   historical evaluation data, not independent confirmatory evidence. The failure is preserved;
   see [`analysis/phase2b-linux-surrogate.md`](analysis/phase2b-linux-surrogate.md).
+- **Phase II-C confirmatory qualification failed.** The frozen layered learner achieved sensitivity
+  0.85 (17/20) and a false-positive rate 0.15 (9/60) on a withheld 90-scenario synthetic set, missing
+  both prospective targets (0.90 sensitivity, 0.05 FPR). No confirmed improvement over simpler
+  baselines was demonstrated. No independent confirmatory real-packet qualification was completed,
+  and the confirmatory baseline learners were not run. The reported aggregate abstention rate is
+  structurally limited because it excludes the designated ambiguous cases. The negative result is
+  preserved; see [`analysis/phase2c-confirmatory.md`](analysis/phase2c-confirmatory.md) and the
+  [closure review](docs/phase2c/closure-review.md). No real-data or physical qualification is claimed.
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.
