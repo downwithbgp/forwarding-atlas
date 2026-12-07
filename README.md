@@ -11,8 +11,9 @@
 ## Status
 
 This repository contains the **Phase I research foundation**, the **Phase II-B off-device
-investigation** and the **Phase II-C layered-inference qualification attempt** of Forwarding Atlas.
-It is a scientific investigation, not a router optimisation project and not a product.
+investigation**, the **Phase II-C layered-inference qualification attempt** and the **Phase III
+MT7621 silicon-discovery programme** of Forwarding Atlas. It is a scientific investigation, not a
+router optimisation project and not a product.
 
 - **No physical experiments have been executed.** The production Ubiquiti EdgeRouter X has not
   been contacted, logged into, interrogated, reconfigured or used to generate traffic.
@@ -33,6 +34,13 @@ It is a scientific investigation, not a router optimisation project and not a pr
   structurally limited because it excludes the designated ambiguous cases. The negative result is
   preserved; see [`analysis/phase2c-confirmatory.md`](analysis/phase2c-confirmatory.md) and the
   [closure review](docs/phase2c/closure-review.md). No real-data or physical qualification is claimed.
+- **Phase III MT7621 silicon discovery is in progress (offline).** The Phase III branch adds a
+  pinned source corpus, driver-lineage map, silicon-applicability matrix, acceleration architecture,
+  register atlas, FOE atlas and offline codec, primitive catalog, discrepancy analysis, ranked
+  capability ledger, campaign assessments and a future experiment design. No live contact, register
+  write, FOE write or physical experiment was performed. See
+  [`research/silicon-discovery/charter.md`](research/silicon-discovery/charter.md) and
+  [`research/silicon-discovery/continuation.md`](research/silicon-discovery/continuation.md).
 - **Initial public publication is complete.** The public repository is
   [downwithbgp/forwarding-atlas](https://github.com/downwithbgp/forwarding-atlas). No formal software
   release or version tag is created.
